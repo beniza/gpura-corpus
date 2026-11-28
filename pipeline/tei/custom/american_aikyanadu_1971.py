@@ -23,8 +23,8 @@ NSMAP = {None: TEI}
 
 CANVAS = "https://artifacts.gpura.org/public/1971-american-aikyanadinte-charithram/canvas/{n}"
 IMAGE = "https://iiif.gpura.org/iiif/3/1971-american-aikyanadinte-charithram__{n:04d}.jpg/full/max/0/default.jpg"
-ITEM = "https://gpura.org/item/1971-american-aikyanadinte-charithram"
-MANIFEST = "https://gpura.org/iiif-presentation/3/item/38951/manifest"
+ITEM = "https://gpura.org/items/1971-american-aikyanadinte-charithram/"
+MANIFEST = "https://artifacts.gpura.org/public/1971-american-aikyanadinte-charithram/1971-american-aikyanadinte-charithram-manifest.json"
 
 
 # --------------------------------------------------------------------------- helpers

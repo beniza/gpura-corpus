@@ -93,7 +93,7 @@ pre{background:var(--sunk);border-radius:6px;padding:12px 14px;overflow-x:auto;f
   <h2 id="source">2. What Gpura already provides</h2>
   <p>The pipeline uses only Gpura's public interfaces:</p>
   <ul>
-    <li><b>Omeka S API</b> for Dublin Core metadata (title, creator, publisher, date, holding library, rights).</li>
+    <li><b>Catalogue API</b> (<code>/api/catalog/items/&lt;slug&gt;/</code>) for metadata: title in two scripts, contributors and organisations with their roles (author, translator, publisher, printer, holding library), date, dimensions, subjects, abstract.</li>
     <li><b>IIIF Presentation 3 manifests</b> listing each item's canvases, with a IIIF Image service for every page.</li>
     <li><b>Per-page text</b> attached to each canvas as a supplementing annotation, plus a full-text rendering. This text is AI-generated OCR and is already of high quality on body text (section 6.1). Some items have none.</li>
   </ul>
@@ -123,9 +123,9 @@ pre{background:var(--sunk);border-radius:6px;padding:12px 14px;overflow-x:auto;f
 
   <h2 id="pipeline">5. The pipeline</h2>
   <p>One command turns a Gpura item link into validated corpus files and a browsable specimen:</p>
-  <pre>python3 run.py https://gpura.org/item/1957-sir-isaac-newton --pages 1-50</pre>
+  <pre>python3 run.py https://gpura.org/items/1957-sir-isaac-newton/ --pages 1-50</pre>
   <ol class="steps">
-    <li><b>fetch</b> — metadata from the Omeka S API; canvases, image service and Gpura's per-page text from the IIIF manifest.</li>
+    <li><b>fetch</b> — metadata from the catalogue API; canvases, image service and Gpura's per-page text from the IIIF manifest.</li>
     <li><b>align</b> — find printed lines by projection profiles on dark, grey pixels (coloured reader ink such as ballpoint underlining is ignored); read the detected lines once with Tesseract; give each line <em>Gpura's</em> text by monotone fuzzy alignment against the Tesseract reading. Tesseract is used only to decide which line is which. Unmatched printed lines and unplaced lines of Gpura's text are both reported.</li>
     <li><b>ai</b> (optional) — for lines Gpura has no text for, cut numbered image strips of just those lines, have a vision model transcribe them under diplomatic rules, and store each reading tied to its line's box. A reading is used only while the box is unchanged, so a later re-detection can never attach it to the wrong line.</li>
     <li><b>page, alto, tei</b> — write PAGE-XML, export ALTO, build the TEI edition with facsimile zones for every region and line.</li>

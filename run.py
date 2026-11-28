@@ -3,7 +3,7 @@
 
 Any Gpura book, from its link (fetches metadata, page images and Gpura's text, then encodes):
 
-    python3 run.py https://gpura.org/item/<slug> --pages 17-19      # default: every page of the book
+    python3 run.py https://gpura.org/items/<slug>/ --pages 17-19      # default: every page of the book
     python3 run.py items/<slug>                                     # re-run on an item already fetched
 
 The reviewed specimen:
@@ -226,8 +226,8 @@ def book_summary(item, pages, out):
 
 
 def ensure_images(item):
-    """Scans are not kept in git: download any that are missing from Gpura's IIIF image service."""
-    import urllib.request
+    """Scans are not kept in git: download any that are missing from Gpura's IIIF image service
+    (with curl: Gpura's servers refuse Python's urllib)."""
     meta = item_json(item)
     pages = {int(Path(f).name[1:4]) for f in glob.glob(str(item / "ocr" / "p*.lines.json"))}
     pages |= set(meta.get("canvases_encoded", []))
@@ -237,9 +237,11 @@ def ensure_images(item):
             continue
         url = meta["iiif_image_base"] + f"{n:04d}.jpg/full/max/0/default.jpg"
         print(f"  downloading scan {n} from Gpura", flush=True)
-        req = urllib.request.Request(url, headers={"User-Agent": "gpura-corpus-pipeline (+https://github.com/beniza/gpura-corpus)"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            (item / "images" / f"p{n:03d}.jpg").write_bytes(r.read())
+        out = item / "images" / f"p{n:03d}.jpg"
+        r = subprocess.run(["curl", "-sS", "-L", "--fail", "--retry", "3", "--max-time", "180", "-o", str(out), url])
+        if r.returncode:
+            out.unlink(missing_ok=True)
+            sys.exit(f"could not download scan {n}: {url}")
 
 
 def book_index():

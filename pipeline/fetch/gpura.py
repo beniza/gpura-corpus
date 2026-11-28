@@ -1,70 +1,79 @@
 #!/usr/bin/env python3
 """Fetch stage: a Gpura item link -> items/<slug>/ with item.json, page images and Gpura's own text.
 
-    python3 pipeline/fetch/gpura.py https://gpura.org/item/<slug> [--pages 17-19,25] [--items-dir items]
+    python3 pipeline/fetch/gpura.py https://gpura.org/items/<slug>/ [--pages 17-19,25] [--items-dir items]
 
-Uses only Gpura's public interfaces:
-  Omeka S API   https://gpura.org/api/items?property[0]...=<slug>   -> Dublin Core metadata
-  IIIF manifest https://gpura.org/iiif-presentation/3/item/<id>/manifest -> canvases, image services,
-                per-canvas text (supplementing annotation), full-text rendering
+Uses only Gpura's public interfaces (Keralam Digital Archive, relaunched Nov 2026; see gpura.org/api-mcp/):
+  Catalogue API  https://gpura.org/api/catalog/items/<slug>/  -> metadata, contributors with roles, IIIF link
+  IIIF manifest  https://artifacts.gpura.org/public/<slug>/<slug>-manifest.json -> canvases, image services,
+                 per-canvas text (supplementing annotation), full-text rendering
+Gpura's servers refuse Python's own HTTP client (403), so downloads go through curl.
 Prints the item folder path on the last line (run.py reads it).
 """
 import argparse
 import json
 import re
 import sys
+import subprocess
 import time
 import unicodedata
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-API = "https://gpura.org/api/items"
-MANIFEST = "https://gpura.org/iiif-presentation/3/item/{id}/manifest"
-UA = {"User-Agent": "gpura-corpus-pipeline (+https://github.com/beniza/gpura-corpus)"}
+API = "https://gpura.org/api/catalog/items/{slug}/"
+MANIFEST = "https://artifacts.gpura.org/public/{slug}/{slug}-manifest.json"
 
 
 def get(url, binary=False, tries=3):
+    """Download with curl (Gpura's servers return 403 to Python's urllib). 403/404 fail at once."""
     for k in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-                data = r.read()
+        p = subprocess.run(["curl", "-sS", "-L", "--max-time", "180", "-w", "\n%{http_code}", url],
+                           capture_output=True)
+        data, _, code = p.stdout.rpartition(b"\n")
+        code = int(code) if code.strip().isdigit() else 0
+        if code == 200:
             return data if binary else data.decode("utf-8")
-        except Exception as e:  # network hiccups: retry, then fail loudly
-            if k == tries - 1:
-                raise SystemExit(f"fetch failed: {url}: {e}")
-            time.sleep(2 * (k + 1))
+        if code in (403, 404, 410) or k == tries - 1:
+            raise SystemExit(f"fetch failed: {url}: HTTP {code or p.stderr.decode(errors='replace').strip()}")
+        time.sleep(2 * (k + 1))
 
 
 def slug_of(link):
-    m = re.search(r"gpura\.org/(?:s/[^/]+/)?item/([^/?#]+)", link)
+    m = re.search(r"gpura\.org/(?:s/[^/]+/)?items?/([^/?#]+)", link)
     return urllib.parse.unquote(m.group(1)) if m else link.strip("/")
 
 
-def omeka_item(slug):
-    if slug.isdigit():
-        return json.loads(get(f"{API}/{slug}"))
-    q = urllib.parse.urlencode({"property[0][property]": "dcterms:identifier", "property[0][type]": "eq",
-                                "property[0][text]": slug})
-    hits = json.loads(get(f"{API}?{q}"))
-    if not hits:
-        raise SystemExit(f"no Gpura item with identifier {slug!r}")
-    return hits[0]
-
-
 def is_mal(s):
-    return any("ഀ" <= c <= "ൿ" for c in s)
+    return any("\u0d00" <= c <= "\u0d7f" for c in s or "")
 
 
-def values(item, prop):
-    return [v.get("@value") or v.get("@id") for v in item.get(prop, []) if (v.get("@value") or v.get("@id"))]
+_ALT = {}
 
 
-def pick(item, prop, malayalam):
-    vs = values(item, prop)
-    hit = [v for v in vs if is_mal(v) == malayalam]
-    return hit[0] if hit else (vs[0] if vs else None)
+def alternate_name(x):
+    """The English (or other) spelling from the person's / organisation's own record (one request, cached)."""
+    url = x.get("api_url")
+    if url and url not in _ALT:
+        try:
+            _ALT[url] = (json.loads(get(url, tries=2)).get("alternate_name") or "").strip()
+        except (SystemExit, ValueError):
+            _ALT[url] = ""
+    return _ALT.get(url, "")
+
+
+def by_role(people, role, malayalam):
+    """Name with this role in Malayalam script or not. The item record gives each name in one form only
+    (usually Malayalam); the other spelling is the alternate_name on that name's own record."""
+    xs = [x for x in people if x.get("role") == role and x.get("name")]
+    for x in xs:                                   # a name already in the wanted script
+        if is_mal(x["name"]) == malayalam:
+            return x["name"]
+    for x in xs:                                   # else the other spelling, from the name's own record
+        n = alternate_name(x)
+        if n and is_mal(n) == malayalam:
+            return n
+    return None
 
 
 def parse_pages(spec, n):
@@ -79,14 +88,16 @@ def parse_pages(spec, n):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("link", help="Gpura item URL, identifier (slug) or numeric Omeka id")
+    ap.add_argument("link", help="Gpura item URL (gpura.org/items/<slug>/, or the old /item/<slug>) or slug")
     ap.add_argument("--pages", help="viewer page (canvas) numbers, e.g. 17-19,25. Default: all")
     ap.add_argument("--items-dir", default=str(REPO / "items"))
     a = ap.parse_args()
 
-    item = omeka_item(slug_of(a.link))
-    slug = values(item, "dcterms:identifier")[0]
-    man = json.loads(get(MANIFEST.format(id=item["o:id"])))
+    slug = slug_of(a.link)
+    item = json.loads(get(API.format(slug=urllib.parse.quote(slug))))
+    slug = item["slug"]
+    manifest_url = (item.get("iiif") or [{}])[0].get("manifest") or MANIFEST.format(slug=slug)
+    man = json.loads(get(manifest_url))
     canvases = man["items"]
     pages = parse_pages(a.pages, len(canvases))
     out = Path(a.items_dir) / slug
@@ -99,37 +110,52 @@ def main():
     image_base = re.sub(r"\d+\.jpg$", "", svc)
     rendering = {r.get("format"): r["id"] for r in man.get("rendering", [])}
 
-    title_ml = pick(item, "dcterms:title", True)
-    title_en = pick(item, "dcterms:title", False)
+    titles = [item.get("title"), item.get("alternate_title")]
     strip_year = lambda t: re.sub(r"^\s*\d{4}\s*-\s*", "", t or "").strip()
+    people = item.get("contributors") or [dict(x, role="author") for x in item.get("authors") or []]
+    orgs = item.get("organizations") or []
+    md = {next(iter(x["label"].values()))[0]: next(iter(x["value"].values()))[0]
+          for x in man.get("metadata", []) if x.get("label") and x.get("value")}
+    dim = item.get("dimensions_cm") or {}
+    year = item.get("year")
     meta = {
-        "title": strip_year(title_ml),
-        "title_en": strip_year(title_en),
-        "author": pick(item, "dcterms:creator", False),
-        "author_ml": pick(item, "dcterms:creator", True),
-        "translator": pick(item, "gpura:translator", False),
-        "translator_ml": pick(item, "gpura:translator", True),
-        "publisher": pick(item, "dcterms:publisher", False),
-        "publisher_ml": pick(item, "dcterms:publisher", True),
-        "printer": pick(item, "bibo:producer", False),
-        "date": (values(item, "dcterms:issued") or [None])[0],
+        "title": strip_year(next((t for t in titles if is_mal(t)), None) or titles[0]),
+        "title_en": strip_year(next((t for t in titles if t and not is_mal(t)), None)),
+        "author": by_role(people, "author", False),
+        "author_ml": by_role(people, "author", True),
+        "translator": by_role(people, "translator", False),
+        "translator_ml": by_role(people, "translator", True),
+        "editor": by_role(people, "editor", False),
+        "editor_ml": by_role(people, "editor", True),
+        "publisher": by_role(orgs, "publisher", False),
+        "publisher_ml": by_role(orgs, "publisher", True),
+        "printer": by_role(orgs, "printer", False) or by_role(orgs, "printer", True),
+        "date": (f"{year}\u2013{item['year_end']}" if item.get("year_end") else str(year)) if year else None,
         "pages_total": len(canvases),
-        "dimensions": (values(item, "dcterms:format") or [None])[0],
-        "holding": (values(item, "dcterms:coverage") or [None])[0],
-        "digitized": (values(item, "dcterms:available") or [None])[0],
-        "language": (values(item, "dcterms:language") or ["ml"])[0],
-        "gpura_item": f"https://gpura.org/item/{slug}",
-        "gpura_api": f"{API}/{item['o:id']}",
-        "iiif_manifest": MANIFEST.format(id=item["o:id"]),
+        "dimensions": (f"{dim['height']:g} \u00d7 {dim['width']:g} cm (height \u00d7 width)"
+                       if dim.get("height") and dim.get("width") else None),
+        "holding": by_role(orgs, "holder", False) or by_role(orgs, "holder", True) or md.get("Item Location"),
+        "digitized": item.get("digitized"),
+        "language": (item.get("languages") or [{}])[0].get("code") or "ml",
+        "subjects": [x["name"] for x in item.get("subjects") or [] if x.get("name")],
+        "abstract": item.get("abstract"),
+        "gpura_item": item.get("url") or f"https://gpura.org/items/{slug}/",
+        "gpura_api": item.get("api_url") or API.format(slug=slug),
+        "iiif_manifest": manifest_url,
         "iiif_image_base": image_base,
         "canvas_base": canvas_base,
         "canvases_encoded": pages,
-        "rights": "Public domain (per Gpura)",
+        "rights": item.get("license") or "Public domain (per Gpura)",
     }
-    for k, who in (("title", "author_ml"), ("title_en", "author")):   # Gpura titles often end "- <author>"
+    # Gpura titles often end " - <author>". If the author's record has no English spelling, the English
+    # title's suffix is one.
+    ml_suffix = bool(meta.get("title") and meta.get("author_ml") and meta["title"].endswith(meta["author_ml"]))
+    if ml_suffix and meta.get("title_en") and not meta.get("author") and " - " in meta["title_en"]:
+        meta["title_en"], meta["author"] = (x.strip() for x in meta["title_en"].rsplit(" - ", 1))
+    for k, who in (("title", "author_ml"), ("title_en", "author")):
         if meta.get(k) and meta.get(who) and meta[k].endswith(meta[who]):
             meta[k] = meta[k][: -len(meta[who])].rstrip(" -–")
-    meta = {k: v for k, v in meta.items() if v not in (None, "")}
+    meta = {k: v for k, v in meta.items() if v not in (None, "", [])}
     meta["source_label"] = f"'{meta.get('title_en') or meta.get('title')}' (Malayalam, {meta.get('date', 'n.d.')})"
     meta["status"] = ("Automatic encoding: line boxes detected by the pipeline, text is Gpura's existing OCR aligned "
                       "to those lines. Not reviewed by a person.")
@@ -159,7 +185,13 @@ def main():
         if not txt.exists():
             tb = [a["body"] for ap_ in c.get("annotations", []) for a in ap_.get("items", [])
                   if a.get("motivation") == "supplementing" and a["body"].get("format") == "text/plain"]
-            txt.write_text(get(tb[0]["id"]) if tb else "", encoding="utf-8", newline="\n")
+            text = ""
+            if tb:
+                try:   # a manifest may point at a page text file that does not exist: treat as no text
+                    text = get(tb[0]["id"])
+                except SystemExit as e:
+                    print(f"  note: no text for canvas {n} ({e})", flush=True)
+            txt.write_text(text, encoding="utf-8", newline="\n")
         print(f"  canvas {n}: {img.name}, {txt.name}", flush=True)
     print(out)
 

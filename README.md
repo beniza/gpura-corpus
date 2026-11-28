@@ -21,7 +21,7 @@ For every item, keep three linked layers that share one set of IDs:
 ```bash
 pip install -r requirements.txt
 bash pipeline/tools/fetch_models.sh          # Malayalam + English Tesseract models → .cache/tessdata
-python3 run.py https://gpura.org/item/1957-sir-isaac-newton --pages 15-17
+python3 run.py https://gpura.org/items/1957-sir-isaac-newton/ --pages 15-17
 ```
 
 Give it a Gpura item link (or just the slug). Without `--pages` it encodes every page. It creates
@@ -32,7 +32,7 @@ Needs Tesseract 5 on `PATH`, or set `GPURA_TESSERACT`. On Windows: `winget insta
 
 ### What the automatic path does
 
-1. **fetch**: reads the item from Gpura's Omeka S API (Dublin Core metadata) and its IIIF manifest
+1. **fetch**: reads the item from Gpura's catalogue API (`/api/catalog/items/<slug>/`: metadata with contributor roles) and its IIIF manifest
    (canvases, image service, Gpura's per-page OCR text, full-text rendering).
 2. **align**: finds printed text lines by projection profiles on dark, grey pixels. Coloured reader ink
    (ballpoint underlining) is ignored, so it does not merge lines. One Tesseract pass reads the detected

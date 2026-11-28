@@ -5,7 +5,7 @@
 
 Writes docs/downloads/<item>.zip and docs/downloads/index.json (sizes, page counts), containing:
   README.txt          what is inside, how it was made, provenance of the text, licence, citation, feedback
-  item.json           catalogue metadata (from Gpura's Omeka S record)
+  item.json           catalogue metadata (from Gpura's catalogue record)
   tei/                the TEI P5 edition (and the dictionary encoding, where there is one)
   page/pNNN.page.xml  PAGE-XML 2019 layout for every page (the master format)
   alto/pNNN.alto.xml  ALTO 4.4 for every page
@@ -72,7 +72,7 @@ A structured, machine-readable companion to Gpura's scans of this item: for ever
 the scan) and the metadata (what the item is). Region and line identifiers are the same in every file.
 
 FILES
-  item.json            catalogue metadata (from Gpura's Omeka S record)
+  item.json            catalogue metadata (from Gpura's catalogue record)
   tei/<item>.tei.xml   TEI P5 edition: running text with headings, paragraphs, page breaks, page
                        numbers and running heads; every printed line points to its zone on the scan;
                        uncertain readings marked with <unclear> and their source{dict_note}
