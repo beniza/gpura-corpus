@@ -112,12 +112,17 @@ DISCLAIMER_BLOCK = re.compile(r"(?ms)^\s*-{2,}\s*Disclaimer\s*-{2,}\s*$(.*)\Z", 
 GEMINI_LINE = re.compile(r"(?m)^[^\n]*auto-generated using Google Gemini[^\n]*$\n?", re.I)
 I_AM = r"i(?:['’]?m| am)"          # I'm, I’m, Im, I am
 LEAD = r"^\s*(?:(?:unfortunately|sorry)[,!.]?\s*)?"
-# "I'm unable to …" / "I cannot …" only as a failure to read the supplied image or its text: a reading verb, then the
-# image or the text within the same sentence ("I'm unable to forget the image of my home." is prose and is kept).
+# "I'm unable to …" / "I cannot …" only as a failure to read the supplied image or its text: a reading verb whose
+# object is the image or the text ("read the text", "make out any text", "process this image"). Prose is kept:
+# "I'm unable to forget the image of my home.", "I'm unable to see how this text supports your argument."
 READ_VERB = (r"(?:read|see|find|locate|extract|identify|make out|transcribe|process|recogni[sz]e|detect|discern|decipher|"
              r"access|view|open|analy[sz]e|interpret|provide|perform)")
-UNABLE = (rf"(?:{I_AM} (?:unable|not able) to|i (?:can ?not|can['’]t)) (?:\w+ )?{READ_VERB}\b[^\n.]{{0,80}}?"
-          r"\b(?:(?:image|picture|photo)\b(?! of\b)|(?:scan|text|words|writing|content|ocr)\b)")
+OBJ_WORD = (r"(?:any|the|this|that|these|those|your|an?|all|of|some|its|much|enough|clear|clearly|legible|readable|visible|"
+            r"discernible|meaningful|specific|actual|written|printed|provided|uploaded|attached|given|whole|full|complete)")
+OBJECT = (r"(?:(?:image|picture|photo)s?\b(?! of\b)|(?:scans?|text|words|writing|content|ocr|transcriptions?|characters|"
+          r"letters)\b)")
+UNABLE = (rf"(?:{I_AM} (?:unable|not able) to|i (?:can ?not|can['’]t)) (?:\w+ )?{READ_VERB} (?:{OBJ_WORD} ){{0,3}}"
+          rf"{OBJECT}")
 REPLY = re.compile(LEAD + r"(?:there (?:is|are) no (?:visible |legible |readable |discernible |clear )?(?:text|words|writing)|"
                    rf"{UNABLE}|"
                    r"(?:the|this) image (?:is blank|does not contain|doesn['’]t contain|contains no|appears to be))", re.I)
