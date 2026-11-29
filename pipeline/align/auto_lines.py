@@ -149,11 +149,13 @@ def detect_lines(img):
             if i:
                 w0 = max(s, s + int(h * i / k) - int(med * 0.3))
                 w1 = min(e, s + int(h * i / k) + int(med * 0.3))
-                lo = w0 + int(np.argmin(rows[w0:w1]))
+                if w1 > w0:                            # bands of 1-3 px give an empty window: keep the even cut
+                    lo = w0 + int(np.argmin(rows[w0:w1]))
             if i < k - 1:
                 w0 = max(s, s + int(h * (i + 1) / k) - int(med * 0.3))
                 w1 = min(e, s + int(h * (i + 1) / k) + int(med * 0.3))
-                hi_ = w0 + int(np.argmin(rows[w0:w1]))
+                if w1 > w0:
+                    hi_ = w0 + int(np.argmin(rows[w0:w1]))
             out.append((lo, hi_))
     # horizontal segments within each band (page number | running head, table cells ...)
     gap = max(int(2.5 * med), int(0.06 * W))          # wider than any word space: page number | running head
@@ -336,7 +338,7 @@ def surya_boxes(pids):
 def xycut(boxes):
     """Reading order by recursive XY-cut: split at a full-width horizontal gap (top to bottom) or, failing
     that, a full-height vertical gap (left to right); boxes are [x, y, w, h]."""
-    if len(boxes) <= 1:
+    if len(boxes) <= 1:        # also the empty page: nothing to order
         return list(boxes)
     for axis in (1, 0):
         iv = sorted(((b[axis], b[axis] + b[axis + 2]) for b in boxes))
@@ -364,6 +366,8 @@ def lines_from_surya(rec, W):
         return []
     med = float(np.median([b[3] for b in boxes]))
     boxes = [b for b in boxes if b[3] >= 0.4 * med and b[2] >= 0.6 * med]       # border ornaments, specks
+    if not boxes:          # only specks or tall slivers (an ornament, a rotated page): no lines, like a blank page
+        return []
     # rows: boxes sharing most of their height
     rows = []
     for b in sorted(boxes, key=lambda b: (b[1] + b[3] / 2, b[0])):
