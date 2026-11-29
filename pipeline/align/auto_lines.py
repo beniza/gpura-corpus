@@ -144,8 +144,8 @@ def detect_lines(img):
             if k == 1:
                 out.append((s, e))
                 break
-            lo = s + int(h * (i + 0.5) / k) if i else s
-            hi_ = s + int(h * (i + 0.5 + 1) / k) if i < k - 1 else e
+            lo = s + int(h * i / k) if i else s                 # even cuts, refined at the profile minima below
+            hi_ = s + int(h * (i + 1) / k) if i < k - 1 else e
             if i:
                 w0 = max(s, s + int(h * i / k) - int(med * 0.3))
                 w1 = min(e, s + int(h * i / k) + int(med * 0.3))
