@@ -48,6 +48,37 @@ PROV = {**AUTO_PROVENANCE, **ITEM.get("provenance", {})}
 for _k in ("text1_tesseract", "text1_ai", "text1_sarvam"):
     PROV.setdefault(_k, AUTO_PROVENANCE[_k])
 
+# Rights: quote the licence Gpura states for an item (its catalogue's "license" field, kept in item.json "rights");
+# never guess one. The corpus is published with Gpura's agreement (see NOTICE-data).
+NOTICE_URL = "https://gpura.org/gpura-copyright-notice/"
+RIGHTS_NOT_STATED = "not stated by Gpura"
+_NO_LICENCE = {"", RIGHTS_NOT_STATED.lower(), "public domain (per gpura)"}   # the last: an old fetch fallback, a guess
+
+
+def stated_licence(item=None):
+    """The licence Gpura states for the item, or None when it states none."""
+    r = str((ITEM if item is None else item).get("rights") or "").strip()
+    return None if r.lower() in _NO_LICENCE else r
+
+
+def tei_availability(parent, item=None):
+    """Append TEI <availability>: the licence Gpura states for the item, or that it states none; the basis of
+    publication; a link to Gpura's copyright notice."""
+    from lxml import etree
+    ns = "{http://www.tei-c.org/ns/1.0}"
+    av = etree.SubElement(parent, ns + "availability")
+    lic = stated_licence(item)
+    if lic:
+        el = etree.SubElement(av, ns + "licence", {"target": lic} if re.match(r"https?://\S+$", lic) else {})
+        el.text = f"Licence stated by Gpura for this item: {lic}"
+    p = etree.SubElement(av, ns + "p")
+    p.text = ("Published with Gpura's agreement. See " if lic else
+              "Licence not stated by Gpura for this item; published with Gpura's agreement. See ")
+    ref = etree.SubElement(p, ns + "ref", {"target": NOTICE_URL})
+    ref.text = "Gpura's copyright notice"
+    ref.tail = "."
+    return av
+
 
 def page_ids():
     """Pages of the item that have a line inventory (ocr/<page>.lines.json), in canvas order."""

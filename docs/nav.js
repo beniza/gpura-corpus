@@ -48,6 +48,7 @@
   if (/\/(library|book|read|specimen)\//.test(here)) lib.setAttribute('aria-current', 'page');
   inner.appendChild(lib);
   inner.appendChild(link('showcase/', 'Showcase'));
+  inner.appendChild(link('results/', 'Results'));
   inner.appendChild(Object.assign(document.createElement('a'), {
     href: 'https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md', textContent: 'Feedback' }));
   var about = document.createElement('details');
@@ -66,7 +67,7 @@
   });
   var code = Object.assign(document.createElement('a'), { href: 'https://github.com/beniza/gpura-corpus' });
   var ct = document.createElement('span'); ct.textContent = 'Code';
-  var cs = document.createElement('small'); cs.textContent = 'The pipeline on GitHub (MIT; data CC0)';
+  var cs = document.createElement('small'); cs.textContent = 'The pipeline on GitHub (code MIT)';
   code.appendChild(ct); code.appendChild(cs); amenu.appendChild(code);
   about.appendChild(asum); about.appendChild(amenu);
   inner.appendChild(about);

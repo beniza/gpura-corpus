@@ -87,7 +87,7 @@ pre{background:var(--sunk);border-radius:6px;padding:12px 14px;overflow-x:auto;f
 
   <h2 id="goal">1. Goal</h2>
   <p>Scans preserve how a page looks, but their content stays locked in images. OCR text without structure loses layout, tables, notes and context, and gives no way to tell a reliable reading from a doubtful one. The goal of the corpus is that <b>nothing significant is lost in moving from paper to digital</b>: someone working only from the corpus files should be able to reconstruct what a page said (the text), where it said it (the structure), and what the item is (the metadata).</p>
-  <p>This serves Gpura's mission of preservation and open access. Open, standard formats outlive any particular website or software. Because Gpura's materials are in the public domain, the corpus can be released openly and mirrored by libraries and archives. It also widens use: full-text search, exact citation of passages, and reuse in research, education and Malayalam language technology.</p>
+  <p>This serves Gpura's mission of preservation and open access. Open, standard formats outlive any particular website or software. With Gpura's agreement, the corpus can be published openly in standard formats. It also widens use: full-text search, exact citation of passages, and reuse in research, education and Malayalam language technology.</p>
   <p>All transcripts discussed here are machine-generated (OCR or AI). None has yet been verified by a person, and the encoding records that explicitly.</p>
 
   <h2 id="source">2. What Gpura already provides</h2>
@@ -118,7 +118,7 @@ pre{background:var(--sunk);border-radius:6px;padding:12px 14px;overflow-x:auto;f
     <li><b>Script forms.</b> Older and reformed printing draws some letters with glyph shapes that look like other sequences (ൻറ for NTA, ററ for TTA, the dot reph). These are encoded as the standard Unicode sequences (<span class="ml">ന്റ</span>, <span class="ml">റ്റ</span>, <span class="ml">ർ</span>) so the text is searchable. Atomic chillus; NFC normalisation. Where this changes Gpura's string, PAGE-XML keeps the original.</li>
     <li><b>Samvruthokaram</b> kept as printed (<span class="ml">ഉണ്ടു്</span>).</li>
     <li><b>Line and page breaks.</b> Every printed line is a TEI <code>&lt;lb/&gt;</code> pointing at its zone. A word broken across lines (the print uses no hyphen) is marked <code>&lt;lb break="no"/&gt;</code>; in automatic encodings this is an estimate from the book's own vocabulary and script rules. Page numbers and running heads are <code>&lt;fw&gt;</code>; a paragraph that continues over a page break stays one <code>&lt;p&gt;</code>.</li>
-    <li><b>Licences.</b> Code MIT; corpus data CC0 1.0. Page images remain Gpura's and are in the public domain.</li>
+    <li><b>Licences.</b> Code MIT. The corpus files are published with Gpura's agreement; Gpura states no licence for the individual items, so each item's metadata and TEI header say “not stated by Gpura” (or quote the licence Gpura states). Page images remain Gpura's. See <a href="https://gpura.org/gpura-copyright-notice/">Gpura's copyright notice</a>.</li>
   </ul>
 
   <h2 id="pipeline">5. The pipeline</h2>
@@ -242,14 +242,14 @@ pre{background:var(--sunk);border-radius:6px;padding:12px 14px;overflow-x:auto;f
     <li><b>Close the main layout gaps</b> found in the pilot, starting with tables and contents pages, then multi-column pages.</li>
     <li><b>Batch AI reading</b> through the API for items Gpura has no text for, keeping every reading marked by model and certainty.</li>
     <li><b>Review workflow.</b> A way for people to confirm or correct readings in the explorer, recorded as new readings with their reviewer, so corrections accumulate without losing the machine history.</li>
-    <li><b>Open release.</b> Publish the corpus files under CC0 in versioned releases that libraries and archives can mirror.</li>
+    <li><b>Open release.</b> Publish the corpus files, with Gpura's agreement and the licence Gpura states for each item, in versioned releases.</li>
   </ol>
   <p>Scope, staffing and funding are for the Gpura team and the proposal team to decide together; this paper describes what the technical work involves and what it has shown so far.</p>
 
   <h2 id="availability">10. Availability</h2>
   <ul>
-    <li><b>Sample corpus to download</b> (CC0): every book in the showcase as TEI, PAGE-XML, ALTO, plain text and metadata, in one ZIP or book by book, from the <a href="../showcase/">Showcase</a>; feedback via <a href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">the project's issue tracker</a>.</li>
-    <li>Code and data: <a href="https://github.com/beniza/gpura-corpus">github.com/beniza/gpura-corpus</a> (code MIT, data CC0 1.0). Open work is listed in <code>TODO.md</code>.</li>
+    <li><b>Sample corpus to download</b> (published with Gpura's agreement): every book in the showcase as TEI, PAGE-XML, ALTO, plain text and metadata, in one ZIP or book by book, from the <a href="../showcase/">Showcase</a>; feedback via <a href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">the project's issue tracker</a>.</li>
+    <li>Code and data: <a href="https://github.com/beniza/gpura-corpus">github.com/beniza/gpura-corpus</a> (code MIT; corpus files published with Gpura's agreement, see <code>NOTICE-data</code>). Open work is listed in <code>TODO.md</code>.</li>
     <li>Reviewed specimen: <a href="../specimen/american-aikyanadu-1971/">1971, viewer pages 17–19</a>, with <a href="../walkthrough/">a walkthrough of the findings</a>.</li>
     <li>Automatic encoding of a book with no Gpura text: <a href="../specimen/1957-sir-isaac-newton/">Sir Isaac Newton (1957), viewer pages 1–50</a>.</li>
     <li>Showcase of layout types (navigation bar): prose with reader marks, a map, title and contents pages, a multi-column weekly with pictures and advertisements, a ruled table, and text around a picture. Each book also has a <b>PDF view</b> that re-typesets every page from its PAGE-XML coordinates beside the scan, followed by a reading edition from TEI, in either the old or the new Malayalam script style.</li>
@@ -267,7 +267,7 @@ pre{background:var(--sunk);border-radius:6px;padding:12px 14px;overflow-x:auto;f
     <li>Kraken: an OCR and layout analysis engine for historical documents. <a href="https://kraken.re/">kraken.re</a></li>
     <li>Surya: OCR, layout, reading order and line detection. Datalab. <a href="https://github.com/datalab-to/surya">github.com/datalab-to/surya</a></li>
   </ol>
-  <p class="note">Source material: Gpura (gpura.org); the items used are in the public domain. This is an independent proposal, not a Gpura publication.</p>
+  <p class="note">Source material: Gpura (gpura.org), published with Gpura's agreement; Gpura states no licence for the individual items (<a href="https://gpura.org/gpura-copyright-notice/">Gpura's copyright notice</a>). This is an independent proposal, not a Gpura publication.</p>
 </main>
 </body>
 </html>

@@ -123,15 +123,20 @@ The open work is listed in `TODO.md`.
 
 ## Sources
 
-Page images and archive text: Gpura (gpura.org), Indic Digital Archive Foundation. The items used are
-in the public domain. This is an independent proposal, not a Gpura publication.
+Page images and archive text: Gpura (gpura.org), Indic Digital Archive Foundation. The corpus is published
+with the agreement of Gpura / the Indic Digital Archive Foundation. This is an independent proposal, not a
+Gpura publication.
 
 ## Licence
 
 - Code (`run.py`, `pipeline/`): MIT. See `LICENSE`.
-- Data and encodings (`items/*/` transcriptions, PAGE, ALTO, TEI, `lines.json`) and the site text in
-  `docs/`: CC0 1.0. See `LICENSE-data`.
-- Vendored schemas in `schemas/` keep their own licences. Page images remain Gpura's and are public domain.
+- Corpus files (TEI, PAGE-XML, ALTO, plain text, metadata in `items/` and `docs/`): derived from works hosted
+  on Granthappura (gpura.org) and published with the agreement of Gpura / the Indic Digital Archive Foundation.
+  Gpura states no licence for the individual items; each item's `item.json` (`rights`) and TEI
+  `<availability>` say "not stated by Gpura" or quote the licence Gpura states. Check each work's copyright
+  status before reuse, as [Gpura's copyright notice](https://gpura.org/gpura-copyright-notice/) says. See
+  `NOTICE-data`, which quotes Gpura's general statements.
+- Vendored schemas in `schemas/` keep their own licences. Page images are Gpura's and stay on its IIIF server.
 
 ## Optional AI step: lines Gpura has no text for
 
@@ -200,7 +205,7 @@ derived words as nested entries. Example: Gundert's dictionary (1872), p. 264, i
 
 `python3 pipeline/tools/package.py` (also run by the `site` stage) writes `docs/downloads/<item>.zip` for
 every book: README (contents, provenance of the text, licence, how to give feedback), `item.json`, TEI,
-PAGE-XML and ALTO for every page, plain text in reading order, IIIF image links and the CC0 licence; and
+PAGE-XML and ALTO for every page, plain text in reading order, IIIF image links and `NOTICE.txt`; and
 `docs/downloads/gpura-corpus-sample.zip` with all of them. Linked from the Showcase and each book's page.
 Feedback: GitHub issue form `.github/ISSUE_TEMPLATE/corpus-feedback.md`.
 

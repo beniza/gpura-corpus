@@ -100,18 +100,44 @@ def by_role(people, role, malayalam):
 
 # Most of Gpura's text was made by a general chat model (Gemini 2.0 Flash, per its own disclaimer). Pages carry the
 # model's preamble ("Here is the text extracted from the image:"), markdown fences, a disclaimer footer, and on
-# empty pages a reply instead of text ("There is no text in this image.", refusals). Each pattern is narrow: it must
-# name the image / the extraction / the model, so a printed line that merely starts "Here is" or "I cannot", or a
-# heading "Disclaimer", is kept. Everything removed is returned, so the original can be rebuilt.
+# empty pages a reply instead of text ("There is no text in this image.", "I'm unable to find any text in the image
+# you sent.", "I'm afraid …", "Unfortunately, I am unable …", refusals). Each pattern is narrow: a reply must be the
+# whole page (at most 2 lines, 300 characters) and name the image / the text / the extraction, so a printed line that
+# merely starts "Here is", "I cannot" or "I'm afraid", or a heading "Disclaimer", is kept. Everything removed is
+# returned, so the original can be rebuilt.
 PREAMBLE = re.compile(r"^\s*(?:(?:certainly|sure|okay|ok|of course)[!,.]?\s*)?here(?:'s| is| are)\b[^\n]{0,160}?"
                       r"\b(?:image|extracted|transcri\w*|ocr)\b[^\n]{0,160}:\s*$", re.I)
 FENCE = re.compile(r"^\s*```[a-z]*\s*$", re.I)
 DISCLAIMER_BLOCK = re.compile(r"(?ms)^\s*-{2,}\s*Disclaimer\s*-{2,}\s*$(.*)\Z", re.I)
 GEMINI_LINE = re.compile(r"(?m)^[^\n]*auto-generated using Google Gemini[^\n]*$\n?", re.I)
-REPLY = re.compile(r"^\s*(?:there (?:is|are) no (?:visible |legible |readable |discernible |clear )?(?:text|words|writing)|"
-                   r"(?:i'?m|i am) sorry|i (?:can ?not|can't|am unable|'m unable)|the image (?:is blank|does not contain|"
-                   r"contains no|appears to be))", re.I)
+I_AM = r"i(?:['’]?m| am)"          # I'm, I’m, Im, I am
+LEAD = r"^\s*(?:(?:unfortunately|sorry)[,!.]?\s*)?"
+# "I'm unable to …" / "I cannot …" only as a failure to read the supplied image or its text: a reading verb whose
+# object is the image or the text ("read the text", "make out any text", "process this image"). Prose is kept:
+# "I'm unable to forget the image of my home.", "I'm unable to see how this text supports your argument."
+READ_VERB = (r"(?:read|see|find|locate|extract|identify|make out|transcribe|process|recogni[sz]e|detect|discern|decipher|"
+             r"access|view|open|analy[sz]e|interpret|provide|perform)")
+OBJ_WORD = (r"(?:any|the|this|that|these|those|your|an?|all|of|some|its|much|enough|clear|clearly|legible|readable|visible|"
+            r"discernible|meaningful|specific|actual|written|printed|provided|uploaded|attached|given|whole|full|complete)")
+OBJECT = (r"(?:(?:image|picture|photo)s?\b(?! of\b)|(?:scans?|text|words|writing|content|ocr|transcriptions?|characters|"
+          r"letters)\b)")
+UNABLE = (rf"(?:{I_AM} (?:unable|not able) to|i (?:can ?not|can['’]t)) (?:\w+ )?{READ_VERB} (?:{OBJ_WORD} ){{0,3}}"
+          rf"{OBJECT}")
+REPLY = re.compile(LEAD + r"(?:there (?:is|are) no (?:visible |legible |readable |discernible |clear )?(?:text|words|writing)|"
+                   rf"{UNABLE}|"
+                   r"(?:the|this) image (?:is blank|does not contain|doesn['’]t contain|contains no|appears to be))", re.I)
+# Openings that print uses too ("I'm afraid of the dark.", "I am so sorry for your loss."): a reply only when the page
+# also says the model could not read it.
+SOFT_REPLY = re.compile(LEAD + rf"(?:{I_AM} (?:so |very |really )?sorry|{I_AM} afraid|"
+                        rf"{I_AM} having (?:some )?(?:trouble|difficulty)|"
+                        r"there (?:is|are) (?:some |faint |very faint |little )?(?:text|writing) (?:in|on) (?:the|this) "
+                        r"(?:image|page|picture|scan)\b[^\n]{0,60}?\bbut\b)", re.I)
+CANNOT_READ = re.compile(r"\b(?:can ?not|can['’]t|unable|not able|does not contain|doesn['’]t contain|"
+                         r"no (?:visible |legible |readable |discernible |clear )?text|"
+                         r"too (?:faint|blurry|faded|dark|small|low)|difficult to (?:read|extract|make out))\b", re.I)
 REPLY_TOPIC = re.compile(r"\b(?:image|picture|photo|scan|text|transcri\w*|extract\w*)\b", re.I)
+# A page whose only line is the model's sentence around the page's text: 'The image contains the text "MATHEMATICS".'
+WRAPPED = re.compile(r'^(The image contains the text ["“])(.+?)(["”]\.)$')
 
 
 def clean_gpura_text(t):
@@ -141,7 +167,12 @@ def clean_gpura_text(t):
         removed += [f.strip() for f in fences]; notes.append("fence")
     t = "\n".join(lines).strip("\n")
     body = [l for l in t.split("\n") if l.strip()]
-    if 0 < len(body) <= 2 and len(t) <= 300 and REPLY.match(t) and REPLY_TOPIC.search(t):
+    w = WRAPPED.match(t.strip()) if len(body) == 1 else None
+    if w:      # keep the text, drop the sentence around it (both parts recorded: prefix + text + suffix rebuilds it)
+        removed += [w.group(1), w.group(3)]; notes.append("model sentence around the text")
+        t = w.group(2)
+    elif (0 < len(body) <= 2 and len(t) <= 300 and REPLY_TOPIC.search(t)
+          and (REPLY.match(t) or SOFT_REPLY.match(t) and CANNOT_READ.search(t))):
         removed.append(t.strip()); notes.append("model reply instead of text")
         t = ""
     info = {"notes": sorted(set(notes), key=notes.index), "removed": removed} if removed else {}
@@ -217,7 +248,8 @@ def main():
         "iiif_image_base": image_base,
         "canvas_base": canvas_base,
         "canvases_encoded": pages,
-        "rights": item.get("license") or "Public domain (per Gpura)",
+        # Gpura's licence for the item, as the catalogue states it; never guessed (see NOTICE-data)
+        "rights": str(item.get("license") or "").strip() or "not stated by Gpura",
     }
     # Gpura titles often end " - <author>". If the author's record has no English spelling, the English
     # title's suffix is one.

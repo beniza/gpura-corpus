@@ -7,11 +7,13 @@ For each encoded page of each book that batch.py finished (dist/batch-status.jso
 repro_bench.py: ink inside encoded line boxes, text reproduced (against the page's source text, Gpura's), and
 reading order kept. Pages are grouped by page type (from the text profile in select_books.py), kind of book,
 period and language; each group reports the median of each measure and the share of pages at 95% or more.
+Also summarises the probe's text check (data/gpura-text-check.json): books checked and books replaced.
 Needs the scans in items/<slug>/images/ (batch.py leaves them there).
 """
 import argparse
 import json
 import os
+import re
 import statistics
 import sys
 import time
@@ -43,7 +45,7 @@ def score(job):
         src = {}
         for _, _, s in lines:
             src[s] = src.get(s, 0) + 1
-        return {"item": slug, "page": pid, "lines": len(lines), "sources": src, "reference": rkind,
+        return {"item": slug, "page": pid, "lines": len(lines), "sources": src, "reference": rkind, "ref_lines": len(ref),
                 "ink": round(rb.ink_coverage(slug, pid, [b for b, _, _ in lines]), 1),   # 0 if text was missed
                 "text": round(100.0 * (1 - err / chars), 1) if chars else None,
                 "order": round(order, 1) if order is not None else None}
@@ -64,6 +66,22 @@ def summary(rows, key):
             rec[m + "_95"] = round(100.0 * sum(x >= 95 for x in v) / len(v)) if v else None
         out.append(rec)
     return out
+
+
+def text_check():
+    """The probe's verdicts (data/gpura-text-check.json): how many books were checked and which were replaced."""
+    f = REPO / "data" / "gpura-text-check.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text(encoding="utf-8"))
+    bad = [v for v in d.values() if v.get("verdict") == "unreliable"]
+    ms = lambda v: bool(re.search(r"-ms$|manuscript", v["slug"]))     # the rule select_books.py uses
+    return {"probed": len(d), "checked": sum(v.get("verdict") in ("reliable", "unreliable") for v in d.values()),
+            "reliable": sum(v.get("verdict") == "reliable" for v in d.values()), "unreliable": len(bad),
+            "errors": sum(v.get("verdict") == "error" for v in d.values()), "manuscripts": sum(map(ms, bad)),
+            "replaced": [{"item": v["slug"], "title": v.get("title"), "year": v.get("year"), "kind": v.get("kind"),
+                          "score": v.get("median_score"), "manuscript": ms(v), "note": v.get("note")}
+                         for v in sorted(bad, key=lambda v: v["slug"])]}
 
 
 def main():
@@ -96,7 +114,10 @@ def main():
            "overall": summary([{**r, "all": "all"} for r in scored], "all")[0] if scored else {},
            "by_type": summary(scored, "type"), "by_kind": summary(scored, "kind"),
            "by_period": summary(scored, "period"), "by_language": summary(scored, "language"),
-           "weakest": sorted(scored, key=lambda r: min(x for x in (r["ink"], r["text"], r["order"]) if x is not None))[:30],
+           "text_check": text_check(),
+           # lowest score first; among equal scores, the pages that lost the most source text
+           "weakest": sorted(scored, key=lambda r: (min(x for x in (r["ink"], r["text"], r["order"]) if x is not None),
+                                                    -r["ref_lines"]))[:30],
            "rows": [{k: r[k] for k in ("item", "page", "type", "ink", "text", "order", "lines")} for r in rows]}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")

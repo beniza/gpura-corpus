@@ -79,6 +79,8 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
   const pnum = p => parseInt(p.slice(1), 10);
   const printed = Object.fromEntries(b.pages.map(p => [p.id, p.printed]));
   const fact = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  // the licence Gpura states for the book, never a guess ("Public domain (per Gpura)" was an old fetch fallback)
+  const licence = /^\s*(not stated by gpura|public domain \(per gpura\))?\s*$/i.test(b.rights || '') ? '' : b.rights.trim();
   const cite = `${b.author ? b.author + ', ' : ''}${b.title_en || b.title}${b.date ? ' (' + b.date + ')' : ''}. ` +
     `Digital edition from the Gpura Corpus, ${s.pages_encoded} page${s.pages_encoded === 1 ? '' : 's'} encoded in TEI P5, PAGE-XML and ALTO` +
     `${s.reviewed ? '' : ', automatic, not reviewed'}. ${location.origin}${location.pathname}?b=${item}. Source: ${b.gpura_item}.`;
@@ -98,7 +100,7 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
         ${fact('Pages', `${s.pages_encoded} encoded of ${esc(b.pages_total)}${s.non_text_pages ? ` (${s.non_text_pages} covers or blank pages without text)` : ''}`)}
         ${fact('Size', esc(b.dimensions))}
         ${fact('Copy', esc(b.holding))}
-        ${fact('Rights', esc(b.rights))}
+        ${fact('Rights', esc(licence || 'not stated by Gpura'))}
         ${fact('At Gpura', b.gpura_item ? `<a href="${esc(b.gpura_item)}">${esc(b.gpura_item.replace('https://', ''))}</a>` : '')}
       </dl>
       <div class="actions">
@@ -132,7 +134,7 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
     <div class="panel" aria-labelledby="h-cite">
       <h2 id="h-cite">Cite and comment</h2>
       <div class="cite">${esc(cite)}</div>
-      <p class="status">The encoding is released under CC0 1.0; the scans are Gpura's and in the public domain. Found an error or have a suggestion? Please tell us, with the page and, if you can, the line ID shown in the reader.</p>
+      <p class="status">${licence ? `Licence stated by Gpura for this book: ${esc(licence)}.` : 'Licence not stated by Gpura for this book.'} The files are published with Gpura's agreement; check the work's copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura's copyright notice</a>). The scans are Gpura's. Found an error or have a suggestion? Please tell us, with the page and, if you can, the line ID shown in the reader.</p>
       <div class="actions" style="margin-top:0"><a class="btn" href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">Give feedback</a></div>
     </div>
   </section>`;
