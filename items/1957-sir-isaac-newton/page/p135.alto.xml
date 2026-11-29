@@ -15,7 +15,7 @@
     </Processing>
     <Processing ID="proc_conv">
       <processingCategory>other</processingCategory>
-      <processingDateTime>2026-11-03T09:50:08+00:00</processingDateTime>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
       <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p135.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
       <processingSoftware>
         <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
@@ -28,7 +28,6 @@
     <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
-    <OtherTag ID="p135_r03_l003_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-42 (end-exclusive) of TextLine p135_r03_l003; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 29.3)."/>
   </Tags>
   <Layout>
     <Page ID="p135" PAGECLASS="content" PHYSICAL_IMG_NR="135" PRINTED_IMG_NR="125" WIDTH="1751" HEIGHT="2643" PROCESSINGREFS="proc_ocr proc_conv">
@@ -151,15 +150,21 @@
             <Shape>
               <Polygon POINTS="86,824 1573,824 1573,909 86,909"/>
             </Shape>
-            <String ID="p135_r03_l003_w001" CONTENT="ച്ചതു്." HPOS="86" VPOS="824" WIDTH="248" HEIGHT="85" TAGREFS="p135_r03_l003_t01" SUBS_TYPE="HypPart2" SUBS_CONTENT="ബഹുമാനിച്ചതു്"/>
+            <String ID="p135_r03_l003_w001" CONTENT="ച്ചതു്." HPOS="86" VPOS="824" WIDTH="248" HEIGHT="85" SUBS_TYPE="HypPart2" SUBS_CONTENT="ബഹുമാനിച്ചതു്">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">alo’.</ALTERNATIVE>
+            </String>
             <SP HPOS="334" VPOS="824" WIDTH="35" HEIGHT="85"/>
-            <String ID="p135_r03_l003_w002" CONTENT="ന്യൂട്ടന്റെ" HPOS="369" VPOS="824" WIDTH="389" HEIGHT="85" TAGREFS="p135_r03_l003_t01"/>
+            <String ID="p135_r03_l003_w002" CONTENT="ന്യൂട്ടന്റെ" HPOS="369" VPOS="824" WIDTH="389" HEIGHT="85">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">വൂട്ടന്‍റ</ALTERNATIVE>
+            </String>
             <SP HPOS="759" VPOS="824" WIDTH="35" HEIGHT="85"/>
-            <String ID="p135_r03_l003_w003" CONTENT="ഫ്ളക്ഷൻസു്" HPOS="794" VPOS="824" WIDTH="354" HEIGHT="85" TAGREFS="p135_r03_l003_t01"/>
+            <String ID="p135_r03_l003_w003" CONTENT="ഫ്ളക്ഷൻസു്" HPOS="794" VPOS="824" WIDTH="354" HEIGHT="85">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഫ*ളക്‌ഷന്‍സു?</ALTERNATIVE>
+            </String>
             <SP HPOS="1148" VPOS="824" WIDTH="35" HEIGHT="85"/>
-            <String ID="p135_r03_l003_w004" CONTENT="ഇന്നു" HPOS="1184" VPOS="824" WIDTH="177" HEIGHT="85" TAGREFS="p135_r03_l003_t01"/>
+            <String ID="p135_r03_l003_w004" CONTENT="ഇന്നു" HPOS="1184" VPOS="824" WIDTH="177" HEIGHT="85"/>
             <SP HPOS="1361" VPOS="824" WIDTH="35" HEIGHT="85"/>
-            <String ID="p135_r03_l003_w005" CONTENT="കേവലം" HPOS="1396" VPOS="824" WIDTH="177" HEIGHT="85" TAGREFS="p135_r03_l003_t01"/>
+            <String ID="p135_r03_l003_w005" CONTENT="കേവലം" HPOS="1396" VPOS="824" WIDTH="177" HEIGHT="85"/>
           </TextLine>
           <TextLine ID="p135_r03_l004" HPOS="83" VPOS="911" WIDTH="1492" HEIGHT="70" BASELINE="83,964 1575,964" LANG="ml" TAGREFS="geom_est">
             <Shape>
