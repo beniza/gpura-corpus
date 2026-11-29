@@ -1,121 +1,164 @@
-/* Site-wide navigation bar. Every page loads it with <script src=".../nav.js" defer>.
-   The list of books comes from specimen/index.json, which run.py's site stage rewrites,
-   so a newly encoded book shows up here without editing any page. */
+/* Site header and footer, theme and Malayalam script switches. Every page loads it in <head>, without defer:
+     <link rel="stylesheet" href=".../site.css"><script src=".../nav.js"></script>
+   so the reader's choices are restored before the page paints, then the header and footer are added once the
+   body exists.
+   - Theme: light by default; dark only when the reader turns it on (kept in localStorage 'gpura-theme'). The
+     system's colour-scheme preference is never read.
+   - Script: old (traditional orthography; the default) or new (reformed), for all Malayalam on the site (kept in
+     'gpura-lipi'). Same Unicode text either way: only the fonts change (site.css), so search and copy are unaffected.
+   Pages can listen for the 'gpura-lipi' and 'gpura-theme' events on document. */
 (function () {
+  'use strict';
   var me = document.currentScript || document.querySelector('script[src$="nav.js"]');
   var root = new URL('.', me.src);
-  var here = location.href.split('#')[0].replace(/index\.html$/, '');
   var u = function (p) { return new URL(p, root).href; };
+  var de = document.documentElement;
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
 
-  var css = document.createElement('style');
-  css.textContent =
-    '.gnav{position:sticky;top:0;z-index:50;background:var(--surface,#fff);border-bottom:1px solid var(--line,#ddd);' +
-    'font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.9rem;line-height:1.4}' +
-    '.gnav .in{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:46px}' +
-    '.gnav a,.gnav summary{color:var(--fg,#1b2220);text-decoration:none;padding:6px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}' +
-    '.gnav a:hover,.gnav summary:hover{background:var(--sunk,rgba(0,0,0,.05))}' +
-    '.gnav a[aria-current="page"]{color:var(--accent,#2b6a8a);font-weight:600}' +
-    '.gnav .brand{font-weight:700;margin-right:6px}' +
-    '.gnav details{position:relative}.gnav summary{list-style:none}.gnav summary::-webkit-details-marker{display:none}' +
-    '.gnav summary::after{content:" \\25BE";color:var(--muted,#5a6662)}' +
-    '.gnav .menu{position:absolute;left:0;top:calc(100% + 4px);min-width:min(320px,calc(100vw - 32px));background:var(--surface,#fff);' +
-    'border:1px solid var(--line,#ddd);border-radius:8px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:flex;flex-direction:column}' +
-    '.gnav .menu a{white-space:normal;display:flex;flex-direction:column;gap:2px}' +
-    '.gnav .menu small{color:var(--muted,#5a6662);font-size:.78rem}' +
-    '.gnav .ml{font-family:"Noto Serif Malayalam",serif}' +
-    '@media (max-width:520px){.gnav .menu{position:fixed;left:16px;right:16px;top:auto}}';
-  document.head.appendChild(css);
+  // ---- restore before paint ----
+  var theme = store.get('gpura-theme') === 'dark' ? 'dark' : 'light';
+  var lipi = store.get('gpura-lipi') === 'new' ? 'new' : 'old';
+  if (theme === 'dark') de.setAttribute('data-theme', 'dark'); else de.removeAttribute('data-theme');
+  de.setAttribute('data-lipi', lipi);
 
-  var nav = document.createElement('nav');
-  nav.className = 'gnav';
-  nav.setAttribute('aria-label', 'Site');
-  var inner = document.createElement('div');
-  inner.className = 'in';
-  nav.appendChild(inner);
-
-  function link(href, text, cls) {
-    var a = document.createElement('a');
-    a.href = u(href);
-    a.textContent = text;
-    if (cls) a.className = cls;
-    if (a.href.replace(/index\.html$/, '') === here)
-      a.setAttribute('aria-current', 'page');
-    return a;
-  }
-  // Two audiences: people trying the corpus (Library, Showcase, Feedback) and the proposal (About menu)
-  inner.appendChild(link('', 'Gpura Corpus', 'brand'));
-  var lib = link('library/', 'Library');
-  if (/\/(library|book|read|specimen)\//.test(here)) lib.setAttribute('aria-current', 'page');
-  inner.appendChild(lib);
-  inner.appendChild(link('showcase/', 'Showcase'));
-  inner.appendChild(link('results/', 'Results'));
-  inner.appendChild(Object.assign(document.createElement('a'), {
-    href: 'https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md', textContent: 'Feedback' }));
-  var about = document.createElement('details');
-  var asum = document.createElement('summary');
-  asum.textContent = 'About';
-  var amenu = document.createElement('div');
-  amenu.className = 'menu';
-  [['proposal/', 'Proposal', 'Why Gpura should build the corpus (English and Malayalam)'],
-   ['paper/', 'Paper', 'The encoding model, pipeline, experiments and costs'],
-   ['walkthrough/', 'Walkthrough', 'Three pages of one book, from scan to corpus']].forEach(function (x) {
-    var a = link(x[0], '');
-    var t = document.createElement('span'); t.textContent = x[1];
-    var sm = document.createElement('small'); sm.textContent = x[2];
-    a.appendChild(t); a.appendChild(sm); amenu.appendChild(a);
-    if (a.getAttribute('aria-current')) asum.style.color = 'var(--accent,#2b6a8a)';
-  });
-  var code = Object.assign(document.createElement('a'), { href: 'https://github.com/beniza/gpura-corpus' });
-  var ct = document.createElement('span'); ct.textContent = 'Code';
-  var cs = document.createElement('small'); cs.textContent = 'The pipeline on GitHub (code MIT)';
-  code.appendChild(ct); code.appendChild(cs); amenu.appendChild(code);
-  about.appendChild(asum); about.appendChild(amenu);
-  inner.appendChild(about);
-  document.addEventListener('click', function (e) { if (!about.contains(e.target)) about.open = false; });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') about.open = false; });
-
-  // Malayalam script style: old (traditional orthography, RIT Rachana) or new (reformed, Noto Serif Malayalam).
-  // Same Unicode text either way: only the font changes, so search and copy are unaffected.
-  var gf = document.createElement('link');
-  gf.rel = 'stylesheet';
-  gf.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@400;600&display=swap';
-  document.head.appendChild(gf);
-  var lipiCss = document.createElement('style');
-  lipiCss.textContent =
-    '@font-face{font-family:"RIT Rachana";src:url("' + u('fonts/rit-rachana/RIT-Rachana-Regular.woff2') + '") format("woff2");font-weight:400;font-display:swap}' +
-    '@font-face{font-family:"RIT Rachana";src:url("' + u('fonts/rit-rachana/RIT-Rachana-Bold.woff2') + '") format("woff2");font-weight:700;font-display:swap}' +
-    'html[data-lipi="old"] :is(.ml,[lang="ml"],.reading,.tei-reading,.tei-text,.rt-line){font-family:"RIT Rachana","Noto Serif Malayalam",serif!important}' +
-    'html[data-lipi="new"] :is(.ml,[lang="ml"],.reading,.tei-reading,.tei-text,.rt-line){font-family:"Noto Serif Malayalam",serif!important}' +
-    'html :is([lang="ml"],.tei-reading) :is([lang="en"],.controls,.who){font-family:"IBM Plex Sans",system-ui,sans-serif!important}' +
-    '.gnav .lipi{margin-left:auto;display:inline-flex;border:1px solid var(--line,#ddd);border-radius:7px;overflow:hidden}' +
-    '.gnav .lipi button{font:inherit;font-size:.82rem;border:0;background:none;color:var(--muted,#5a6662);padding:5px 10px;cursor:pointer}' +
-    '.gnav .lipi button[aria-pressed="true"]{background:var(--fg,#1b2220);color:var(--bg,#fff)}' +
-    '.gnav .menu .mh{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5a6662);padding:8px 10px 2px;font-weight:600}';
-  document.head.appendChild(lipiCss);
-  var lipi = 'new';
-  try { lipi = localStorage.getItem('gpura-lipi') || 'new'; } catch (e) {}
-  document.documentElement.dataset.lipi = lipi;
-  var seg = document.createElement('div');
-  seg.className = 'lipi';
-  seg.setAttribute('role', 'group');
-  seg.setAttribute('aria-label', 'Malayalam script style');
-  [['old', 'Old script', 'പഴയ ലിപി: traditional orthography (RIT Rachana)'],
-   ['new', 'New script', 'പുതിയ ലിപി: reformed orthography (Noto Serif Malayalam)']].forEach(function (o) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = o[1];
-    b.title = o[2];
-    b.setAttribute('aria-pressed', String(lipi === o[0]));
-    b.addEventListener('click', function () {
-      lipi = o[0];
-      document.documentElement.dataset.lipi = lipi;
-      try { localStorage.setItem('gpura-lipi', lipi); } catch (e) {}
-      seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  var Site = window.GpuraSite = {
+    root: root.href,
+    theme: function () { return theme; },
+    lipi: function () { return lipi; },
+    setTheme: function (t) {
+      theme = t === 'dark' ? 'dark' : 'light';
+      if (theme === 'dark') de.setAttribute('data-theme', 'dark'); else de.removeAttribute('data-theme');
+      store.set('gpura-theme', theme);
+      sync();
+      document.dispatchEvent(new CustomEvent('gpura-theme', { detail: theme }));
+    },
+    setLipi: function (l) {
+      lipi = l === 'new' ? 'new' : 'old';
+      de.setAttribute('data-lipi', lipi);
+      store.set('gpura-lipi', lipi);
+      sync();
       document.dispatchEvent(new CustomEvent('gpura-lipi', { detail: lipi }));
-    });
-    seg.appendChild(b);
+    },
+    // Segmented "Old script | New script" switch for toolbars; kept in step with the header by data-lipi-btn.
+    lipiSeg: function () {
+      return '<span class="seg lipi-seg" role="group" aria-label="Malayalam script">' +
+        '<button type="button" data-lipi-btn="old" aria-pressed="' + (lipi === 'old') + '" title="പഴയ ലിപി: traditional orthography, for all Malayalam on the site">Old script</button>' +
+        '<button type="button" data-lipi-btn="new" aria-pressed="' + (lipi === 'new') + '" title="പുതിയ ലിപി: reformed orthography, for all Malayalam on the site">New script</button></span>';
+    }
+  };
+  function sync() {
+    document.querySelectorAll('[data-lipi-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lipi-btn') === lipi)); });
+    document.querySelectorAll('[data-theme-switch]').forEach(function (b) { b.setAttribute('aria-pressed', String(theme === 'dark')); });
+  }
+  // one delegated handler, so switches added later by a page need no wiring
+  document.addEventListener('click', function (e) {
+    var lb = e.target.closest && e.target.closest('[data-lipi-btn]');
+    if (lb) { Site.setLipi(lb.getAttribute('data-lipi-btn')); return; }
+    if (e.target.closest && e.target.closest('[data-theme-switch]')) Site.setTheme(theme === 'dark' ? 'light' : 'dark');
   });
-  inner.appendChild(seg);
 
-  document.body.insertBefore(nav, document.body.firstChild);
+  // ---- header and footer ----
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var here = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+  var FEEDBACK = 'https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md';
+  var ICON = {
+    search: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    theme: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>'
+  };
+  function cur(href, also) {
+    var h = u(href).replace(/index\.html$/, '');
+    return h === here || (also && also.test(here)) ? ' aria-current="page"' : '';
+  }
+  var ABOUT = [['proposal/', 'Proposal', 'Why Gpura should build the corpus (English and Malayalam)'],
+               ['paper/', 'Paper', 'The encoding model, pipeline, experiments and costs'],
+               ['walkthrough/', 'Walkthrough', 'Three pages of one book, from scan to corpus'],
+               ['https://github.com/beniza/gpura-corpus', 'Code', 'The pipeline on GitHub (code MIT)']];
+
+  function header() {
+    var aboutCur = ABOUT.some(function (x) { return !/^https?:/.test(x[0]) && cur(x[0]); });
+    var q = /\/library\/$/.test(here) ? (new URLSearchParams(location.search).get('q') || '') : '';
+    return '<a class="skip-link" href="#main">Skip to content</a>' +
+      '<header class="site-header"><div class="header-inner">' +
+      '<a class="brand" href="' + u('') + '" aria-label="Gpura Corpus, home"><span class="word">Gpura <span>Corpus</span></span>' +
+      '<small>Text of Gpura’s scans · with Gpura’s agreement</small></a>' +
+      '<button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-panel">' + ICON.menu + '</button>' +
+      '<div class="header-panel" id="site-panel">' +
+      '<nav aria-label="Site"><ul>' +
+      '<li><a href="' + u('library/') + '"' + cur('library/', /\/(library|book|read|specimen)\//) + '>Library</a></li>' +
+      '<li><a href="' + u('showcase/') + '"' + cur('showcase/') + '>Showcase</a></li>' +
+      '<li><a href="' + u('results/') + '"' + cur('results/') + '>Results</a></li>' +
+      '<li><details' + (aboutCur ? ' class="current"' : '') + '><summary>About</summary><div class="menu">' +
+      ABOUT.map(function (x) {
+        return '<a href="' + (/^https?:/.test(x[0]) ? x[0] : u(x[0])) + '"' + (/^https?:/.test(x[0]) ? '' : cur(x[0])) + '><span>' + x[1] + '</span><small>' + esc(x[2]) + '</small></a>';
+      }).join('') + '</div></details></li>' +
+      '<li><a href="' + FEEDBACK + '">Feedback</a></li>' +
+      '</ul></nav>' +
+      '<search><form class="group" role="search" action="' + u('library/') + '" method="get">' +
+      '<label class="visually-hidden" for="site-q">Search the library</label>' +
+      '<input id="site-q" type="search" name="q" placeholder="Search the library" value="' + esc(q) + '">' +
+      '<button type="submit" class="btn" aria-label="Search">' + ICON.search + '</button></form></search>' +
+      '<div class="header-tools">' +
+      '<span class="tool-label">Theme</span>' +
+      '<button type="button" data-theme-switch aria-pressed="' + (theme === 'dark') + '" aria-label="Dark mode" title="Dark mode (on/off)">' + ICON.theme + '</button>' +
+      '<span class="sep" aria-hidden="true"></span>' +
+      '<span class="tool-label">Malayalam script</span>' +
+      '<span role="group" aria-label="Malayalam script" style="display:inline-flex;gap:2px">' +
+      '<button type="button" class="lipi-btn" data-lipi-btn="old" aria-pressed="' + (lipi === 'old') + '" aria-label="Old script (പഴയ ലിപി)" title="Old script (പഴയ ലിപി): all Malayalam on the site in the traditional orthography"><span lang="ml">രു</span></button>' +
+      '<button type="button" class="lipi-btn" data-lipi-btn="new" aria-pressed="' + (lipi === 'new') + '" aria-label="New script (പുതിയ ലിപി)" title="New script (പുതിയ ലിപി): all Malayalam on the site in the reformed orthography"><span lang="ml">രു</span></button>' +
+      '</span></div>' +
+      '</div></div></header>';
+  }
+  function footer() {
+    var col = function (h, items) {
+      return '<div><h2>' + h + '</h2><ul>' + items.map(function (x) {
+        return '<li><a href="' + (/^https?:/.test(x[1]) ? x[1] : u(x[1])) + '"' + (x[2] ? ' id="' + x[2] + '"' : '') + '>' + x[0] + '</a></li>';
+      }).join('') + '</ul></div>';
+    };
+    return '<footer class="site-footer"><div class="footer-grid">' +
+      '<div class="about"><span class="word">Gpura <span>Corpus</span></span>' +
+      '<p>An independent project, made with the agreement of Gpura (<span lang="ml">ഗ്രന്ഥപ്പുര</span>, ' +
+      '<a href="https://gpura.org/">gpura.org</a>), the Keralam Digital Archive of the Indic Digital Archive Foundation. ' +
+      'This site is not gpura.org. The scans and catalogue records are Gpura’s; Gpura states no licence for the individual items: ' +
+      'check a work’s copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura’s copyright notice</a>). ' +
+      '</p></div>' +
+      '<nav class="footer-nav" aria-label="Footer">' +
+      col('Explore', [['Library', 'library/'], ['Showcase', 'showcase/'], ['Results', 'results/'], ['Working specimen', 'specimen/american-aikyanadu-1971/'],
+                      ['Download all books (ZIP)', 'https://github.com/beniza/gpura-corpus/releases/download/corpus-sample/gpura-corpus-sample.zip', 'footer-zip']]) +
+      col('About', [['Proposal', 'proposal/'], ['Paper', 'paper/'], ['Walkthrough', 'walkthrough/'], ['PDF view of the paper', 'print.html?doc=paper']]) +
+      col('Project', [['Give feedback', FEEDBACK], ['Code on GitHub', 'https://github.com/beniza/gpura-corpus'], ['Gpura (gpura.org)', 'https://gpura.org/'],
+                      ['Gpura’s copyright notice', 'https://gpura.org/gpura-copyright-notice/']]) +
+      '</nav></div></footer>';
+  }
+  function mount() {
+    var body = document.body;
+    if (!body || body.querySelector('.site-header')) return;
+    var main = document.querySelector('main') || document.querySelector('.wrap');
+    if (main && !main.id) main.id = 'main';
+    else if (main && main.id !== 'main' && !document.getElementById('main')) {
+      var a = document.createElement('span'); a.id = 'main'; main.parentNode.insertBefore(a, main);
+    }
+    body.insertAdjacentHTML('afterbegin', header());
+    if (!body.hasAttribute('data-no-footer')) body.insertAdjacentHTML('beforeend', footer());
+    var h = body.querySelector('.site-header'), t = h.querySelector('.menu-toggle'), about = h.querySelector('nav details');
+    t.addEventListener('click', function () {
+      var open = h.classList.toggle('open');
+      t.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) { if (about && !about.contains(e.target)) about.open = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (about && about.open) { about.open = false; about.querySelector('summary').focus(); }
+    });
+    // the all-books ZIP's link comes from downloads/index.json (written by package.py)
+    fetch(u('downloads/index.json')).then(function (r) { return r.json(); }).then(function (d) {
+      var all = d.filter(function (x) { return x.item === '*'; })[0], a = document.getElementById('footer-zip');
+      if (all && all.url && a) a.href = /^https?:/.test(all.url) ? all.url : u(all.url);
+    }).catch(function () {});
+    sync();
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();

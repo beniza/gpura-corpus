@@ -1,0 +1,274 @@
+/* Gpura Corpus: shared styles for every page of the site.
+   Visual language from gpura.org (Nov 2026; see design/gpura-direction/DIRECTION.md): Open Sans 400, Manjari for
+   Malayalam, neutrals, one orange accent, 4 px corners. The identity is our own ("Gpura Corpus"), not Gpura's.
+   Light is the default; dark only when the reader picks it (html[data-theme=dark], set by nav.js). The system's
+   colour-scheme preference is deliberately not followed.
+   Malayalam follows the old/new script switch (html[data-lipi], set by nav.js): --font-ml for interface, titles and
+   metadata, --font-reading for the text of the books. Old script (the default): Manjari + RIT Rachana; new script:
+   Noto Sans Malayalam + Noto Serif Malayalam (both from Google Fonts, loaded by each page). */
+
+/* Manjari from Google Fonts, with Gpura's size-adjust so it sits level with Open Sans. Malayalam only: Latin text
+   inside Malayalam elements falls through to Open Sans. */
+@font-face {
+  font-family: 'Manjari'; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 120%;
+  src: url('https://fonts.gstatic.com/s/manjari/v14/k3kQo8UPMOBO2w1UTd4.ttf') format('truetype');
+  unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Manjari'; font-style: normal; font-weight: 700; font-display: swap; size-adjust: 120%;
+  src: url('https://fonts.gstatic.com/s/manjari/v14/k3kVo8UPMOBO2w1UdWLNC0E.ttf') format('truetype');
+  unicode-range: U+0D00-0D7F, U+200C-200D, U+25CC;
+}
+/* Old script, reading text: RIT Rachana (traditional orthography), kept in this repository. */
+@font-face { font-family: 'RIT Rachana'; src: url('fonts/rit-rachana/RIT-Rachana-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'RIT Rachana'; src: url('fonts/rit-rachana/RIT-Rachana-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --font-ml: 'Manjari', 'Noto Sans Malayalam', sans-serif;
+  --font-reading: 'RIT Rachana', 'Manjari', serif;
+  --font-sans: 'Open Sans', var(--font-ml);
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+
+  /* gpura.org's light tokens; muted text a little darker than Gpura's #71717a so it passes 4.5:1 on grey fills */
+  --background: #fff;
+  --foreground: #262626;
+  --card: #fff;
+  --primary: #d65600;            /* the accent: focus ring, selected line, bars */
+  --primary-fill: #c04e00;       /* button fills with white text (4.85:1; white on #d65600 is only 4.05:1) */
+  --primary-fill-hover: #ab4500;
+  --link: #ab4500;
+  --muted-fill: #f5f5f5;
+  --muted-foreground: #66666e;
+  --hover: #ededed;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ledge: #e4e4e4;
+  --stage-bg: #f2f2f2;
+  --stage-border: #dcdcdc;
+  --stage-dark: #1e1615;
+  --success: #008032;
+  --warning: #a65b00;
+  --danger: #d32f2f;
+  --scan-bg: #e7e7e9;
+  --unsure: var(--warning);
+  --hl: color-mix(in srgb, var(--primary) 16%, transparent);
+  --mark: rgb(255 214 0 / .45);
+  --cover-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 1px 2px rgb(0 0 0 / .12), 0 4px 10px -2px rgb(0 0 0 / .16);
+  --page-shadow: 0 0 0 1px rgb(0 0 0 / .1), 0 2px 8px rgb(0 0 0 / .14);
+  --radius: 4px;
+  --container-max: 1280px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --text-display: clamp(2rem, 4vw, 3.25rem);
+  --text-1: clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem);
+  --text-2: clamp(1.375rem, 1.25rem + .6vw, 1.625rem);
+  --text-4: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
+  --text-7: .875rem;
+  --text-8: .75rem;
+
+  /* names the page styles already use, mapped onto the tokens above */
+  --bg: var(--background);
+  --surface: var(--card);
+  --sunk: var(--muted-fill);
+  --fg: var(--foreground);
+  --muted: var(--muted-foreground);
+  --line: var(--border);
+  --accent: var(--link);
+  --f-display: var(--font-sans);
+  --f-body: var(--font-sans);
+  --f-mono: var(--font-mono);
+  --f-ml: var(--font-ml);
+  --f-reading: var(--font-reading);
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #e5e5e5;
+  --card: #18181b;
+  --link: #ff9a52;
+  --muted-fill: #27272a;
+  --muted-foreground: #a1a1aa;
+  --hover: #2e2e33;
+  --border: #303036;
+  --input: #3f3f46;
+  --ledge: #2a2a2e;
+  --stage-bg: #141416;
+  --stage-border: #303036;
+  --success: #6cc070;
+  --warning: #f0a030;
+  --danger: #f4807b;
+  --scan-bg: #1b1b1d;
+  --mark: rgb(255 200 0 / .3);
+  --page-shadow: 0 2px 10px rgb(0 0 0 / .5);
+}
+:root[data-lipi=new] {
+  --font-ml: 'Noto Sans Malayalam', sans-serif;
+  --font-reading: 'Noto Serif Malayalam', 'Noto Sans Malayalam', serif;
+}
+
+/* ---- base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--foreground);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+/* Weight 400 throughout, as gpura.org: hierarchy from size and space. Reading text keeps its own bold. */
+h1, h2, h3, h4, h5, h6, b, strong, th, dt { font-weight: 400; }
+h1, h2, h3, h4 { line-height: 1.3; }
+a { color: var(--link); text-underline-offset: .2em; }
+img { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--primary) 28%, transparent); }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+code, kbd, samp, pre { font-family: var(--font-mono); }
+input[type=search], input[type=text], input[type=number], select, textarea {
+  min-height: 2.5rem; padding: 0 .75rem; border: 1px solid var(--input); border-radius: var(--radius);
+  background: var(--background); color: var(--foreground); font-size: var(--text-7); max-width: 100%;
+}
+select { padding-right: 1.5rem; }
+input[type=checkbox] { accent-color: var(--primary-fill); }
+
+/* ---- Malayalam: the old/new script switch reaches every element with Malayalam ---- */
+html :is(.ml, [lang=ml]):not(html) { font-family: var(--font-ml), 'Open Sans', sans-serif !important; }
+html:root body :is(.reading, .tei-reading, .tei-text, .rt-line, .rd-line, .reading-text) { font-family: var(--font-reading) !important; }
+html body :is(.tei-reading, .reading, .reading-text) :is(.ml, [lang=ml]) { font-family: inherit !important; }
+html body :is([lang=ml], .tei-reading, .reading, .reading-text) :is([lang=en], .controls, .who, .tei-meta, .pb-label, .ui) { font-family: var(--font-sans) !important; }
+html body .tei-reading .tei-meta :is(.ml, [lang=ml]) { font-family: var(--font-ml), 'Open Sans', sans-serif !important; }
+
+/* ---- TEI reading fragments (reading.html, made by tei2html.py) follow the theme ---- */
+html .tei-reading {
+  --ink: var(--foreground); --muted: var(--muted-foreground); --rule: var(--border); --paper: var(--card); --warn: var(--warning);
+}
+:root[data-theme=dark] .tei-reading { --blue: #8ea2ff; --dark: #d8b48a; }
+:root[data-theme=dark] .tei-reading figure.map { background: var(--card); }
+html .tei-reading :is(b, strong) { font-weight: 700; }
+html .tei-reading .tei-meta .title { font-weight: 400; }
+
+/* ---- layout helpers ---- */
+.container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
+.eyebrow { font-size: var(--text-8); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 400; }
+.lede { font-size: 1.0625rem; color: var(--muted-foreground); }
+.text-light { color: var(--muted-foreground); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; font-size: var(--text-8); }
+.breadcrumbs li[aria-hidden] { color: var(--muted-foreground); }
+
+/* ---- buttons, badges, segmented controls, cards ---- */
+.btn, .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.5rem; padding: .35rem 1rem; border: 1px solid var(--input); border-radius: var(--radius);
+  background: transparent; color: var(--foreground); font-size: var(--text-7); line-height: 1.35; font-weight: 400;
+  text-decoration: none; text-align: center; cursor: pointer;
+}
+.btn:hover, .button:hover { background: var(--hover); }
+.btn.primary, .button.primary { background: var(--primary-fill); border-color: var(--primary-fill); color: #fff; }
+.btn.primary:hover, .button.primary:hover { background: var(--primary-fill-hover); border-color: var(--primary-fill-hover); }
+.btn.ghost, .button.ghost { border-color: transparent; }
+.btn.small, .button.small { min-height: 2rem; padding: .2rem .75rem; font-size: var(--text-8); }
+.btn svg, .icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.badge {
+  display: inline-flex; align-items: center; gap: .4em; padding: 1px .5rem; border-radius: var(--radius);
+  font-size: var(--text-8); line-height: 1.6; background: var(--muted-fill); color: var(--foreground);
+  border: 1px solid transparent; text-decoration: none; white-space: nowrap;
+}
+.badge.outline { background: transparent; border-color: var(--border); color: var(--muted-foreground); }
+.badge .dot { width: .5em; height: .5em; border-radius: 50%; background: currentColor; flex: none; }
+.badge.reviewed { color: var(--success); border-color: color-mix(in srgb, var(--success) 40%, transparent); background: transparent; }
+.badge.automatic { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); background: transparent; }
+a.badge:hover { text-decoration: underline; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--input); border-radius: var(--radius); overflow: hidden; max-width: 100%; background: var(--card); }
+.seg button { border: 0; background: transparent; padding: .25rem .75rem; min-height: 2rem; font-size: var(--text-8); color: var(--muted-foreground); cursor: pointer; white-space: nowrap; border-right: 1px solid var(--input); }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: var(--hover); color: var(--foreground); }
+.seg button[aria-pressed=true], .seg button[aria-selected=true] { background: var(--primary-fill); color: #fff; }
+.seg button:focus-visible { outline-offset: -3px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; min-height: 2.25rem; border: 0; border-radius: var(--radius); background: transparent; cursor: pointer; color: var(--foreground); padding: 0; }
+.icon-btn:hover { background: var(--hover); }
+.icon-btn:disabled { opacity: .35; cursor: default; background: transparent; }
+.icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- site header (gpura.org's layout, our own wordmark) ---- */
+.skip-link { position: absolute; left: 8px; top: -100px; z-index: 100; padding: .5rem 1rem; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); }
+.skip-link:focus { top: 8px; }
+.site-header { position: sticky; top: 0; z-index: 60; background: var(--background); border-bottom: 1px solid var(--border); font-family: var(--font-sans); line-height: 1.5; }
+.site-header .header-inner { display: flex; align-items: center; gap: 1.5rem; min-height: 68px; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
+.site-header .brand { display: flex; flex-direction: column; color: var(--foreground); text-decoration: none; line-height: 1; flex: 0 1 auto; min-width: 0; }
+.site-header .brand .word { white-space: nowrap; }
+.site-header .brand .word { font-size: 1.5rem; letter-spacing: -.01em; }
+.site-header .brand .word span { color: var(--primary); }
+:root[data-theme=dark] .site-header .brand .word span { color: var(--link); }
+.site-header .brand small { font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); margin-top: .4rem; line-height: 1.35; }
+.site-header .header-panel { display: flex; align-items: center; gap: 1.5rem; flex: 1; min-width: 0; }
+.site-header nav ul { display: flex; align-items: center; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.site-header nav a, .site-header nav summary { color: var(--foreground); text-decoration: none; font-size: var(--text-7); padding: .35rem 0; cursor: pointer; white-space: nowrap; }
+.site-header nav a:hover, .site-header nav summary:hover { text-decoration: underline; }
+.site-header nav a[aria-current=page], .site-header nav details.current > summary { text-decoration: underline; text-decoration-color: var(--primary); text-decoration-thickness: 2px; }
+.site-header nav details { position: relative; }
+.site-header nav summary { list-style: none; display: inline-flex; align-items: center; gap: .3em; }
+.site-header nav summary::-webkit-details-marker { display: none; }
+.site-header nav summary::after { content: ''; width: .4em; height: .4em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-.15em) rotate(45deg); }
+.site-header nav .menu { position: absolute; left: -.75rem; top: calc(100% + .5rem); z-index: 70; min-width: 300px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: .375rem; box-shadow: 0 8px 24px rgb(0 0 0 / .12); display: flex; flex-direction: column; }
+.site-header nav .menu a { display: flex; flex-direction: column; gap: 2px; padding: .5rem .625rem; border-radius: var(--radius); white-space: normal; }
+.site-header nav .menu a:hover { background: var(--hover); text-decoration: none; }
+.site-header nav .menu small { color: var(--muted-foreground); font-size: var(--text-8); }
+.site-header search { flex: 0 1 320px; min-width: 0; margin-left: auto; }
+.site-header .group { display: flex; min-width: 0; }
+.site-header .group input { flex: 1; min-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.site-header .group .btn { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; padding-inline: .75rem; }
+.site-header .header-tools { display: flex; align-items: center; gap: 2px; flex: none; }
+.site-header .header-tools button { display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; min-width: 2.25rem; min-height: 2.25rem; border-radius: var(--radius); color: var(--muted-foreground); cursor: pointer; padding: 0 .35rem; }
+.site-header .header-tools button:hover { background: var(--hover); color: var(--foreground); }
+.site-header .header-tools button[aria-pressed=true] { background: var(--hover); color: var(--foreground); box-shadow: inset 0 -2px 0 var(--primary); }
+.site-header .header-tools .sep { width: 1px; height: 1.25rem; background: var(--border); margin-inline: .25rem; }
+.site-header .header-tools .tool-label { display: none; }
+/* each script button shows the same sample in its own script, so it previews the result */
+.site-header .lipi-btn span { font-size: 1.05rem; line-height: 1; }
+.site-header .lipi-btn[data-lipi-btn=old] span { font-family: 'Manjari', sans-serif !important; }
+.site-header .lipi-btn[data-lipi-btn=new] span { font-family: 'Noto Sans Malayalam', sans-serif !important; }
+.site-header .menu-toggle { display: none; margin-left: auto; }
+@media (max-width: 1080px) {
+  .site-header .header-inner { flex-wrap: wrap; gap: 0 1rem; min-height: 60px; }
+  .site-header .menu-toggle { display: inline-flex; flex: none; }
+  .site-header .header-inner { padding-block: 10px; }
+  .site-header .brand { flex: 1 1 0; }
+  .site-header .header-panel { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: .75rem; padding: .25rem 0 1rem; }
+  .site-header.open .header-panel { display: flex; }
+  .site-header nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-header nav li > a, .site-header nav summary { display: flex; padding: .6rem 0; border-bottom: 1px solid var(--border); }
+  .site-header nav .menu { position: static; min-width: 0; box-shadow: none; border: 0; padding: 0 0 0 .75rem; }
+  .site-header search { flex: none; margin-left: 0; }
+  .site-header .header-tools { flex-wrap: wrap; }
+  .site-header .header-tools .tool-label { display: inline; font-size: var(--text-8); color: var(--muted-foreground); margin-right: .5rem; }
+}
+
+/* ---- site footer ---- */
+.site-footer { border-top: 1px solid var(--border); padding-block: 2.5rem; margin-top: 3rem; font-family: var(--font-sans); line-height: 1.5; }
+.site-footer .footer-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
+.site-footer .about { display: flex; flex-direction: column; gap: .5rem; }
+.site-footer .about .word { font-size: 1.125rem; }
+.site-footer .about .word span { color: var(--link); }
+.site-footer .about p { font-size: var(--text-8); color: var(--muted-foreground); margin: 0; max-width: 46em; }
+.site-footer .footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.site-footer .footer-nav h2 { font-size: var(--text-7); margin: 0 0 .75rem; }
+.site-footer .footer-nav ul { list-style: none; margin: 0; padding: 0; }
+.site-footer .footer-nav li { font-size: var(--text-8); padding-block: 3px; }
+.site-footer .footer-nav a { color: var(--foreground); text-decoration: none; }
+.site-footer .footer-nav a:hover { text-decoration: underline; }
+@media (max-width: 860px) {
+  .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .site-footer .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  .site-header, .site-footer, .skip-link { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
