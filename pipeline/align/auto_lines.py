@@ -246,6 +246,41 @@ def surya_python():
     return None
 
 
+class gpu_lock:
+    """Cross-process lock held by the operating system on .cache/surya-gpu.lock (msvcrt on Windows, flock elsewhere).
+    The OS releases it when the holder exits or crashes, so there is no stale-lock recovery that could race."""
+    path = REPO / ".cache" / "surya-gpu.lock"
+
+    def __enter__(self):
+        import time
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.f = open(self.path, "a+b")
+        while True:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    self.f.seek(0)
+                    msvcrt.locking(self.f.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(self.f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return self
+            except OSError:          # held by another process
+                time.sleep(1)
+
+    def __exit__(self, *exc):
+        try:
+            if os.name == "nt":
+                import msvcrt
+                self.f.seek(0)
+                msvcrt.locking(self.f.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(self.f.fileno(), fcntl.LOCK_UN)
+        finally:
+            self.f.close()
+
+
 def surya_boxes(pids):
     """Surya line boxes for these pages, cached per page in ocr/<page>.surya.json."""
     out, todo = {}, []
@@ -262,8 +297,12 @@ def surya_boxes(pids):
         tmp = ROOT / "ocr" / "_surya_batch.json"
         paths = [str(page_image(p)) for p in todo]
         print(f"  surya: detecting lines on {len(todo)} complex page(s)", flush=True)
-        subprocess.run([str(py), str(REPO / "pipeline" / "align" / "surya_lines.py"), str(tmp)] + paths, check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with gpu_lock():   # books encoded in parallel share one GPU: one Surya process at a time
+            r = subprocess.run([str(py), str(REPO / "pipeline" / "align" / "surya_lines.py"), str(tmp)] + paths,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, errors="replace")
+            if r.returncode:   # Surya's own messages go to the log, so a failure can be diagnosed
+                print("\n".join(r.stderr.strip().splitlines()[-15:]), file=sys.stderr, flush=True)
+                raise SystemExit(f"surya failed (exit {r.returncode})")
         res = json.loads(tmp.read_text(encoding="utf-8"))
         tmp.unlink()
         for pid, p in zip(todo, paths):
@@ -357,6 +396,8 @@ def ocr_lines(img, lines, pid):
     """One Tesseract call per page on a strip of the detected line crops stacked vertically (psm 6).
 
     Every detected line gets a reading, which the page-level layout analysis does not guarantee."""
+    if not lines:          # nothing detected on the page (blank, or a picture only)
+        return
     cache = ROOT / "ocr" / f"{pid}.tess.tsv"
     pad = 30
     grey = img.convert("L")
@@ -721,13 +762,16 @@ def main():
                 d["info"] = {"name": "surya", "version": found[pid]["surya"], "reasons": d["reasons"]}
             else:
                 d["info"]["looks_complex"] = d["reasons"]
-    tail, done = None, []
+    tail, done, prev_n = None, [], None
     for pid in pages:
         out = ROOT / "ocr" / f"{pid}.lines.json"
         if pid in reviewed:
             print(f"  {pid}: reviewed lines.json present, left untouched")
             tail = None
             continue
+        if prev_n is None or canvas_no(pid) != prev_n + 1:
+            tail = None       # a paragraph or hyphenated word only runs on to the very next page (sampled books skip pages)
+        prev_n = canvas_no(pid)
         data, tail = build_page(pid, tail, dets[pid])
         done.append((out, data))      # written at the end: the next page can still set this page's last hyphen_end
     for out, data in done:

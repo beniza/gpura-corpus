@@ -64,9 +64,12 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
   const b = await fetch(base + 'book.json').then(r => { if (!r.ok) throw new Error('not found'); return r.json(); });
   const dls = await fetch('../downloads/index.json').then(r => r.json()).catch(() => []);
   const zip = dls.find(d => d.item === item);
+  const zipHref = (d, up) => d && d.url ? (/^https?:/.test(d.url) ? d.url : up + d.url) : up + 'downloads/' + (d ? d.item : '') + '.zip';
   const s = b.summary || {}, ck = s.checks || {};
   document.title = (b.title_en || b.title || 'Book') + ' · Gpura Corpus';
   const read = (p) => `../read/?b=${encodeURIComponent(item)}#${p}`;
+  // light books: scans from Gpura's IIIF image server (book.json image_base), others: copies next to the data
+  const scan = (m, p, canvas, base) => m.image_base ? m.image_base + String(canvas || +p.slice(1)).padStart(4, '0') + (m.image_suffix || '.jpg/full/1200,/0/default.jpg') : base + p + '.jpg';
   const first = (b.toc[0] && b.toc[0].page) || s.cover || (b.pages[0] && b.pages[0].id);
   const NAMES = {reviewed: 'checked line by line (not yet verified by a person)', gpura: "Gpura's existing OCR", sarvam: 'Sarvam Vision',
                  ai: 'AI reading of the line image', tesseract: 'Tesseract only (uncertain)'};
@@ -81,7 +84,7 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
     `${s.reviewed ? '' : ', automatic, not reviewed'}. ${location.origin}${location.pathname}?b=${item}. Source: ${b.gpura_item}.`;
   main.innerHTML = `
   <section class="top">
-    <a class="cover" href="${read(s.cover || first)}"><img src="${base}${s.cover || first}.jpg" alt="First text page of the book"></a>
+    <a class="cover" href="${read(s.cover || first)}"><img src="${scan(b, s.cover || first, (b.pages.find(x => x.id === (s.cover || first)) || {}).canvas, base)}" alt="First text page of the book"></a>
     <div>
       <span class="eyebrow">Book in the corpus</span>
       <h1>${esc(b.title)}</h1>
@@ -102,7 +105,7 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
         <a class="btn primary" href="${read(first)}">Read online</a>
         ${b.dictionary ? `<a class="btn" href="${base}dictionary.html">Dictionary entries</a>` : ''}
         <a class="btn" href="../print.html?item=${encodeURIComponent(item)}">PDF view</a>
-        ${zip ? `<a class="btn" href="../downloads/${item}.zip" download>Download files (ZIP, ${(zip.bytes / 1e6).toFixed(1)} MB)</a>` : ''}
+        ${zip ? `<a class="btn" href="${zipHref(zip, '../')}" download>Download files (ZIP, ${(zip.bytes / 1e6).toFixed(1)} MB)</a>` : ''}
         <a class="btn" href="${base}#${first}">Inspect the encoding</a>
       </div>
     </div>

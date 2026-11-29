@@ -70,6 +70,8 @@ a{color:var(--accent)}
   const b = await fetch(base + 'book.json').then(r => r.json());
   const ids = b.pages.map(p => p.id);
   const byId = Object.fromEntries(b.pages.map(p => [p.id, p]));
+  // light books: scans from Gpura's IIIF image server (book.json image_base), others: copies next to the data
+  const scan = (m, p, canvas, base) => m.image_base ? m.image_base + String(canvas || +p.slice(1)).padStart(4, '0') + (m.image_suffix || '.jpg/full/1200,/0/default.jpg') : base + p + '.jpg';
   const cache = {};
   const load = p => cache[p] || (cache[p] = fetch(`${base}data/${p}.json`).then(r => r.json()));
   const svg = document.getElementById('svg'), text = document.getElementById('text');
@@ -106,7 +108,7 @@ a{color:var(--accent)}
     document.getElementById('pos').textContent = `${i + 1} / ${ids.length}`;
     if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p);
     svg.setAttribute('viewBox', `0 0 ${d.width} ${d.height}`);
-    let s = `<image href="${base}${d.image}" x="0" y="0" width="${d.width}" height="${d.height}" preserveAspectRatio="none"/>`;
+    let s = `<image href="${/^https?:/.test(d.image) ? d.image : base + d.image}" x="0" y="0" width="${d.width}" height="${d.height}" preserveAspectRatio="none"/>`;
     let h = '', n = 0;
     for (const r of d.regions) {
       if (!r.lines.length) continue;
@@ -127,7 +129,7 @@ a{color:var(--accent)}
       <div class="legend">Dotted underline: text from Tesseract or an AI reading, or marked uncertain. Hover a line for its ID and source.</div>`;
     svg.innerHTML = s; text.innerHTML = h;
     // preload the neighbours
-    [ids[i - 1], ids[i + 1]].filter(Boolean).forEach(q => { load(q); new Image().src = `${base}${q}.jpg`; });
+    [ids[i - 1], ids[i + 1]].filter(Boolean).forEach(q => { load(q); new Image().src = scan(b, q, byId[q].canvas, base); });
   }
 
   svg.addEventListener('mouseover', e => { const id = e.target.dataset && e.target.dataset.id; if (id) select(id, 'scan'); });

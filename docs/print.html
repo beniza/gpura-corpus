@@ -113,7 +113,7 @@ body{margin:0;background:#d9dde2;color:#1a242e;font-family:"IBM Plex Sans",syste
     html += `<h2 class="part runhead">Part 1. Layout facsimile</h2><p>Left: Gpura's scan. Right: the same page drawn only from the encoding — each line's text placed at its recorded coordinates. Purple lines are machine readings marked uncertain. Dashed boxes are regions.</p>`;
     const W_MM = 80, H_MM = 200;
     for (const p of pages) {
-      const xml = new DOMParser().parseFromString(await getText(base + p.id + '.page.xml'), 'application/xml');
+      const xml = new DOMParser().parseFromString(await getText(meta.corpus_base ? meta.corpus_base + 'page/' + p.id + '.page.xml' : base + p.id + '.page.xml'), 'application/xml');
       const pg = xml.getElementsByTagNameNS(NS, 'Page')[0];
       const W = +pg.getAttribute('imageWidth'), H = +pg.getAttribute('imageHeight');
       const s = Math.min(W_MM / W, H_MM / H), w = W * s, h = H * s;
@@ -136,7 +136,7 @@ body{margin:0;background:#d9dde2;color:#1a242e;font-family:"IBM Plex Sans",syste
       }
       const label = `Viewer page ${p.canvas}${p.printed ? ' · printed p. ' + p.printed : ''}`;
       html += `<section class="sheet">
-        <figure><img class="scan" src="${base}${p.id}.jpg" style="width:${w}mm;height:${h}mm" alt="Scan of ${esc(label)}"><figcaption>Scan · ${esc(label)}</figcaption></figure>
+        <figure><img class="scan" src="${meta.image_base ? meta.image_base + String(p.canvas || +p.id.slice(1)).padStart(4, '0') + '.jpg/full/1600,/0/default.jpg' : base + p.id + '.jpg'}" style="width:${w}mm;height:${h}mm" alt="Scan of ${esc(label)}"><figcaption>Scan · ${esc(label)}</figcaption></figure>
         <figure><div class="rt" lang="ml" style="width:${w}mm;height:${h}mm">${rt}</div><figcaption>Re-typeset from ${p.id}.page.xml</figcaption></figure>
       </section>`;
     }

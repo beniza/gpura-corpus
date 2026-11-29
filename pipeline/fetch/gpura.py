@@ -25,8 +25,18 @@ API = "https://gpura.org/api/catalog/items/{slug}/"
 MANIFEST = "https://artifacts.gpura.org/public/{slug}/{slug}-manifest.json"
 
 
-def get(url, binary=False, tries=3):
-    """Download with curl (Gpura's servers return 403 to Python's urllib). 403/404 fail at once."""
+class FetchError(SystemExit):
+    """A download that failed: network trouble, a server error or a refusal (worth retrying later)."""
+
+
+class NotFound(FetchError):
+    """HTTP 404/410: the file does not exist (a manifest may name a text file that was never published)."""
+
+
+def get(url, binary=False, tries=4):
+    """Download with curl (Gpura's servers return 403 to Python's urllib). 404/410 raise NotFound at once; other
+    failures are retried with a growing pause and then raise FetchError, so a passing network problem is never
+    mistaken for a missing file."""
     for k in range(tries):
         p = subprocess.run(["curl", "-sS", "-L", "--max-time", "180", "-w", "\n%{http_code}", url],
                            capture_output=True)
@@ -34,9 +44,21 @@ def get(url, binary=False, tries=3):
         code = int(code) if code.strip().isdigit() else 0
         if code == 200:
             return data if binary else data.decode("utf-8")
-        if code in (403, 404, 410) or k == tries - 1:
-            raise SystemExit(f"fetch failed: {url}: HTTP {code or p.stderr.decode(errors='replace').strip()}")
-        time.sleep(2 * (k + 1))
+        if code in (404, 410):
+            raise NotFound(f"fetch failed: {url}: HTTP {code}")
+        if k == tries - 1:
+            raise FetchError(f"fetch failed: {url}: HTTP {code or p.stderr.decode(errors='replace').strip()}")
+        time.sleep(5 * (k + 1))
+
+
+def write_atomic(path, data):
+    """Write to a temporary file and rename, so a run killed mid-write leaves no truncated file behind."""
+    tmp = path.with_name(path.name + ".part")
+    if isinstance(data, bytes):
+        tmp.write_bytes(data)
+    else:
+        tmp.write_text(data, encoding="utf-8", newline="\n")
+    tmp.replace(path)
 
 
 def slug_of(link):
@@ -74,6 +96,56 @@ def by_role(people, role, malayalam):
         if n and is_mal(n) == malayalam:
             return n
     return None
+
+
+# Most of Gpura's text was made by a general chat model (Gemini 2.0 Flash, per its own disclaimer). Pages carry the
+# model's preamble ("Here is the text extracted from the image:"), markdown fences, a disclaimer footer, and on
+# empty pages a reply instead of text ("There is no text in this image.", refusals). Each pattern is narrow: it must
+# name the image / the extraction / the model, so a printed line that merely starts "Here is" or "I cannot", or a
+# heading "Disclaimer", is kept. Everything removed is returned, so the original can be rebuilt.
+PREAMBLE = re.compile(r"^\s*(?:(?:certainly|sure|okay|ok|of course)[!,.]?\s*)?here(?:'s| is| are)\b[^\n]{0,160}?"
+                      r"\b(?:image|extracted|transcri\w*|ocr)\b[^\n]{0,160}:\s*$", re.I)
+FENCE = re.compile(r"^\s*```[a-z]*\s*$", re.I)
+DISCLAIMER_BLOCK = re.compile(r"(?ms)^\s*-{2,}\s*Disclaimer\s*-{2,}\s*$(.*)\Z", re.I)
+GEMINI_LINE = re.compile(r"(?m)^[^\n]*auto-generated using Google Gemini[^\n]*$\n?", re.I)
+REPLY = re.compile(r"^\s*(?:there (?:is|are) no (?:visible |legible |readable |discernible |clear )?(?:text|words|writing)|"
+                   r"(?:i'?m|i am) sorry|i (?:can ?not|can't|am unable|'m unable)|the image (?:is blank|does not contain|"
+                   r"contains no|appears to be))", re.I)
+REPLY_TOPIC = re.compile(r"\b(?:image|picture|photo|scan|text|transcri\w*|extract\w*)\b", re.I)
+
+
+def clean_gpura_text(t):
+    """Strip a chat model's wrapping from one page of Gpura's text.
+
+    Returns (text, info): info is {} when nothing was removed, else {"notes": [...], "removed": [...]} with every
+    removed string, so the page as Gpura published it can be rebuilt."""
+    notes, removed = [], []
+    t = unicodedata.normalize("NFC", t.replace("\r\n", "\n"))
+    m = DISCLAIMER_BLOCK.search(t)
+    if m and re.search(r"auto-generated|gemini", m.group(1), re.I):
+        removed.append(m.group(0).strip()); notes.append("disclaimer")
+        t = t[:m.start()]
+    for g in GEMINI_LINE.findall(t):
+        removed.append(g.strip()); notes.append("disclaimer")
+    t = GEMINI_LINE.sub("", t)
+    lines = t.split("\n")
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    if lines and PREAMBLE.match(lines[0]):
+        if re.search(r"correct|improv|readab|fix", lines[0], re.I):
+            notes.append("model says it corrected the text")
+        removed.append(lines.pop(0).strip()); notes.append("preamble")
+    fences = [l for l in lines if FENCE.match(l)]
+    if fences:
+        lines = [l for l in lines if not FENCE.match(l)]
+        removed += [f.strip() for f in fences]; notes.append("fence")
+    t = "\n".join(lines).strip("\n")
+    body = [l for l in t.split("\n") if l.strip()]
+    if 0 < len(body) <= 2 and len(t) <= 300 and REPLY.match(t) and REPLY_TOPIC.search(t):
+        removed.append(t.strip()); notes.append("model reply instead of text")
+        t = ""
+    info = {"notes": sorted(set(notes), key=notes.index), "removed": removed} if removed else {}
+    return (t + "\n" if t.strip() else ""), info
 
 
 def parse_pages(spec, n):
@@ -175,23 +247,29 @@ def main():
                             newline="\n")
         except SystemExit as e:
             print(f"  note: full text not available ({e}); continuing with per-page text", flush=True)
+    cf = out / "ocr" / "gpura_cleaning.json"     # what was stripped from each page's text (provenance, reversible)
+    cleaning = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {}
     for n in pages:
         c = canvases[n - 1]
         img = out / "images" / f"p{n:03d}.jpg"
         if not img.exists():
             body = c["items"][0]["items"][0]["body"]
-            img.write_bytes(get(body["service"][0]["id"] + "/full/max/0/default.jpg", binary=True))
+            write_atomic(img, get(body["service"][0]["id"] + "/full/max/0/default.jpg", binary=True))
         txt = out / "ocr" / f"gpura_existing_{n:04d}.txt"
         if not txt.exists():
             tb = [a["body"] for ap_ in c.get("annotations", []) for a in ap_.get("items", [])
                   if a.get("motivation") == "supplementing" and a["body"].get("format") == "text/plain"]
             text = ""
             if tb:
-                try:   # a manifest may point at a page text file that does not exist: treat as no text
-                    text = get(tb[0]["id"])
-                except SystemExit as e:
+                try:   # a manifest may name a page text file that does not exist (404): that page has no text.
+                    text, info = clean_gpura_text(get(tb[0]["id"]))   # Any other failure stops the fetch, so the
+                    if info:                                           # page is retried next time, never saved empty.
+                        cleaning[f"{n:04d}"] = info
+                except NotFound as e:
                     print(f"  note: no text for canvas {n} ({e})", flush=True)
-            txt.write_text(text, encoding="utf-8", newline="\n")
+            if cleaning:   # the removal record first: a stopped run then never leaves cleaned text without it
+                write_atomic(cf, json.dumps(dict(sorted(cleaning.items())), ensure_ascii=False, indent=1) + "\n")
+            write_atomic(txt, text)
         print(f"  canvas {n}: {img.name}, {txt.name}", flush=True)
     print(out)
 
