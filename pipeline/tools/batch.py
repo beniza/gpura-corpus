@@ -69,6 +69,9 @@ def encode_book(b, n, total):
         m = json.loads(f.read_text(encoding="utf-8"))
         if not (m.get("showcase_run") or m.get("site_mode") == "light"):
             return "skipped", "curated item already in the repository"
+    else:            # claim it before the first fetch, so a fetch that fails half-way is resumed next time
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"showcase_run": True}, indent=2) + "\n", encoding="utf-8", newline="\n")
     log = DIST / "logs" / f"{slug}.log"
     with LOCK:
         print(f"[{n}/{total}] start {slug}: {len(b['pages'])} pages ({b['kind']}, {b['period']}, {b['language_group']})",
@@ -102,11 +105,19 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--redo", action="store_true", help="run books already marked done again")
     ap.add_argument("--no-finish", action="store_true", help="skip packaging and indexing at the end")
+    ap.add_argument("--unchecked", action="store_true",
+                    help="also encode books that probe_books.py has not found reliable (default: refuse them)")
     a = ap.parse_args()
     books = json.loads(Path(a.list).read_text(encoding="utf-8"))
     if a.only:
         want = set(a.only.split(","))
         books = [b for b in books if b["slug"] in want]
+    check_f = REPO / "data" / "gpura-text-check.json"
+    check = json.loads(check_f.read_text(encoding="utf-8")) if check_f.exists() else {}
+    unchecked = [b["slug"] for b in books if check.get(b["slug"], {}).get("verdict") not in ("reliable", "no evidence")]
+    if unchecked and not a.unchecked:
+        sys.exit(f"{len(unchecked)} books have not passed the text check ({', '.join(unchecked[:5])}…): "
+                 f"run python pipeline/tools/probe_books.py --reselect first (or pass --unchecked)")
     (DIST / "logs").mkdir(parents=True, exist_ok=True)
     status = json.loads(STATUS.read_text(encoding="utf-8")) if STATUS.exists() else {}
     todo = [b for b in books if a.redo or status.get(b["slug"], {}).get("state") != "done"]

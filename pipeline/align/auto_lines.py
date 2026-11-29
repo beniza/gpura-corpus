@@ -247,45 +247,38 @@ def surya_python():
 
 
 class gpu_lock:
-    """Cross-process lock (a lock file). The holder touches the file every 30 s, so a lock not touched for 5 minutes
-    was left by a crashed run and may be taken over, however long the Surya job runs."""
+    """Cross-process lock held by the operating system on .cache/surya-gpu.lock (msvcrt on Windows, flock elsewhere).
+    The OS releases it when the holder exits or crashes, so there is no stale-lock recovery that could race."""
     path = REPO / ".cache" / "surya-gpu.lock"
-    STALE = 300
 
     def __enter__(self):
-        import threading
         import time
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.f = open(self.path, "a+b")
         while True:
             try:
-                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-                os.write(fd, str(os.getpid()).encode()); os.close(fd)
-                break
-            except (FileExistsError, PermissionError):     # Windows: PermissionError while the file is being deleted
-                try:
-                    if time.time() - self.path.stat().st_mtime > self.STALE:
-                        self.path.unlink(missing_ok=True); continue
-                except (FileNotFoundError, PermissionError):
-                    pass
+                if os.name == "nt":
+                    import msvcrt
+                    self.f.seek(0)
+                    msvcrt.locking(self.f.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(self.f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return self
+            except OSError:          # held by another process
                 time.sleep(1)
-        self.stop = threading.Event()
-
-        def beat():
-            while not self.stop.wait(30):
-                try:
-                    os.utime(self.path)
-                except OSError:
-                    pass
-        threading.Thread(target=beat, daemon=True).start()
-        return self
 
     def __exit__(self, *exc):
-        self.stop.set()
         try:
-            if self.path.read_text().strip() == str(os.getpid()):   # never remove a lock another run now holds
-                self.path.unlink(missing_ok=True)
-        except (OSError, ValueError):
-            pass
+            if os.name == "nt":
+                import msvcrt
+                self.f.seek(0)
+                msvcrt.locking(self.f.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(self.f.fileno(), fcntl.LOCK_UN)
+        finally:
+            self.f.close()
 
 
 def surya_boxes(pids):

@@ -267,9 +267,9 @@ def main():
                         cleaning[f"{n:04d}"] = info
                 except NotFound as e:
                     print(f"  note: no text for canvas {n} ({e})", flush=True)
-            write_atomic(txt, text)
-            if cleaning:   # after each page, so a stopped run keeps what was removed
+            if cleaning:   # the removal record first: a stopped run then never leaves cleaned text without it
                 write_atomic(cf, json.dumps(dict(sorted(cleaning.items())), ensure_ascii=False, indent=1) + "\n")
+            write_atomic(txt, text)
         print(f"  canvas {n}: {img.name}, {txt.name}", flush=True)
     print(out)
 

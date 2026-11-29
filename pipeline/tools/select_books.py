@@ -78,9 +78,17 @@ def lang_of(r):
 
 
 def curl(url):
-    p = subprocess.run(["curl", "-s", "-L", "--max-time", "120", "-w", "\n%{http_code}", url], capture_output=True)
-    body, _, code = p.stdout.rpartition(b"\n")
-    return (body.decode("utf-8", "replace") if code.strip() == b"200" else None)
+    """Text of url; None if it does not exist (404/410). Any other failure raises, so it is never cached."""
+    for k in range(3):
+        p = subprocess.run(["curl", "-s", "-L", "--max-time", "120", "-w", "\n%{http_code}", url], capture_output=True)
+        body, _, code = p.stdout.rpartition(b"\n")
+        code = code.strip()
+        if p.returncode == 0 and code == b"200":
+            return body.decode("utf-8", "replace")
+        if code in (b"404", b"410"):
+            return None
+        __import__("time").sleep(3 * (k + 1))
+    raise RuntimeError(f"download failed: {url} (curl exit {p.returncode}, HTTP {code.decode() or '-'})")
 
 
 CACHE = REPO / ".cache" / "select-text"
@@ -243,15 +251,16 @@ def main():
     # whole books: different kinds, 60-220 pages, with at least two page types beyond prose
     def whole_ok(r):
         n = int(r["canvases"])
-        return (not r["manuscript"] and 60 <= n <= 220 and r["page_types"].get("empty", 0) <= 0.12 * n)
+        return (not r["manuscript"] and 60 <= n <= 220 and r["page_types"].get("empty", 0) <= 0.12 * n
+                and len(r["profile"]) == n)                 # every page's text present, so the book is truly whole
     full = [r for r in chosen if prev.get(r["slug"], {}).get("whole_book") and whole_ok(r)][:a.full]
     kinds = {r["kind"] for r in full}
     ranked = sorted((r for r in chosen if whole_ok(r)), key=lambda r: (-len(r["complexity"]), rnd.random()))
-    for want_ml in (True, False):          # at least three Malayalam books, then any language
+    for ml_only in (True, False):          # at least three Malayalam books, then any language
         for r in ranked:
-            if len(full) >= a.full or (want_ml and sum(f["lang"] == "Malayalam" for f in full) >= 3):
+            if len(full) >= a.full or (ml_only and sum(f["lang"] == "Malayalam" for f in full) >= 3):
                 break
-            if r not in full and r["kind"] not in kinds and (r["lang"] == "Malayalam") == want_ml:
+            if r not in full and r["kind"] not in kinds and (r["lang"] == "Malayalam" or not ml_only):
                 full.append(r); kinds.add(r["kind"])
     out = []
     for r in chosen:

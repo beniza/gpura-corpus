@@ -32,6 +32,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 CHECK = REPO / "data" / "gpura-text-check.json"
+MIN_SIM = 35          # the aligner's own threshold for pairing a detected line with a source line (auto_lines.py)
 LOCK = threading.Lock()
 
 
@@ -50,7 +51,10 @@ def measure(slug, pages):
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
         lines = [l for r in d["regions"] for l in r.get("lines", [])]
-        g = sum(1 for l in lines if (l.get("source") or ("gpura" if "match" in l else "tesseract")) == "gpura")
+        # a line counts only if its Gpura text was paired on similarity (the aligner also pairs lines by order and
+        # count between anchors; those forced pairs keep their low similarity and must not certify the text)
+        g = sum(1 for l in lines if (l.get("source") or ("gpura" if "match" in l else "tesseract")) == "gpura"
+                and (l.get("match") or 0) >= MIN_SIM)
         unplaced = len(d.get("unplaced", []))
         if g + unplaced == 0 and not lines:
             continue          # nothing on the page and no text: not evidence either way
@@ -86,6 +90,14 @@ def remove(slug):
         shutil.rmtree(site, ignore_errors=True)
 
 
+def claim(slug):
+    """Mark a new item folder as this run's before anything is fetched into it."""
+    f = REPO / "items" / slug / "item.json"
+    if not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"showcase_run": True}, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
 def tag(slug):
     f = REPO / "items" / slug / "item.json"
     if f.exists():
@@ -105,6 +117,7 @@ def probe(b, n, results):
         return
     log = REPO / "dist" / "logs" / f"probe-{slug}.log"
     env = {**os.environ, "PYTHONUTF8": "1", "GPURA_BATCH": "1"}
+    claim(slug)       # before the first fetch, so a fetch that fails half-way is resumed, not taken for curated
     py = sys.executable
     with open(log, "w", encoding="utf-8") as lf:
         ok = not subprocess.run([py, str(REPO / "pipeline/fetch/gpura.py"), slug, "--pages", ",".join(map(str, pages)),
@@ -151,6 +164,12 @@ def main():
         print(f"\nround {rnd + 1}: replacing {len(bad)} books…", flush=True)
         subprocess.run([sys.executable, str(REPO / "pipeline/tools/select_books.py"), "--out", a.list],
                        cwd=REPO, check=True, env={**os.environ, "PYTHONUTF8": "1"})
+    books = json.loads(Path(a.list).read_text(encoding="utf-8"))
+    results = json.loads(CHECK.read_text(encoding="utf-8")) if CHECK.exists() else {}
+    unchecked = [b["slug"] for b in books if results.get(b["slug"], {}).get("verdict") not in ("reliable", "no evidence")]
+    if unchecked:     # errors (e.g. a failed download) or books left unprobed: the batch must not run on them yet
+        sys.exit(f"{len(unchecked)} books not yet checked ({', '.join(unchecked[:5])}): run the probe again; "
+                 f"see dist/logs/probe-<slug>.log")
 
 
 def probe_round(a):

@@ -155,11 +155,13 @@ def main():
     old.update({r["item"]: r for r in res})
     # the whole sample corpus in one ZIP: every book's package, side by side
     DIST.mkdir(parents=True, exist_ok=True)
+    missing = [r["item"] for r in old.values() if not zip_path(r).exists()]
+    if missing:   # e.g. a fresh checkout: light books' ZIPs are not in git; a partial ZIP must never reach the release
+        raise SystemExit(f"missing ZIPs for {len(missing)} books ({', '.join(missing[:5])}…): "
+                         f"run python pipeline/tools/package.py {' '.join(missing[:3])} … first")
     allz = DIST / "gpura-corpus-sample.zip"
     with zipfile.ZipFile(allz, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for r in sorted(old.values(), key=lambda r: r["item"]):
-            if not zip_path(r).exists():
-                print(f"  missing {zip_path(r)} (run package.py {r['item']} first)"); continue
             with zipfile.ZipFile(zip_path(r)) as one:
                 for info in one.infolist():
                     z.writestr(f"gpura-corpus-sample/{info.filename}", one.read(info))

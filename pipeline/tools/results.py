@@ -38,12 +38,13 @@ def score(job):
         for r in ref:
             j = max(range(len(texts)), key=lambda k: fuzz.ratio(texts[k], r)) if texts else -1
             err += min(len(r), Levenshtein.distance(texts[j] if j >= 0 else "", r)); chars += len(r); idx.append(j)
-        order = (100.0 * sum(b >= a for a, b in zip(idx, idx[1:])) / (len(idx) - 1)) if len(idx) > 1 else None
+        pairs = [(a, b) for a, b in zip(idx, idx[1:]) if a >= 0 and b >= 0]   # unmatched lines say nothing about order
+        order = (100.0 * sum(b >= a for a, b in pairs) / len(pairs)) if pairs else None
         src = {}
         for _, _, s in lines:
             src[s] = src.get(s, 0) + 1
         return {"item": slug, "page": pid, "lines": len(lines), "sources": src, "reference": rkind,
-                "ink": round(rb.ink_coverage(slug, pid, [b for b, _, _ in lines]), 1) if lines else None,
+                "ink": round(rb.ink_coverage(slug, pid, [b for b, _, _ in lines]), 1),   # 0 if text was missed
                 "text": round(100.0 * (1 - err / chars), 1) if chars else None,
                 "order": round(order, 1) if order is not None else None}
     except Exception as e:  # noqa: BLE001  (a missing scan or file: report, do not stop)
