@@ -48,6 +48,7 @@
   if (/\/(library|book|read|specimen)\//.test(here)) lib.setAttribute('aria-current', 'page');
   inner.appendChild(lib);
   inner.appendChild(link('showcase/', 'Showcase'));
+  inner.appendChild(link('results/', 'Results'));
   inner.appendChild(Object.assign(document.createElement('a'), {
     href: 'https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md', textContent: 'Feedback' }));
   var about = document.createElement('details');

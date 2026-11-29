@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gpura Corpus Results</title>
+<meta name="description" content="How well the corpus reproduces every page of the 100-book run: ink inside encoded lines, text reproduced and reading order kept, by page type, kind of book, period and language, with the weakest pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Malayalam:wght@400;600&display=swap">
+<script src="../nav.js" defer></script>
+<style>
+/* Layout: intro, headline numbers, what the measures mean, scores by group, weakest pages, the text check */
+:root{--bg:#F4F5F3;--surface:#FFFFFF;--sunk:#E9ECE8;--fg:#1B2220;--muted:#5A6662;--line:#D3D9D5;--accent:#2B6A8A;--good:#2F7A4F;--part:#9A6A12;--weak:#A1372C;
+  --f-display:"Spectral",Georgia,serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--f-ml:"Noto Serif Malayalam",serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141917;--surface:#1C2320;--sunk:#232B28;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;--good:#7CC79A;--part:#E0B060;--weak:#F08A7E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141917;--surface:#1C2320;--sunk:#232B28;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;--good:#7CC79A;--part:#E0B060;--weak:#F08A7E;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding-block:44px 80px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:40px}
+h1{font-family:var(--f-display);font-size:clamp(2rem,5vw,2.8rem);margin:0;line-height:1.15}
+h2{font-family:var(--f-display);font-size:1.4rem;margin:0}
+p{margin:0;max-width:72ch}
+a{color:var(--accent)}
+.ml{font-family:var(--f-ml)}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+[hidden]{display:none!important}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{color:var(--muted);font-size:1.05rem}
+.muted{color:var(--muted);font-size:.9rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .k{font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.tile .v{font-family:var(--f-mono);font-size:1.9rem;line-height:1.1}
+.tile .s{font-size:.85rem;color:var(--muted)}
+.good{color:var(--good)} .part{color:var(--part)} .weak{color:var(--weak)}
+.bar{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--good)}
+.measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.measure{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.measure h3{margin:0;font-size:1rem}
+.measure p{font-size:.92rem}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:flex-start;max-width:100%}
+.seg button{font:inherit;font-size:.88rem;border:0;background:var(--surface);color:var(--muted);padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+td .sub{display:block;color:var(--muted);font-size:.78rem;font-family:var(--f-body)}
+td .share{display:inline-block;width:56px;height:6px;background:var(--sunk);border-radius:3px;overflow:hidden;vertical-align:middle;margin-left:6px}
+td .share i{display:block;height:100%;background:var(--good)}
+.weak-list td:first-child{min-width:200px}
+.chip{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted);white-space:nowrap}
+.note{font-size:.82rem;color:var(--muted)}
+@media (max-width:640px){
+  .hide-sm{display:none}
+  td .share{display:none}
+  table{font-size:.84rem}
+  th,td{padding:7px 6px}
+  th{letter-spacing:0}
+  .weak-list td:first-child{min-width:0}
+  td.n{white-space:normal}
+  .tile .v{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <span class="eyebrow">Results</span>
+    <h1>How well the 100-book run reproduces its pages</h1>
+    <p class="lede">Every encoded page of the run, scored by a program against the page's scan and its source text. No person has checked these pages: the scores show where the encoding is probably right and where to look first. The weakest pages are listed below with links to the reader, so you can see the failures for yourself.</p>
+    <p class="muted" id="gen"></p>
+  </header>
+
+  <section aria-labelledby="h-head">
+    <h2 id="h-head">Headline</h2>
+    <div class="tiles" id="tiles"><p class="lede">Loading…</p></div>
+  </section>
+
+  <section aria-labelledby="h-mean">
+    <h2 id="h-mean">What the three measures mean</h2>
+    <div class="measures">
+      <div class="measure"><h3>Ink</h3><p>Of the dark printed text on the scan, the share that lies inside a line box the corpus encodes. Pictures, ornaments and ruled lines are left out. A low score means printed lines were missed, so their text is not in the corpus.</p></div>
+      <div class="measure"><h3>Text</h3><p>How much of the page's source text the corpus files reproduce, character by character (100% minus the character error rate). Each source line is matched to the closest encoded line. A low score means text was dropped or garbled on the way from the source into the corpus.</p></div>
+      <div class="measure"><h3>Order</h3><p>The share of consecutive source lines whose encoded lines come in the same order. A low score means the reading order is wrong, usually on pages with columns, tables or pictures.</p></div>
+    </div>
+    <p class="note">The source text is Gpura's own OCR (or Sarvam Vision's reading where Gpura has none). It was made by machine, so "Text" says whether the corpus carries that text faithfully, not whether the text itself is right. Pages with no source text (covers, blank pages, plates) have no text or order score and are not counted. "≥95%" is the share of pages scoring 95% or more.</p>
+  </section>
+
+  <section aria-labelledby="h-groups">
+    <h2 id="h-groups">By group</h2>
+    <div class="seg" role="group" aria-label="Group the pages by" id="seg"></div>
+    <div class="tablewrap"><table id="groups"></table></div>
+    <p class="note" id="group-note"></p>
+  </section>
+
+  <section aria-labelledby="h-weak">
+    <h2 id="h-weak">The weakest pages</h2>
+    <p>Sorted by each page's lowest score, then by how many lines of source text the page has. Open a page in the reader to compare the encoded lines with the scan.</p>
+    <div class="tablewrap"><table class="weak-list" id="weak"></table></div>
+  </section>
+
+  <section aria-labelledby="h-check">
+    <h2 id="h-check">Before the run: checking Gpura's text</h2>
+    <p id="check-intro"></p>
+    <div class="tablewrap"><table id="replaced"></table></div>
+  </section>
+
+  <p class="note">Scores made by <a href="https://github.com/beniza/gpura-corpus/blob/main/pipeline/tools/results.py">results.py</a> with the measures of <a href="https://github.com/beniza/gpura-corpus/blob/main/pipeline/tools/repro_bench.py">repro_bench.py</a>.<span id="json-link"> Every page's scores: <a href="results.json">results.json</a>.</span> Something wrong? <a href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">Give feedback</a>.</p>
+</main>
+<script>
+(async function () {
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const [res, books] = await Promise.all([
+    // 404: no run has been scored yet (results.json is published with a run's output, not with the code)
+    fetch('results.json').then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error('results.json: HTTP ' + r.status); return r.json(); }),
+    fetch('../specimen/index.json').then(r => r.json()).catch(() => [])
+  ]);
+  if (!res) {
+    document.getElementById('tiles').innerHTML = '<p class="lede">No results yet. The scores appear here once a run\'s ' +
+      '<code>results.json</code> (made by <code>pipeline/tools/results.py</code>) is published.</p>';
+    for (const id of ['h-groups', 'h-weak', 'h-check']) document.getElementById(id).parentElement.hidden = true;
+    document.getElementById('json-link').hidden = true;
+    return;
+  }
+  const byItem = Object.fromEntries(books.map(b => [b.item, b]));
+  const KIND = {periodical: 'Periodical', dictionary: 'Dictionary', verse: 'Verse and songs', drama: 'Drama', textbook: 'Textbook',
+                report: 'Report, manual, reference', religious: 'Religious', fiction: 'Fiction', biography: 'Biography and history', general: 'Other prose'};
+  const TYPE = {prose: 'Prose', verse: 'Verse and short lines', table: 'Tables and figures', contents: 'Contents and index pages',
+                sparse: 'Sparse pages (titles, captions)', empty: 'Nearly empty pages'};
+  const grade = v => v == null ? '' : v >= 95 ? 'good' : v >= 75 ? 'part' : 'weak';
+  const pct = v => v == null ? '–' : (Math.round(v * 10) / 10) + '%';
+  const num = v => Number(v || 0).toLocaleString('en');
+
+  const o = res.overall || {};
+  document.getElementById('gen').textContent =
+    `${num(res.books)} books · ${num(res.pages)} pages encoded · ${num(res.pages_scored)} pages with source text scored` +
+    (res.errors ? ` · ${num(res.errors)} pages could not be scored` : '') + (res.generated ? ` · scored ${res.generated}` : '');
+  const tile = (k, v, share) => `<div class="tile"><span class="k">${k}</span>
+      <span class="v ${grade(v)}">${pct(v)}</span>
+      <span class="s">median page · ${share == null ? '–' : share + '%'} of pages at 95% or more</span>
+      <div class="bar" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, share || 0))}%"></i></div></div>`;
+  document.getElementById('tiles').innerHTML =
+    `<div class="tile"><span class="k">Pages scored</span><span class="v">${num(res.pages_scored)}</span>
+      <span class="s">of ${num(res.pages)} pages in ${num(res.books)} books</span></div>` +
+    tile('Ink', o.ink, o.ink_95) + tile('Text', o.text, o.text_95) + tile('Order', o.order, o.order_95);
+
+  // scores by group
+  const GROUPS = [['by_type', 'Page type', g => TYPE[g] || g, 'Page type is guessed from Gpura\'s text for the page (select_books.py), not from the scan. Sparse pages (title pages, section titles, captions) are the weakest group: on most of them the printed text is not inside an encoded line.'],
+                  ['by_kind', 'Kind of book', g => KIND[g] || g, ''],
+                  ['by_period', 'Period', g => g, ''],
+                  ['by_language', 'Language', g => g, '']];
+  const cell = (v, share) => `<td class="n"><span class="${grade(v)}">${pct(v)}</span><span class="sub">${share == null ? '–' : share + '%'} ≥95%<span class="share" aria-hidden="true"><i style="width:${share || 0}%"></i></span></span></td>`;
+  function showGroup(i) {
+    const [key, label, name, note] = GROUPS[i];
+    const rows = (res[key] || []).slice();
+    if (key === 'by_period') rows.sort((a, b) => String(a.group).localeCompare(String(b.group)));
+    document.getElementById('groups').innerHTML =
+      `<thead><tr><th>${label}</th><th class="n">Pages</th><th class="n hide-sm">Books</th><th class="n">Ink</th><th class="n">Text</th><th class="n">Order</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${esc(name(r.group))}</td><td class="n">${num(r.pages)}</td><td class="n hide-sm">${num(r.books)}</td>` +
+        cell(r.ink, r.ink_95) + cell(r.text, r.text_95) + cell(r.order, r.order_95) + '</tr>').join('') + '</tbody>';
+    document.getElementById('group-note').textContent = 'Median page score; below it, the share of pages at 95% or more. ' + note;
+    seg.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  }
+  const seg = document.getElementById('seg');
+  GROUPS.forEach((g, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = g[1];
+    b.addEventListener('click', () => showGroup(i));
+    seg.appendChild(b);
+  });
+  showGroup(0);
+
+  // weakest pages
+  const why = r => {
+    const lo = Math.min(...[r.ink, r.text, r.order].filter(v => v != null));
+    return lo === r.ink ? 'printed lines missed' : lo === r.text ? 'text dropped or garbled' : 'reading order';
+  };
+  document.getElementById('weak').innerHTML =
+    `<thead><tr><th>Page</th><th class="hide-sm">Type</th><th class="n">Ink</th><th class="n">Text</th><th class="n">Order</th></tr></thead><tbody>` +
+    (res.weakest || []).map(r => {
+      const b = byItem[r.item] || {};
+      const n = parseInt(String(r.page).slice(1), 10);
+      const href = `../read/?b=${encodeURIComponent(r.item)}#${encodeURIComponent(r.page)}`;
+      return `<tr><td><a href="${href}"><span class="ml">${esc(b.title || r.item)}</span></a>` +
+        `<span class="sub">${esc([b.date, 'page ' + n, r.lines + (r.lines === 1 ? ' line' : ' lines'), why(r)].filter(Boolean).join(' · '))}</span></td>` +
+        `<td class="hide-sm"><span class="chip">${esc(TYPE[r.type] || r.type)}</span></td>` +
+        ['ink', 'text', 'order'].map(m => `<td class="n ${grade(r[m])}">${pct(r[m])}</td>`).join('') + '</tr>';
+    }).join('') + '</tbody>';
+
+  // the text check before the run
+  const tc = res.text_check;
+  if (tc) {
+    document.getElementById('check-intro').innerHTML =
+      `Gpura's text is made by machine (mostly a Gemini model), and on some pages the model wrote text that is not on the page. ` +
+      `Before the run, a probe aligned three typical pages of each chosen book to its scans and measured how much of Gpura's text found a printed line. ` +
+      `${num(tc.checked)} books were checked: ${num(tc.unreliable)} failed (median page score below 0.5) and were replaced by the next best book` +
+      (tc.manuscripts ? `; ${num(tc.manuscripts)} of them are handwritten manuscripts, which this pipeline is not built for` : '') + '.' +
+      (tc.errors ? ` ${num(tc.errors)} more ${tc.errors === 1 ? 'book' : 'books'} could not be checked (the probe stopped on an error) and ${tc.errors === 1 ? 'was' : 'were'} left out too.` : '') +
+      ` The list is kept in <code>data/gpura-text-check.json</code> for Gpura.`;
+    document.getElementById('replaced').innerHTML =
+      `<thead><tr><th>Book replaced</th><th class="n">Score</th><th class="hide-sm">Kind</th></tr></thead><tbody>` +
+      (tc.replaced || []).map(r => `<tr><td><span class="ml">${esc(r.title || r.item)}</span>` +
+        `<span class="sub">${esc([r.year, r.manuscript ? 'handwritten manuscript' : '', r.note].filter(Boolean).join(' · '))}</span></td>` +
+        `<td class="n">${r.score == null ? '–' : Number(r.score).toFixed(2)}</td><td class="hide-sm">${esc(KIND[r.kind] || r.kind || '')}</td></tr>`).join('') + '</tbody>';
+  } else {
+    document.getElementById('h-check').parentElement.hidden = true;
+  }
+})().catch(e => { document.getElementById('tiles').innerHTML = '<p>Could not load the results: ' + String(e.message).replace(/</g, '&lt;') + '</p>'; });
+</script>
+</body>
+</html>
