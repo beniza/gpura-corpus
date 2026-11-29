@@ -238,7 +238,7 @@ def main():
         old = json.loads((out / "item.json").read_text(encoding="utf-8"))
     meta = {**meta, **{k: v for k, v in old.items() if k not in meta or k in ("generated", "status")}}
     meta["canvases_encoded"] = sorted(set(pages) | set(old.get("canvases_encoded", [])))
-    (out / "item.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    write_atomic(out / "item.json", json.dumps(meta, ensure_ascii=False, indent=2) + "\n")
 
     full = out / "ocr" / "gpura_full.txt"
     if "text/plain" in rendering and not full.exists():

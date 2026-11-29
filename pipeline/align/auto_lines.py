@@ -86,6 +86,8 @@ def otsu(v):
     mu = np.cumsum(p * np.arange(256))
     with np.errstate(divide="ignore", invalid="ignore"):
         s = (mu[-1] * w - mu) ** 2 / (w * (1 - w))
+    if np.all(np.isnan(s)):          # a flat page (one grey level): no threshold separates ink from paper
+        return int(np.argmax(hist))
     return int(np.nanargmax(s))
 
 
@@ -120,7 +122,11 @@ def detect_lines(img):
     if not bands:
         return [], ink
     hs = np.array([e - s for s, e in bands])
-    med = float(np.median(hs[hs > np.percentile(hs, 30)])) if len(hs) > 3 else float(hs.max())
+    if len(hs) > 3:
+        tall = hs[hs > np.percentile(hs, 30)]
+        med = float(np.median(tall)) if len(tall) else float(hs.max())   # equal heights: nothing above the 30th pct
+    else:
+        med = float(hs.max())
     # merge diacritic slivers into the nearest neighbour band
     merged = []
     for s, e in bands:
@@ -246,6 +252,17 @@ def surya_python():
     return None
 
 
+SURYA_CHUNK = 32     # pages per Surya call: each call costs ~15 s to start (new process), then ~1.5 s a page;
+                     # 32 keeps start-up near a quarter of a full chunk and the GPU lock held about a minute
+
+
+def write_atomic(path, text):
+    """Write to a temporary file and rename: a run stopped mid-write never leaves a truncated file behind."""
+    tmp = path.with_name(path.name + ".part")
+    tmp.write_text(text, encoding="utf-8", newline="\n")
+    os.replace(tmp, path)
+
+
 class gpu_lock:
     """Cross-process lock held by the operating system on .cache/surya-gpu.lock (msvcrt on Windows, flock elsewhere).
     The OS releases it when the holder exits or crashes, so there is no stale-lock recovery that could race."""
@@ -295,20 +312,24 @@ def surya_boxes(pids):
         if not py:
             return out
         tmp = ROOT / "ocr" / "_surya_batch.json"
-        paths = [str(page_image(p)) for p in todo]
-        print(f"  surya: detecting lines on {len(todo)} complex page(s)", flush=True)
-        with gpu_lock():   # books encoded in parallel share one GPU: one Surya process at a time
-            r = subprocess.run([str(py), str(REPO / "pipeline" / "align" / "surya_lines.py"), str(tmp)] + paths,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, errors="replace")
-            if r.returncode:   # Surya's own messages go to the log, so a failure can be diagnosed
-                print("\n".join(r.stderr.strip().splitlines()[-15:]), file=sys.stderr, flush=True)
-                raise SystemExit(f"surya failed (exit {r.returncode})")
-        res = json.loads(tmp.read_text(encoding="utf-8"))
-        tmp.unlink()
-        for pid, p in zip(todo, paths):
-            rec = {"surya": res["surya"], "boxes": res["pages"][p]}
-            (ROOT / "ocr" / f"{pid}.surya.json").write_text(json.dumps(rec) + "\n", encoding="utf-8", newline="\n")
-            out[pid] = rec
+        print(f"  surya: detecting lines on {len(todo)} complex page(s), {SURYA_CHUNK} at a time", flush=True)
+        # in chunks: the GPU lock is released between chunks, so a long book does not hold up the other workers,
+        # and each chunk's results are saved at once, so a stopped run keeps them
+        for i in range(0, len(todo), SURYA_CHUNK):
+            chunk = todo[i:i + SURYA_CHUNK]
+            paths = [str(page_image(p)) for p in chunk]
+            with gpu_lock():   # books encoded in parallel share one GPU: one Surya process at a time
+                r = subprocess.run([str(py), str(REPO / "pipeline" / "align" / "surya_lines.py"), str(tmp)] + paths,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, errors="replace")
+                if r.returncode:   # Surya's own messages go to the log, so a failure can be diagnosed
+                    print("\n".join(r.stderr.strip().splitlines()[-15:]), file=sys.stderr, flush=True)
+                    raise SystemExit(f"surya failed (exit {r.returncode})")
+            res = json.loads(tmp.read_text(encoding="utf-8"))
+            tmp.unlink()
+            for pid, p in zip(chunk, paths):
+                rec = {"surya": res["surya"], "boxes": res["pages"][p]}
+                write_atomic(ROOT / "ocr" / f"{pid}.surya.json", json.dumps(rec) + "\n")
+                out[pid] = rec
     return out
 
 
@@ -775,7 +796,7 @@ def main():
         data, tail = build_page(pid, tail, dets[pid])
         done.append((out, data))      # written at the end: the next page can still set this page's last hyphen_end
     for out, data in done:
-        out.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=int) + "\n", encoding="utf-8", newline="\n")
+        write_atomic(out, json.dumps(data, ensure_ascii=False, indent=1, default=int) + "\n")
         pid = data["page"]
         nl = sum(len(r["lines"]) for r in data["regions"])
         na = sum(1 for r in data["regions"] for l in r["lines"] if l.get("source") == "ai")
