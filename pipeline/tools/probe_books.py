@@ -62,9 +62,47 @@ def measure(slug, pages):
     return out
 
 
+def curated(slug):
+    """An item folder this run did not create, or one with files tracked in git: never touched or deleted."""
+    item = REPO / "items" / slug
+    if not item.exists():
+        return False
+    f = item / "item.json"
+    m = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    tracked = subprocess.run(["git", "ls-files", "--", f"items/{slug}"], cwd=REPO, capture_output=True, text=True).stdout
+    return bool(tracked.strip()) or not (m.get("showcase_run") or m.get("site_mode") == "light")
+
+
+def remove(slug):
+    """Delete a book this run fetched and then dropped: its item folder and any site pages built for it."""
+    if curated(slug):
+        print(f"  kept {slug}: it has tracked or curated files", flush=True)
+        return
+    shutil.rmtree(REPO / "items" / slug, ignore_errors=True)
+    site = REPO / "docs" / "specimen" / slug
+    tracked = subprocess.run(["git", "ls-files", "--", f"docs/specimen/{slug}"], cwd=REPO, capture_output=True,
+                             text=True).stdout
+    if site.exists() and not tracked.strip():
+        shutil.rmtree(site, ignore_errors=True)
+
+
+def tag(slug):
+    f = REPO / "items" / slug / "item.json"
+    if f.exists():
+        m = json.loads(f.read_text(encoding="utf-8"))
+        if not m.get("showcase_run"):
+            m["showcase_run"] = True
+            f.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
 def probe(b, n, results):
     slug = b["slug"]
     pages = probe_pages(b, n)
+    if curated(slug):      # e.g. a hand-tuned item already in the repository: not part of this run
+        with LOCK:
+            results[slug] = {"slug": slug, "title": b.get("title"), "verdict": "curated", "pages": []}
+            print(f"  curated     {slug}: already in the repository, left alone", flush=True)
+        return
     log = REPO / "dist" / "logs" / f"probe-{slug}.log"
     env = {**os.environ, "PYTHONUTF8": "1", "GPURA_BATCH": "1"}
     py = sys.executable
@@ -72,6 +110,8 @@ def probe(b, n, results):
         ok = not subprocess.run([py, str(REPO / "pipeline/fetch/gpura.py"), slug, "--pages", ",".join(map(str, pages)),
                                  "--items-dir", str(REPO / "items")], cwd=REPO, stdout=lf, stderr=subprocess.STDOUT,
                                 env=env).returncode
+        if ok:
+            tag(slug)
         ok = ok and not subprocess.run([py, str(REPO / "run.py"), str(REPO / "items" / slug), "--stages", "align"],
                                        cwd=REPO, stdout=lf, stderr=subprocess.STDOUT, env=env).returncode
     pg = measure(slug, pages) if ok else []
@@ -81,8 +121,10 @@ def probe(b, n, results):
            "verdict": verdict, "median_score": med, "pages": pg}
     with LOCK:
         results[slug] = rec
-        CHECK.write_text(json.dumps(dict(sorted(results.items())), ensure_ascii=False, indent=1) + "\n",
-                         encoding="utf-8", newline="\n")
+        tmp = CHECK.with_suffix(".json.part")
+        tmp.write_text(json.dumps(dict(sorted(results.items())), ensure_ascii=False, indent=1) + "\n",
+                       encoding="utf-8", newline="\n")
+        os.replace(tmp, CHECK)
         print(f"  {verdict:11} {slug[:60]:60} score {med}  " +
               " ".join(f"p{x['page']}:{x['score']}/{x['detector'][0]}" for x in pg), flush=True)
 
@@ -95,12 +137,17 @@ def main():
     ap.add_argument("--clean", action="store_true", help="delete items/<slug>/ of books found unreliable")
     ap.add_argument("--reselect", action="store_true", help="replace unreliable books and probe again until none")
     a = ap.parse_args()
-    for rnd in range(6 if a.reselect else 1):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    rounds = 6 if a.reselect else 1
+    for rnd in range(rounds):
         bad = probe_round(a)
         if not (a.reselect and bad):
             break
         for s in bad:
-            shutil.rmtree(REPO / "items" / s, ignore_errors=True)
+            remove(s)
+        if rnd == rounds - 1:
+            print(f"\nstill {len(bad)} unreliable books after {rounds} rounds: see data/gpura-text-check.json", flush=True)
+            break
         print(f"\nround {rnd + 1}: replacing {len(bad)} books…", flush=True)
         subprocess.run([sys.executable, str(REPO / "pipeline/tools/select_books.py"), "--out", a.list],
                        cwd=REPO, check=True, env={**os.environ, "PYTHONUTF8": "1"})
@@ -109,18 +156,18 @@ def main():
 def probe_round(a):
     books = json.loads(Path(a.list).read_text(encoding="utf-8"))
     results = json.loads(CHECK.read_text(encoding="utf-8")) if CHECK.exists() else {}
-    todo = [b for b in books if results.get(b["slug"], {}).get("verdict") not in ("reliable", "unreliable")]
+    todo = [b for b in books if results.get(b["slug"], {}).get("verdict") not in ("reliable", "unreliable", "curated")]
     (REPO / "dist" / "logs").mkdir(parents=True, exist_ok=True)
     print(f"probing {len(todo)} books ({len(books) - len(todo)} already probed)", flush=True)
     with ThreadPoolExecutor(a.workers) as ex:
         list(ex.map(lambda b: probe(b, a.pages, results), todo))
     v = [results[b["slug"]]["verdict"] for b in books if b["slug"] in results]
-    bad = [b["slug"] for b in books if results.get(b["slug"], {}).get("verdict") == "unreliable"]
+    bad = [b["slug"] for b in books if results.get(b["slug"], {}).get("verdict") in ("unreliable", "curated")]
     print(f"\n{v.count('reliable')} reliable, {len(bad)} unreliable, {v.count('no evidence')} no evidence, "
           f"{v.count('error')} errors")
     if a.clean:
         for s in bad:
-            shutil.rmtree(REPO / "items" / s, ignore_errors=True)
+            remove(s)
     if bad and not a.reselect:
         print("re-run select_books.py: it leaves the unreliable books out and picks others; then probe again.")
     return bad

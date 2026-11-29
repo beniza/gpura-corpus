@@ -113,7 +113,8 @@ def build_site(item):
     name = item.name
     out = REPO / "docs" / "specimen" / name
     out.mkdir(parents=True, exist_ok=True)
-    pages = sorted(Path(p).name.split(".")[0] for p in glob.glob(str(item / "ocr" / "*.lines.json")))
+    pages = sorted((Path(p).name.split(".")[0] for p in glob.glob(str(item / "ocr" / "p*.lines.json"))),
+                   key=lambda p: int(p[1:]))   # numeric: p999 before p1000
     meta = item_json(item)
     def image(p):
         return next(f for f in (item / "images" / f"{p}.png", item / "images" / f"{p}.jpg") if f.exists())
@@ -260,7 +261,7 @@ def ensure_images(item):
     """Scans are not kept in git: download any that are missing from Gpura's IIIF image service
     (with curl: Gpura's servers refuse Python's urllib)."""
     meta = item_json(item)
-    pages = {int(Path(f).name[1:4]) for f in glob.glob(str(item / "ocr" / "p*.lines.json"))}
+    pages = {int(Path(f).name.split(".")[0][1:]) for f in glob.glob(str(item / "ocr" / "p*.lines.json"))}
     pages |= set(meta.get("canvases_encoded", []))
     (item / "images").mkdir(exist_ok=True)
     for n in sorted(pages):

@@ -247,25 +247,45 @@ def surya_python():
 
 
 class gpu_lock:
-    """Cross-process lock (a lock file); a lock older than 30 minutes is taken to be left by a crashed run."""
+    """Cross-process lock (a lock file). The holder touches the file every 30 s, so a lock not touched for 5 minutes
+    was left by a crashed run and may be taken over, however long the Surya job runs."""
     path = REPO / ".cache" / "surya-gpu.lock"
+    STALE = 300
 
     def __enter__(self):
+        import threading
         import time
         self.path.parent.mkdir(parents=True, exist_ok=True)
         while True:
             try:
-                os.close(os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)); return self
-            except FileExistsError:
+                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, str(os.getpid()).encode()); os.close(fd)
+                break
+            except (FileExistsError, PermissionError):     # Windows: PermissionError while the file is being deleted
                 try:
-                    if time.time() - self.path.stat().st_mtime > 1800:
+                    if time.time() - self.path.stat().st_mtime > self.STALE:
                         self.path.unlink(missing_ok=True); continue
-                except FileNotFoundError:
-                    continue
+                except (FileNotFoundError, PermissionError):
+                    pass
                 time.sleep(1)
+        self.stop = threading.Event()
+
+        def beat():
+            while not self.stop.wait(30):
+                try:
+                    os.utime(self.path)
+                except OSError:
+                    pass
+        threading.Thread(target=beat, daemon=True).start()
+        return self
 
     def __exit__(self, *exc):
-        self.path.unlink(missing_ok=True)
+        self.stop.set()
+        try:
+            if self.path.read_text().strip() == str(os.getpid()):   # never remove a lock another run now holds
+                self.path.unlink(missing_ok=True)
+        except (OSError, ValueError):
+            pass
 
 
 def surya_boxes(pids):
@@ -285,8 +305,11 @@ def surya_boxes(pids):
         paths = [str(page_image(p)) for p in todo]
         print(f"  surya: detecting lines on {len(todo)} complex page(s)", flush=True)
         with gpu_lock():   # books encoded in parallel share one GPU: one Surya process at a time
-            subprocess.run([str(py), str(REPO / "pipeline" / "align" / "surya_lines.py"), str(tmp)] + paths, check=True,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            r = subprocess.run([str(py), str(REPO / "pipeline" / "align" / "surya_lines.py"), str(tmp)] + paths,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, errors="replace")
+            if r.returncode:   # Surya's own messages go to the log, so a failure can be diagnosed
+                print("\n".join(r.stderr.strip().splitlines()[-15:]), file=sys.stderr, flush=True)
+                raise SystemExit(f"surya failed (exit {r.returncode})")
         res = json.loads(tmp.read_text(encoding="utf-8"))
         tmp.unlink()
         for pid, p in zip(todo, paths):
@@ -746,13 +769,16 @@ def main():
                 d["info"] = {"name": "surya", "version": found[pid]["surya"], "reasons": d["reasons"]}
             else:
                 d["info"]["looks_complex"] = d["reasons"]
-    tail, done = None, []
+    tail, done, prev_n = None, [], None
     for pid in pages:
         out = ROOT / "ocr" / f"{pid}.lines.json"
         if pid in reviewed:
             print(f"  {pid}: reviewed lines.json present, left untouched")
             tail = None
             continue
+        if prev_n is None or canvas_no(pid) != prev_n + 1:
+            tail = None       # a paragraph or hyphenated word only runs on to the very next page (sampled books skip pages)
+        prev_n = canvas_no(pid)
         data, tail = build_page(pid, tail, dets[pid])
         done.append((out, data))      # written at the end: the next page can still set this page's last hyphen_end
     for out, data in done:

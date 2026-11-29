@@ -66,6 +66,7 @@ def summary(rows, key):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # "→" and "—" on a Windows console
     ap = argparse.ArgumentParser()
     ap.add_argument("list", nargs="?", default=str(REPO / "data" / "showcase-books.json"))
     ap.add_argument("--workers", type=int, default=6)

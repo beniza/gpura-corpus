@@ -37,8 +37,38 @@ def ranges(pages):
     return ",".join(out)
 
 
+def save_status(status):
+    tmp = STATUS.with_suffix(".json.part")      # atomic: a run killed mid-write leaves the old file intact
+    tmp.write_text(json.dumps(status, indent=1) + "\n", encoding="utf-8", newline="\n")
+    os.replace(tmp, STATUS)
+
+
 def encode(b, status, n, total):
-    py, slug, t0 = sys.executable, b["slug"], time.time()
+    """Encode one book; any error is recorded as a failed book, never lost in the thread pool."""
+    slug, t0 = b["slug"], time.time()
+    try:
+        state, err = encode_book(b, n, total)
+    except Exception as e:  # noqa: BLE001
+        state, err = "failed", f"{type(e).__name__}: {e}"[:200]
+    secs = round(time.time() - t0)
+    with LOCK:
+        status[slug] = {"state": state, "error": err, "pages": len(b["pages"]), "seconds": secs,
+                        "per_page": round(secs / max(1, len(b["pages"])), 1), "when": time.strftime("%Y-%m-%d %H:%M")}
+        save_status(status)
+        done = sum(1 for v in status.values() if v["state"] == "done")
+        print(f"    {state}: {slug} in {secs // 60} min {secs % 60} s ({status[slug]['per_page']} s/page)"
+              f"{' — ' + err if err else ''}  [{done} done]", flush=True)
+
+
+def encode_book(b, n, total):
+    py, slug = sys.executable, b["slug"]
+    if not b["pages"]:
+        return "failed", "no pages chosen"
+    f = REPO / "items" / slug / "item.json"
+    if f.exists():   # never re-encode an item this run did not create (curated, hand-tuned items)
+        m = json.loads(f.read_text(encoding="utf-8"))
+        if not (m.get("showcase_run") or m.get("site_mode") == "light"):
+            return "skipped", "curated item already in the repository"
     log = DIST / "logs" / f"{slug}.log"
     with LOCK:
         print(f"[{n}/{total}] start {slug}: {len(b['pages'])} pages ({b['kind']}, {b['period']}, {b['language_group']})",
@@ -53,24 +83,18 @@ def encode(b, status, n, total):
         else:
             f = REPO / "items" / slug / "item.json"
             meta = json.loads(f.read_text(encoding="utf-8"))
-            meta.update({"site_mode": "light", "kind": b["kind"], "period": b["period"],
+            meta.update({"site_mode": "light", "showcase_run": True, "kind": b["kind"], "period": b["period"],
                          "language_group": b["language_group"], "whole_book": b["whole_book"],
                          "page_profile": b["page_profile"]})
             f.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
             if run([py, REPO / "run.py", REPO / "items" / slug]):
                 tail = log.read_text(encoding="utf-8", errors="replace").strip().splitlines()[-1:]
                 state, err = "failed", (tail[0][:200] if tail else "pipeline")
-    secs = round(time.time() - t0)
-    with LOCK:
-        status[slug] = {"state": state, "error": err, "pages": len(b["pages"]), "seconds": secs,
-                        "per_page": round(secs / max(1, len(b["pages"])), 1), "when": time.strftime("%Y-%m-%d %H:%M")}
-        STATUS.write_text(json.dumps(status, indent=1) + "\n", encoding="utf-8", newline="\n")
-        done = sum(1 for v in status.values() if v["state"] == "done")
-        print(f"    {state}: {slug} in {secs // 60} min {secs % 60} s ({status[slug]['per_page']} s/page)"
-              f"{' — ' + err if err else ''}  [{done} done]", flush=True)
+    return state, err
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # "→" and "—" on a Windows console
     ap = argparse.ArgumentParser()
     ap.add_argument("list", nargs="?", default=str(REPO / "data" / "showcase-books.json"))
     ap.add_argument("--workers", type=int, default=4)
@@ -93,8 +117,9 @@ def main():
     print(f"{len(todo)} books to encode ({sum(len(b['pages']) for b in todo)} pages) with {a.workers} workers; "
           f"{sum(1 for b in books if status.get(b['slug'], {}).get('state') == 'done')} already done", flush=True)
     with ThreadPoolExecutor(a.workers) as ex:
-        for n, b in enumerate(todo, 1):
-            ex.submit(encode, b, status, n, len(todo))
+        futures = [ex.submit(encode, b, status, n, len(todo)) for n, b in enumerate(todo, 1)]
+        for f in futures:
+            f.result()        # encode() records its own errors; this surfaces anything unexpected
     done = [k for k, v in status.items() if v["state"] == "done" and any(b["slug"] == k for b in books)]
     failed = [k for k, v in status.items() if v["state"] != "done"]
     mins = round((time.time() - t0) / 60)

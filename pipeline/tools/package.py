@@ -2,6 +2,7 @@
 """Corpus package: one downloadable ZIP per book with all its digitised representations.
 
     python3 pipeline/tools/package.py [item ...]        # default: every item that has a site page
+    python3 pipeline/tools/package.py --all-only        # just the all-books ZIP and index, from the existing ZIPs
 
 Writes docs/downloads/<item>.zip and docs/downloads/index.json (sizes, page counts, download address). Light books
 (item.json "site_mode": "light") and the all-books ZIP go to dist/downloads/ instead (not in git) and are published
@@ -138,7 +139,11 @@ def zip_path(r):
 
 
 def main():
-    names = sys.argv[1:] or sorted(p.name for p in (REPO / "docs" / "specimen").iterdir() if (p / "pages.json").exists())
+    args = sys.argv[1:]
+    all_only = "--all-only" in args             # only rebuild the all-books ZIP and the index from existing ZIPs
+    args = [x for x in args if x != "--all-only"]
+    names = [] if all_only else (args or sorted(p.name for p in (REPO / "docs" / "specimen").iterdir()
+                                              if (p / "pages.json").exists()))
     res = []
     for n in names:
         r = package(REPO / "items" / n)
@@ -146,6 +151,7 @@ def main():
         print(f"  {n}: {r['pages']} pages, {r['bytes'] / 1e6:.1f} MB")
     idx = OUT / "index.json"
     old = {r["item"]: r for r in json.loads(idx.read_text(encoding="utf-8")) if r["item"] != "*"} if idx.exists() else {}
+    old = {k: r for k, r in old.items() if (REPO / "docs" / "specimen" / k / "pages.json").exists()}  # books still on the site
     old.update({r["item"]: r for r in res})
     # the whole sample corpus in one ZIP: every book's package, side by side
     DIST.mkdir(parents=True, exist_ok=True)

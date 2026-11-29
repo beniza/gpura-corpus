@@ -32,6 +32,7 @@ def notes():
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # "→" and "—" on a Windows console
     files = sorted(DIST.glob("*.zip"))
     if not files:
         sys.exit(f"nothing to publish in {DIST}")

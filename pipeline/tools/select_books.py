@@ -46,6 +46,15 @@ PERIODS = [(0, 1874, "before 1875"), (1875, 1899, "1875-1899"), (1900, 1924, "19
 MARK = re.compile(r"\n?-{2,}\s*-+\s*Page No\s*(\d+)\s*-+\s*-{2,}\n")
 
 
+def is_curated(item):
+    """An item folder this showcase run did not create (probe_books.py / batch.py tag theirs)."""
+    f = item / "item.json"
+    if not f.exists():
+        return False
+    m = json.loads(f.read_text(encoding="utf-8"))
+    return not (m.get("showcase_run") or m.get("site_mode") == "light")
+
+
 def kind_of(r):
     s = " ".join((r["slug"], r["alternate_title"], r["types"])).lower()
     for k, rx in KINDS:
@@ -94,8 +103,9 @@ def page_texts(r):
             got = list(ex.map(lambda k: curl(f"https://artifacts.gpura.org/public/{s}/text/{k:04d}.txt"), range(1, n + 1)))
         pages = {k: t for k, t in zip(range(1, n + 1), got) if t is not None}
     out = {k: clean_gpura_text(t)[0] for k, t in pages.items()}
-    CACHE.mkdir(parents=True, exist_ok=True)
-    cf.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    if len(out) >= 0.9 * n:          # cache only a complete download: a network failure must not stick
+        CACHE.mkdir(parents=True, exist_ok=True)
+        cf.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     return out
 
 
@@ -150,6 +160,7 @@ def pick_pages(prof, want):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # "→" and "—" on a Windows console
     ap = argparse.ArgumentParser()
     ap.add_argument("--books", type=int, default=100)
     ap.add_argument("--full", type=int, default=5)
@@ -171,7 +182,10 @@ def main():
     bad = {k for k, v in check.items() if v["verdict"] == "unreliable"}
     prev = {b["slug"]: b for b in json.loads(Path(a.out).read_text(encoding="utf-8"))} if Path(a.out).exists() else {}
     keep = {k for k in prev if check.get(k, {}).get("verdict") in ("reliable", "no evidence")}
-    cand = [r for r in cand if r["slug"] not in bad]
+    # books already in the repository that this run did not make (curated items such as the reviewed specimen or
+    # the Gundert dictionary page) must not be re-encoded, made light, or deleted by the probe
+    existing = {f.parent.name for f in (REPO / "items").glob("*/item.json") if is_curated(f.parent)}
+    cand = [r for r in cand if r["slug"] not in bad and r["slug"] not in existing]
     print(f"{len(cand)} candidates with Gpura text on 90%+ of pages ({len(bad)} left out: text does not match "
           f"the scans; {len(keep)} kept from the last selection)", flush=True)
     for f in ("kind", "period", "lang"):
@@ -217,6 +231,8 @@ def main():
     for r in chosen:
         seen.update(feats(r))
     left = [r for r in pool if r["slug"] not in keep]
+    if sum(r["manuscript"] for r in chosen) >= 2:        # the cap holds for kept books too
+        left = [r for r in left if not r["manuscript"]]
     while left and len(chosen) < a.books:
         best = max(left, key=lambda r: (sum(1 / (1 + seen[f]) for f in feats(r)), rnd.random()))
         chosen.append(best); left.remove(best)
@@ -239,6 +255,8 @@ def main():
                 full.append(r); kinds.add(r["kind"])
     out = []
     for r in chosen:
+        if not any(t != "empty" for t in r["profile"].values()):
+            continue                                     # nothing to encode
         whole = r in full
         pages = sorted(r["profile"]) if whole else pick_pages(r["profile"], a.pages)
         if r["slug"] in keep and prev[r["slug"]]["whole_book"] == whole:
