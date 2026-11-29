@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/bhadrakali-charitham-panappattu__0013.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/bhadrakali-charitham-panappattu/canvas/13</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p013.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p013_r01_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-3 (end-exclusive) of TextLine p013_r01_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p013_r02_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-2 (end-exclusive) of TextLine p013_r02_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p013_r03_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-25 (end-exclusive) of TextLine p013_r03_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 37.5)."/>
+  </Tags>
+  <Layout>
+    <Page ID="p013" PAGECLASS="content" PHYSICAL_IMG_NR="13" WIDTH="1200" HEIGHT="1797" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p013_ps" HPOS="0" VPOS="0" WIDTH="1200" HEIGHT="1797">
+        <TextBlock ID="p013_r01" HPOS="0" VPOS="193" WIDTH="937" HEIGHT="16" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p013_r02">
+          <Shape>
+            <Polygon POINTS="0,193 937,193 937,209 0,209"/>
+          </Shape>
+          <TextLine ID="p013_r01_l001" HPOS="0" VPOS="193" WIDTH="937" HEIGHT="16" BASELINE="0,207 937,207" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="0,193 937,193 937,209 0,209"/>
+            </Shape>
+            <String ID="p013_r01_l001_w001" CONTENT="I" HPOS="0" VPOS="193" WIDTH="312" HEIGHT="16" TAGREFS="p013_r01_l001_t01"/>
+            <SP HPOS="312" VPOS="193" WIDTH="312" HEIGHT="16"/>
+            <String ID="p013_r01_l001_w002" CONTENT="ൽ" HPOS="625" VPOS="193" WIDTH="312" HEIGHT="16" TAGREFS="p013_r01_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p013_r02" HPOS="3" VPOS="1007" WIDTH="32" HEIGHT="12" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p013_r03">
+          <Shape>
+            <Polygon POINTS="3,1007 35,1007 35,1019 3,1019"/>
+          </Shape>
+          <TextLine ID="p013_r02_l001" HPOS="3" VPOS="1007" WIDTH="32" HEIGHT="12" BASELINE="3,1018 35,1018" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="3,1007 35,1007 35,1019 3,1019"/>
+            </Shape>
+            <String ID="p013_r02_l001_w001" CONTENT="la" HPOS="3" VPOS="1007" WIDTH="32" HEIGHT="12" TAGREFS="p013_r02_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p013_r03" HPOS="312" VPOS="1446" WIDTH="69" HEIGHT="13" LANG="ml" TAGREFS="lt_heading prod_printed">
+          <Shape>
+            <Polygon POINTS="312,1446 381,1446 381,1459 312,1459"/>
+          </Shape>
+          <TextLine ID="p013_r03_l001" HPOS="312" VPOS="1446" WIDTH="69" HEIGHT="13" BASELINE="312,1457 381,1457" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="312,1446 381,1446 381,1459 312,1459"/>
+            </Shape>
+            <String ID="p013_r03_l001_w001" CONTENT="കാളിയെന്നവിളിച്ചുതിരുനാമം" HPOS="312" VPOS="1446" WIDTH="69" HEIGHT="13" TAGREFS="p013_r03_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">കവർ</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

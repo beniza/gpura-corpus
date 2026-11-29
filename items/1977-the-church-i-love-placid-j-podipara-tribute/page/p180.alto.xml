@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1977-the-church-i-love-placid-j-podipara-tribute__0180.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1977-the-church-i-love-placid-j-podipara-tribute/canvas/180</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p180.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_header" TYPE="structure" LABEL="header" DESCRIPTION="PAGE TextRegion/@type=header"/>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p180_r01_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-10 (end-exclusive) of TextLine p180_r01_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 16.7)."/>
+    <OtherTag ID="p180_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-8 (end-exclusive) of TextLine p180_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
+    <OtherTag ID="p180_r03_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-8 (end-exclusive) of TextLine p180_r03_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
+  </Tags>
+  <Layout>
+    <Page ID="p180" PAGECLASS="content" PHYSICAL_IMG_NR="180" WIDTH="2231" HEIGHT="3294" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p180_ps" HPOS="0" VPOS="0" WIDTH="2231" HEIGHT="3294">
+        <TextBlock ID="p180_r01" HPOS="1471" VPOS="128" WIDTH="485" HEIGHT="95" LANG="ml" TAGREFS="lt_header prod_printed" IDNEXT="p180_r02">
+          <Shape>
+            <Polygon POINTS="1471,128 1956,128 1956,223 1471,223"/>
+          </Shape>
+          <TextLine ID="p180_r01_l001" HPOS="1471" VPOS="128" WIDTH="485" HEIGHT="95" BASELINE="1471,216 1956,216" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1471,128 1956,128 1956,223 1471,223"/>
+            </Shape>
+            <String ID="p180_r01_l001_w001" CONTENT="CT" HPOS="1471" VPOS="128" WIDTH="97" HEIGHT="95" TAGREFS="p180_r01_l001_t01"/>
+            <SP HPOS="1568" VPOS="128" WIDTH="48" HEIGHT="95"/>
+            <String ID="p180_r01_l001_w002" CONTENT="Library" HPOS="1616" VPOS="128" WIDTH="340" HEIGHT="95" TAGREFS="p180_r01_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p180_r02" HPOS="1588" VPOS="294" WIDTH="206" HEIGHT="47" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p180_r03">
+          <Shape>
+            <Polygon POINTS="1588,294 1794,294 1794,341 1588,341"/>
+          </Shape>
+          <TextLine ID="p180_r02_l001" HPOS="1588" VPOS="294" WIDTH="206" HEIGHT="47" BASELINE="1588,337 1794,337" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1588,294 1794,294 1794,341 1588,341"/>
+            </Shape>
+            <String ID="p180_r02_l001_w001" CONTENT="00096698" HPOS="1588" VPOS="294" WIDTH="206" HEIGHT="47" TAGREFS="p180_r02_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p180_r03" HPOS="2099" VPOS="2905" WIDTH="70" HEIGHT="77" LANG="ml" TAGREFS="lt_heading prod_printed">
+          <Shape>
+            <Polygon POINTS="2099,2905 2169,2905 2169,2982 2099,2982"/>
+          </Shape>
+          <TextLine ID="p180_r03_l001" HPOS="2099" VPOS="2905" WIDTH="70" HEIGHT="77" BASELINE="2099,2979 2169,2979" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="2099,2905 2169,2905 2169,2982 2099,2982"/>
+            </Shape>
+            <String ID="p180_r03_l001_w001" CONTENT="J62" HPOS="2099" VPOS="2905" WIDTH="26" HEIGHT="77" TAGREFS="p180_r03_l001_t01"/>
+            <SP HPOS="2125" VPOS="2905" WIDTH="9" HEIGHT="77"/>
+            <String ID="p180_r03_l001_w002" CONTENT="M264" HPOS="2134" VPOS="2905" WIDTH="35" HEIGHT="77" TAGREFS="p180_r03_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

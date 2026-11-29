@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/dhruva-greater-india-readers__0020.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/dhruva-greater-india-readers/canvas/20</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p020.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_page-number" TYPE="structure" LABEL="page-number" DESCRIPTION="PAGE TextRegion/@type=page-number"/>
+    <LayoutTag ID="lt_header" TYPE="structure" LABEL="header" DESCRIPTION="PAGE TextRegion/@type=header"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p020_r03_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-36 (end-exclusive) of TextLine p020_r03_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+  </Tags>
+  <Layout>
+    <Page ID="p020" PAGECLASS="content" PHYSICAL_IMG_NR="20" PRINTED_IMG_NR="16" WIDTH="1880" HEIGHT="2775" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p020_ps" HPOS="0" VPOS="0" WIDTH="1880" HEIGHT="2775">
+        <TextBlock ID="p020_r01" HPOS="173" VPOS="117" WIDTH="74" HEIGHT="54" LANG="ml" TAGREFS="lt_page-number prod_printed" IDNEXT="p020_r02">
+          <Shape>
+            <Polygon POINTS="173,117 247,117 247,171 173,171"/>
+          </Shape>
+          <TextLine ID="p020_r01_l001" HPOS="173" VPOS="117" WIDTH="74" HEIGHT="54" BASELINE="173,160 247,160" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="173,117 247,117 247,171 173,171"/>
+            </Shape>
+            <String ID="p020_r01_l001_w001" CONTENT="16" HPOS="173" VPOS="117" WIDTH="74" HEIGHT="54"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p020_r02" HPOS="833" VPOS="125" WIDTH="282" HEIGHT="55" LANG="ml" TAGREFS="lt_header prod_printed" IDNEXT="p020_r03">
+          <Shape>
+            <Polygon POINTS="833,125 1115,125 1115,180 833,180"/>
+          </Shape>
+          <TextLine ID="p020_r02_l001" HPOS="833" VPOS="125" WIDTH="282" HEIGHT="55" BASELINE="833,169 1115,169" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="833,125 1115,125 1115,180 833,180"/>
+            </Shape>
+            <String ID="p020_r02_l001_w001" CONTENT="DHRUVA" HPOS="833" VPOS="125" WIDTH="282" HEIGHT="55"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p020_r03" HPOS="123" VPOS="2347" WIDTH="1150" HEIGHT="200" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p020_r04">
+          <Shape>
+            <Polygon POINTS="123,2347 1273,2347 1273,2547 123,2547"/>
+          </Shape>
+          <TextLine ID="p020_r03_l001" HPOS="123" VPOS="2347" WIDTH="1150" HEIGHT="200" BASELINE="123,2507 1273,2507" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="123,2347 1273,2347 1273,2547 123,2547"/>
+            </Shape>
+            <String ID="p020_r03_l001_w001" CONTENT="10" HPOS="123" VPOS="2347" WIDTH="64" HEIGHT="200" TAGREFS="p020_r03_l001_t01"/>
+            <SP HPOS="187" VPOS="2347" WIDTH="32" HEIGHT="200"/>
+            <String ID="p020_r03_l001_w002" CONTENT="!" HPOS="219" VPOS="2347" WIDTH="32" HEIGHT="200" TAGREFS="p020_r03_l001_t01"/>
+            <SP HPOS="251" VPOS="2347" WIDTH="32" HEIGHT="200"/>
+            <String ID="p020_r03_l001_w003" CONTENT="he" HPOS="283" VPOS="2347" WIDTH="64" HEIGHT="200" TAGREFS="p020_r03_l001_t01"/>
+            <SP HPOS="347" VPOS="2347" WIDTH="32" HEIGHT="200"/>
+            <String ID="p020_r03_l001_w004" CONTENT="saw" HPOS="379" VPOS="2347" WIDTH="96" HEIGHT="200" TAGREFS="p020_r03_l001_t01"/>
+            <SP HPOS="474" VPOS="2347" WIDTH="32" HEIGHT="200"/>
+            <String ID="p020_r03_l001_w005" CONTENT="the" HPOS="506" VPOS="2347" WIDTH="96" HEIGHT="200" TAGREFS="p020_r03_l001_t01"/>
+            <SP HPOS="602" VPOS="2347" WIDTH="32" HEIGHT="200"/>
+            <String ID="p020_r03_l001_w006" CONTENT="same" HPOS="634" VPOS="2347" WIDTH="128" HEIGHT="200" TAGREFS="p020_r03_l001_t01"/>
+            <SP HPOS="762" VPOS="2347" WIDTH="32" HEIGHT="200"/>
+            <String ID="p020_r03_l001_w007" CONTENT="God" HPOS="794" VPOS="2347" WIDTH="96" HEIGHT="200" TAGREFS="p020_r03_l001_t01"/>
+            <SP HPOS="890" VPOS="2347" WIDTH="32" HEIGHT="200"/>
+            <String ID="p020_r03_l001_w008" CONTENT="in" HPOS="922" VPOS="2347" WIDTH="64" HEIGHT="200" TAGREFS="p020_r03_l001_t01"/>
+            <SP HPOS="986" VPOS="2347" WIDTH="32" HEIGHT="200"/>
+            <String ID="p020_r03_l001_w009" CONTENT="front" HPOS="1017" VPOS="2347" WIDTH="160" HEIGHT="200" TAGREFS="p020_r03_l001_t01"/>
+            <SP HPOS="1177" VPOS="2347" WIDTH="32" HEIGHT="200"/>
+            <String ID="p020_r03_l001_w010" CONTENT="of" HPOS="1209" VPOS="2347" WIDTH="64" HEIGHT="200" TAGREFS="p020_r03_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p020_r04" HPOS="473" VPOS="2336" WIDTH="923" HEIGHT="59" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="473,2336 1396,2336 1396,2395 473,2395"/>
+          </Shape>
+          <TextLine ID="p020_r04_l001" HPOS="473" VPOS="2336" WIDTH="923" HEIGHT="59" BASELINE="473,2383 1396,2383" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="473,2336 1396,2336 1396,2395 473,2395"/>
+            </Shape>
+            <String ID="p020_r04_l001_w001" CONTENT="Lo" HPOS="473" VPOS="2336" WIDTH="45" HEIGHT="59">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">[0</ALTERNATIVE>
+            </String>
+            <SP HPOS="518" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <String ID="p020_r04_l001_w002" CONTENT="!" HPOS="541" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <SP HPOS="563" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <String ID="p020_r04_l001_w003" CONTENT="he" HPOS="586" VPOS="2336" WIDTH="45" HEIGHT="59"/>
+            <SP HPOS="631" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <String ID="p020_r04_l001_w004" CONTENT="saw" HPOS="653" VPOS="2336" WIDTH="68" HEIGHT="59"/>
+            <SP HPOS="721" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <String ID="p020_r04_l001_w005" CONTENT="the" HPOS="743" VPOS="2336" WIDTH="68" HEIGHT="59"/>
+            <SP HPOS="811" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <String ID="p020_r04_l001_w006" CONTENT="same" HPOS="833" VPOS="2336" WIDTH="90" HEIGHT="59"/>
+            <SP HPOS="923" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <String ID="p020_r04_l001_w007" CONTENT="God" HPOS="946" VPOS="2336" WIDTH="68" HEIGHT="59"/>
+            <SP HPOS="1013" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <String ID="p020_r04_l001_w008" CONTENT="in" HPOS="1036" VPOS="2336" WIDTH="45" HEIGHT="59"/>
+            <SP HPOS="1081" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <String ID="p020_r04_l001_w009" CONTENT="front" HPOS="1103" VPOS="2336" WIDTH="113" HEIGHT="59"/>
+            <SP HPOS="1216" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <String ID="p020_r04_l001_w010" CONTENT="of" HPOS="1238" VPOS="2336" WIDTH="45" HEIGHT="59"/>
+            <SP HPOS="1283" VPOS="2336" WIDTH="23" HEIGHT="59"/>
+            <String ID="p020_r04_l001_w011" CONTENT="him." HPOS="1306" VPOS="2336" WIDTH="90" HEIGHT="59"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

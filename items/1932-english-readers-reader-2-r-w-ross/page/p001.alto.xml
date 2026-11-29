@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1932-english-readers-reader-2-r-w-ross__0001.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1932-english-readers-reader-2-r-w-ross/canvas/1</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p001.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p001_r03_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-9 (end-exclusive) of TextLine p001_r03_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
+  </Tags>
+  <Layout>
+    <Page ID="p001" PAGECLASS="content" PHYSICAL_IMG_NR="1" WIDTH="1959" HEIGHT="2822" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p001_ps" HPOS="0" VPOS="0" WIDTH="1959" HEIGHT="2822">
+        <TextBlock ID="p001_r01" HPOS="278" VPOS="467" WIDTH="1394" HEIGHT="63" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r02">
+          <Shape>
+            <Polygon POINTS="278,467 1672,467 1672,530 278,530"/>
+          </Shape>
+          <TextLine ID="p001_r01_l001" HPOS="278" VPOS="467" WIDTH="1394" HEIGHT="63" BASELINE="278,525 1672,525" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="278,467 1672,467 1672,530 278,530"/>
+            </Shape>
+            <String ID="p001_r01_l001_w001" CONTENT="ENGLISH" HPOS="278" VPOS="467" WIDTH="610" HEIGHT="63">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ENGLISF</ALTERNATIVE>
+            </String>
+            <SP HPOS="888" VPOS="467" WIDTH="87" HEIGHT="63"/>
+            <String ID="p001_r01_l001_w002" CONTENT="READERS." HPOS="975" VPOS="467" WIDTH="697" HEIGHT="63">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">READEKRKDS</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r02" HPOS="737" VPOS="588" WIDTH="483" HEIGHT="51" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r03">
+          <Shape>
+            <Polygon POINTS="737,588 1220,588 1220,639 737,639"/>
+          </Shape>
+          <TextLine ID="p001_r02_l001" HPOS="737" VPOS="588" WIDTH="483" HEIGHT="51" BASELINE="737,637 1220,637" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="737,588 1220,588 1220,639 737,639"/>
+            </Shape>
+            <String ID="p001_r02_l001_w001" CONTENT="READER" HPOS="737" VPOS="588" WIDTH="290" HEIGHT="51"/>
+            <SP HPOS="1027" VPOS="588" WIDTH="48" HEIGHT="51"/>
+            <String ID="p001_r02_l001_w002" CONTENT="II." HPOS="1075" VPOS="588" WIDTH="145" HEIGHT="51">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">Il.</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r03" HPOS="568" VPOS="1413" WIDTH="851" HEIGHT="102" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r04">
+          <Shape>
+            <Polygon POINTS="568,1413 1419,1413 1419,1515 568,1515"/>
+          </Shape>
+          <TextLine ID="p001_r03_l001" HPOS="872" VPOS="1413" WIDTH="237" HEIGHT="27" BASELINE="872,1437 1109,1437" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="872,1413 1109,1413 1109,1440 872,1440"/>
+            </Shape>
+            <String ID="p001_r03_l001_w001" CONTENT="EDITED" HPOS="872" VPOS="1413" WIDTH="158" HEIGHT="27" TAGREFS="p001_r03_l001_t01"/>
+            <SP HPOS="1030" VPOS="1413" WIDTH="26" HEIGHT="27"/>
+            <String ID="p001_r03_l001_w002" CONTENT="BY" HPOS="1056" VPOS="1413" WIDTH="53" HEIGHT="27" TAGREFS="p001_r03_l001_t01"/>
+          </TextLine>
+          <TextLine ID="p001_r03_l002" HPOS="568" VPOS="1464" WIDTH="851" HEIGHT="51" BASELINE="568,1508 1419,1508" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="568,1464 1419,1464 1419,1515 568,1515"/>
+            </Shape>
+            <String ID="p001_r03_l002_w001" CONTENT="R." HPOS="568" VPOS="1464" WIDTH="55" HEIGHT="51"/>
+            <SP HPOS="623" VPOS="1464" WIDTH="27" HEIGHT="51"/>
+            <String ID="p001_r03_l002_w002" CONTENT="W." HPOS="650" VPOS="1464" WIDTH="55" HEIGHT="51"/>
+            <SP HPOS="705" VPOS="1464" WIDTH="27" HEIGHT="51"/>
+            <String ID="p001_r03_l002_w003" CONTENT="ROSS," HPOS="733" VPOS="1464" WIDTH="137" HEIGHT="51"/>
+            <SP HPOS="870" VPOS="1464" WIDTH="27" HEIGHT="51"/>
+            <String ID="p001_r03_l002_w004" CONTENT="I." HPOS="897" VPOS="1464" WIDTH="55" HEIGHT="51">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">1.</ALTERNATIVE>
+            </String>
+            <SP HPOS="952" VPOS="1464" WIDTH="27" HEIGHT="51"/>
+            <String ID="p001_r03_l002_w005" CONTENT="E." HPOS="980" VPOS="1464" WIDTH="55" HEIGHT="51"/>
+            <SP HPOS="1035" VPOS="1464" WIDTH="27" HEIGHT="51"/>
+            <String ID="p001_r03_l002_w006" CONTENT="S." HPOS="1062" VPOS="1464" WIDTH="55" HEIGHT="51"/>
+            <SP HPOS="1117" VPOS="1464" WIDTH="27" HEIGHT="51"/>
+            <String ID="p001_r03_l002_w007" CONTENT="(Retired)." HPOS="1144" VPOS="1464" WIDTH="275" HEIGHT="51"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r04" HPOS="608" VPOS="2237" WIDTH="811" HEIGHT="209" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="608,2237 1419,2237 1419,2446 608,2446"/>
+          </Shape>
+          <TextLine ID="p001_r04_l001" HPOS="847" VPOS="2237" WIDTH="313" HEIGHT="51" BASELINE="847,2285 1160,2285" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="847,2237 1160,2237 1160,2288 847,2288"/>
+            </Shape>
+            <String ID="p001_r04_l001_w001" CONTENT="TRICHUR." HPOS="847" VPOS="2237" WIDTH="313" HEIGHT="51"/>
+          </TextLine>
+          <TextLine ID="p001_r04_l002" HPOS="608" VPOS="2315" WIDTH="811" HEIGHT="55" BASELINE="608,2366 1419,2366" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="608,2315 1419,2315 1419,2370 608,2370"/>
+            </Shape>
+            <String ID="p001_r04_l002_w001" CONTENT="V." HPOS="608" VPOS="2315" WIDTH="74" HEIGHT="55"/>
+            <SP HPOS="682" VPOS="2315" WIDTH="37" HEIGHT="55"/>
+            <String ID="p001_r04_l002_w002" CONTENT="SUNDRA" HPOS="719" VPOS="2315" WIDTH="221" HEIGHT="55"/>
+            <SP HPOS="940" VPOS="2315" WIDTH="37" HEIGHT="55"/>
+            <String ID="p001_r04_l002_w003" CONTENT="IYER" HPOS="977" VPOS="2315" WIDTH="147" HEIGHT="55"/>
+            <SP HPOS="1124" VPOS="2315" WIDTH="37" HEIGHT="55"/>
+            <String ID="p001_r04_l002_w004" CONTENT="&amp;" HPOS="1161" VPOS="2315" WIDTH="37" HEIGHT="55"/>
+            <SP HPOS="1198" VPOS="2315" WIDTH="37" HEIGHT="55"/>
+            <String ID="p001_r04_l002_w005" CONTENT="SONS," HPOS="1235" VPOS="2315" WIDTH="184" HEIGHT="55"/>
+          </TextLine>
+          <TextLine ID="p001_r04_l003" HPOS="932" VPOS="2398" WIDTH="161" HEIGHT="48" BASELINE="932,2443 1093,2443" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="932,2398 1093,2398 1093,2446 932,2446"/>
+            </Shape>
+            <String ID="p001_r04_l003_w001" CONTENT="1932." HPOS="932" VPOS="2398" WIDTH="161" HEIGHT="48"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

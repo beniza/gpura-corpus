@@ -1,0 +1,494 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1932-english-readers-reader-2-r-w-ross__0021.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1932-english-readers-reader-2-r-w-ross/canvas/21</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p021.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_header" TYPE="structure" LABEL="header" DESCRIPTION="PAGE TextRegion/@type=header"/>
+    <LayoutTag ID="lt_page-number" TYPE="structure" LABEL="page-number" DESCRIPTION="PAGE TextRegion/@type=page-number"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p021_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-2 (end-exclusive) of TextLine p021_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.0)."/>
+    <OtherTag ID="p021_r03_l023_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-3 (end-exclusive) of TextLine p021_r03_l023; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.0)."/>
+  </Tags>
+  <Layout>
+    <Page ID="p021" PAGECLASS="content" PHYSICAL_IMG_NR="21" PRINTED_IMG_NR="17" WIDTH="1852" HEIGHT="2797" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p021_ps" HPOS="0" VPOS="0" WIDTH="1852" HEIGHT="2797">
+        <TextBlock ID="p021_r01" HPOS="615" VPOS="217" WIDTH="583" HEIGHT="50" LANG="ml" TAGREFS="lt_header prod_printed" IDNEXT="p021_r02">
+          <Shape>
+            <Polygon POINTS="615,217 1198,217 1198,267 615,267"/>
+          </Shape>
+          <TextLine ID="p021_r01_l001" HPOS="615" VPOS="217" WIDTH="583" HEIGHT="50" BASELINE="615,265 1198,265" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="615,217 1198,217 1198,267 615,267"/>
+            </Shape>
+            <String ID="p021_r01_l001_w001" CONTENT="RAMA'S" HPOS="615" VPOS="217" WIDTH="292" HEIGHT="50">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">RAMA’S</ALTERNATIVE>
+            </String>
+            <SP HPOS="906" VPOS="217" WIDTH="49" HEIGHT="50"/>
+            <String ID="p021_r01_l001_w002" CONTENT="DREAM" HPOS="955" VPOS="217" WIDTH="243" HEIGHT="50"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p021_r02" HPOS="1558" VPOS="222" WIDTH="73" HEIGHT="45" LANG="ml" TAGREFS="lt_page-number prod_printed" IDNEXT="p021_r03">
+          <Shape>
+            <Polygon POINTS="1558,222 1631,222 1631,267 1558,267"/>
+          </Shape>
+          <TextLine ID="p021_r02_l001" HPOS="1558" VPOS="222" WIDTH="73" HEIGHT="45" BASELINE="1558,265 1631,265" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1558,222 1631,222 1631,267 1558,267"/>
+            </Shape>
+            <String ID="p021_r02_l001_w001" CONTENT="17" HPOS="1558" VPOS="222" WIDTH="73" HEIGHT="45" TAGREFS="p021_r02_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">i7</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p021_r03" HPOS="124" VPOS="357" WIDTH="1509" HEIGHT="2212" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="124,357 1633,357 1633,2569 124,2569"/>
+          </Shape>
+          <TextLine ID="p021_r03_l001" HPOS="342" VPOS="357" WIDTH="1289" HEIGHT="74" BASELINE="342,415 1631,415" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="342,357 1631,357 1631,431 342,431"/>
+            </Shape>
+            <String ID="p021_r03_l001_w001" CONTENT="3." HPOS="342" VPOS="357" WIDTH="81" HEIGHT="74"/>
+            <SP HPOS="423" VPOS="357" WIDTH="40" HEIGHT="74"/>
+            <String ID="p021_r03_l001_w002" CONTENT="&quot;Every" HPOS="463" VPOS="357" WIDTH="242" HEIGHT="74">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">“Every</ALTERNATIVE>
+            </String>
+            <SP HPOS="705" VPOS="357" WIDTH="40" HEIGHT="74"/>
+            <String ID="p021_r03_l001_w003" CONTENT="bird" HPOS="745" VPOS="357" WIDTH="161" HEIGHT="74"/>
+            <SP HPOS="906" VPOS="357" WIDTH="40" HEIGHT="74"/>
+            <String ID="p021_r03_l001_w004" CONTENT="of" HPOS="946" VPOS="357" WIDTH="81" HEIGHT="74"/>
+            <SP HPOS="1027" VPOS="357" WIDTH="40" HEIGHT="74"/>
+            <String ID="p021_r03_l001_w005" CONTENT="us" HPOS="1067" VPOS="357" WIDTH="81" HEIGHT="74"/>
+            <SP HPOS="1148" VPOS="357" WIDTH="40" HEIGHT="74"/>
+            <String ID="p021_r03_l001_w006" CONTENT="has" HPOS="1188" VPOS="357" WIDTH="121" HEIGHT="74"/>
+            <SP HPOS="1309" VPOS="357" WIDTH="40" HEIGHT="74"/>
+            <String ID="p021_r03_l001_w007" CONTENT="its" HPOS="1349" VPOS="357" WIDTH="121" HEIGHT="74"/>
+            <SP HPOS="1470" VPOS="357" WIDTH="40" HEIGHT="74"/>
+            <String ID="p021_r03_l001_w008" CONTENT="own" HPOS="1510" VPOS="357" WIDTH="121" HEIGHT="74"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l002" HPOS="182" VPOS="455" WIDTH="1451" HEIGHT="74" BASELINE="182,513 1633,513" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="182,455 1633,455 1633,529 182,529"/>
+            </Shape>
+            <String ID="p021_r03_l002_w001" CONTENT="ways." HPOS="182" VPOS="455" WIDTH="186" HEIGHT="74"/>
+            <SP HPOS="368" VPOS="455" WIDTH="37" HEIGHT="74"/>
+            <String ID="p021_r03_l002_w002" CONTENT="It" HPOS="405" VPOS="455" WIDTH="74" HEIGHT="74"/>
+            <SP HPOS="480" VPOS="455" WIDTH="37" HEIGHT="74"/>
+            <String ID="p021_r03_l002_w003" CONTENT="is" HPOS="517" VPOS="455" WIDTH="74" HEIGHT="74"/>
+            <SP HPOS="591" VPOS="455" WIDTH="37" HEIGHT="74"/>
+            <String ID="p021_r03_l002_w004" CONTENT="to" HPOS="628" VPOS="455" WIDTH="74" HEIGHT="74"/>
+            <SP HPOS="703" VPOS="455" WIDTH="37" HEIGHT="74"/>
+            <String ID="p021_r03_l002_w005" CONTENT="suit" HPOS="740" VPOS="455" WIDTH="149" HEIGHT="74"/>
+            <SP HPOS="889" VPOS="455" WIDTH="37" HEIGHT="74"/>
+            <String ID="p021_r03_l002_w006" CONTENT="them" HPOS="926" VPOS="455" WIDTH="149" HEIGHT="74"/>
+            <SP HPOS="1075" VPOS="455" WIDTH="37" HEIGHT="74"/>
+            <String ID="p021_r03_l002_w007" CONTENT="that" HPOS="1112" VPOS="455" WIDTH="149" HEIGHT="74"/>
+            <SP HPOS="1261" VPOS="455" WIDTH="37" HEIGHT="74"/>
+            <String ID="p021_r03_l002_w008" CONTENT="the" HPOS="1298" VPOS="455" WIDTH="112" HEIGHT="74"/>
+            <SP HPOS="1410" VPOS="455" WIDTH="37" HEIGHT="74"/>
+            <String ID="p021_r03_l002_w009" CONTENT="great" HPOS="1447" VPOS="455" WIDTH="186" HEIGHT="74"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l003" HPOS="181" VPOS="550" WIDTH="1448" HEIGHT="75" BASELINE="181,609 1629,609" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="181,550 1629,550 1629,625 181,625"/>
+            </Shape>
+            <String ID="p021_r03_l003_w001" CONTENT="God" HPOS="181" VPOS="550" WIDTH="114" HEIGHT="75"/>
+            <SP HPOS="295" VPOS="550" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l003_w002" CONTENT="has" HPOS="333" VPOS="550" WIDTH="114" HEIGHT="75"/>
+            <SP HPOS="448" VPOS="550" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l003_w003" CONTENT="given" HPOS="486" VPOS="550" WIDTH="191" HEIGHT="75"/>
+            <SP HPOS="676" VPOS="550" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l003_w004" CONTENT="us" HPOS="714" VPOS="550" WIDTH="76" HEIGHT="75"/>
+            <SP HPOS="791" VPOS="550" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l003_w005" CONTENT="our" HPOS="829" VPOS="550" WIDTH="114" HEIGHT="75"/>
+            <SP HPOS="943" VPOS="550" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l003_w006" CONTENT="sizes" HPOS="981" VPOS="550" WIDTH="191" HEIGHT="75"/>
+            <SP HPOS="1172" VPOS="550" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l003_w007" CONTENT="and" HPOS="1210" VPOS="550" WIDTH="114" HEIGHT="75"/>
+            <SP HPOS="1324" VPOS="550" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l003_w008" CONTENT="shapes," HPOS="1362" VPOS="550" WIDTH="267" HEIGHT="75"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l004" HPOS="176" VPOS="648" WIDTH="1455" HEIGHT="61" BASELINE="176,705 1631,705" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="176,648 1631,648 1631,709 176,709"/>
+            </Shape>
+            <String ID="p021_r03_l004_w001" CONTENT="our" HPOS="176" VPOS="648" WIDTH="115" HEIGHT="61"/>
+            <SP HPOS="291" VPOS="648" WIDTH="38" HEIGHT="61"/>
+            <String ID="p021_r03_l004_w002" CONTENT="feet" HPOS="329" VPOS="648" WIDTH="153" HEIGHT="61"/>
+            <SP HPOS="482" VPOS="648" WIDTH="38" HEIGHT="61"/>
+            <String ID="p021_r03_l004_w003" CONTENT="and" HPOS="521" VPOS="648" WIDTH="115" HEIGHT="61"/>
+            <SP HPOS="635" VPOS="648" WIDTH="38" HEIGHT="61"/>
+            <String ID="p021_r03_l004_w004" CONTENT="bills." HPOS="674" VPOS="648" WIDTH="230" HEIGHT="61"/>
+            <SP HPOS="904" VPOS="648" WIDTH="38" HEIGHT="61"/>
+            <String ID="p021_r03_l004_w005" CONTENT="In" HPOS="942" VPOS="648" WIDTH="77" HEIGHT="61"/>
+            <SP HPOS="1018" VPOS="648" WIDTH="38" HEIGHT="61"/>
+            <String ID="p021_r03_l004_w006" CONTENT="no" HPOS="1057" VPOS="648" WIDTH="77" HEIGHT="61"/>
+            <SP HPOS="1133" VPOS="648" WIDTH="38" HEIGHT="61"/>
+            <String ID="p021_r03_l004_w007" CONTENT="two" HPOS="1172" VPOS="648" WIDTH="115" HEIGHT="61"/>
+            <SP HPOS="1286" VPOS="648" WIDTH="38" HEIGHT="61"/>
+            <String ID="p021_r03_l004_w008" CONTENT="birds" HPOS="1325" VPOS="648" WIDTH="191" HEIGHT="61"/>
+            <SP HPOS="1516" VPOS="648" WIDTH="38" HEIGHT="61"/>
+            <String ID="p021_r03_l004_w009" CONTENT="of" HPOS="1554" VPOS="648" WIDTH="77" HEIGHT="61"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l005" HPOS="174" VPOS="745" WIDTH="1453" HEIGHT="74" BASELINE="174,803 1627,803" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="174,745 1627,745 1627,819 174,819"/>
+            </Shape>
+            <String ID="p021_r03_l005_w001" CONTENT="different" HPOS="174" VPOS="745" WIDTH="385" HEIGHT="74"/>
+            <SP HPOS="559" VPOS="745" WIDTH="43" HEIGHT="74"/>
+            <String ID="p021_r03_l005_w002" CONTENT="types" HPOS="601" VPOS="745" WIDTH="214" HEIGHT="74"/>
+            <SP HPOS="815" VPOS="745" WIDTH="43" HEIGHT="74"/>
+            <String ID="p021_r03_l005_w003" CONTENT="are" HPOS="858" VPOS="745" WIDTH="128" HEIGHT="74"/>
+            <SP HPOS="986" VPOS="745" WIDTH="43" HEIGHT="74"/>
+            <String ID="p021_r03_l005_w004" CONTENT="these" HPOS="1029" VPOS="745" WIDTH="214" HEIGHT="74"/>
+            <SP HPOS="1242" VPOS="745" WIDTH="43" HEIGHT="74"/>
+            <String ID="p021_r03_l005_w005" CONTENT="ever" HPOS="1285" VPOS="745" WIDTH="171" HEIGHT="74"/>
+            <SP HPOS="1456" VPOS="745" WIDTH="43" HEIGHT="74"/>
+            <String ID="p021_r03_l005_w006" CONTENT="the" HPOS="1499" VPOS="745" WIDTH="128" HEIGHT="74"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l006" HPOS="169" VPOS="846" WIDTH="244" HEIGHT="60" BASELINE="169,901 413,901" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,846 413,846 413,906 169,906"/>
+            </Shape>
+            <String ID="p021_r03_l006_w001" CONTENT="same.&quot;" HPOS="169" VPOS="846" WIDTH="244" HEIGHT="60">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">same.”</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p021_r03_l007" HPOS="326" VPOS="938" WIDTH="1300" HEIGHT="74" BASELINE="326,999 1626,999" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="326,938 1626,938 1626,1012 326,1012"/>
+            </Shape>
+            <String ID="p021_r03_l007_w001" CONTENT="4." HPOS="326" VPOS="938" WIDTH="81" HEIGHT="74"/>
+            <SP HPOS="407" VPOS="938" WIDTH="41" HEIGHT="74"/>
+            <String ID="p021_r03_l007_w002" CONTENT="&quot;All" HPOS="448" VPOS="938" WIDTH="162" HEIGHT="74">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">“All</ALTERNATIVE>
+            </String>
+            <SP HPOS="610" VPOS="938" WIDTH="41" HEIGHT="74"/>
+            <String ID="p021_r03_l007_w003" CONTENT="of" HPOS="651" VPOS="938" WIDTH="81" HEIGHT="74"/>
+            <SP HPOS="732" VPOS="938" WIDTH="41" HEIGHT="74"/>
+            <String ID="p021_r03_l007_w004" CONTENT="us" HPOS="773" VPOS="938" WIDTH="81" HEIGHT="74"/>
+            <SP HPOS="854" VPOS="938" WIDTH="41" HEIGHT="74"/>
+            <String ID="p021_r03_l007_w005" CONTENT="have" HPOS="895" VPOS="938" WIDTH="162" HEIGHT="74"/>
+            <SP HPOS="1057" VPOS="938" WIDTH="41" HEIGHT="74"/>
+            <String ID="p021_r03_l007_w006" CONTENT="two" HPOS="1098" VPOS="938" WIDTH="122" HEIGHT="74"/>
+            <SP HPOS="1220" VPOS="938" WIDTH="41" HEIGHT="74"/>
+            <String ID="p021_r03_l007_w007" CONTENT="legs" HPOS="1260" VPOS="938" WIDTH="162" HEIGHT="74"/>
+            <SP HPOS="1423" VPOS="938" WIDTH="41" HEIGHT="74"/>
+            <String ID="p021_r03_l007_w008" CONTENT="like" HPOS="1464" VPOS="938" WIDTH="162" HEIGHT="74"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l008" HPOS="166" VPOS="1039" WIDTH="1457" HEIGHT="73" BASELINE="166,1097 1623,1097" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="166,1039 1623,1039 1623,1112 166,1112"/>
+            </Shape>
+            <String ID="p021_r03_l008_w001" CONTENT="you;" HPOS="166" VPOS="1039" WIDTH="167" HEIGHT="73"/>
+            <SP HPOS="333" VPOS="1039" WIDTH="42" HEIGHT="73"/>
+            <String ID="p021_r03_l008_w002" CONTENT="but" HPOS="374" VPOS="1039" WIDTH="125" HEIGHT="73"/>
+            <SP HPOS="499" VPOS="1039" WIDTH="42" HEIGHT="73"/>
+            <String ID="p021_r03_l008_w003" CONTENT="we" HPOS="541" VPOS="1039" WIDTH="83" HEIGHT="73"/>
+            <SP HPOS="624" VPOS="1039" WIDTH="42" HEIGHT="73"/>
+            <String ID="p021_r03_l008_w004" CONTENT="have" HPOS="666" VPOS="1039" WIDTH="167" HEIGHT="73"/>
+            <SP HPOS="832" VPOS="1039" WIDTH="42" HEIGHT="73"/>
+            <String ID="p021_r03_l008_w005" CONTENT="no" HPOS="874" VPOS="1039" WIDTH="83" HEIGHT="73"/>
+            <SP HPOS="957" VPOS="1039" WIDTH="42" HEIGHT="73"/>
+            <String ID="p021_r03_l008_w006" CONTENT="teeth" HPOS="999" VPOS="1039" WIDTH="208" HEIGHT="73"/>
+            <SP HPOS="1207" VPOS="1039" WIDTH="42" HEIGHT="73"/>
+            <String ID="p021_r03_l008_w007" CONTENT="nor" HPOS="1248" VPOS="1039" WIDTH="125" HEIGHT="73"/>
+            <SP HPOS="1373" VPOS="1039" WIDTH="42" HEIGHT="73"/>
+            <String ID="p021_r03_l008_w008" CONTENT="arms." HPOS="1415" VPOS="1039" WIDTH="208" HEIGHT="73"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l009" HPOS="163" VPOS="1136" WIDTH="1458" HEIGHT="75" BASELINE="163,1196 1621,1196" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="163,1136 1621,1136 1621,1211 163,1211"/>
+            </Shape>
+            <String ID="p021_r03_l009_w001" CONTENT="In" HPOS="163" VPOS="1136" WIDTH="86" HEIGHT="75"/>
+            <SP HPOS="249" VPOS="1136" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l009_w002" CONTENT="place" HPOS="292" VPOS="1136" WIDTH="214" HEIGHT="75"/>
+            <SP HPOS="506" VPOS="1136" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l009_w003" CONTENT="of" HPOS="549" VPOS="1136" WIDTH="86" HEIGHT="75"/>
+            <SP HPOS="635" VPOS="1136" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l009_w004" CONTENT="teeth," HPOS="678" VPOS="1136" WIDTH="257" HEIGHT="75"/>
+            <SP HPOS="935" VPOS="1136" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l009_w005" CONTENT="we" HPOS="978" VPOS="1136" WIDTH="86" HEIGHT="75"/>
+            <SP HPOS="1064" VPOS="1136" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l009_w006" CONTENT="have" HPOS="1106" VPOS="1136" WIDTH="172" HEIGHT="75"/>
+            <SP HPOS="1278" VPOS="1136" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l009_w007" CONTENT="a" HPOS="1321" VPOS="1136" WIDTH="43" HEIGHT="75"/>
+            <SP HPOS="1364" VPOS="1136" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l009_w008" CONTENT="bill;" HPOS="1407" VPOS="1136" WIDTH="214" HEIGHT="75"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l010" HPOS="159" VPOS="1236" WIDTH="1459" HEIGHT="72" BASELINE="159,1295 1618,1295" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="159,1236 1618,1236 1618,1308 159,1308"/>
+            </Shape>
+            <String ID="p021_r03_l010_w001" CONTENT="and" HPOS="159" VPOS="1236" WIDTH="122" HEIGHT="72"/>
+            <SP HPOS="281" VPOS="1236" WIDTH="41" HEIGHT="72"/>
+            <String ID="p021_r03_l010_w002" CONTENT="instead" HPOS="321" VPOS="1236" WIDTH="284" HEIGHT="72"/>
+            <SP HPOS="605" VPOS="1236" WIDTH="41" HEIGHT="72"/>
+            <String ID="p021_r03_l010_w003" CONTENT="of" HPOS="645" VPOS="1236" WIDTH="81" HEIGHT="72"/>
+            <SP HPOS="726" VPOS="1236" WIDTH="41" HEIGHT="72"/>
+            <String ID="p021_r03_l010_w004" CONTENT="arms" HPOS="767" VPOS="1236" WIDTH="162" HEIGHT="72"/>
+            <SP HPOS="929" VPOS="1236" WIDTH="41" HEIGHT="72"/>
+            <String ID="p021_r03_l010_w005" CONTENT="we" HPOS="970" VPOS="1236" WIDTH="81" HEIGHT="72"/>
+            <SP HPOS="1051" VPOS="1236" WIDTH="41" HEIGHT="72"/>
+            <String ID="p021_r03_l010_w006" CONTENT="have" HPOS="1091" VPOS="1236" WIDTH="162" HEIGHT="72"/>
+            <SP HPOS="1253" VPOS="1236" WIDTH="41" HEIGHT="72"/>
+            <String ID="p021_r03_l010_w007" CONTENT="wings&quot;&quot;." HPOS="1294" VPOS="1236" WIDTH="324" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">wings’.</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p021_r03_l011" HPOS="316" VPOS="1334" WIDTH="1303" HEIGHT="74" BASELINE="316,1392 1619,1392" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="316,1334 1619,1334 1619,1408 316,1408"/>
+            </Shape>
+            <String ID="p021_r03_l011_w001" CONTENT="5." HPOS="316" VPOS="1334" WIDTH="97" HEIGHT="74"/>
+            <SP HPOS="413" VPOS="1334" WIDTH="48" HEIGHT="74"/>
+            <String ID="p021_r03_l011_w002" CONTENT="&quot;You" HPOS="461" VPOS="1334" WIDTH="193" HEIGHT="74">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">“You</ALTERNATIVE>
+            </String>
+            <SP HPOS="654" VPOS="1334" WIDTH="48" HEIGHT="74"/>
+            <String ID="p021_r03_l011_w003" CONTENT="may" HPOS="702" VPOS="1334" WIDTH="145" HEIGHT="74"/>
+            <SP HPOS="847" VPOS="1334" WIDTH="48" HEIGHT="74"/>
+            <String ID="p021_r03_l011_w004" CONTENT="wonder" HPOS="895" VPOS="1334" WIDTH="290" HEIGHT="74"/>
+            <SP HPOS="1185" VPOS="1334" WIDTH="48" HEIGHT="74"/>
+            <String ID="p021_r03_l011_w005" CONTENT="how" HPOS="1233" VPOS="1334" WIDTH="145" HEIGHT="74"/>
+            <SP HPOS="1378" VPOS="1334" WIDTH="48" HEIGHT="74"/>
+            <String ID="p021_r03_l011_w006" CONTENT="some" HPOS="1426" VPOS="1334" WIDTH="193" HEIGHT="74"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l012" HPOS="154" VPOS="1433" WIDTH="1465" HEIGHT="75" BASELINE="154,1492 1619,1492" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="154,1433 1619,1433 1619,1508 154,1508"/>
+            </Shape>
+            <String ID="p021_r03_l012_w001" CONTENT="of" HPOS="154" VPOS="1433" WIDTH="77" HEIGHT="75"/>
+            <SP HPOS="231" VPOS="1433" WIDTH="39" HEIGHT="75"/>
+            <String ID="p021_r03_l012_w002" CONTENT="us" HPOS="270" VPOS="1433" WIDTH="77" HEIGHT="75"/>
+            <SP HPOS="347" VPOS="1433" WIDTH="39" HEIGHT="75"/>
+            <String ID="p021_r03_l012_w003" CONTENT="fly" HPOS="385" VPOS="1433" WIDTH="116" HEIGHT="75"/>
+            <SP HPOS="501" VPOS="1433" WIDTH="39" HEIGHT="75"/>
+            <String ID="p021_r03_l012_w004" CONTENT="so" HPOS="540" VPOS="1433" WIDTH="77" HEIGHT="75"/>
+            <SP HPOS="617" VPOS="1433" WIDTH="39" HEIGHT="75"/>
+            <String ID="p021_r03_l012_w005" CONTENT="well.&quot;" HPOS="655" VPOS="1433" WIDTH="231" HEIGHT="75">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">well.”</ALTERNATIVE>
+            </String>
+            <SP HPOS="886" VPOS="1433" WIDTH="39" HEIGHT="75"/>
+            <String ID="p021_r03_l012_w006" CONTENT="We" HPOS="925" VPOS="1433" WIDTH="77" HEIGHT="75"/>
+            <SP HPOS="1002" VPOS="1433" WIDTH="39" HEIGHT="75"/>
+            <String ID="p021_r03_l012_w007" CONTENT="shall" HPOS="1041" VPOS="1433" WIDTH="193" HEIGHT="75"/>
+            <SP HPOS="1233" VPOS="1433" WIDTH="39" HEIGHT="75"/>
+            <String ID="p021_r03_l012_w008" CONTENT="tell" HPOS="1272" VPOS="1433" WIDTH="154" HEIGHT="75"/>
+            <SP HPOS="1426" VPOS="1433" WIDTH="39" HEIGHT="75"/>
+            <String ID="p021_r03_l012_w009" CONTENT="you." HPOS="1465" VPOS="1433" WIDTH="154" HEIGHT="75"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l013" HPOS="152" VPOS="1533" WIDTH="1468" HEIGHT="75" BASELINE="152,1592 1620,1592" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="152,1533 1620,1533 1620,1608 152,1608"/>
+            </Shape>
+            <String ID="p021_r03_l013_w001" CONTENT="&quot;First" HPOS="152" VPOS="1533" WIDTH="226" HEIGHT="75">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">“First</ALTERNATIVE>
+            </String>
+            <SP HPOS="378" VPOS="1533" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l013_w002" CONTENT="our" HPOS="415" VPOS="1533" WIDTH="113" HEIGHT="75"/>
+            <SP HPOS="528" VPOS="1533" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l013_w003" CONTENT="feathers" HPOS="566" VPOS="1533" WIDTH="301" HEIGHT="75"/>
+            <SP HPOS="867" VPOS="1533" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l013_w004" CONTENT="are" HPOS="905" VPOS="1533" WIDTH="113" HEIGHT="75"/>
+            <SP HPOS="1018" VPOS="1533" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l013_w005" CONTENT="light." HPOS="1055" VPOS="1533" WIDTH="226" HEIGHT="75"/>
+            <SP HPOS="1281" VPOS="1533" WIDTH="38" HEIGHT="75"/>
+            <String ID="p021_r03_l013_w006" CONTENT="Secondly" HPOS="1319" VPOS="1533" WIDTH="301" HEIGHT="75"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l014" HPOS="145" VPOS="1633" WIDTH="1474" HEIGHT="76" BASELINE="145,1693 1619,1693" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="145,1633 1619,1633 1619,1709 145,1709"/>
+            </Shape>
+            <String ID="p021_r03_l014_w001" CONTENT="we" HPOS="145" VPOS="1633" WIDTH="78" HEIGHT="76"/>
+            <SP HPOS="223" VPOS="1633" WIDTH="39" HEIGHT="76"/>
+            <String ID="p021_r03_l014_w002" CONTENT="can" HPOS="261" VPOS="1633" WIDTH="116" HEIGHT="76"/>
+            <SP HPOS="378" VPOS="1633" WIDTH="39" HEIGHT="76"/>
+            <String ID="p021_r03_l014_w003" CONTENT="fill" HPOS="417" VPOS="1633" WIDTH="155" HEIGHT="76"/>
+            <SP HPOS="572" VPOS="1633" WIDTH="39" HEIGHT="76"/>
+            <String ID="p021_r03_l014_w004" CONTENT="our" HPOS="610" VPOS="1633" WIDTH="116" HEIGHT="76"/>
+            <SP HPOS="727" VPOS="1633" WIDTH="39" HEIGHT="76"/>
+            <String ID="p021_r03_l014_w005" CONTENT="body" HPOS="766" VPOS="1633" WIDTH="155" HEIGHT="76"/>
+            <SP HPOS="921" VPOS="1633" WIDTH="39" HEIGHT="76"/>
+            <String ID="p021_r03_l014_w006" CONTENT="with" HPOS="960" VPOS="1633" WIDTH="155" HEIGHT="76"/>
+            <SP HPOS="1115" VPOS="1633" WIDTH="39" HEIGHT="76"/>
+            <String ID="p021_r03_l014_w007" CONTENT="air." HPOS="1154" VPOS="1633" WIDTH="155" HEIGHT="76"/>
+            <SP HPOS="1309" VPOS="1633" WIDTH="39" HEIGHT="76"/>
+            <String ID="p021_r03_l014_w008" CONTENT="Thirdly" HPOS="1347" VPOS="1633" WIDTH="272" HEIGHT="76"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l015" HPOS="144" VPOS="1733" WIDTH="1470" HEIGHT="65" BASELINE="144,1795 1614,1795" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="144,1733 1614,1733 1614,1798 144,1798"/>
+            </Shape>
+            <String ID="p021_r03_l015_w001" CONTENT="our" HPOS="144" VPOS="1733" WIDTH="122" HEIGHT="65"/>
+            <SP HPOS="266" VPOS="1733" WIDTH="41" HEIGHT="65"/>
+            <String ID="p021_r03_l015_w002" CONTENT="bones" HPOS="307" VPOS="1733" WIDTH="204" HEIGHT="65"/>
+            <SP HPOS="512" VPOS="1733" WIDTH="41" HEIGHT="65"/>
+            <String ID="p021_r03_l015_w003" CONTENT="are" HPOS="552" VPOS="1733" WIDTH="122" HEIGHT="65"/>
+            <SP HPOS="675" VPOS="1733" WIDTH="41" HEIGHT="65"/>
+            <String ID="p021_r03_l015_w004" CONTENT="hollow" HPOS="716" VPOS="1733" WIDTH="245" HEIGHT="65"/>
+            <SP HPOS="961" VPOS="1733" WIDTH="41" HEIGHT="65"/>
+            <String ID="p021_r03_l015_w005" CONTENT="and" HPOS="1002" VPOS="1733" WIDTH="122" HEIGHT="65"/>
+            <SP HPOS="1124" VPOS="1733" WIDTH="41" HEIGHT="65"/>
+            <String ID="p021_r03_l015_w006" CONTENT="filled" HPOS="1165" VPOS="1733" WIDTH="245" HEIGHT="65"/>
+            <SP HPOS="1410" VPOS="1733" WIDTH="41" HEIGHT="65"/>
+            <String ID="p021_r03_l015_w007" CONTENT="with" HPOS="1451" VPOS="1733" WIDTH="163" HEIGHT="65"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l016" HPOS="139" VPOS="1834" WIDTH="1479" HEIGHT="78" BASELINE="139,1895 1618,1895" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="139,1834 1618,1834 1618,1912 139,1912"/>
+            </Shape>
+            <String ID="p021_r03_l016_w001" CONTENT="air." HPOS="139" VPOS="1834" WIDTH="164" HEIGHT="78"/>
+            <SP HPOS="303" VPOS="1834" WIDTH="41" HEIGHT="78"/>
+            <String ID="p021_r03_l016_w002" CONTENT="So" HPOS="344" VPOS="1834" WIDTH="82" HEIGHT="78"/>
+            <SP HPOS="427" VPOS="1834" WIDTH="41" HEIGHT="78"/>
+            <String ID="p021_r03_l016_w003" CONTENT="we" HPOS="468" VPOS="1834" WIDTH="82" HEIGHT="78"/>
+            <SP HPOS="550" VPOS="1834" WIDTH="41" HEIGHT="78"/>
+            <String ID="p021_r03_l016_w004" CONTENT="rise" HPOS="591" VPOS="1834" WIDTH="164" HEIGHT="78"/>
+            <SP HPOS="755" VPOS="1834" WIDTH="41" HEIGHT="78"/>
+            <String ID="p021_r03_l016_w005" CONTENT="up" HPOS="796" VPOS="1834" WIDTH="82" HEIGHT="78"/>
+            <SP HPOS="878" VPOS="1834" WIDTH="41" HEIGHT="78"/>
+            <String ID="p021_r03_l016_w006" CONTENT="into" HPOS="920" VPOS="1834" WIDTH="164" HEIGHT="78"/>
+            <SP HPOS="1084" VPOS="1834" WIDTH="41" HEIGHT="78"/>
+            <String ID="p021_r03_l016_w007" CONTENT="the" HPOS="1125" VPOS="1834" WIDTH="123" HEIGHT="78"/>
+            <SP HPOS="1248" VPOS="1834" WIDTH="41" HEIGHT="78"/>
+            <String ID="p021_r03_l016_w008" CONTENT="air" HPOS="1289" VPOS="1834" WIDTH="123" HEIGHT="78"/>
+            <SP HPOS="1413" VPOS="1834" WIDTH="41" HEIGHT="78"/>
+            <String ID="p021_r03_l016_w009" CONTENT="like" HPOS="1454" VPOS="1834" WIDTH="164" HEIGHT="78"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l017" HPOS="136" VPOS="1933" WIDTH="1480" HEIGHT="77" BASELINE="136,1995 1616,1995" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="136,1933 1616,1933 1616,2010 136,2010"/>
+            </Shape>
+            <String ID="p021_r03_l017_w001" CONTENT="a" HPOS="136" VPOS="1933" WIDTH="46" HEIGHT="77"/>
+            <SP HPOS="182" VPOS="1933" WIDTH="46" HEIGHT="77"/>
+            <String ID="p021_r03_l017_w002" CONTENT="balloon" HPOS="228" VPOS="1933" WIDTH="324" HEIGHT="77"/>
+            <SP HPOS="552" VPOS="1933" WIDTH="46" HEIGHT="77"/>
+            <String ID="p021_r03_l017_w003" CONTENT="and" HPOS="598" VPOS="1933" WIDTH="139" HEIGHT="77"/>
+            <SP HPOS="737" VPOS="1933" WIDTH="46" HEIGHT="77"/>
+            <String ID="p021_r03_l017_w004" CONTENT="remain" HPOS="784" VPOS="1933" WIDTH="278" HEIGHT="77"/>
+            <SP HPOS="1061" VPOS="1933" WIDTH="46" HEIGHT="77"/>
+            <String ID="p021_r03_l017_w005" CONTENT="long" HPOS="1107" VPOS="1933" WIDTH="185" HEIGHT="77"/>
+            <SP HPOS="1292" VPOS="1933" WIDTH="46" HEIGHT="77"/>
+            <String ID="p021_r03_l017_w006" CONTENT="on" HPOS="1338" VPOS="1933" WIDTH="92" HEIGHT="77"/>
+            <SP HPOS="1431" VPOS="1933" WIDTH="46" HEIGHT="77"/>
+            <String ID="p021_r03_l017_w007" CONTENT="the" HPOS="1477" VPOS="1933" WIDTH="139" HEIGHT="77"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l018" HPOS="133" VPOS="2038" WIDTH="242" HEIGHT="73" BASELINE="133,2096 375,2096" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="133,2038 375,2038 375,2111 133,2111"/>
+            </Shape>
+            <String ID="p021_r03_l018_w001" CONTENT="wing.&quot;" HPOS="133" VPOS="2038" WIDTH="242" HEIGHT="73">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">wing.”</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p021_r03_l019" HPOS="292" VPOS="2134" WIDTH="1322" HEIGHT="75" BASELINE="292,2196 1614,2196" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="292,2134 1614,2134 1614,2209 292,2209"/>
+            </Shape>
+            <String ID="p021_r03_l019_w001" CONTENT="6." HPOS="292" VPOS="2134" WIDTH="85" HEIGHT="75"/>
+            <SP HPOS="377" VPOS="2134" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l019_w002" CONTENT="&quot;We" HPOS="420" VPOS="2134" WIDTH="128" HEIGHT="75">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">“We</ALTERNATIVE>
+            </String>
+            <SP HPOS="548" VPOS="2134" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l019_w003" CONTENT="birds" HPOS="591" VPOS="2134" WIDTH="213" HEIGHT="75"/>
+            <SP HPOS="804" VPOS="2134" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l019_w004" CONTENT="are" HPOS="846" VPOS="2134" WIDTH="128" HEIGHT="75"/>
+            <SP HPOS="974" VPOS="2134" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l019_w005" CONTENT="as" HPOS="1017" VPOS="2134" WIDTH="85" HEIGHT="75"/>
+            <SP HPOS="1102" VPOS="2134" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l019_w006" CONTENT="wise" HPOS="1145" VPOS="2134" WIDTH="171" HEIGHT="75"/>
+            <SP HPOS="1315" VPOS="2134" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l019_w007" CONTENT="as" HPOS="1358" VPOS="2134" WIDTH="85" HEIGHT="75"/>
+            <SP HPOS="1443" VPOS="2134" WIDTH="43" HEIGHT="75"/>
+            <String ID="p021_r03_l019_w008" CONTENT="you" HPOS="1486" VPOS="2134" WIDTH="128" HEIGHT="75"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l020" HPOS="131" VPOS="2236" WIDTH="1484" HEIGHT="78" BASELINE="131,2297 1615,2297" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="131,2236 1615,2236 1615,2314 131,2314"/>
+            </Shape>
+            <String ID="p021_r03_l020_w001" CONTENT="men" HPOS="131" VPOS="2236" WIDTH="135" HEIGHT="78"/>
+            <SP HPOS="266" VPOS="2236" WIDTH="45" HEIGHT="78"/>
+            <String ID="p021_r03_l020_w002" CONTENT="are." HPOS="311" VPOS="2236" WIDTH="180" HEIGHT="78"/>
+            <SP HPOS="491" VPOS="2236" WIDTH="45" HEIGHT="78"/>
+            <String ID="p021_r03_l020_w003" CONTENT="We" HPOS="536" VPOS="2236" WIDTH="90" HEIGHT="78"/>
+            <SP HPOS="626" VPOS="2236" WIDTH="45" HEIGHT="78"/>
+            <String ID="p021_r03_l020_w004" CONTENT="build" HPOS="671" VPOS="2236" WIDTH="225" HEIGHT="78"/>
+            <SP HPOS="895" VPOS="2236" WIDTH="45" HEIGHT="78"/>
+            <String ID="p021_r03_l020_w005" CONTENT="homes" HPOS="940" VPOS="2236" WIDTH="225" HEIGHT="78"/>
+            <SP HPOS="1165" VPOS="2236" WIDTH="45" HEIGHT="78"/>
+            <String ID="p021_r03_l020_w006" CONTENT="like" HPOS="1210" VPOS="2236" WIDTH="180" HEIGHT="78"/>
+            <SP HPOS="1390" VPOS="2236" WIDTH="45" HEIGHT="78"/>
+            <String ID="p021_r03_l020_w007" CONTENT="you." HPOS="1435" VPOS="2236" WIDTH="180" HEIGHT="78"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l021" HPOS="129" VPOS="2336" WIDTH="1482" HEIGHT="69" BASELINE="129,2400 1611,2400" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="129,2336 1611,2336 1611,2405 129,2405"/>
+            </Shape>
+            <String ID="p021_r03_l021_w001" CONTENT="These" HPOS="129" VPOS="2336" WIDTH="225" HEIGHT="69"/>
+            <SP HPOS="354" VPOS="2336" WIDTH="45" HEIGHT="69"/>
+            <String ID="p021_r03_l021_w002" CONTENT="we" HPOS="398" VPOS="2336" WIDTH="90" HEIGHT="69"/>
+            <SP HPOS="488" VPOS="2336" WIDTH="45" HEIGHT="69"/>
+            <String ID="p021_r03_l021_w003" CONTENT="call" HPOS="533" VPOS="2336" WIDTH="180" HEIGHT="69"/>
+            <SP HPOS="713" VPOS="2336" WIDTH="45" HEIGHT="69"/>
+            <String ID="p021_r03_l021_w004" CONTENT="nests," HPOS="758" VPOS="2336" WIDTH="269" HEIGHT="69"/>
+            <SP HPOS="1027" VPOS="2336" WIDTH="45" HEIGHT="69"/>
+            <String ID="p021_r03_l021_w005" CONTENT="and" HPOS="1072" VPOS="2336" WIDTH="135" HEIGHT="69"/>
+            <SP HPOS="1207" VPOS="2336" WIDTH="45" HEIGHT="69"/>
+            <String ID="p021_r03_l021_w006" CONTENT="we" HPOS="1252" VPOS="2336" WIDTH="90" HEIGHT="69"/>
+            <SP HPOS="1342" VPOS="2336" WIDTH="45" HEIGHT="69"/>
+            <String ID="p021_r03_l021_w007" CONTENT="build" HPOS="1386" VPOS="2336" WIDTH="225" HEIGHT="69"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l022" HPOS="124" VPOS="2437" WIDTH="1479" HEIGHT="81" BASELINE="124,2501 1603,2501" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="124,2437 1603,2437 1603,2518 124,2518"/>
+            </Shape>
+            <String ID="p021_r03_l022_w001" CONTENT="them" HPOS="124" VPOS="2437" WIDTH="191" HEIGHT="81"/>
+            <SP HPOS="315" VPOS="2437" WIDTH="48" HEIGHT="81"/>
+            <String ID="p021_r03_l022_w002" CONTENT="on" HPOS="363" VPOS="2437" WIDTH="95" HEIGHT="81"/>
+            <SP HPOS="458" VPOS="2437" WIDTH="48" HEIGHT="81"/>
+            <String ID="p021_r03_l022_w003" CONTENT="tree-tops." HPOS="506" VPOS="2437" WIDTH="477" HEIGHT="81"/>
+            <SP HPOS="983" VPOS="2437" WIDTH="48" HEIGHT="81"/>
+            <String ID="p021_r03_l022_w004" CONTENT="We" HPOS="1030" VPOS="2437" WIDTH="95" HEIGHT="81"/>
+            <SP HPOS="1126" VPOS="2437" WIDTH="48" HEIGHT="81"/>
+            <String ID="p021_r03_l022_w005" CONTENT="make" HPOS="1174" VPOS="2437" WIDTH="191" HEIGHT="81"/>
+            <SP HPOS="1364" VPOS="2437" WIDTH="48" HEIGHT="81"/>
+            <String ID="p021_r03_l022_w006" CONTENT="them" HPOS="1412" VPOS="2437" WIDTH="191" HEIGHT="81"/>
+          </TextLine>
+          <TextLine ID="p021_r03_l023" HPOS="250" VPOS="2528" WIDTH="123" HEIGHT="41" BASELINE="250,2567 373,2567" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="250,2528 373,2528 373,2569 250,2569"/>
+            </Shape>
+            <String ID="p021_r03_l023_w001" CONTENT="2-2" HPOS="250" VPOS="2528" WIDTH="123" HEIGHT="41" TAGREFS="p021_r03_l023_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">2-9</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1925-chanakyasoothram-kilippattu__0289.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1925-chanakyasoothram-kilippattu/canvas/289</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p289.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p289_r01_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-2 (end-exclusive) of TextLine p289_r01_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p289_r02_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-5 (end-exclusive) of TextLine p289_r02_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p289_r03_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-18 (end-exclusive) of TextLine p289_r03_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p289_r03_l002_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-6 (end-exclusive) of TextLine p289_r03_l002; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+  </Tags>
+  <Layout>
+    <Page ID="p289" PAGECLASS="content" PHYSICAL_IMG_NR="289" WIDTH="1960" HEIGHT="3199" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p289_ps" HPOS="0" VPOS="0" WIDTH="1960" HEIGHT="3199">
+        <TextBlock ID="p289_r01" HPOS="380" VPOS="1073" WIDTH="234" HEIGHT="95" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p289_r02">
+          <Shape>
+            <Polygon POINTS="380,1073 614,1073 614,1168 380,1168"/>
+          </Shape>
+          <TextLine ID="p289_r01_l001" HPOS="380" VPOS="1073" WIDTH="234" HEIGHT="95" BASELINE="380,1149 614,1149" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="380,1073 614,1073 614,1168 380,1168"/>
+            </Shape>
+            <String ID="p289_r01_l001_w001" CONTENT="MA" HPOS="380" VPOS="1073" WIDTH="234" HEIGHT="95" TAGREFS="p289_r01_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p289_r02" HPOS="1391" VPOS="1080" WIDTH="289" HEIGHT="99" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p289_r03">
+          <Shape>
+            <Polygon POINTS="1391,1080 1680,1080 1680,1179 1391,1179"/>
+          </Shape>
+          <TextLine ID="p289_r02_l001" HPOS="1391" VPOS="1080" WIDTH="289" HEIGHT="99" BASELINE="1391,1159 1680,1159" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1391,1080 1680,1080 1680,1179 1391,1179"/>
+            </Shape>
+            <String ID="p289_r02_l001_w001" CONTENT="CYAN]" HPOS="1391" VPOS="1080" WIDTH="289" HEIGHT="99" TAGREFS="p289_r02_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p289_r03" HPOS="353" VPOS="1291" WIDTH="1403" HEIGHT="244" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="353,1291 1756,1291 1756,1535 353,1535"/>
+          </Shape>
+          <TextLine ID="p289_r03_l001" HPOS="353" VPOS="1291" WIDTH="1403" HEIGHT="124" BASELINE="353,1390 1756,1390" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="353,1291 1756,1291 1756,1415 353,1415"/>
+            </Shape>
+            <String ID="p289_r03_l001_w001" CONTENT="085.5)" HPOS="353" VPOS="1291" WIDTH="468" HEIGHT="124" TAGREFS="p289_r03_l001_t01"/>
+            <SP HPOS="821" VPOS="1291" WIDTH="78" HEIGHT="124"/>
+            <String ID="p289_r03_l001_w002" CONTENT="വചഷംകാ" HPOS="899" VPOS="1291" WIDTH="468" HEIGHT="124" TAGREFS="p289_r03_l001_t01"/>
+            <SP HPOS="1366" VPOS="1291" WIDTH="78" HEIGHT="124"/>
+            <String ID="p289_r03_l001_w003" CONTENT="കാപി" HPOS="1444" VPOS="1291" WIDTH="312" HEIGHT="124" TAGREFS="p289_r03_l001_t01"/>
+          </TextLine>
+          <TextLine ID="p289_r03_l002" HPOS="1060" VPOS="1399" WIDTH="480" HEIGHT="136" BASELINE="1060,1507 1540,1507" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1060,1399 1540,1399 1540,1535 1060,1535"/>
+            </Shape>
+            <String ID="p289_r03_l002_w001" CONTENT="seach)" HPOS="1060" VPOS="1399" WIDTH="480" HEIGHT="136" TAGREFS="p289_r03_l002_t01"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
