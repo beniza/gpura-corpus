@@ -18,6 +18,7 @@ as assets of the GitHub release RELEASE_TAG by pipeline/tools/release.py. Each Z
 """
 import io
 import json
+import re
 import sys
 import zipfile
 from datetime import date
@@ -122,8 +123,24 @@ This is a sample shared for comment. Please tell us what works, what is missing 
 """
 
 
+STALE_RIGHTS = re.compile(r"\bCC0\b|creativecommons\.org/publicdomain/zero|public domain \(per Gpura\)|"
+                          r"in the public domain according to its Gpura item record", re.I)
+
+
+def check_rights(item, meta):
+    """Refuse to package an item whose metadata or TEI still carries the old rights claims (CC0, "Public domain
+    (per Gpura)"): the files are copied as they are, and the README must not contradict them."""
+    stale = (["item.json"] if STALE_RIGHTS.search(str(meta.get("rights") or "")) else []) + \
+        [f"tei/{f.name}" for f in sorted((item / "tei").glob("*.xml")) if STALE_RIGHTS.search(f.read_text(encoding="utf-8"))]
+    if stale:
+        raise SystemExit(f"{item.name}: old rights claims in {', '.join(stale)}. Set item.json \"rights\" to Gpura's "
+                         f"licence or \"not stated by Gpura\" and rebuild the TEI (run.py {item.as_posix()} --stages "
+                         f"tei,html,check,site) before packaging.")
+
+
 def package(item):
     meta = json.loads((item / "item.json").read_text(encoding="utf-8"))
+    check_rights(item, meta)
     pages = sorted((f.name.split(".")[0] for f in (item / "ocr").glob("p*.lines.json")), key=lambda p: int(p[1:]))
     buf = io.BytesIO()
     root = item.name

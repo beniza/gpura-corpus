@@ -112,8 +112,14 @@ DISCLAIMER_BLOCK = re.compile(r"(?ms)^\s*-{2,}\s*Disclaimer\s*-{2,}\s*$(.*)\Z", 
 GEMINI_LINE = re.compile(r"(?m)^[^\n]*auto-generated using Google Gemini[^\n]*$\n?", re.I)
 I_AM = r"i(?:['’]?m| am)"          # I'm, I’m, Im, I am
 LEAD = r"^\s*(?:(?:unfortunately|sorry)[,!.]?\s*)?"
+# "I'm unable to …" / "I cannot …" only as a failure to read the supplied image or its text: a reading verb, then the
+# image or the text within the same sentence ("I'm unable to forget the image of my home." is prose and is kept).
+READ_VERB = (r"(?:read|see|find|locate|extract|identify|make out|transcribe|process|recogni[sz]e|detect|discern|decipher|"
+             r"access|view|open|analy[sz]e|interpret|provide|perform)")
+UNABLE = (rf"(?:{I_AM} (?:unable|not able) to|i (?:can ?not|can['’]t)) (?:\w+ )?{READ_VERB}\b[^\n.]{{0,80}}?"
+          r"\b(?:(?:image|picture|photo)\b(?! of\b)|(?:scan|text|words|writing|content|ocr)\b)")
 REPLY = re.compile(LEAD + r"(?:there (?:is|are) no (?:visible |legible |readable |discernible |clear )?(?:text|words|writing)|"
-                   rf"{I_AM} (?:unable|not able)|i (?:can ?not|can['’]t)|"
+                   rf"{UNABLE}|"
                    r"(?:the|this) image (?:is blank|does not contain|doesn['’]t contain|contains no|appears to be))", re.I)
 # Openings that print uses too ("I'm afraid of the dark.", "I am so sorry for your loss."): a reply only when the page
 # also says the model could not read it.
