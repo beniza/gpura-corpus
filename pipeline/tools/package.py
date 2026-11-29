@@ -14,7 +14,7 @@ as assets of the GitHub release RELEASE_TAG by pipeline/tools/release.py. Each Z
   alto/pNNN.alto.xml  ALTO 4.4 for every page
   text/<item>.txt     plain text in reading order, one printed line per line, with page markers
   images.txt          IIIF links to Gpura's page images (not copied: they stay with Gpura)
-  LICENSE.txt         CC0 1.0 for the encoding
+  NOTICE.txt          where the files come from, the basis of publication, and Gpura's licence statements
 """
 import io
 import json
@@ -24,6 +24,9 @@ from datetime import date
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "pipeline"))
+from common import NOTICE_URL, stated_licence  # noqa: E402
+
 OUT = REPO / "docs" / "downloads"
 DIST = REPO / "dist" / "downloads"
 RELEASE_TAG = "corpus-sample"
@@ -55,6 +58,20 @@ def sources(item, pages):
                 s = l.get("source") or ("gpura" if "match" in l else "reviewed" if not d.get("automatic") else "tesseract")
                 n[s] = n.get(s, 0) + 1
     return n
+
+
+def licence_text(meta):
+    lic = stated_licence(meta)
+    first = (f"Licence stated by Gpura for this item: {lic}." if lic else
+             "Licence: not stated by Gpura for this item.")
+    return f"""{first}
+These files are derived from the item at Granthappura (gpura.org, Indic Digital Archive Foundation)
+and are published with Gpura's agreement for the Gpura Corpus project. Before reusing them, check
+the work's copyright status: Gpura's copyright notice says that a work's availability on Granthappura
+does not by itself make it public domain or free to republish.
+  {NOTICE_URL}
+NOTICE.txt quotes Gpura's general statements. The page images are Gpura's and stay on its IIIF
+server. This is an independent project, not a Gpura publication."""
 
 
 def readme(meta, item, pages, src):
@@ -94,10 +111,8 @@ Nothing in this package has been checked by a person unless marked "reviewed". L
 reading order are detected automatically. All files validate against the official PAGE 2019, ALTO 4.4
 and TEI P5 (tei_all) schemas.
 
-LICENCE
-The encoding is released under CC0 1.0 (see LICENSE.txt). The source item and its page images are in
-the public domain per Gpura (gpura.org, Indic Digital Archive Foundation). This is an independent
-proposal, not a Gpura publication.
+LICENCE AND PUBLICATION
+{licence_text(meta)}
 
 FEEDBACK
 This is a sample shared for comment. Please tell us what works, what is missing and what is wrong:
@@ -125,7 +140,7 @@ def package(item):
         z.writestr(f"{root}/text/{root}.txt", plain_text(item, pages))
         base = meta.get("iiif_image_base", "")
         z.writestr(f"{root}/images.txt", "".join(f"{p}\t{base}{int(p[1:]):04d}.jpg/full/max/0/default.jpg\n" for p in pages))
-        z.write(REPO / "LICENSE-data", f"{root}/LICENSE.txt")
+        z.write(REPO / "NOTICE-data", f"{root}/NOTICE.txt")
     off_site = meta.get("site_mode") == "light"
     folder = DIST if off_site else OUT
     folder.mkdir(parents=True, exist_ok=True)
@@ -165,7 +180,7 @@ def main():
             with zipfile.ZipFile(zip_path(r)) as one:
                 for info in one.infolist():
                     z.writestr(f"gpura-corpus-sample/{info.filename}", one.read(info))
-        z.write(REPO / "LICENSE-data", "gpura-corpus-sample/LICENSE.txt")
+        z.write(REPO / "NOTICE-data", "gpura-corpus-sample/NOTICE.txt")
     (OUT / allz.name).unlink(missing_ok=True)     # the old in-repo copy
     old["*"] = {"item": "*", "file": allz.name, "books": len(old), "bytes": allz.stat().st_size,
                 "url": RELEASE_URL + allz.name}

@@ -19,7 +19,7 @@ from pathlib import Path
 from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import ITEM, canvas_url, image_url, item_dir, page_ids, stamp  # noqa: E402
+from common import ITEM, canvas_url, image_url, item_dir, page_ids, stamp, tei_availability  # noqa: E402
 
 ROOT = item_dir()
 OUT = ROOT / "tei" / f"{ROOT.name}.tei.xml"
@@ -104,9 +104,7 @@ def header(tei):
     E("measure", ex, f"{len(PAGES)} page images", unit="pages", quantity=len(PAGES))
     ps = E("publicationStmt", fd)
     E("authority", ps, "Unpublished encoding produced by the Gpura corpus pipeline. Not a Gpura publication.")
-    av = E("availability", ps)
-    E("licence", av, "The source is in the public domain (per Gpura). This encoding is released under CC0 1.0.",
-      target="https://creativecommons.org/publicdomain/zero/1.0/")
+    tei_availability(ps)
 
     sd = E("sourceDesc", fd)
     b = E("bibl", sd)

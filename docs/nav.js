@@ -67,7 +67,7 @@
   });
   var code = Object.assign(document.createElement('a'), { href: 'https://github.com/beniza/gpura-corpus' });
   var ct = document.createElement('span'); ct.textContent = 'Code';
-  var cs = document.createElement('small'); cs.textContent = 'The pipeline on GitHub (MIT; data CC0)';
+  var cs = document.createElement('small'); cs.textContent = 'The pipeline on GitHub (code MIT)';
   code.appendChild(ct); code.appendChild(cs); amenu.appendChild(code);
   about.appendChild(asum); about.appendChild(amenu);
   inner.appendChild(about);

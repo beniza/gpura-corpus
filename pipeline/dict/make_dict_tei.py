@@ -23,7 +23,7 @@ from pathlib import Path
 from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import ITEM, REPO, canvas_url, item_dir, stamp  # noqa: E402
+from common import ITEM, REPO, canvas_url, item_dir, stamp, tei_availability  # noqa: E402
 
 ROOT = item_dir()
 TEI = "http://www.tei-c.org/ns/1.0"
@@ -179,7 +179,8 @@ def main():
         E("resp", rs, resp)
         E("name", rs, name)
     ps = E("publicationStmt", fd)
-    E("p", ps, "Unpublished encoding produced by the Gpura corpus pipeline; CC0 1.0. Not reviewed by a person.")
+    E("authority", ps, "Unpublished encoding produced by the Gpura corpus pipeline. Not reviewed by a person.")
+    tei_availability(ps)
     sd = E("sourceDesc", fd)
     b = E("bibl", sd)
     E("title", b, ITEM.get("title_en") or ITEM.get("title"))
