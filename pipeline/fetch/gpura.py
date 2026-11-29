@@ -13,7 +13,6 @@ Prints the item folder path on the last line (run.py reads it).
 import argparse
 import json
 import re
-import sys
 import subprocess
 import time
 import unicodedata

@@ -759,6 +759,19 @@ def build_page(pid, prev_tail, det):
     return data, tail
 
 
+def tail_on_disk(n):
+    """Last paragraph and line of canvas n's automatic lines.json, with (path, data) for rewriting it; (None, None)
+    when there is no such page. A reviewed page is never read for this, as in a full run."""
+    f = ROOT / "ocr" / f"{page_id(n)}.lines.json" if n >= 1 else None
+    if f is None or not f.exists():
+        return None, None
+    data = json.loads(f.read_text(encoding="utf-8"))
+    paras = [r for r in data.get("regions", []) if r["type"] == "paragraph"]
+    if not data.get("automatic") or not paras:
+        return None, None
+    return (paras[-1], paras[-1]["lines"][-1]), (f, data)
+
+
 def main():
     pages = sys.argv[1:] or [page_id(n) for n in ITEM.get("canvases_encoded", [])]
     # detector: "auto" (default) uses ours and switches a page to Surya when it looks complex;
@@ -794,10 +807,17 @@ def main():
             print(f"  {pid}: reviewed lines.json present, left untouched")
             tail = None
             continue
-        if prev_n is None or canvas_no(pid) != prev_n + 1:
-            tail = None       # a paragraph or hyphenated word only runs on to the very next page (sampled books skip pages)
-        prev_n = canvas_no(pid)
-        data, tail = build_page(pid, tail, dets[pid])
+        n, prev_file = canvas_no(pid), None
+        if prev_n is None or n != prev_n + 1:
+            # a paragraph or hyphenated word only runs on to the very next page (sampled books skip pages); when
+            # that page is not in this run (the run covers some pages only), its last paragraph comes from disk
+            tail, prev_file = tail_on_disk(n - 1)
+        prev_n = n
+        prev_hyphen = tail[1]["hyphen_end"] if tail else None
+        data, next_tail = build_page(pid, tail, dets[pid])
+        if prev_file and tail[1]["hyphen_end"] != prev_hyphen:
+            done.append(prev_file)    # the join changed the previous page's last hyphen_end: write that page too
+        tail = next_tail
         done.append((out, data))      # written at the end: the next page can still set this page's last hyphen_end
     for out, data in done:
         write_atomic(out, json.dumps(data, ensure_ascii=False, indent=1, default=int) + "\n")
