@@ -1,0 +1,487 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1964-sadarama-sangeethanadakam__0023.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1964-sadarama-sangeethanadakam/canvas/23</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p023.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_page-number" TYPE="structure" LABEL="page-number" DESCRIPTION="PAGE TextRegion/@type=page-number"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p023_r01_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-2 (end-exclusive) of TextLine p023_r01_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+  </Tags>
+  <Layout>
+    <Page ID="p023" PAGECLASS="content" PHYSICAL_IMG_NR="23" PRINTED_IMG_NR="21" WIDTH="1799" HEIGHT="2786" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p023_ps" HPOS="0" VPOS="0" WIDTH="1799" HEIGHT="2786">
+        <TextBlock ID="p023_r01" HPOS="874" VPOS="198" WIDTH="56" HEIGHT="42" LANG="ml" TAGREFS="lt_page-number prod_printed" IDNEXT="p023_r02">
+          <Shape>
+            <Polygon POINTS="874,198 930,198 930,240 874,240"/>
+          </Shape>
+          <TextLine ID="p023_r01_l001" HPOS="874" VPOS="198" WIDTH="56" HEIGHT="42" BASELINE="874,238 930,238" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="874,198 930,198 930,240 874,240"/>
+            </Shape>
+            <String ID="p023_r01_l001_w001" CONTENT="21" HPOS="874" VPOS="198" WIDTH="56" HEIGHT="42" TAGREFS="p023_r01_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p023_r02" HPOS="142" VPOS="360" WIDTH="1531" HEIGHT="2253" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="142,360 1673,360 1673,2613 142,2613"/>
+          </Shape>
+          <TextLine ID="p023_r02_l001" HPOS="143" VPOS="360" WIDTH="1528" HEIGHT="65" BASELINE="143,404 1671,404" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="143,360 1671,360 1671,425 143,425"/>
+            </Shape>
+            <String ID="p023_r02_l001_w001" CONTENT="യിരിക്കുന്നു." HPOS="143" VPOS="360" WIDTH="432" HEIGHT="65"/>
+            <SP HPOS="575" VPOS="360" WIDTH="33" HEIGHT="65"/>
+            <String ID="p023_r02_l001_w002" CONTENT="ഈമാതിരി" HPOS="608" VPOS="360" WIDTH="233" HEIGHT="65"/>
+            <SP HPOS="841" VPOS="360" WIDTH="33" HEIGHT="65"/>
+            <String ID="p023_r02_l001_w003" CONTENT="സ്വതന്ത്രകൃതികളിൽ" HPOS="874" VPOS="360" WIDTH="565" HEIGHT="65">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">സ്വതന്ത്രകൃതികളില്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="1438" VPOS="360" WIDTH="33" HEIGHT="65"/>
+            <String ID="p023_r02_l001_w004" CONTENT="നിന്നാ" HPOS="1472" VPOS="360" WIDTH="199" HEIGHT="65" SUBS_TYPE="HypPart1" SUBS_CONTENT="നിന്നാണു്"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l002" HPOS="144" VPOS="442" WIDTH="1527" HEIGHT="61" BASELINE="144,486 1671,486" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="144,442 1671,442 1671,503 144,503"/>
+            </Shape>
+            <String ID="p023_r02_l002_w001" CONTENT="ണു്" HPOS="144" VPOS="442" WIDTH="124" HEIGHT="61" SUBS_TYPE="HypPart2" SUBS_CONTENT="നിന്നാണു്">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ണു്‌</ALTERNATIVE>
+            </String>
+            <SP HPOS="268" VPOS="442" WIDTH="41" HEIGHT="61"/>
+            <String ID="p023_r02_l002_w002" CONTENT="മലയാളഭാഷയിൽ" HPOS="309" VPOS="442" WIDTH="454" HEIGHT="61">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">മലയാളഭാഷയില്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="763" VPOS="442" WIDTH="41" HEIGHT="61"/>
+            <String ID="p023_r02_l002_w003" CONTENT="നവ്യകാവ്യലക്ഷണങ്ങൾ" HPOS="804" VPOS="442" WIDTH="743" HEIGHT="61">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">നവ്യകാവ്യലക്ഷണങ്ങശ</ALTERNATIVE>
+            </String>
+            <SP HPOS="1547" VPOS="442" WIDTH="41" HEIGHT="61"/>
+            <String ID="p023_r02_l002_w004" CONTENT="ഏർ" HPOS="1588" VPOS="442" WIDTH="83" HEIGHT="61" SUBS_TYPE="HypPart1" SUBS_CONTENT="ഏർപ്പെടേണ്ടതു്">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഏര്‍</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p023_r02_l003" HPOS="147" VPOS="526" WIDTH="341" HEIGHT="65" BASELINE="147,581 488,581" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="147,526 488,526 488,591 147,591"/>
+            </Shape>
+            <String ID="p023_r02_l003_w001" CONTENT="പ്പെടേണ്ടതു്." HPOS="147" VPOS="526" WIDTH="341" HEIGHT="65" SUBS_TYPE="HypPart2" SUBS_CONTENT="ഏർപ്പെടേണ്ടതു്">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">പ്പെടേണ്ടതു”.</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p023_r02_l004" HPOS="293" VPOS="604" WIDTH="1375" HEIGHT="72" BASELINE="293,647 1668,647" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="293,604 1668,604 1668,676 293,676"/>
+            </Shape>
+            <String ID="p023_r02_l004_w001" CONTENT="ഈ" HPOS="293" VPOS="604" WIDTH="40" HEIGHT="72"/>
+            <SP HPOS="333" VPOS="604" WIDTH="40" HEIGHT="72"/>
+            <String ID="p023_r02_l004_w002" CONTENT="കഥ" HPOS="374" VPOS="604" WIDTH="81" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ക്വ</ALTERNATIVE>
+            </String>
+            <SP HPOS="455" VPOS="604" WIDTH="40" HEIGHT="72"/>
+            <String ID="p023_r02_l004_w003" CONTENT="തമിഴ്" HPOS="495" VPOS="604" WIDTH="202" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">തമിഴ്‌</ALTERNATIVE>
+            </String>
+            <SP HPOS="697" VPOS="604" WIDTH="40" HEIGHT="72"/>
+            <String ID="p023_r02_l004_w004" CONTENT="നാടകക്കാർ" HPOS="738" VPOS="604" WIDTH="364" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">നാടകക്കാര</ALTERNATIVE>
+            </String>
+            <SP HPOS="1102" VPOS="604" WIDTH="40" HEIGHT="72"/>
+            <String ID="p023_r02_l004_w005" CONTENT="അഭിനയിച്ചു" HPOS="1142" VPOS="604" WIDTH="404" HEIGHT="72"/>
+            <SP HPOS="1547" VPOS="604" WIDTH="40" HEIGHT="72"/>
+            <String ID="p023_r02_l004_w006" CONTENT="പല" HPOS="1587" VPOS="604" WIDTH="81" HEIGHT="72" SUBS_TYPE="HypPart1" SUBS_CONTENT="പലപ്പോഴും"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l005" HPOS="146" VPOS="686" WIDTH="1525" HEIGHT="72" BASELINE="146,729 1671,729" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="146,686 1671,686 1671,758 146,758"/>
+            </Shape>
+            <String ID="p023_r02_l005_w001" CONTENT="പ്പോഴും" HPOS="146" VPOS="686" WIDTH="222" HEIGHT="72" SUBS_TYPE="HypPart2" SUBS_CONTENT="പലപ്പോഴും">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ല്ലോതും</ALTERNATIVE>
+            </String>
+            <SP HPOS="368" VPOS="686" WIDTH="32" HEIGHT="72"/>
+            <String ID="p023_r02_l005_w002" CONTENT="ഞാൻ" HPOS="400" VPOS="686" WIDTH="95" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഞാന്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="495" VPOS="686" WIDTH="32" HEIGHT="72"/>
+            <String ID="p023_r02_l005_w003" CONTENT="കണ്ടിട്ടുണ്ടു്." HPOS="527" VPOS="686" WIDTH="477" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">കണ്ടിട്ടണ്ട്‌.</ALTERNATIVE>
+            </String>
+            <SP HPOS="1004" VPOS="686" WIDTH="32" HEIGHT="72"/>
+            <String ID="p023_r02_l005_w004" CONTENT="ഇതിന്റെ" HPOS="1036" VPOS="686" WIDTH="222" HEIGHT="72"/>
+            <SP HPOS="1258" VPOS="686" WIDTH="32" HEIGHT="72"/>
+            <String ID="p023_r02_l005_w005" CONTENT="മുഖവുരയിൽ" HPOS="1290" VPOS="686" WIDTH="286" HEIGHT="72"/>
+            <SP HPOS="1576" VPOS="686" WIDTH="32" HEIGHT="72"/>
+            <String ID="p023_r02_l005_w006" CONTENT="പറ" HPOS="1607" VPOS="686" WIDTH="64" HEIGHT="72"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l006" HPOS="146" VPOS="764" WIDTH="1526" HEIGHT="62" BASELINE="146,809 1672,809" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="146,764 1672,764 1672,826 146,826"/>
+            </Shape>
+            <String ID="p023_r02_l006_w001" CONTENT="യുന്നതുപോലെ" HPOS="146" VPOS="764" WIDTH="390" HEIGHT="62">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">യ്ലന്നതുപോലെ</ALTERNATIVE>
+            </String>
+            <SP HPOS="536" VPOS="764" WIDTH="35" HEIGHT="62"/>
+            <String ID="p023_r02_l006_w002" CONTENT="'രംഗവിധാനത്തി'ന്റെ" HPOS="572" VPOS="764" WIDTH="639" HEIGHT="62">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">*രംഗവിധാനത്തി”ന്‍റ</ALTERNATIVE>
+            </String>
+            <SP HPOS="1211" VPOS="764" WIDTH="35" HEIGHT="62"/>
+            <String ID="p023_r02_l006_w003" CONTENT="മോടിയും" HPOS="1246" VPOS="764" WIDTH="248" HEIGHT="62"/>
+            <SP HPOS="1495" VPOS="764" WIDTH="35" HEIGHT="62"/>
+            <String ID="p023_r02_l006_w004" CONTENT="സംഗീ" HPOS="1530" VPOS="764" WIDTH="142" HEIGHT="62" SUBS_TYPE="HypPart1" SUBS_CONTENT="സംഗീതത്തിന്റെ"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l007" HPOS="145" VPOS="849" WIDTH="1526" HEIGHT="58" BASELINE="145,890 1671,890" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="145,849 1671,849 1671,907 145,907"/>
+            </Shape>
+            <String ID="p023_r02_l007_w001" CONTENT="തത്തിന്റെ" HPOS="145" VPOS="849" WIDTH="335" HEIGHT="58" SUBS_TYPE="HypPart2" SUBS_CONTENT="സംഗീതത്തിന്റെ">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">തത്തിന്‍െറ</ALTERNATIVE>
+            </String>
+            <SP HPOS="480" VPOS="849" WIDTH="37" HEIGHT="58"/>
+            <String ID="p023_r02_l007_w002" CONTENT="ധാടിയുംകൊണ്ടു്" HPOS="517" VPOS="849" WIDTH="521" HEIGHT="58">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ധാടിയ്യംകൊണ്ട്‌”</ALTERNATIVE>
+            </String>
+            <SP HPOS="1038" VPOS="849" WIDTH="37" HEIGHT="58"/>
+            <String ID="p023_r02_l007_w003" CONTENT="അവരുടെ" HPOS="1075" VPOS="849" WIDTH="223" HEIGHT="58"/>
+            <SP HPOS="1299" VPOS="849" WIDTH="37" HEIGHT="58"/>
+            <String ID="p023_r02_l007_w004" CONTENT="അഭിനയം" HPOS="1336" VPOS="849" WIDTH="223" HEIGHT="58"/>
+            <SP HPOS="1559" VPOS="849" WIDTH="37" HEIGHT="58"/>
+            <String ID="p023_r02_l007_w005" CONTENT="സര" HPOS="1597" VPOS="849" WIDTH="74" HEIGHT="58" SUBS_TYPE="HypPart1" SUBS_CONTENT="സരസമായിരുന്നു"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l008" HPOS="145" VPOS="929" WIDTH="1525" HEIGHT="61" BASELINE="145,971 1670,971" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="145,929 1670,929 1670,990 145,990"/>
+            </Shape>
+            <String ID="p023_r02_l008_w001" CONTENT="സമായിരുന്നു" HPOS="145" VPOS="929" WIDTH="390" HEIGHT="61" SUBS_TYPE="HypPart2" SUBS_CONTENT="സരസമായിരുന്നു"/>
+            <SP HPOS="535" VPOS="929" WIDTH="35" HEIGHT="61"/>
+            <String ID="p023_r02_l008_w002" CONTENT="എങ്കിലും" HPOS="571" VPOS="929" WIDTH="284" HEIGHT="61"/>
+            <SP HPOS="854" VPOS="929" WIDTH="35" HEIGHT="61"/>
+            <String ID="p023_r02_l008_w003" CONTENT="കഥാസന്ദർഭത്തിൽ" HPOS="890" VPOS="929" WIDTH="497" HEIGHT="61">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ക്ഥാസന്ദരഭത്തിൽ</ALTERNATIVE>
+            </String>
+            <SP HPOS="1386" VPOS="929" WIDTH="35" HEIGHT="61"/>
+            <String ID="p023_r02_l008_w004" CONTENT="പല" HPOS="1422" VPOS="929" WIDTH="71" HEIGHT="61"/>
+            <SP HPOS="1493" VPOS="929" WIDTH="35" HEIGHT="61"/>
+            <String ID="p023_r02_l008_w005" CONTENT="സ്ഥല" HPOS="1528" VPOS="929" WIDTH="142" HEIGHT="61" SUBS_TYPE="HypPart1" SUBS_CONTENT="സ്ഥലങ്ങളിലും"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l009" HPOS="147" VPOS="1009" WIDTH="1523" HEIGHT="73" BASELINE="147,1052 1670,1052" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="147,1009 1670,1009 1670,1082 147,1082"/>
+            </Shape>
+            <String ID="p023_r02_l009_w001" CONTENT="ങ്ങളിലും" HPOS="147" VPOS="1009" WIDTH="249" HEIGHT="73" SUBS_TYPE="HypPart2" SUBS_CONTENT="സ്ഥലങ്ങളിലും"/>
+            <SP HPOS="396" VPOS="1009" WIDTH="31" HEIGHT="73"/>
+            <String ID="p023_r02_l009_w002" CONTENT="എനിക്കു്" HPOS="427" VPOS="1009" WIDTH="249" HEIGHT="73">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">എനിക്ക്‌</ALTERNATIVE>
+            </String>
+            <SP HPOS="675" VPOS="1009" WIDTH="31" HEIGHT="73"/>
+            <String ID="p023_r02_l009_w003" CONTENT="അസ്വരസം" HPOS="706" VPOS="1009" WIDTH="218" HEIGHT="73"/>
+            <SP HPOS="924" VPOS="1009" WIDTH="31" HEIGHT="73"/>
+            <String ID="p023_r02_l009_w004" CONTENT="തോന്നീട്ടുണ്ടായിരുന്നു." HPOS="955" VPOS="1009" WIDTH="715" HEIGHT="73">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">തോന്നിട്ടണ്ടായിരുന്നു.</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p023_r02_l010" HPOS="148" VPOS="1088" WIDTH="1525" HEIGHT="70" BASELINE="148,1133 1673,1133" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="148,1088 1673,1088 1673,1158 148,1158"/>
+            </Shape>
+            <String ID="p023_r02_l010_w001" CONTENT="ആവക" HPOS="148" VPOS="1088" WIDTH="112" HEIGHT="70"/>
+            <SP HPOS="260" VPOS="1088" WIDTH="37" HEIGHT="70"/>
+            <String ID="p023_r02_l010_w002" CONTENT="അസ്വരസഹേതുക്കളായ" HPOS="297" VPOS="1088" WIDTH="595" HEIGHT="70">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">അസ്വരസഹദേതുക്കളായ</ALTERNATIVE>
+            </String>
+            <SP HPOS="892" VPOS="1088" WIDTH="37" HEIGHT="70"/>
+            <String ID="p023_r02_l010_w003" CONTENT="ഭാഗങ്ങളെ" HPOS="929" VPOS="1088" WIDTH="298" HEIGHT="70"/>
+            <SP HPOS="1227" VPOS="1088" WIDTH="37" HEIGHT="70"/>
+            <String ID="p023_r02_l010_w004" CONTENT="ഉപേക്ഷിച്ച്" HPOS="1264" VPOS="1088" WIDTH="409" HEIGHT="70">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഉപേക്ഷിച്ചു</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p023_r02_l011" HPOS="145" VPOS="1171" WIDTH="1526" HEIGHT="66" BASELINE="145,1214 1671,1214" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="145,1171 1671,1171 1671,1237 145,1237"/>
+            </Shape>
+            <String ID="p023_r02_l011_w001" CONTENT="ഇതിവൃത്തത്തെ" HPOS="145" VPOS="1171" WIDTH="390" HEIGHT="66">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഇതിവ്വത്തത്തെ</ALTERNATIVE>
+            </String>
+            <SP HPOS="535" VPOS="1171" WIDTH="32" HEIGHT="66"/>
+            <String ID="p023_r02_l011_w002" CONTENT="സഹൃദയന്മാക്കു" HPOS="567" VPOS="1171" WIDTH="422" HEIGHT="66">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">സഹ്ൃയദയന്മാക്ക</ALTERNATIVE>
+            </String>
+            <SP HPOS="989" VPOS="1171" WIDTH="32" HEIGHT="66"/>
+            <String ID="p023_r02_l011_w003" CONTENT="ഹൃദയംഗമമാക്കുന്നതിനു" HPOS="1022" VPOS="1171" WIDTH="649" HEIGHT="66">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഹ്ൃദയംഗമമാക്കുന്നതിനു</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p023_r02_l012" HPOS="145" VPOS="1253" WIDTH="1525" HEIGHT="71" BASELINE="145,1309 1670,1309" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="145,1253 1670,1253 1670,1324 145,1324"/>
+            </Shape>
+            <String ID="p023_r02_l012_w001" CONTENT="വേണ്ടി" HPOS="145" VPOS="1253" WIDTH="199" HEIGHT="71"/>
+            <SP HPOS="344" VPOS="1253" WIDTH="33" HEIGHT="71"/>
+            <String ID="p023_r02_l012_w002" CONTENT="ഇതിൽ" HPOS="377" VPOS="1253" WIDTH="133" HEIGHT="71"/>
+            <SP HPOS="510" VPOS="1253" WIDTH="33" HEIGHT="71"/>
+            <String ID="p023_r02_l012_w003" CONTENT="ചെയ്തിട്ടുള്ള" HPOS="543" VPOS="1253" WIDTH="431" HEIGHT="71"/>
+            <SP HPOS="974" VPOS="1253" WIDTH="33" HEIGHT="71"/>
+            <String ID="p023_r02_l012_w004" CONTENT="ഭേദഗതികൾ" HPOS="1007" VPOS="1253" WIDTH="265" HEIGHT="71"/>
+            <SP HPOS="1272" VPOS="1253" WIDTH="33" HEIGHT="71"/>
+            <String ID="p023_r02_l012_w005" CONTENT="എല്ലാം" HPOS="1305" VPOS="1253" WIDTH="199" HEIGHT="71"/>
+            <SP HPOS="1504" VPOS="1253" WIDTH="33" HEIGHT="71"/>
+            <String ID="p023_r02_l012_w006" CONTENT="വളരെ" HPOS="1537" VPOS="1253" WIDTH="133" HEIGHT="71"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l013" HPOS="148" VPOS="1333" WIDTH="1523" HEIGHT="60" BASELINE="148,1376 1671,1376" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="148,1333 1671,1333 1671,1393 148,1393"/>
+            </Shape>
+            <String ID="p023_r02_l013_w001" CONTENT="യുക്തിയോടുകൂടിയിരിക്കുന്നു." HPOS="148" VPOS="1333" WIDTH="894" HEIGHT="60">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">യ്യക്തിയോടുകൂടിയിരിക്കുന്നും</ALTERNATIVE>
+            </String>
+            <SP HPOS="1042" VPOS="1333" WIDTH="33" HEIGHT="60"/>
+            <String ID="p023_r02_l013_w002" CONTENT="ഈ" HPOS="1075" VPOS="1333" WIDTH="33" HEIGHT="60"/>
+            <SP HPOS="1108" VPOS="1333" WIDTH="33" HEIGHT="60"/>
+            <String ID="p023_r02_l013_w003" CONTENT="ഭേദഗതികൾനിമിത്തം" HPOS="1141" VPOS="1333" WIDTH="530" HEIGHT="60">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഭേഭഗതികള്‍നിമിത്തം</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p023_r02_l014" HPOS="145" VPOS="1414" WIDTH="1527" HEIGHT="59" BASELINE="145,1457 1672,1457" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="145,1414 1672,1414 1672,1473 145,1473"/>
+            </Shape>
+            <String ID="p023_r02_l014_w001" CONTENT="കഥാബന്ധത്തിനു്" HPOS="145" VPOS="1414" WIDTH="509" HEIGHT="59">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ക്ഥാബന്ധത്തിനു”</ALTERNATIVE>
+            </String>
+            <SP HPOS="654" VPOS="1414" WIDTH="36" HEIGHT="59"/>
+            <String ID="p023_r02_l014_w002" CONTENT="പൂവ്വാധികമായ" HPOS="690" VPOS="1414" WIDTH="436" HEIGHT="59">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">പുയ്യവാധികമായ</ALTERNATIVE>
+            </String>
+            <SP HPOS="1127" VPOS="1414" WIDTH="36" HEIGHT="59"/>
+            <String ID="p023_r02_l014_w003" CONTENT="ചമൽക്കാരവും" HPOS="1163" VPOS="1414" WIDTH="400" HEIGHT="59">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ചമല്‍ക്കാരവും</ALTERNATIVE>
+            </String>
+            <SP HPOS="1563" VPOS="1414" WIDTH="36" HEIGHT="59"/>
+            <String ID="p023_r02_l014_w004" CONTENT="സം" HPOS="1599" VPOS="1414" WIDTH="73" HEIGHT="59"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l015" HPOS="147" VPOS="1494" WIDTH="1524" HEIGHT="73" BASELINE="147,1538 1671,1538" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="147,1494 1671,1494 1671,1567 147,1567"/>
+            </Shape>
+            <String ID="p023_r02_l015_w001" CONTENT="ഭാവ്യതയും" HPOS="147" VPOS="1494" WIDTH="274" HEIGHT="73">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഭാവൃതയും</ALTERNATIVE>
+            </String>
+            <SP HPOS="421" VPOS="1494" WIDTH="30" HEIGHT="73"/>
+            <String ID="p023_r02_l015_w002" CONTENT="സിദ്ധിച്ചിട്ടുണ്ടു്." HPOS="452" VPOS="1494" WIDTH="610" HEIGHT="73">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">സിദ്ധിച്ചിട്ടണ്ട്‌.</ALTERNATIVE>
+            </String>
+            <SP HPOS="1061" VPOS="1494" WIDTH="30" HEIGHT="73"/>
+            <String ID="p023_r02_l015_w003" CONTENT="മൂലകഥയുടെ" HPOS="1092" VPOS="1494" WIDTH="274" HEIGHT="73"/>
+            <SP HPOS="1366" VPOS="1494" WIDTH="30" HEIGHT="73"/>
+            <String ID="p023_r02_l015_w004" CONTENT="പ്രധാനഗതി" HPOS="1397" VPOS="1494" WIDTH="274" HEIGHT="73"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l016" HPOS="145" VPOS="1576" WIDTH="1525" HEIGHT="59" BASELINE="145,1619 1670,1619" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="145,1576 1670,1576 1670,1635 145,1635"/>
+            </Shape>
+            <String ID="p023_r02_l016_w001" CONTENT="സ്ഥിതിയിൽ," HPOS="145" VPOS="1576" WIDTH="803" HEIGHT="59"/>
+            <SP HPOS="948" VPOS="1576" WIDTH="80" HEIGHT="59"/>
+            <String ID="p023_r02_l016_w002" CONTENT="ഇതിലധികം" HPOS="1028" VPOS="1576" WIDTH="642" HEIGHT="59"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l017" HPOS="147" VPOS="1656" WIDTH="1136" HEIGHT="72" BASELINE="147,1714 1283,1714" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="147,1656 1283,1656 1283,1728 147,1728"/>
+            </Shape>
+            <String ID="p023_r02_l017_w001" CONTENT="ഇതിനെ" HPOS="147" VPOS="1656" WIDTH="135" HEIGHT="72"/>
+            <SP HPOS="282" VPOS="1656" WIDTH="27" HEIGHT="72"/>
+            <String ID="p023_r02_l017_w002" CONTENT="പരിഷ്ക്കരിക്കുന്നതു്" HPOS="309" VPOS="1656" WIDTH="541" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">പരിഷ്ണരിക്കുന്നതു”</ALTERNATIVE>
+            </String>
+            <SP HPOS="850" VPOS="1656" WIDTH="27" HEIGHT="72"/>
+            <String ID="p023_r02_l017_w003" CONTENT="ദുശ്ശകമാകുന്നു." HPOS="877" VPOS="1656" WIDTH="406" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ദുശ്ശുകമാകുന്നു.</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p023_r02_l018" HPOS="306" VPOS="1737" WIDTH="1363" HEIGHT="71" BASELINE="306,1794 1669,1794" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="306,1737 1669,1737 1669,1808 306,1808"/>
+            </Shape>
+            <String ID="p023_r02_l018_w001" CONTENT="കേശവപിള്ളയുടെ" HPOS="306" VPOS="1737" WIDTH="454" HEIGHT="71"/>
+            <SP HPOS="760" VPOS="1737" WIDTH="35" HEIGHT="71"/>
+            <String ID="p023_r02_l018_w002" CONTENT="കവിതയ്ക്കുള്ള" HPOS="795" VPOS="1737" WIDTH="454" HEIGHT="71"/>
+            <SP HPOS="1250" VPOS="1737" WIDTH="35" HEIGHT="71"/>
+            <String ID="p023_r02_l018_w003" CONTENT="പദസംസ്കൃതി," HPOS="1285" VPOS="1737" WIDTH="384" HEIGHT="71"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l019" HPOS="144" VPOS="1820" WIDTH="1526" HEIGHT="61" BASELINE="144,1861 1670,1861" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="144,1820 1670,1820 1670,1881 144,1881"/>
+            </Shape>
+            <String ID="p023_r02_l019_w001" CONTENT="സന്ദഭശുദ്ധി" HPOS="144" VPOS="1820" WIDTH="390" HEIGHT="61"/>
+            <SP HPOS="534" VPOS="1820" WIDTH="35" HEIGHT="61"/>
+            <String ID="p023_r02_l019_w002" CONTENT="മുതലായ" HPOS="570" VPOS="1820" WIDTH="213" HEIGHT="61"/>
+            <SP HPOS="783" VPOS="1820" WIDTH="35" HEIGHT="61"/>
+            <String ID="p023_r02_l019_w003" CONTENT="ഗുണങ്ങൾ" HPOS="818" VPOS="1820" WIDTH="248" HEIGHT="61">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഗുണങ്ങള്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="1067" VPOS="1820" WIDTH="35" HEIGHT="61"/>
+            <String ID="p023_r02_l019_w004" CONTENT="സുപ്രസിദ്ധങ്ങളാക" HPOS="1102" VPOS="1820" WIDTH="568" HEIGHT="61"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l020" HPOS="144" VPOS="1900" WIDTH="1528" HEIGHT="68" BASELINE="144,1942 1672,1942" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="144,1900 1672,1900 1672,1968 144,1968"/>
+            </Shape>
+            <String ID="p023_r02_l020_w001" CONTENT="യാൽ" HPOS="144" VPOS="1900" WIDTH="118" HEIGHT="68"/>
+            <SP HPOS="262" VPOS="1900" WIDTH="39" HEIGHT="68"/>
+            <String ID="p023_r02_l020_w002" CONTENT="അവയെ" HPOS="301" VPOS="1900" WIDTH="157" HEIGHT="68"/>
+            <SP HPOS="457" VPOS="1900" WIDTH="39" HEIGHT="68"/>
+            <String ID="p023_r02_l020_w003" CONTENT="ഇവിടെ" HPOS="497" VPOS="1900" WIDTH="196" HEIGHT="68"/>
+            <SP HPOS="693" VPOS="1900" WIDTH="39" HEIGHT="68"/>
+            <String ID="p023_r02_l020_w004" CONTENT="പിഷ്ടപേഷണന്യായേന" HPOS="732" VPOS="1900" WIDTH="627" HEIGHT="68">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">പിഷ്യപേഷണന്യായേന</ALTERNATIVE>
+            </String>
+            <SP HPOS="1359" VPOS="1900" WIDTH="39" HEIGHT="68"/>
+            <String ID="p023_r02_l020_w005" CONTENT="പ്രസ്താ" HPOS="1398" VPOS="1900" WIDTH="274" HEIGHT="68"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l021" HPOS="146" VPOS="1980" WIDTH="1522" HEIGHT="61" BASELINE="146,2023 1668,2023" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="146,1980 1668,1980 1668,2041 146,2041"/>
+            </Shape>
+            <String ID="p023_r02_l021_w001" CONTENT="വിക്കുന്നതു്" HPOS="146" VPOS="1980" WIDTH="406" HEIGHT="61">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">വിക്കുന്നതു”</ALTERNATIVE>
+            </String>
+            <SP HPOS="552" VPOS="1980" WIDTH="34" HEIGHT="61"/>
+            <String ID="p023_r02_l021_w002" CONTENT="അനാവശ്യമാണ്." HPOS="586" VPOS="1980" WIDTH="406" HEIGHT="61">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">അനാവശ്യമാണു്‌.</ALTERNATIVE>
+            </String>
+            <SP HPOS="992" VPOS="1980" WIDTH="34" HEIGHT="61"/>
+            <String ID="p023_r02_l021_w003" CONTENT="ഇതിലെ" HPOS="1025" VPOS="1980" WIDTH="169" HEIGHT="61"/>
+            <SP HPOS="1194" VPOS="1980" WIDTH="34" HEIGHT="61"/>
+            <String ID="p023_r02_l021_w004" CONTENT="ഗാനങ്ങളെല്ലാം" HPOS="1228" VPOS="1980" WIDTH="440" HEIGHT="61"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l022" HPOS="142" VPOS="2061" WIDTH="1527" HEIGHT="72" BASELINE="142,2104 1669,2104" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="142,2061 1669,2061 1669,2133 142,2133"/>
+            </Shape>
+            <String ID="p023_r02_l022_w001" CONTENT="അഭിനയത്തിനു്" HPOS="142" VPOS="2061" WIDTH="416" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">അഭിനയത്തിനു”</ALTERNATIVE>
+            </String>
+            <SP HPOS="558" VPOS="2061" WIDTH="35" HEIGHT="72"/>
+            <String ID="p023_r02_l022_w002" CONTENT="അനുഗുണങ്ങളും" HPOS="593" VPOS="2061" WIDTH="416" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">അനുഗുണങ്ങളം</ALTERNATIVE>
+            </String>
+            <SP HPOS="1010" VPOS="2061" WIDTH="35" HEIGHT="72"/>
+            <String ID="p023_r02_l022_w003" CONTENT="ശ്രവണസുഖപ്രദങ്ങളും" HPOS="1044" VPOS="2061" WIDTH="625" HEIGHT="72">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ശ്രവണസുഖപ്രദങ്ങളം</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p023_r02_l023" HPOS="145" VPOS="2141" WIDTH="1523" HEIGHT="62" BASELINE="145,2184 1668,2184" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="145,2141 1668,2141 1668,2203 145,2203"/>
+            </Shape>
+            <String ID="p023_r02_l023_w001" CONTENT="ആയിരിക്കുന്നതു" HPOS="145" VPOS="2141" WIDTH="508" HEIGHT="62"/>
+            <SP HPOS="653" VPOS="2141" WIDTH="36" HEIGHT="62"/>
+            <String ID="p023_r02_l023_w002" CONTENT="കേശവപിള്ളയുടെ" HPOS="689" VPOS="2141" WIDTH="471" HEIGHT="62"/>
+            <SP HPOS="1160" VPOS="2141" WIDTH="36" HEIGHT="62"/>
+            <String ID="p023_r02_l023_w003" CONTENT="ഗായകകവിത്വത്ത" HPOS="1197" VPOS="2141" WIDTH="471" HEIGHT="62">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഗായകകവിത്വത്തെ</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p023_r02_l024" HPOS="144" VPOS="2222" WIDTH="688" HEIGHT="69" BASELINE="144,2265 832,2265" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="144,2222 832,2222 832,2291 144,2291"/>
+            </Shape>
+            <String ID="p023_r02_l024_w001" CONTENT="സുതരാം" HPOS="144" VPOS="2222" WIDTH="159" HEIGHT="69"/>
+            <SP HPOS="303" VPOS="2222" WIDTH="26" HEIGHT="69"/>
+            <String ID="p023_r02_l024_w002" CONTENT="സ്പഷ്ടീകരിക്കുന്നു." HPOS="329" VPOS="2222" WIDTH="503" HEIGHT="69">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">സ്പഷ്മികരിക്കുന്നു.</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p023_r02_l025" HPOS="310" VPOS="2303" WIDTH="1361" HEIGHT="71" BASELINE="310,2346 1671,2346" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="310,2303 1671,2303 1671,2374 310,2374"/>
+            </Shape>
+            <String ID="p023_r02_l025_w001" CONTENT="“..." HPOS="310" VPOS="2303" WIDTH="121" HEIGHT="71">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">“eee</ALTERNATIVE>
+            </String>
+            <SP HPOS="431" VPOS="2303" WIDTH="30" HEIGHT="71"/>
+            <String ID="p023_r02_l025_w002" CONTENT="എന്ന" HPOS="461" VPOS="2303" WIDTH="121" HEIGHT="71">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">a)</ALTERNATIVE>
+            </String>
+            <SP HPOS="582" VPOS="2303" WIDTH="30" HEIGHT="71"/>
+            <String ID="p023_r02_l025_w003" CONTENT="പത്രത്തിൽ" HPOS="612" VPOS="2303" WIDTH="272" HEIGHT="71">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">പത്രത്തില്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="885" VPOS="2303" WIDTH="30" HEIGHT="71"/>
+            <String ID="p023_r02_l025_w004" CONTENT="ഈ" HPOS="915" VPOS="2303" WIDTH="30" HEIGHT="71"/>
+            <SP HPOS="945" VPOS="2303" WIDTH="30" HEIGHT="71"/>
+            <String ID="p023_r02_l025_w005" CONTENT="നാടകത്തെക്കുറിച്ചു്" HPOS="975" VPOS="2303" WIDTH="575" HEIGHT="71">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">നാടകത്തെക്കറിച്ചു</ALTERNATIVE>
+            </String>
+            <SP HPOS="1550" VPOS="2303" WIDTH="30" HEIGHT="71"/>
+            <String ID="p023_r02_l025_w006" CONTENT="ഒരു" HPOS="1580" VPOS="2303" WIDTH="91" HEIGHT="71"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l026" HPOS="145" VPOS="2383" WIDTH="1524" HEIGHT="61" BASELINE="145,2426 1669,2426" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="145,2383 1669,2383 1669,2444 145,2444"/>
+            </Shape>
+            <String ID="p023_r02_l026_w001" CONTENT="നിരൂപണം" HPOS="145" VPOS="2383" WIDTH="260" HEIGHT="61"/>
+            <SP HPOS="405" VPOS="2383" WIDTH="37" HEIGHT="61"/>
+            <String ID="p023_r02_l026_w002" CONTENT="ആരോ" HPOS="442" VPOS="2383" WIDTH="112" HEIGHT="61"/>
+            <SP HPOS="554" VPOS="2383" WIDTH="37" HEIGHT="61"/>
+            <String ID="p023_r02_l026_w003" CONTENT="എഴുതുന്നതു" HPOS="591" VPOS="2383" WIDTH="372" HEIGHT="61"/>
+            <SP HPOS="963" VPOS="2383" WIDTH="37" HEIGHT="61"/>
+            <String ID="p023_r02_l026_w004" CONTENT="ഞാൻ" HPOS="1000" VPOS="2383" WIDTH="112" HEIGHT="61">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഞാന്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="1111" VPOS="2383" WIDTH="37" HEIGHT="61"/>
+            <String ID="p023_r02_l026_w005" CONTENT="കാണുകയുണ്ടായി." HPOS="1149" VPOS="2383" WIDTH="520" HEIGHT="61"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l027" HPOS="145" VPOS="2465" WIDTH="1524" HEIGHT="71" BASELINE="145,2507 1669,2507" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="145,2465 1669,2465 1669,2536 145,2536"/>
+            </Shape>
+            <String ID="p023_r02_l027_w001" CONTENT="കുറെ" HPOS="145" VPOS="2465" WIDTH="133" HEIGHT="71"/>
+            <SP HPOS="278" VPOS="2465" WIDTH="33" HEIGHT="71"/>
+            <String ID="p023_r02_l027_w002" CONTENT="വായിച്ചുനോക്കിയപ്പോൾത്തന്നെ" HPOS="311" VPOS="2465" WIDTH="895" HEIGHT="71"/>
+            <SP HPOS="1205" VPOS="2465" WIDTH="33" HEIGHT="71"/>
+            <String ID="p023_r02_l027_w003" CONTENT="അതു" HPOS="1238" VPOS="2465" WIDTH="99" HEIGHT="71"/>
+            <SP HPOS="1338" VPOS="2465" WIDTH="33" HEIGHT="71"/>
+            <String ID="p023_r02_l027_w004" CONTENT="കേവലം" HPOS="1371" VPOS="2465" WIDTH="166" HEIGHT="71"/>
+            <SP HPOS="1536" VPOS="2465" WIDTH="33" HEIGHT="71"/>
+            <String ID="p023_r02_l027_w005" CONTENT="ഒരു" HPOS="1570" VPOS="2465" WIDTH="99" HEIGHT="71"/>
+          </TextLine>
+          <TextLine ID="p023_r02_l028" HPOS="146" VPOS="2545" WIDTH="1524" HEIGHT="68" BASELINE="146,2588 1670,2588" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="146,2545 1670,2545 1670,2613 146,2613"/>
+            </Shape>
+            <String ID="p023_r02_l028_w001" CONTENT="സ്പദ്ധാസംരംഭവിജ്രംഭിതമാണെന്നു്" HPOS="146" VPOS="2545" WIDTH="1016" HEIGHT="68">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">സ്റദ്ധാസംരംഭഭവിജ്ംഭിതമാണെന്നു്‌”</ALTERNATIVE>
+            </String>
+            <SP HPOS="1162" VPOS="2545" WIDTH="34" HEIGHT="68"/>
+            <String ID="p023_r02_l028_w002" CONTENT="എനിക്കു" HPOS="1196" VPOS="2545" WIDTH="237" HEIGHT="68">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">എനിക്ക</ALTERNATIVE>
+            </String>
+            <SP HPOS="1433" VPOS="2545" WIDTH="34" HEIGHT="68"/>
+            <String ID="p023_r02_l028_w003" CONTENT="മനസ്സി" HPOS="1467" VPOS="2545" WIDTH="203" HEIGHT="68" SUBS_TYPE="HypPart1" SUBS_CONTENT="മനസ്സിലായി"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

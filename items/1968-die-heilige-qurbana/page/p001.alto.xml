@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1968-die-heilige-qurbana__0001.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1968-die-heilige-qurbana/canvas/1</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p001.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_header" TYPE="structure" LABEL="header" DESCRIPTION="PAGE TextRegion/@type=header"/>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+  </Tags>
+  <Layout>
+    <Page ID="p001" PAGECLASS="content" PHYSICAL_IMG_NR="1" WIDTH="2292" HEIGHT="3516" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p001_ps" HPOS="0" VPOS="0" WIDTH="2292" HEIGHT="3516">
+        <TextBlock ID="p001_r01" HPOS="3" VPOS="213" WIDTH="874" HEIGHT="70" LANG="ml" TAGREFS="lt_header prod_printed" IDNEXT="p001_r02">
+          <Shape>
+            <Polygon POINTS="3,213 877,213 877,283 3,283"/>
+          </Shape>
+          <TextLine ID="p001_r01_l001" HPOS="3" VPOS="213" WIDTH="874" HEIGHT="70" BASELINE="3,282 877,282" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="3,213 877,213 877,283 3,283"/>
+            </Shape>
+            <String ID="p001_r01_l001_w001" CONTENT="Johannes" HPOS="3" VPOS="213" WIDTH="499" HEIGHT="70"/>
+            <SP HPOS="502" VPOS="213" WIDTH="62" HEIGHT="70"/>
+            <String ID="p001_r01_l001_w002" CONTENT="Madey" HPOS="565" VPOS="213" WIDTH="312" HEIGHT="70"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r02" HPOS="4" VPOS="389" WIDTH="1033" HEIGHT="76" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p001_r03">
+          <Shape>
+            <Polygon POINTS="4,389 1037,389 1037,465 4,465"/>
+          </Shape>
+          <TextLine ID="p001_r02_l001" HPOS="4" VPOS="389" WIDTH="1033" HEIGHT="76" BASELINE="4,443 1037,443" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="4,389 1037,389 1037,465 4,465"/>
+            </Shape>
+            <String ID="p001_r02_l001_w001" CONTENT="Georg" HPOS="4" VPOS="389" WIDTH="287" HEIGHT="76"/>
+            <SP HPOS="291" VPOS="389" WIDTH="57" HEIGHT="76"/>
+            <String ID="p001_r02_l001_w002" CONTENT="Vavanikunnel" HPOS="348" VPOS="389" WIDTH="689" HEIGHT="76"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r03" HPOS="198" VPOS="3354" WIDTH="2046" HEIGHT="85" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="198,3354 2244,3354 2244,3439 198,3439"/>
+          </Shape>
+          <TextLine ID="p001_r03_l001" HPOS="198" VPOS="3354" WIDTH="2046" HEIGHT="85" BASELINE="198,3436 2244,3436" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="198,3354 2244,3354 2244,3439 198,3439"/>
+            </Shape>
+            <String ID="p001_r03_l001_w001" CONTENT="e" HPOS="198" VPOS="3354" WIDTH="45" HEIGHT="85"/>
+            <SP HPOS="243" VPOS="3354" WIDTH="45" HEIGHT="85"/>
+            <String ID="p001_r03_l001_w002" CONTENT="Eucharistiefeier" HPOS="289" VPOS="3354" WIDTH="727" HEIGHT="85"/>
+            <SP HPOS="1016" VPOS="3354" WIDTH="45" HEIGHT="85"/>
+            <String ID="p001_r03_l001_w003" CONTENT="der" HPOS="1062" VPOS="3354" WIDTH="136" HEIGHT="85"/>
+            <SP HPOS="1198" VPOS="3354" WIDTH="45" HEIGHT="85"/>
+            <String ID="p001_r03_l001_w004" CONTENT="Thomaschristen" HPOS="1244" VPOS="3354" WIDTH="637" HEIGHT="85"/>
+            <SP HPOS="1880" VPOS="3354" WIDTH="45" HEIGHT="85"/>
+            <String ID="p001_r03_l001_w005" CONTENT="Indiens" HPOS="1926" VPOS="3354" WIDTH="318" HEIGHT="85"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

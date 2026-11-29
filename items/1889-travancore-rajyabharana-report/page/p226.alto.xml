@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1889-travancore-rajyabharana-report__0226.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1889-travancore-rajyabharana-report/canvas/226</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p226.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p226_r01_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-12 (end-exclusive) of TextLine p226_r01_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p226_r02_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-7 (end-exclusive) of TextLine p226_r02_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p226_r03_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-19 (end-exclusive) of TextLine p226_r03_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+  </Tags>
+  <Layout>
+    <Page ID="p226" PAGECLASS="content" PHYSICAL_IMG_NR="226" WIDTH="971" HEIGHT="1642" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p226_ps" HPOS="0" VPOS="0" WIDTH="971" HEIGHT="1642">
+        <TextBlock ID="p226_r01" HPOS="370" VPOS="145" WIDTH="177" HEIGHT="37" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p226_r02">
+          <Shape>
+            <Polygon POINTS="370,145 547,145 547,182 370,182"/>
+          </Shape>
+          <TextLine ID="p226_r01_l001" HPOS="370" VPOS="145" WIDTH="177" HEIGHT="37" BASELINE="370,174 547,174" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="370,145 547,145 547,182 370,182"/>
+            </Shape>
+            <String ID="p226_r01_l001_w001" CONTENT="cow" HPOS="370" VPOS="145" WIDTH="44" HEIGHT="37" TAGREFS="p226_r01_l001_t01"/>
+            <SP HPOS="414" VPOS="145" WIDTH="15" HEIGHT="37"/>
+            <String ID="p226_r01_l001_w002" CONTENT="Te" HPOS="429" VPOS="145" WIDTH="30" HEIGHT="37" TAGREFS="p226_r01_l001_t01"/>
+            <SP HPOS="458" VPOS="145" WIDTH="15" HEIGHT="37"/>
+            <String ID="p226_r01_l001_w003" CONTENT="(3110" HPOS="473" VPOS="145" WIDTH="74" HEIGHT="37" TAGREFS="p226_r01_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p226_r02" HPOS="367" VPOS="298" WIDTH="178" HEIGHT="38" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p226_r03">
+          <Shape>
+            <Polygon POINTS="367,298 545,298 545,336 367,336"/>
+          </Shape>
+          <TextLine ID="p226_r02_l001" HPOS="367" VPOS="298" WIDTH="178" HEIGHT="38" BASELINE="367,328 545,328" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="367,298 545,298 545,336 367,336"/>
+            </Shape>
+            <String ID="p226_r02_l001_w001" CONTENT="wwe" HPOS="367" VPOS="298" WIDTH="76" HEIGHT="38" TAGREFS="p226_r02_l001_t01"/>
+            <SP HPOS="443" VPOS="298" WIDTH="25" HEIGHT="38"/>
+            <String ID="p226_r02_l001_w002" CONTENT="Bes" HPOS="469" VPOS="298" WIDTH="76" HEIGHT="38" TAGREFS="p226_r02_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p226_r03" HPOS="221" VPOS="866" WIDTH="315" HEIGHT="34" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="221,866 536,866 536,900 221,900"/>
+          </Shape>
+          <TextLine ID="p226_r03_l001" HPOS="221" VPOS="866" WIDTH="315" HEIGHT="34" BASELINE="221,893 536,893" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="221,866 536,866 536,900 221,900"/>
+            </Shape>
+            <String ID="p226_r03_l001_w001" CONTENT="(Too" HPOS="221" VPOS="866" WIDTH="66" HEIGHT="34" TAGREFS="p226_r03_l001_t01"/>
+            <SP HPOS="287" VPOS="866" WIDTH="17" HEIGHT="34"/>
+            <String ID="p226_r03_l001_w002" CONTENT="wseBems" HPOS="304" VPOS="866" WIDTH="116" HEIGHT="34" TAGREFS="p226_r03_l001_t01"/>
+            <SP HPOS="420" VPOS="866" WIDTH="17" HEIGHT="34"/>
+            <String ID="p226_r03_l001_w003" CONTENT="6" HPOS="437" VPOS="866" WIDTH="17" HEIGHT="34" TAGREFS="p226_r03_l001_t01"/>
+            <SP HPOS="453" VPOS="866" WIDTH="17" HEIGHT="34"/>
+            <String ID="p226_r03_l001_w004" CONTENT="Taro" HPOS="470" VPOS="866" WIDTH="66" HEIGHT="34" TAGREFS="p226_r03_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

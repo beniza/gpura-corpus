@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1986-canonical-sources-syro-malabar-church-placid-podipara__0005.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1986-canonical-sources-syro-malabar-church-placid-podipara/canvas/5</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p005.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+  </Tags>
+  <Layout>
+    <Page ID="p005" PAGECLASS="content" PHYSICAL_IMG_NR="5" WIDTH="2052" HEIGHT="3199" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p005_ps" HPOS="0" VPOS="0" WIDTH="2052" HEIGHT="3199">
+        <TextBlock ID="p005_r01" HPOS="658" VPOS="1608" WIDTH="628" HEIGHT="148" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="658,1608 1286,1608 1286,1756 658,1756"/>
+          </Shape>
+          <TextLine ID="p005_r01_l001" HPOS="658" VPOS="1608" WIDTH="628" HEIGHT="48" BASELINE="658,1653 1286,1653" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="658,1608 1286,1608 1286,1656 658,1656"/>
+            </Shape>
+            <String ID="p005_r01_l001_w001" CONTENT="The" HPOS="658" VPOS="1608" WIDTH="67" HEIGHT="48"/>
+            <SP HPOS="725" VPOS="1608" WIDTH="22" HEIGHT="48"/>
+            <String ID="p005_r01_l001_w002" CONTENT="Canonical" HPOS="748" VPOS="1608" WIDTH="202" HEIGHT="48"/>
+            <SP HPOS="950" VPOS="1608" WIDTH="22" HEIGHT="48"/>
+            <String ID="p005_r01_l001_w003" CONTENT="Sources" HPOS="972" VPOS="1608" WIDTH="157" HEIGHT="48"/>
+            <SP HPOS="1129" VPOS="1608" WIDTH="22" HEIGHT="48"/>
+            <String ID="p005_r01_l001_w004" CONTENT="of" HPOS="1151" VPOS="1608" WIDTH="45" HEIGHT="48"/>
+            <SP HPOS="1196" VPOS="1608" WIDTH="22" HEIGHT="48"/>
+            <String ID="p005_r01_l001_w005" CONTENT="the" HPOS="1219" VPOS="1608" WIDTH="67" HEIGHT="48"/>
+          </TextLine>
+          <TextLine ID="p005_r01_l002" HPOS="658" VPOS="1699" WIDTH="628" HEIGHT="57" BASELINE="658,1743 1286,1743" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="658,1699 1286,1699 1286,1756 658,1756"/>
+            </Shape>
+            <String ID="p005_r01_l002_w001" CONTENT="Syro-Malabar" HPOS="658" VPOS="1699" WIDTH="397" HEIGHT="57">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">yro=-Malabar</ALTERNATIVE>
+            </String>
+            <SP HPOS="1055" VPOS="1699" WIDTH="33" HEIGHT="57"/>
+            <String ID="p005_r01_l002_w002" CONTENT="Church" HPOS="1088" VPOS="1699" WIDTH="198" HEIGHT="57">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">Chur</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
