@@ -57,11 +57,11 @@ def save_status(status):
 
 def run_epoch():
     """One timestamp for every file this run writes; kept on disk so a resumed run reuses it."""
-    if os.environ.get("SOURCE_DATE_EPOCH"):
-        return os.environ["SOURCE_DATE_EPOCH"]
     rec = json.loads(RUN.read_text(encoding="utf-8")) if RUN.exists() else {}
-    if not rec.get("source_date_epoch"):
-        rec["source_date_epoch"] = str(int(time.time()))
+    given = os.environ.get("SOURCE_DATE_EPOCH")
+    if given or not rec.get("source_date_epoch"):   # one given explicitly is kept too, so a resume without it matches
+        rec["source_date_epoch"] = given or str(int(time.time()))
+        RUN.parent.mkdir(parents=True, exist_ok=True)
         write_json(RUN, rec)
     return rec["source_date_epoch"]
 
@@ -84,6 +84,7 @@ class Progress:
         self.done_books = len(before)
         self.failed = 0
         self.left_pages = sum(len(b["pages"]) for b in todo)
+        self.pending = {b["slug"]: len(b["pages"]) for b in todo}   # not yet started
         self.run_secs = 0.0          # worker-seconds of books finished in this run
         self.run_pages = 0
         self.run_books = 0
@@ -93,6 +94,7 @@ class Progress:
 
     def start(self, slug, pages):
         with LOCK:
+            self.pending.pop(slug, None)
             self.inflight[slug] = (time.time(), pages)
 
     def finish(self, slug, pages, secs, ok):
@@ -111,8 +113,11 @@ class Progress:
     def line(self):
         now = time.time()
         rate = self.run_secs / self.run_pages if self.run_books >= 3 and self.run_pages else PROBE_RATE
-        work = self.left_pages * rate - sum(min(now - t, n * rate) for t, n in self.inflight.values())
-        eta = max(0.0, work) / max(1, self.workers)
+        # work left per book: in flight = its pages x rate minus time spent; pending = its pages x rate
+        left = [max(0.0, n * rate - (now - t)) for t, n in self.inflight.values()] + \
+               [n * rate for n in self.pending.values()]
+        busy = min(self.workers, len(left)) or 1          # fewer books than workers: not every worker is busy
+        eta = max(sum(left) / busy, max(left, default=0.0))   # never less than the longest single book left
         frac = self.done_pages / self.total_pages if self.total_pages else 1.0
         bar = "#" * int(20 * frac) + "-" * (20 - int(20 * frac))
         end = time.strftime("%H:%M", time.localtime(now + eta))

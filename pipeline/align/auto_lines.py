@@ -122,8 +122,11 @@ def detect_lines(img):
     if not bands:
         return [], ink
     hs = np.array([e - s for s, e in bands])
-    tall = hs[hs > np.percentile(hs, 30)] if len(hs) > 3 else hs
-    med = float(np.median(tall)) if len(tall) else float(hs.max())   # equal heights leave nothing above the 30th pct
+    if len(hs) > 3:
+        tall = hs[hs > np.percentile(hs, 30)]
+        med = float(np.median(tall)) if len(tall) else float(hs.max())   # equal heights: nothing above the 30th pct
+    else:
+        med = float(hs.max())
     # merge diacritic slivers into the nearest neighbour band
     merged = []
     for s, e in bands:
@@ -249,7 +252,8 @@ def surya_python():
     return None
 
 
-SURYA_CHUNK = 8      # pages per Surya call
+SURYA_CHUNK = 32     # pages per Surya call: each call costs ~15 s to start (new process), then ~1.5 s a page;
+                     # 32 keeps start-up near a quarter of a full chunk and the GPU lock held about a minute
 
 
 def write_atomic(path, text):
