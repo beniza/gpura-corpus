@@ -201,6 +201,14 @@ def main():
     if missing:   # e.g. a fresh checkout: light books' ZIPs are not in git; a partial ZIP must never reach the release
         raise SystemExit(f"missing ZIPs for {len(missing)} books ({', '.join(missing[:5])}…): "
                          f"run python pipeline/tools/package.py {' '.join(missing[:3])} … first")
+    old_zips = []                 # ZIPs made before the licence change carry LICENSE.txt (CC0) instead of NOTICE.txt
+    for r in old.values():
+        with zipfile.ZipFile(zip_path(r)) as one:
+            if f"{r['item']}/NOTICE.txt" not in one.namelist():
+                old_zips.append(r["item"])
+    if old_zips:
+        raise SystemExit(f"{len(old_zips)} book ZIPs predate the licence notice ({', '.join(old_zips[:5])}…): "
+                         f"run python pipeline/tools/package.py {' '.join(old_zips[:3])} … first")
     allz = DIST / "gpura-corpus-sample.zip"
     with zipfile.ZipFile(allz, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for r in sorted(old.values(), key=lambda r: r["item"]):
