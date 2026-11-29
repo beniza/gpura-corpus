@@ -6,60 +6,80 @@
 <title>Gpura Corpus Book</title>
 <meta name="description" content="A book in the Gpura corpus: what it is, its contents, where the text comes from, and ways to read, check, download and cite it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap">
-<script src="../nav.js" defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script src="../nav.js"></script>
 <style>
-/* Layout: cover + facts beside the title; then contents, where the text comes from, and actions */
-:root{--bg:#F4F5F3;--surface:#FFFFFF;--sunk:#E9ECE8;--fg:#1B2220;--muted:#5A6662;--line:#D3D9D5;--accent:#2B6A8A;
-  --s-reviewed:#2f7a4f;--s-gpura:#2B6A8A;--s-sarvam:#6b3fa0;--s-ai:#a35a16;--s-tesseract:#a1372c;
-  --f-display:"Spectral",Georgia,serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--f-ml:"Noto Serif Malayalam",serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141917;--surface:#1C2320;--sunk:#232B28;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;
-  --s-reviewed:#7cc79a;--s-gpura:#7DB8D6;--s-sarvam:#c7a6f0;--s-ai:#e3a266;--s-tesseract:#f08a7e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141917;--surface:#1C2320;--sunk:#232B28;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;
-  --s-reviewed:#7cc79a;--s-gpura:#7DB8D6;--s-sarvam:#c7a6f0;--s-ai:#e3a266;--s-tesseract:#f08a7e;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
-.wrap{max-width:1040px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:34px}
-h1{font-family:var(--f-ml);font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.25;margin:0}
-h2{font-family:var(--f-display);font-size:1.35rem;margin:0}
-p{margin:0;max-width:72ch} a{color:var(--accent)}
-.ml{font-family:var(--f-ml)}
-.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.top{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
-@media (max-width:700px){.top{grid-template-columns:1fr}.cover{max-width:220px}}
-.cover{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--sunk);aspect-ratio:3/4}
-.cover img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.en{color:var(--muted);font-size:1.1rem;margin-top:4px}
-.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:16px 0 0;font-size:.92rem}
-.facts dt{color:var(--muted)} .facts dd{margin:0;overflow-wrap:anywhere}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.btn{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:8px 13px;text-decoration:none;color:var(--fg);font-size:.92rem;background:var(--surface)}
-.btn:hover{border-color:var(--fg)} .btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
-.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--sunk)}
-.bar span{display:block;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
-.status{font-size:.92rem;color:var(--muted)}
-.checks{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
-.chip.warn{border-color:#b58a2a;color:#b58a2a}
-.toc{list-style:none;margin:0;padding:0;columns:2 300px;column-gap:28px}
-.toc li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-.toc a{text-decoration:none;color:var(--fg)} .toc a:hover{color:var(--accent)}
-.toc .pg{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
-.cite{font-family:var(--f-mono);font-size:.82rem;background:var(--sunk);border-radius:6px;padding:10px 12px;overflow-wrap:anywhere}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+/* Layout: as a gpura.org item page. A grey stage band (cover, title, facts, "Read the text", provenance badge);
+   then the record: contents and how the text was made on the left, a card with publication, provenance, the
+   digital text and its downloads on the right; then the citation. */
+:root{--s-reviewed:var(--success);--s-gpura:var(--primary);--s-sarvam:#b0773f;--s-ai:#8a6d9e;--s-tesseract:var(--warning)}
+:root[data-theme="dark"]{--s-sarvam:#d6a473;--s-ai:#b9a0cc}
+main{padding-bottom:16px}
+.stage{--background:var(--stage-bg);--border:var(--stage-border);position:relative;isolation:isolate;overflow:hidden;background:var(--stage-bg);border-bottom:1px solid var(--stage-border)}
+.stage .backdrop{position:absolute;inset:-10%;z-index:-1;width:120%;height:120%;max-width:none;object-fit:cover;filter:blur(48px) saturate(1.2);opacity:.22}
+.poster{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:16px 40px;align-items:center;padding-block:28px 48px}
+.poster > .breadcrumbs{grid-column:1/-1}
+.poster figure{margin:0}
+.cover{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;box-shadow:var(--cover-shadow);border-radius:var(--radius);background:var(--muted-fill)}
+.poster h1{font-size:var(--text-display);line-height:1.3;margin:0;overflow-wrap:anywhere}
+.poster .en{font-size:1.125rem;color:var(--muted-foreground);margin:6px 0 0}
+.poster .by{font-size:1.0625rem;margin:10px 0 0}
+.document-facts{display:flex;flex-wrap:wrap;gap:16px 40px;margin:24px 0}
+.document-facts dt{font-size:var(--text-8);color:var(--muted-foreground)}
+.document-facts dd{margin:0;white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.record{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px;align-items:start;padding-block:48px 32px}
+.record h2{font-size:var(--text-4);margin:0 0 12px}
+.record section + section{margin-top:40px}
+.toc{list-style:none;margin:0;padding:0;columns:2 280px;column-gap:28px}
+.toc li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px}
+.toc a{text-decoration:none;color:var(--foreground);min-width:0;overflow-wrap:anywhere} .toc a:hover{color:var(--link);text-decoration:underline}
+.toc .pg{font-size:var(--text-8);color:var(--muted-foreground);white-space:nowrap}
+.prose{max-width:42em;line-height:1.8;margin:0}
+.src-bar{display:flex;height:10px;border-radius:2px;overflow:hidden;background:var(--muted-fill);margin:14px 0 8px}
+.src-bar span{display:block;height:100%}
+.src-legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--text-8);color:var(--muted-foreground)}
+.src-legend i{display:inline-block;width:.7em;height:.7em;border-radius:2px;margin-right:.35em;vertical-align:-.05em}
+.text-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:20px 0 0}
+.text-facts dt{font-size:var(--text-8);color:var(--muted-foreground)}
+.text-facts dd{margin:0;font-size:1.125rem}
+.status{font-size:var(--text-7);color:var(--muted-foreground);margin:14px 0 0}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.callout{border-left:3px solid var(--primary);padding:8px 16px;background:var(--muted-fill);font-size:var(--text-7);margin-top:18px;border-radius:0 var(--radius) var(--radius) 0}
+.legend-flag{display:inline-block;width:1.6em;border-bottom:2px dotted var(--unsure);vertical-align:middle}
+aside.card{padding:20px}
+aside.card section + section{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+aside.card h3{font-size:var(--text-8);text-transform:uppercase;letter-spacing:.08em;color:var(--muted-foreground);margin:0 0 12px}
+aside.card dl{display:flex;flex-direction:column;gap:12px;margin:0}
+aside.card dt{font-size:var(--text-8);color:var(--muted-foreground)}
+aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
+.downloads{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.downloads a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-decoration:none;color:var(--foreground);padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius)}
+.downloads a:hover{background:var(--hover)}
+.downloads small{grid-column:1;font-size:var(--text-8);color:var(--muted-foreground)}
+.downloads .size{grid-row:1/span 2;grid-column:2;align-self:center;font-size:var(--text-8);color:var(--muted-foreground)}
+.citations{padding-block:8px 24px;display:flex;flex-direction:column;gap:12px}
+.citations h2{font-size:var(--text-4);margin:0}
+.cite{padding:16px;overflow-wrap:anywhere;font-size:var(--text-7);margin:0}
+.citations p{max-width:72ch;margin:0}
+@media (max-width:900px){.record{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:768px){
+  .poster{grid-template-columns:minmax(0,1fr);padding-block:20px 32px}
+  .poster figure{max-width:200px}
+  .document-facts{gap:12px 24px}
+}
 </style>
 </head>
 <body>
-<main class="wrap" id="main"><p>Loading…</p></main>
+<main id="main"><div class="container" style="padding-block:40px"><p>Loading…</p></div></main>
 <script>
 (async function () {
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const item = new URLSearchParams(location.search).get('b');
   const main = document.getElementById('main');
-  if (!item) { main.innerHTML = '<p>No book chosen. <a href="../library/">Go to the library</a>.</p>'; return; }
+  if (!item) { main.innerHTML = '<div class="container" style="padding-block:40px"><p>No book chosen. <a href="../library/">Go to the library</a>.</p></div>'; return; }
   const base = `../specimen/${encodeURIComponent(item)}/`;
   const b = await fetch(base + 'book.json').then(r => { if (!r.ok) throw new Error('not found'); return r.json(); });
   const dls = await fetch('../downloads/index.json').then(r => r.json()).catch(() => []);
@@ -78,67 +98,124 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
   const pct = v => (100 * v / tot < 1 ? (100 * v / tot).toFixed(1) : Math.round(100 * v / tot)) + '%';
   const pnum = p => parseInt(p.slice(1), 10);
   const printed = Object.fromEntries(b.pages.map(p => [p.id, p.printed]));
-  const fact = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
+  const withText = b.pages.filter(p => p.lines).length;
+  const uncertain = (s.sources || {}).tesseract || 0;
   // the licence Gpura states for the book, never a guess ("Public domain (per Gpura)" was an old fetch fallback)
   const licence = /^\s*(not stated by gpura|public domain \(per gpura\))?\s*$/i.test(b.rights || '') ? '' : b.rights.trim();
   const cite = `${b.author ? b.author + ', ' : ''}${b.title_en || b.title}${b.date ? ' (' + b.date + ')' : ''}. ` +
     `Digital edition from the Gpura Corpus, ${s.pages_encoded} page${s.pages_encoded === 1 ? '' : 's'} encoded in TEI P5, PAGE-XML and ALTO` +
     `${s.reviewed ? '' : ', automatic, not reviewed'}. ${location.origin}${location.pathname}?b=${item}. Source: ${b.gpura_item}.`;
+  const coverId = s.cover || first;
+  const coverSrc = scan(b, coverId, (b.pages.find(x => x.id === coverId) || {}).canvas, base);
+  const badge = s.reviewed
+    ? `<a class="badge outline" href="#text-of-book" title="How this text was made"><span class="dot"></span>Checked line by line, not yet verified by a person</a>`
+    : `<a class="badge automatic" href="#text-of-book" title="How this text was made"><span class="dot"></span>Automatic, not reviewed</a>`;
   main.innerHTML = `
-  <section class="top">
-    <a class="cover" href="${read(s.cover || first)}"><img src="${scan(b, s.cover || first, (b.pages.find(x => x.id === (s.cover || first)) || {}).canvas, base)}" alt="First text page of the book"></a>
-    <div>
-      <span class="eyebrow">Book in the corpus</span>
-      <h1>${esc(b.title)}</h1>
-      ${b.title_en ? `<div class="en">${esc(b.title_en)}</div>` : ''}
-      <dl class="facts">
-        ${fact('Author', esc([b.author, b.author_ml].filter(Boolean).join(' · ')))}
-        ${fact('Translator', esc(b.translator))}
-        ${fact('Publisher', esc(b.publisher))}
-        ${fact('Printer', esc(b.printer))}
-        ${fact('Date', esc(b.date))}
-        ${fact('Pages', `${s.pages_encoded} encoded of ${esc(b.pages_total)}${s.non_text_pages ? ` (${s.non_text_pages} covers or blank pages without text)` : ''}`)}
-        ${fact('Size', esc(b.dimensions))}
-        ${fact('Copy', esc(b.holding))}
-        ${fact('Rights', esc(licence || 'not stated by Gpura'))}
-        ${fact('At Gpura', b.gpura_item ? `<a href="${esc(b.gpura_item)}">${esc(b.gpura_item.replace('https://', ''))}</a>` : '')}
-      </dl>
-      <div class="actions">
-        <a class="btn primary" href="${read(first)}">Read online</a>
-        ${b.dictionary ? `<a class="btn" href="${base}dictionary.html">Dictionary entries</a>` : ''}
-        <a class="btn" href="../print.html?item=${encodeURIComponent(item)}">PDF view</a>
-        ${zip ? `<a class="btn" href="${zipHref(zip, '../')}" download>Download files (ZIP, ${(zip.bytes / 1e6).toFixed(1)} MB)</a>` : ''}
-        <a class="btn" href="${base}#${first}">Inspect the encoding</a>
+  <header class="stage">
+    <img class="backdrop" src="${esc(coverSrc)}" alt="">
+    <div class="container poster">
+      <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../">Home</a></li><li aria-hidden="true">/</li><li><a href="../library/">Library</a></li></ol></nav>
+      <figure><a href="${read(coverId)}"><img class="cover" src="${esc(coverSrc)}" alt="First text page of the book"></a></figure>
+      <div>
+        <h1 class="ml">${esc(b.title)}</h1>
+        ${b.title_en ? `<p class="en">${esc(b.title_en)}</p>` : ''}
+        ${b.author || b.author_ml ? `<p class="by">${b.author_ml ? `<span class="ml">${esc(b.author_ml)}</span>${b.author ? ' · ' : ''}` : ''}${esc(b.author || '')}</p>` : ''}
+        <dl class="document-facts">
+          ${fact('Year', esc(b.date))}
+          ${fact('Pages', esc(b.pages_total))}
+          ${fact('Text', `${withText.toLocaleString('en-IN')} / ${esc(b.pages_total || s.pages_encoded)} pages`)}
+          ${fact('Lines', (s.lines || 0).toLocaleString('en-IN'))}
+        </dl>
+        <div class="cta">
+          <a class="btn primary" href="${read(first)}">Read the text</a>
+          <a class="btn" href="../print.html?item=${encodeURIComponent(item)}">PDF view</a>
+          ${zip ? `<a class="btn" href="${zipHref(zip, '../')}" download>Download files (ZIP, ${(zip.bytes / 1e6).toFixed(1)} MB)</a>` : ''}
+          ${badge}
+        </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  ${b.toc.length ? `<section style="display:flex;flex-direction:column;gap:12px" aria-labelledby="h-toc">
-    <h2 id="h-toc">Contents</h2>
-    <ol class="toc">${b.toc.map(t => `<li><a class="ml" href="${read(t.page)}">${esc(t.title)}</a><span class="pg" title="${printed[t.page] ? 'printed page number' : 'page of the scan (no printed number found)'}">${printed[t.page] ? 'p. ' + esc(printed[t.page]) : 'scan ' + pnum(t.page)}</span></li>`).join('')}</ol>
-  </section>` : ''}
+  <div class="container">
+    <div class="record">
+      <div>
+        ${b.toc.length ? `<section aria-labelledby="h-toc">
+          <h2 id="h-toc">Contents</h2>
+          <ol class="toc">${b.toc.map(t => `<li><a class="ml" href="${read(t.page)}">${esc(t.title)}</a><span class="pg" title="${printed[t.page] ? 'printed page number' : 'page of the scan (no printed number found)'}">${printed[t.page] ? 'p. ' + esc(printed[t.page]) : 'scan ' + pnum(t.page)}</span></li>`).join('')}</ol>
+        </section>` : ''}
 
-  <section class="two">
-    <div class="panel" aria-labelledby="h-src">
-      <h2 id="h-src">Where the text comes from</h2>
-      <div class="bar" role="img" aria-label="Share of lines by source">${srcs.map(([k, v]) => `<span style="width:${100 * v / tot}%;background:var(--s-${k})" title="${esc(NAMES[k] || k)}: ${v} lines"></span>`).join('')}</div>
-      <div class="legend">${srcs.map(([k, v]) => `<span><i style="background:var(--s-${k})"></i>${esc(NAMES[k] || k)} · ${v.toLocaleString()} lines (${pct(v)})</span>`).join('')}</div>
-      <p class="status">${esc(s.status)}</p>
-      <div class="checks">
-        ${ck.page_valid ? `<span class="chip">PAGE-XML: ${ck.page_valid} of ${s.pages_encoded} valid</span>` : ''}
-        ${ck.alto_valid ? `<span class="chip">ALTO: ${ck.alto_valid} of ${s.pages_encoded} valid</span>` : ''}
-        ${ck.tei_valid ? '<span class="chip">TEI P5: valid</span>' : ''}
-        <span class="chip warn">${s.reviewed ? 'Not yet verified by a person' : 'Automatic: not reviewed by a person'}</span>
+        <section aria-labelledby="h-src" id="text-of-book">
+          <h2 id="h-src">Where the text comes from</h2>
+          <p class="prose">${s.reviewed ? 'Each line of this text was checked against the scan, line by line; no person has verified it yet.' :
+            'This text was made by machine and no person has checked it yet.'} Every line is placed on the scan, so you can compare them: choose a line in the reader to see where it is on the page.</p>
+          <div class="src-bar" role="img" aria-label="Share of lines by source">${srcs.map(([k, v]) => `<span style="width:${100 * v / tot}%;background:var(--s-${k})" title="${esc(NAMES[k] || k)}: ${v} lines"></span>`).join('')}</div>
+          <div class="src-legend">${srcs.map(([k, v]) => `<span><i style="background:var(--s-${k})"></i>${esc(NAMES[k] || k)} · ${v.toLocaleString()} lines (${pct(v)})</span>`).join('')}</div>
+          <dl class="text-facts">
+            <div><dt>Pages encoded</dt><dd>${esc(s.pages_encoded)} of ${esc(b.pages_total)}</dd></div>
+            <div><dt>Pages with text</dt><dd>${withText.toLocaleString('en-IN')}</dd></div>
+            <div><dt>Lines</dt><dd>${(s.lines || 0).toLocaleString('en-IN')}</dd></div>
+            ${s.non_text_pages ? `<div><dt>Covers or blank pages</dt><dd>${s.non_text_pages}</dd></div>` : ''}
+          </dl>
+          <p class="status">${esc(s.status)}</p>
+          <div class="checks">
+            ${ck.page_valid ? `<span class="badge outline">PAGE-XML: ${ck.page_valid} of ${s.pages_encoded} valid</span>` : ''}
+            ${ck.alto_valid ? `<span class="badge outline">ALTO: ${ck.alto_valid} of ${s.pages_encoded} valid</span>` : ''}
+            ${ck.tei_valid ? '<span class="badge outline">TEI P5: valid</span>' : ''}
+            <span class="badge automatic">${s.reviewed ? 'Not yet verified by a person' : 'Automatic: not reviewed by a person'}</span>
+          </div>
+          <p class="callout">In the reader, lines with a <span class="legend-flag"></span> dotted underline are uncertain: their text comes from Tesseract only or from an AI reading of the line image, or it is marked uncertain.${uncertain ? ` This book has ${uncertain.toLocaleString('en-IN')} lines from Tesseract only.` : ''} Found a mistake? Tell us with the page and line ID.</p>
+        </section>
       </div>
+
+      <aside class="card" aria-label="Catalogue record">
+        <section>
+          <h3>Publication</h3>
+          <dl>
+            ${fact('Author', esc([b.author, b.author_ml].filter(Boolean).join(' · ')))}
+            ${fact('Translator', esc(b.translator))}
+            ${fact('Publisher', b.publisher_ml ? `<span class="ml">${esc(b.publisher_ml)}</span>${b.publisher ? ' (' + esc(b.publisher) + ')' : ''}` : esc(b.publisher))}
+            ${fact('Printer', esc(b.printer))}
+            ${fact('Date', esc(b.date))}
+            ${fact('Pages', `${s.pages_encoded} encoded of ${esc(b.pages_total)}${s.non_text_pages ? ` (${s.non_text_pages} covers or blank pages without text)` : ''}`)}
+            ${fact('Size', esc(b.dimensions))}
+          </dl>
+        </section>
+        <section>
+          <h3>Provenance &amp; access</h3>
+          <dl>
+            ${fact('Copy', esc(b.holding))}
+            ${fact('Digitized', esc(b.digitized))}
+            ${fact('At Gpura', b.gpura_item ? `<a href="${esc(b.gpura_item)}">${esc(b.gpura_item.replace('https://', ''))}</a>` : '')}
+            ${fact('Rights', esc(licence || 'not stated by Gpura'))}
+          </dl>
+        </section>
+        <section id="downloads">
+          <h3>Download the text</h3>
+          <ul class="downloads">
+            ${zip ? `<li><a href="${zipHref(zip, '../')}" download><span>Everything (ZIP)</span><small>TEI, PAGE-XML, ALTO, plain text and metadata</small><span class="size">${(zip.bytes / 1e6).toFixed(1)} MB</span></a></li>` : ''}
+            <li><a href="${base}tei-source.txt"><span>TEI P5 (.xml, as text)</span><small>The whole book: text, structure and metadata</small></a></li>
+            <li><a href="${base}#${first}"><span>Inspect the encoding</span><small>Each page's PAGE-XML, ALTO and TEI beside the scan</small></a></li>
+            ${b.dictionary ? `<li><a href="${base}dictionary.html"><span>Dictionary entries</span><small>One page's entries encoded in TEI</small></a></li>` : ''}
+            <li><a href="../print.html?item=${encodeURIComponent(item)}"><span>PDF view</span><small>Layout facsimile and reading edition, A4</small></a></li>
+          </ul>
+        </section>
+      </aside>
     </div>
-    <div class="panel" aria-labelledby="h-cite">
+
+    <section class="citations" id="cite" aria-labelledby="h-cite">
       <h2 id="h-cite">Cite and comment</h2>
-      <div class="cite">${esc(cite)}</div>
+      <p class="card cite" id="cite-text">${esc(cite)}</p>
+      <div><button type="button" class="btn small" id="copy-cite">Copy</button></div>
       <p class="status">${licence ? `Licence stated by Gpura for this book: ${esc(licence)}.` : 'Licence not stated by Gpura for this book.'} The files are published with Gpura's agreement; check the work's copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura's copyright notice</a>). The scans are Gpura's. Found an error or have a suggestion? Please tell us, with the page and, if you can, the line ID shown in the reader.</p>
-      <div class="actions" style="margin-top:0"><a class="btn" href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">Give feedback</a></div>
-    </div>
-  </section>`;
-})().catch(e => { document.getElementById('main').innerHTML = '<p>Could not load this book: ' + e.message + '. <a href="../library/">Go to the library</a>.</p>'; });
+      <div><a class="btn" href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">Give feedback</a></div>
+    </section>
+  </div>`;
+  const cb = document.getElementById('copy-cite');
+  cb.addEventListener('click', () => {
+    navigator.clipboard?.writeText(cite).then(() => { cb.textContent = 'Copied'; setTimeout(() => { cb.textContent = 'Copy'; }, 1500); }, () => {});
+  });
+})().catch(e => { document.getElementById('main').innerHTML = '<div class="container" style="padding-block:40px"><p>Could not load this book: ' + e.message + '. <a href="../library/">Go to the library</a>.</p></div>'; });
 </script>
 </body>
 </html>

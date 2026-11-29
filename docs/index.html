@@ -6,58 +6,85 @@
 <title>Gpura Corpus</title>
 <meta name="description" content="A proposal and working specimen for a structured, standards-based text corpus of the Granthappura digital archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Malayalam:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="nav.js"></script>
 <style>
-/* Layout: short landing column; three entry cards in reading order (why → how → evidence) */
-:root{--bg:#F4F5F3;--surface:#FFFFFF;--sunk:#E9ECE8;--fg:#1B2220;--muted:#5A6662;--line:#D3D9D5;--accent:#2B6A8A;--page:#A35A16;--tei:#674A96;
-  --f-display:"Spectral",Georgia,serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--f-ml:"Noto Serif Malayalam","Manjari","Rachana",serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141917;--surface:#1C2320;--sunk:#232B28;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;--page:#E3A266;--tei:#B79BE3;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141917;--surface:#1C2320;--sunk:#232B28;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;--page:#E3A266;--tei:#B79BE3;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
-.wrap{max-width:900px;margin:0 auto;padding-block:56px 80px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:44px}
-h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
-h1{font-family:var(--f-display);font-size:clamp(2.2rem,6vw,3.2rem);font-weight:700}
-h2{font-family:var(--f-display);font-size:1.35rem}
-h3{font-size:1.05rem;font-weight:600}
+/* Layout: hero (as gpura.org's home: title, lede, search, one line of counts), a shelf of covers, then the
+   entry cards in reading order (try → why → how → evidence), the three layers and the harness */
+:root{--iiif:#2B6A8A;--page:#A35A16;--tei:#674A96}
+:root[data-theme="dark"]{--iiif:#7DB8D6;--page:#E3A266;--tei:#B79BE3}
+main{display:flex;flex-direction:column;gap:56px;padding-bottom:24px}
+h2{font-size:var(--text-2);margin:0}
+h3{font-size:1.0625rem;margin:0}
 p{margin:0;max-width:66ch}
-a{color:var(--accent)}
-.ml{font-family:var(--f-ml)}
-.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.lede{font-size:1.12rem;color:var(--muted)}
-.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.entry{display:flex;flex-direction:column;gap:8px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg);min-width:0}
-.entry:hover,.entry:focus-visible{border-color:var(--fg);outline:none}
-.entry p{font-size:.92rem;color:var(--muted)}
-.entry .go{margin-top:auto;font-size:.88rem;color:var(--accent);font-weight:500}
-.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:2px solid var(--fg)}
-.layers div{padding:14px 14px 14px 0;display:flex;flex-direction:column;gap:4px}
-.layers b{font-family:var(--f-mono);font-size:.82rem}
-.layers p{font-size:.9rem;color:var(--muted)}
-pre{margin:0;background:var(--sunk);border-radius:6px;padding:12px 14px;overflow-x:auto;font-family:var(--f-mono);font-size:.82rem;line-height:1.6}
-.foot{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.hero{display:flex;flex-direction:column;gap:18px;padding-top:56px}
+.hero h1{font-size:clamp(2.25rem,4.2vw,3.75rem);line-height:1.15;margin:0}
+.hero .lede{font-size:1.125rem;max-width:44em}
+.hero .ml-line{font-size:1.0625rem;max-width:44em;line-height:1.9}
+.hero search{max-width:560px}
+.hero .group{display:flex}
+.hero .group input{flex:1;min-width:0;min-height:3rem;font-size:1rem;border-top-right-radius:0;border-bottom-right-radius:0}
+.hero .group .btn{min-height:3rem;border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-1px}
+.counts{font-size:var(--text-7);color:var(--muted-foreground)}
+.counts b{color:var(--foreground)}
+.shelf{display:flex;flex-direction:column;gap:16px}
+.shelf .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,150px);gap:24px;overflow-x:auto;padding:8px 2px 20px;scrollbar-width:thin}
+.book-card{min-width:0;color:var(--foreground);text-decoration:none}
+.book-cover{position:relative;aspect-ratio:2/3;margin:0 0 14px;display:flex;align-items:flex-end;justify-content:center}
+.book-cover::after{content:"";position:absolute;left:-12px;right:-12px;bottom:-6px;height:6px;background:var(--ledge)}
+.book-cover img{max-width:100%;max-height:100%;box-shadow:var(--cover-shadow);border-radius:4px 4px 0 0;background:var(--muted-fill);transition:transform .12s}
+.book-card:hover .book-cover img{transform:translateY(-6px)}
+.book-cover .year{position:absolute;right:6px;bottom:6px;padding:1px 6px;font-size:.6875rem;color:#fff;background:rgb(30 22 21 / .72);border-radius:var(--radius)}
+.book-card h3{font-size:var(--text-7);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book-card .by{font-size:var(--text-8);color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.entry{display:flex;flex-direction:column;gap:8px;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;color:var(--foreground);min-width:0}
+.entry:hover{border-color:var(--primary)}
+.entry p{font-size:var(--text-7);color:var(--muted-foreground)}
+.entry .go{margin-top:auto;padding-top:4px;font-size:var(--text-7);color:var(--link)}
+.entry.feature{border-top:3px solid var(--primary)}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.layers div{padding:16px 0 0;border-top:2px solid var(--foreground);display:flex;flex-direction:column;gap:4px}
+.layers b{font-family:var(--font-mono);font-size:.85rem}
+.layers p{font-size:var(--text-7);color:var(--muted-foreground)}
+pre{margin:0;background:var(--muted-fill);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:.82rem;line-height:1.6}
+section{display:flex;flex-direction:column;gap:16px;min-width:0}
+.foot{font-size:var(--text-7);color:var(--muted-foreground);border-top:1px solid var(--border);padding-top:16px}
 </style>
-<script src="nav.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-  <header style="display:flex;flex-direction:column;gap:14px">
+<main class="container" id="main">
+  <header class="hero">
     <span class="eyebrow">Proposal · <span class="ml">ഗ്രന്ഥപ്പുര</span> (Granthappura)</span>
     <h1>Gpura Corpus</h1>
     <p class="lede">A structured, machine-readable companion to Gpura’s scans: for every item, a standards-based edition that records not only the words but where and how they appear on the page, linked to the page images Gpura already serves through IIIF.</p>
+    <search><form class="group" role="search" action="library/" method="get">
+      <label class="visually-hidden" for="home-q">Search the library</label>
+      <input id="home-q" type="search" name="q" placeholder="Search the books by title or author">
+      <button class="btn primary" type="submit">Search</button>
+    </form></search>
+    <p class="counts" id="counts" aria-live="polite"></p>
   </header>
 
-  <section style="display:flex;flex-direction:column;gap:14px" aria-labelledby="try">
+  <section class="shelf" aria-labelledby="h-shelf" id="shelf" hidden>
+    <div class="hd"><h2 id="h-shelf">In the library</h2><a href="library/">All books</a></div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section aria-labelledby="try">
     <h2 id="try">Try the sample corpus</h2>
     <nav class="entries" aria-label="Sample corpus">
-      <a class="entry" href="read/?b=1957-sir-isaac-newton"><span class="eyebrow">Read online</span><h3>A complete book</h3><p><span class="ml">സർ ഐസക്ക് ന്യൂട്ടൻ</span> (1957), all 163 pages: the scan beside its encoded text, chapter by chapter.</p><span class="go">Start reading →</span></a>
+      <a class="entry feature" href="read/?b=1957-sir-isaac-newton"><span class="eyebrow">Read online</span><h3>A complete book</h3><p><span class="ml">സർ ഐസക്ക് ന്യൂട്ടൻ</span> (1957), all 163 pages: the scan beside its encoded text, chapter by chapter.</p><span class="go">Start reading →</span></a>
       <a class="entry" href="library/"><span class="eyebrow">Library</span><h3>Every book</h3><p>The books encoded so far, each with its contents, where its text comes from, and its files.</p><span class="go">Open the library →</span></a>
       <a class="entry" href="showcase/"><span class="eyebrow">Showcase</span><h3>Layouts we encode</h3><p>Prose, maps, title and contents pages, tables, a dictionary, magazines and a newspaper, each with how much the corpus reproduces.</p><span class="go">See the layouts →</span></a>
       <a class="entry" id="all" href="https://github.com/beniza/gpura-corpus/releases/download/corpus-sample/gpura-corpus-sample.zip"><span class="eyebrow">Download</span><h3>The files</h3><p>TEI, PAGE-XML, ALTO, plain text and metadata for every book, published with Gpura’s agreement. Shared for feedback.</p><span class="go" id="all-size">Download (ZIP) →</span></a>
     </nav>
   </section>
 
-  <section style="display:flex;flex-direction:column;gap:14px" aria-labelledby="why">
+  <section aria-labelledby="why">
     <h2 id="why">The proposal</h2>
     <nav class="entries" aria-label="Proposal">
       <a class="entry" href="proposal/"><span class="eyebrow">Why</span><h3>The proposal</h3><p>Two paragraphs, in English and Malayalam: what the corpus is and why Gpura should build it.</p><span class="go">Read the proposal →</span></a>
@@ -67,16 +94,16 @@ pre{margin:0;background:var(--sunk);border-radius:6px;padding:12px 14px;overflow
     </nav>
   </section>
 
-  <section style="display:flex;flex-direction:column;gap:16px" aria-labelledby="ly">
+  <section aria-labelledby="ly">
     <h2 id="ly">Three layers, one set of IDs</h2>
     <div class="layers">
-      <div><b style="color:var(--accent)">IIIF</b><p>Page images and manifests. Already in place at Gpura.</p></div>
+      <div><b style="color:var(--iiif)">IIIF</b><p>Page images and manifests. Already in place at Gpura.</p></div>
       <div><b style="color:var(--page)">PAGE-XML</b><p>Where every region and line sits on the scan, printed or handwritten, in reading order. ALTO exported from it.</p></div>
       <div><b style="color:var(--tei)">TEI P5</b><p>The edition: structure, metadata, reader annotations, damage, uncertainty, each line pointing back to its place on the image.</p></div>
     </div>
   </section>
 
-  <section style="display:flex;flex-direction:column;gap:12px" aria-labelledby="hn">
+  <section aria-labelledby="hn">
     <h2 id="hn">The harness</h2>
     <p>The <a href="https://github.com/beniza/gpura-corpus">repository</a> holds the pipeline that produced the specimen. Each item is a folder of images and reviewed line data; one command rebuilds every encoding, validates it against the official PAGE, ALTO and TEI schemas, and regenerates the specimen page.</p>
     <pre>python3 run.py items/american-aikyanadu-1971</pre>
@@ -85,7 +112,7 @@ pre{margin:0;background:var(--sunk);border-radius:6px;padding:12px 14px;overflow
   </section>
 
   <p class="foot">Source material: Gpura (gpura.org), Indic Digital Archive Foundation; the corpus is published with Gpura’s agreement. Gpura states no licence for the individual items: check a work’s copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura’s copyright notice</a>). Transcriptions in the specimen are model-made and await human verification. This is an independent proposal, not a Gpura publication.</p>
-</div>
+</main>
 <script>
 // The all-books ZIP's link, size and book count come from downloads/index.json (written by package.py);
 // if it cannot be read, the card keeps its plain "Download (ZIP)" text.
@@ -97,6 +124,19 @@ fetch('downloads/index.json').then(r => r.json()).then(dls => {
   if (d.books) parts.push(`${d.books} books`);
   if (d.bytes) parts.push(`${(d.bytes / 1e6).toFixed(1)} MB`);
   document.getElementById('all-size').textContent = `Download (${parts.join(', ')}) →`;
+}).catch(() => {});
+// One line of counts and a shelf of covers, from the library index (specimen/index.json, written by run.py).
+fetch('specimen/index.json').then(r => r.json()).then(books => {
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const pages = books.reduce((n, b) => n + (b.pages || 0), 0), lines = books.reduce((n, b) => n + (b.lines || 0), 0);
+  document.getElementById('counts').innerHTML = `<b>${books.length}</b> books · <b>${pages.toLocaleString('en-IN')}</b> pages · <b>${lines.toLocaleString('en-IN')}</b> lines of text, each placed on its scan`;
+  const whole = b => b.pages_total && String(b.pages) === String(b.pages_total);
+  const pick = books.slice().sort((a, b) => (whole(b) - whole(a)) || String(a.date).localeCompare(String(b.date)));
+  document.getElementById('rail').innerHTML = pick.slice(0, 18).map(b => `
+    <a class="book-card" href="book/?b=${encodeURIComponent(b.item)}">
+      <figure class="book-cover" style="margin:0 0 14px"><img loading="lazy" src="${esc(b.cover_url || `specimen/${b.item}/${b.cover || 'p001'}.jpg`)}" alt="">${b.date ? `<span class="year">${esc(b.date)}</span>` : ''}</figure>
+      <h3 class="ml">${esc(b.title)}</h3><p class="by">${esc(b.title_en || b.author || '')}</p></a>`).join('');
+  document.getElementById('shelf').hidden = !pick.length;
 }).catch(() => {});
 </script>
 </body>
