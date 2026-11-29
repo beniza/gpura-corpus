@@ -14,7 +14,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from package import DIST, RELEASE_TAG   # noqa: E402
+from package import DIST, NOTICE_URL, RELEASE_TAG   # noqa: E402
 
 
 def gh(*args, check=True):
@@ -28,7 +28,10 @@ def notes():
     return (f"Corpus files (TEI P5, PAGE-XML 2019, ALTO 4.4, plain text, metadata) for the books on the Gpura Corpus "
             f"site: {len(books)} books, {pages:,} encoded pages. One ZIP per book, and `gpura-corpus-sample.zip` with "
             f"all of them. Automatic encoding, not reviewed by a person; text from Gpura's existing OCR. "
-            f"Encoding CC0 1.0. Browse online: https://beniza.github.io/gpura-corpus/library/")
+            f"Licence of the books: not stated by Gpura unless a book's item.json and TEI header say otherwise; "
+            f"published with Gpura's agreement. Check each work's copyright status before reuse: see NOTICE.txt "
+            f"in each ZIP and Gpura's copyright notice ({NOTICE_URL}). "
+            f"Browse online: https://beniza.github.io/gpura-corpus/library/")
 
 
 def main():

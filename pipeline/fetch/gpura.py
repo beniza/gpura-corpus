@@ -237,7 +237,8 @@ def main():
         "iiif_image_base": image_base,
         "canvas_base": canvas_base,
         "canvases_encoded": pages,
-        "rights": item.get("license") or "Public domain (per Gpura)",
+        # Gpura's licence for the item, as the catalogue states it; never guessed (see NOTICE-data)
+        "rights": str(item.get("license") or "").strip() or "not stated by Gpura",
     }
     # Gpura titles often end " - <author>". If the author's record has no English spelling, the English
     # title's suffix is one.

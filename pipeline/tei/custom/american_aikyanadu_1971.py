@@ -8,10 +8,14 @@ verbatim; nothing here edits a reading.  Run from anywhere:
 """
 import os
 import json
+import sys
 import re
 from pathlib import Path
 
 from lxml import etree
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from common import tei_availability  # noqa: E402  (pipeline/common.py; reads this item's item.json "rights")
 
 ROOT = Path(os.environ["GPURA_ITEM_DIR"]) if os.environ.get("GPURA_ITEM_DIR") else Path(__file__).resolve().parent.parent
 OUT = ROOT / "tei" / "american-aikyanadu-p017-019.tei.xml"
@@ -308,8 +312,7 @@ def header(tei):
 
     ps = E("publicationStmt", parent=fd)
     E("authority", parent=ps, text="Unpublished demonstration encoding produced by a digitisation pipeline demo. This is not a Gpura publication and has not been reviewed or released by Gpura or by Kottayam Public Library.")
-    av = E("availability", parent=ps)
-    E("p", parent=av, text="The source volume is in the public domain according to its Gpura item record. No separate licence has been assigned to this demonstration encoding.")
+    tei_availability(ps)
     E("date", parent=ps, when="2026-11-02", text="2026-11-02")
 
     ns = E("notesStmt", parent=fd)
