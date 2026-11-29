@@ -100,18 +100,27 @@ def by_role(people, role, malayalam):
 
 # Most of Gpura's text was made by a general chat model (Gemini 2.0 Flash, per its own disclaimer). Pages carry the
 # model's preamble ("Here is the text extracted from the image:"), markdown fences, a disclaimer footer, and on
-# empty pages a reply instead of text ("There is no text in this image.", refusals). Each pattern is narrow: it must
-# name the image / the extraction / the model, so a printed line that merely starts "Here is" or "I cannot", or a
-# heading "Disclaimer", is kept. Everything removed is returned, so the original can be rebuilt.
+# empty pages a reply instead of text ("There is no text in this image.", "I'm unable to find any text in the image
+# you sent.", "I'm afraid …", "Unfortunately, I am unable …", refusals). Each pattern is narrow: a reply must be the
+# whole page (at most 2 lines, 300 characters) and name the image / the text / the extraction, so a printed line that
+# merely starts "Here is", "I cannot" or "I'm afraid", or a heading "Disclaimer", is kept. Everything removed is
+# returned, so the original can be rebuilt.
 PREAMBLE = re.compile(r"^\s*(?:(?:certainly|sure|okay|ok|of course)[!,.]?\s*)?here(?:'s| is| are)\b[^\n]{0,160}?"
                       r"\b(?:image|extracted|transcri\w*|ocr)\b[^\n]{0,160}:\s*$", re.I)
 FENCE = re.compile(r"^\s*```[a-z]*\s*$", re.I)
 DISCLAIMER_BLOCK = re.compile(r"(?ms)^\s*-{2,}\s*Disclaimer\s*-{2,}\s*$(.*)\Z", re.I)
 GEMINI_LINE = re.compile(r"(?m)^[^\n]*auto-generated using Google Gemini[^\n]*$\n?", re.I)
-REPLY = re.compile(r"^\s*(?:there (?:is|are) no (?:visible |legible |readable |discernible |clear )?(?:text|words|writing)|"
-                   r"(?:i'?m|i am) sorry|i (?:can ?not|can't|am unable|'m unable)|the image (?:is blank|does not contain|"
-                   r"contains no|appears to be))", re.I)
+I_AM = r"i(?:['’]?m| am)"          # I'm, I’m, Im, I am
+REPLY = re.compile(r"^\s*(?:(?:unfortunately|sorry)[,!.]?\s*)?(?:"
+                   r"there (?:is|are) no (?:visible |legible |readable |discernible |clear )?(?:text|words|writing)|"
+                   r"there (?:is|are) (?:some |faint |very faint |little )?(?:text|writing) (?:in|on) (?:the|this) "
+                   r"(?:image|page|picture|scan)\b[^\n]{0,60}?\bbut\b|"
+                   rf"{I_AM} (?:so |very |really )?sorry|{I_AM} afraid|{I_AM} having (?:some )?(?:trouble|difficulty)|"
+                   rf"{I_AM} (?:unable|not able)|i (?:can ?not|can['’]t)|"
+                   r"(?:the|this) image (?:is blank|does not contain|doesn['’]t contain|contains no|appears to be))", re.I)
 REPLY_TOPIC = re.compile(r"\b(?:image|picture|photo|scan|text|transcri\w*|extract\w*)\b", re.I)
+# A page whose only line is the model's sentence around the page's text: 'The image contains the text "MATHEMATICS".'
+WRAPPED = re.compile(r'^(The image contains the text ["“])(.+?)(["”]\.)$')
 
 
 def clean_gpura_text(t):
@@ -141,7 +150,11 @@ def clean_gpura_text(t):
         removed += [f.strip() for f in fences]; notes.append("fence")
     t = "\n".join(lines).strip("\n")
     body = [l for l in t.split("\n") if l.strip()]
-    if 0 < len(body) <= 2 and len(t) <= 300 and REPLY.match(t) and REPLY_TOPIC.search(t):
+    w = WRAPPED.match(t.strip()) if len(body) == 1 else None
+    if w:      # keep the text, drop the sentence around it (both parts recorded: prefix + text + suffix rebuilds it)
+        removed += [w.group(1), w.group(3)]; notes.append("model sentence around the text")
+        t = w.group(2)
+    elif 0 < len(body) <= 2 and len(t) <= 300 and REPLY.match(t) and REPLY_TOPIC.search(t):
         removed.append(t.strip()); notes.append("model reply instead of text")
         t = ""
     info = {"notes": sorted(set(notes), key=notes.index), "removed": removed} if removed else {}
