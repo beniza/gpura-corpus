@@ -76,6 +76,39 @@ def by_role(people, role, malayalam):
     return None
 
 
+# Most of Gpura's text was made by a general chat model (Gemini 2.0 Flash, per its own disclaimer). Pages carry the
+# model's preamble ("Here is the text extracted from the image:"), markdown fences, a disclaimer footer, and on
+# empty pages a reply instead of text ("There is no text in this image.", refusals).
+PREAMBLE = re.compile(r"^\s*(?:certainly!?|sure!?|okay[,.!]?)?\s*here(?:'s| is| are)\b[^\n]{0,120}?\b(?:text|transcription)\b"
+                      r"[^\n]{0,160}:\s*$", re.I)
+FENCE = re.compile(r"^\s*```[a-z]*\s*$", re.I)
+DISCLAIMER = re.compile(r"(?s)\n?-*\s*Disclaimer\s*-*\s*\n.*$|This text is auto-generated using Google Gemini[^\n]*", re.I)
+NO_TEXT = re.compile(r"^\s*(?:there (?:is|are) no (?:visible |legible |readable |discernible )?(?:text|words)|"
+                     r"(?:i'?m|i am) sorry|i (?:can ?not|can't|am unable|'m unable)|the image (?:is blank|does not contain|"
+                     r"contains no))", re.I)
+
+
+def clean_gpura_text(t):
+    """Strip a chat model's wrapping from one page of Gpura's text. Returns (text, notes)."""
+    notes = []
+    t = unicodedata.normalize("NFC", t.replace("\r\n", "\n"))
+    if DISCLAIMER.search(t):
+        t = DISCLAIMER.sub("", t); notes.append("disclaimer")
+    lines = t.split("\n")
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    if lines and PREAMBLE.match(lines[0]):
+        if re.search(r"correct|improv|readab|fix", lines[0], re.I):
+            notes.append("model says it corrected the text")
+        lines.pop(0); notes.append("preamble")
+    if any(FENCE.match(l) for l in lines):
+        lines = [l for l in lines if not FENCE.match(l)]; notes.append("fence")
+    t = "\n".join(lines).strip("\n")
+    if NO_TEXT.match(t) and len(t) < 400:
+        notes.append("model reply instead of text: " + " ".join(t.split())[:120]); t = ""
+    return (t + "\n" if t.strip() else ""), notes
+
+
 def parse_pages(spec, n):
     if not spec:
         return list(range(1, n + 1))
@@ -175,6 +208,8 @@ def main():
                             newline="\n")
         except SystemExit as e:
             print(f"  note: full text not available ({e}); continuing with per-page text", flush=True)
+    cf = out / "ocr" / "gpura_cleaning.json"     # what was stripped from each page's text, for provenance
+    cleaning = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {}
     for n in pages:
         c = canvases[n - 1]
         img = out / "images" / f"p{n:03d}.jpg"
@@ -188,11 +223,16 @@ def main():
             text = ""
             if tb:
                 try:   # a manifest may point at a page text file that does not exist: treat as no text
-                    text = get(tb[0]["id"])
+                    text, notes = clean_gpura_text(get(tb[0]["id"]))
+                    if notes:
+                        cleaning[f"{n:04d}"] = notes
                 except SystemExit as e:
                     print(f"  note: no text for canvas {n} ({e})", flush=True)
             txt.write_text(text, encoding="utf-8", newline="\n")
         print(f"  canvas {n}: {img.name}, {txt.name}", flush=True)
+    if cleaning:
+        cf.write_text(json.dumps(dict(sorted(cleaning.items())), ensure_ascii=False, indent=1) + "\n",
+                      encoding="utf-8", newline="\n")
     print(out)
 
 

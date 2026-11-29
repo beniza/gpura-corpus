@@ -3,7 +3,9 @@
 
     python3 pipeline/tools/package.py [item ...]        # default: every item that has a site page
 
-Writes docs/downloads/<item>.zip and docs/downloads/index.json (sizes, page counts), containing:
+Writes docs/downloads/<item>.zip and docs/downloads/index.json (sizes, page counts, download address). Light books
+(item.json "site_mode": "light") and the all-books ZIP go to dist/downloads/ instead (not in git) and are published
+as assets of the GitHub release RELEASE_TAG by pipeline/tools/release.py. Each ZIP contains:
   README.txt          what is inside, how it was made, provenance of the text, licence, citation, feedback
   item.json           catalogue metadata (from Gpura's catalogue record)
   tei/                the TEI P5 edition (and the dictionary encoding, where there is one)
@@ -22,6 +24,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "docs" / "downloads"
+DIST = REPO / "dist" / "downloads"
+RELEASE_TAG = "corpus-sample"
+RELEASE_URL = f"https://github.com/beniza/gpura-corpus/releases/download/{RELEASE_TAG}/"
 SITE = "https://beniza.github.io/gpura-corpus"
 FEEDBACK = "https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md"
 
@@ -120,9 +125,16 @@ def package(item):
         base = meta.get("iiif_image_base", "")
         z.writestr(f"{root}/images.txt", "".join(f"{p}\t{base}{int(p[1:]):04d}.jpg/full/max/0/default.jpg\n" for p in pages))
         z.write(REPO / "LICENSE-data", f"{root}/LICENSE.txt")
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{root}.zip").write_bytes(buf.getvalue())
-    return {"item": root, "pages": len(pages), "bytes": len(buf.getvalue())}
+    off_site = meta.get("site_mode") == "light"
+    folder = DIST if off_site else OUT
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{root}.zip").write_bytes(buf.getvalue())
+    return {"item": root, "pages": len(pages), "bytes": len(buf.getvalue()),
+            "url": (RELEASE_URL if off_site else "downloads/") + f"{root}.zip"}
+
+
+def zip_path(r):
+    return (DIST if r.get("url", "").startswith("http") else OUT) / f"{r['item']}.zip"
 
 
 def main():
@@ -136,14 +148,19 @@ def main():
     old = {r["item"]: r for r in json.loads(idx.read_text(encoding="utf-8")) if r["item"] != "*"} if idx.exists() else {}
     old.update({r["item"]: r for r in res})
     # the whole sample corpus in one ZIP: every book's package, side by side
-    allz = OUT / "gpura-corpus-sample.zip"
+    DIST.mkdir(parents=True, exist_ok=True)
+    allz = DIST / "gpura-corpus-sample.zip"
     with zipfile.ZipFile(allz, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for r in sorted(old.values(), key=lambda r: r["item"]):
-            with zipfile.ZipFile(OUT / f"{r['item']}.zip") as one:
+            if not zip_path(r).exists():
+                print(f"  missing {zip_path(r)} (run package.py {r['item']} first)"); continue
+            with zipfile.ZipFile(zip_path(r)) as one:
                 for info in one.infolist():
                     z.writestr(f"gpura-corpus-sample/{info.filename}", one.read(info))
         z.write(REPO / "LICENSE-data", "gpura-corpus-sample/LICENSE.txt")
-    old["*"] = {"item": "*", "file": allz.name, "books": len(old), "bytes": allz.stat().st_size}
+    (OUT / allz.name).unlink(missing_ok=True)     # the old in-repo copy
+    old["*"] = {"item": "*", "file": allz.name, "books": len(old), "bytes": allz.stat().st_size,
+                "url": RELEASE_URL + allz.name}
     print(f"  all: {allz.name}, {allz.stat().st_size / 1e6:.1f} MB")
     idx.write_text(json.dumps(sorted(old.values(), key=lambda r: r["item"]), indent=1) + "\n", encoding="utf-8", newline="\n")
 

@@ -87,6 +87,24 @@ def validate(item):
         sys.exit("validation failed")
 
 
+IMAGE_SUFFIX = ".jpg/full/1200,/0/default.jpg"     # IIIF size the site shows for light books
+
+
+def raw_base():
+    """https://raw.githubusercontent.com/<owner>/<repo>/main/ from the git remote: light books read their PAGE-XML,
+    ALTO and Gpura text from the repository (CORS-enabled) instead of copies under docs/."""
+    url = os.environ.get("GPURA_RAW_BASE")
+    if url:
+        return url
+    r = subprocess.run(["git", "remote", "get-url", "origin"], cwd=REPO, capture_output=True, text=True)
+    m = re.search(r"github\.com[:/]([^/]+)/([^/.]+)", r.stdout)
+    return f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}/main/" if m else ""
+
+
+def light(meta):
+    return meta.get("site_mode") == "light"
+
+
 IIIF_CROP = re.compile(r"https://iiif\.gpura\.org/iiif/3/[^\"']*?__(\d{4})\.jpg/(\d+),(\d+),(\d+),(\d+)/[^/\"']+/(\d+)/default\.jpg")
 
 
@@ -96,9 +114,10 @@ def build_site(item):
     out = REPO / "docs" / "specimen" / name
     out.mkdir(parents=True, exist_ok=True)
     pages = sorted(Path(p).name.split(".")[0] for p in glob.glob(str(item / "ocr" / "*.lines.json")))
+    meta = item_json(item)
     def image(p):
         return next(f for f in (item / "images" / f"{p}.png", item / "images" / f"{p}.jpg") if f.exists())
-    for p in pages:
+    for p in ([] if light(meta) else pages):   # light books: no copies (scans from Gpura, XML from the repository)
         im = Image.open(image(p)).convert("RGB")
         w = 1200
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(out / f"{p}.jpg", quality=72, optimize=True, progressive=True)
@@ -120,21 +139,23 @@ def build_site(item):
         src.thumbnail((1400, 1400), Image.LANCZOS)
         src.save(out / fn, quality=80, optimize=True, progressive=True)
         return fn
-    (out / "reading.html").write_text(IIIF_CROP.sub(local_crop, html), encoding="utf-8")
-    meta = json.loads((item / "item.json").read_text(encoding="utf-8")) if (item / "item.json").exists() else {}
+    (out / "reading.html").write_text(html if light(meta) else IIIF_CROP.sub(local_crop, html), encoding="utf-8")
     plist = []
     for p in pages:
         lj = json.loads((item / "ocr" / f"{p}.lines.json").read_text(encoding="utf-8"))
         plist.append({"id": p, "canvas": lj.get("canvas"), "printed": lj.get("printed_page")})
     summary = book_summary(item, pages, out)
     (out / "pages.json").write_text(json.dumps({**meta, "item": name, "tei": tei_file(item).name, "pages": plist,
-                                                "summary": summary}, ensure_ascii=False, indent=1), encoding="utf-8")
+                                                "summary": summary, **sources_of(item, meta)},
+                                               ensure_ascii=False, indent=1), encoding="utf-8")
     findings = item / "site" / "findings.html"
     if findings.exists():
         shutil.copy(findings, out / "findings.html")
     tmpl = REPO / "docs" / "specimen" / "explorer.html"
     shutil.copy(tmpl, out / "index.html")
     print(f"  site → {out.relative_to(REPO)}/ ({len(pages)} pages)")
+    if os.environ.get("GPURA_BATCH"):   # batch.py packages and indexes once at the end (books run in parallel)
+        return
     subprocess.run([sys.executable, str(REPO / "pipeline" / "tools" / "package.py"), name], check=True)   # downloads/<item>.zip
     book_index()
 
@@ -177,6 +198,14 @@ def toc_from_tei(item):
     return chapters
 
 
+def sources_of(item, meta):
+    """Where a light book's pages find their scans and corpus files."""
+    if not light(meta):
+        return {}
+    return {"image_base": meta["iiif_image_base"], "image_suffix": IMAGE_SUFFIX,
+            "corpus_base": raw_base() + "items/" + item.name + "/"}
+
+
 def book_summary(item, pages, out):
     """Per-page data files for the reader (data/pNNN.json) and the book's summary (book.json)."""
     meta = item_json(item)
@@ -199,8 +228,10 @@ def book_summary(item, pages, out):
             n += len(ls)
             regions.append({"id": r["id"], "type": r["type"], "production": r.get("production", "printed"),
                             "bbox": r.get("bbox"), "lines": ls})
+        canvas = lj.get("canvas") or int(p[1:])
+        img = (meta["iiif_image_base"] + f"{int(canvas):04d}" + IMAGE_SUFFIX) if light(meta) else f"{p}.jpg"
         rec = {"id": p, "canvas": lj.get("canvas"), "printed": lj.get("printed_page"), "width": lj["width"],
-               "height": lj["height"], "image": f"{p}.jpg", "regions": regions, "unplaced": len(lj.get("unplaced", [])),
+               "height": lj["height"], "image": img, "regions": regions, "unplaced": len(lj.get("unplaced", [])),
                **({"non_text": lj["non_text"]} if lj.get("non_text") else {})}
         (data / f"{p}.json").write_text(json.dumps(rec, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
         plist.append({"id": p, "canvas": lj.get("canvas"), "printed": lj.get("printed_page"), "lines": n})
@@ -220,7 +251,7 @@ def book_summary(item, pages, out):
                                      "gpura_item", "iiif_manifest")}
     book.update({"item": item.name, "summary": summary, "pages": plist, "toc": toc_from_tei(item),
                  "tei": "tei-source.txt", "dictionary": (out / "dictionary.html").exists() or
-                 any((item / "tei").glob("*.dict.tei.xml"))})
+                 any((item / "tei").glob("*.dict.tei.xml")), **sources_of(item, meta)})
     (out / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return summary
 
@@ -252,9 +283,15 @@ def book_index():
         src = REPO / "items" / m["item"] / "ocr"
         auto = any(json.loads(f.read_text(encoding="utf-8")).get("automatic") for f in src.glob("*.lines.json"))
         sm = m.get("summary") or {}
+        cover_url = None
+        if m.get("image_base") and sm.get("cover"):
+            cv = next((p.get("canvas") for p in m.get("pages", []) if p["id"] == sm["cover"]), None) or int(sm["cover"][1:])
+            cover_url = m["image_base"] + f"{int(cv):04d}.jpg/full/400,/0/default.jpg"
         books.append({"item": m["item"], "title": m.get("title"), "title_en": m.get("title_en"), "date": m.get("date"),
                       "author": m.get("author"), "pages": len(m.get("pages", [])), "pages_total": m.get("pages_total"),
-                      "automatic": auto, "cover": sm.get("cover"), "lines": sm.get("lines"), "sources": sm.get("sources")})
+                      "automatic": auto, "cover": sm.get("cover"), "lines": sm.get("lines"), "sources": sm.get("sources"),
+                      **({"cover_url": cover_url, "image_base": m["image_base"]} if cover_url else {}),
+                      **{k: m[k] for k in ("kind", "period", "language_group", "languages") if m.get(k)}})
     books.sort(key=lambda b: (b["automatic"], b["item"]))
     (REPO / "docs" / "specimen" / "index.json").write_text(json.dumps(books, ensure_ascii=False, indent=1) + "\n",
                                                           encoding="utf-8", newline="\n")

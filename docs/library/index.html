@@ -34,6 +34,13 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
 .meta{font-size:.84rem;color:var(--muted)}
 .tag{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted);margin-top:4px}
 .card .btns{margin-top:10px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--muted);font-weight:600}
+.filters input,.filters select{font:inherit;font-size:.9rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:6px 9px;min-width:0}
+.filters input[type=search]{width:min(260px,100%)}
+.filters .check{flex-direction:row;align-items:center;gap:6px;font-weight:500;color:var(--fg);padding-bottom:7px}
+.count{font-size:.88rem;color:var(--muted)}
+@media (max-width:520px){.filters label{flex:1 1 45%}.filters input[type=search]{width:100%}}
 </style>
 </head>
 <body>
@@ -51,6 +58,14 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
       <a class="btn" href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">Give feedback</a>
     </div>
   </section>
+  <section class="filters" aria-label="Filter the books">
+    <label>Search<input type="search" id="q" placeholder="Title or author"></label>
+    <label>Kind<select id="kind"><option value="">All kinds</option></select></label>
+    <label>Period<select id="period"><option value="">All periods</option></select></label>
+    <label>Language<select id="lang"><option value="">All languages</option></select></label>
+    <label class="check"><input type="checkbox" id="whole"> Complete books only</label>
+    <span class="count" id="count" aria-live="polite"></span>
+  </section>
   <section class="grid" id="grid" aria-label="Books"><p>Loading…</p></section>
 </main>
 <script>
@@ -61,26 +76,50 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
     fetch('../downloads/index.json').then(r => r.json()).catch(() => [])
   ]);
   const dl = Object.fromEntries(dls.map(d => [d.item, d]));
+  const zipHref = (d, up) => d && d.url ? (/^https?:/.test(d.url) ? d.url : up + d.url) : up + 'downloads/' + (d ? d.item : '') + '.zip';
+  if (dl['*']) document.getElementById('all').href = zipHref(dl['*'], '../');
   if (dl['*']) document.getElementById('all').textContent += ` · ${(dl['*'].bytes / 1e6).toFixed(1)} MB`;
-  books.sort((a, b) => (b.pages - a.pages) || String(a.date).localeCompare(String(b.date)));
-  document.getElementById('grid').innerHTML = books.map(b => {
+  const KIND = {periodical: 'Periodical', dictionary: 'Dictionary', verse: 'Verse and songs', drama: 'Drama', textbook: 'Textbook',
+                report: 'Report, manual, reference', religious: 'Religious', fiction: 'Fiction', biography: 'Biography and history', general: 'Other prose'};
+  const isWhole = b => b.pages_total && String(b.pages) === String(b.pages_total);
+  books.sort((a, b) => (isWhole(b) - isWhole(a)) || String(a.date).localeCompare(String(b.date)));
+  const fill = (id, vals, label) => { const el = document.getElementById(id);
+    [...new Set(vals.filter(Boolean))].sort().forEach(v => el.add(new Option(label ? label(v) : v, v))); };
+  fill('kind', books.map(b => b.kind), v => KIND[v] || v);
+  fill('period', books.map(b => b.period));
+  fill('lang', books.map(b => b.language_group));
+  const f = Object.fromEntries(['q', 'kind', 'period', 'lang', 'whole'].map(k => [k, document.getElementById(k)]));
+  try { const saved = JSON.parse(sessionStorage.getItem('gpura-lib') || '{}'); Object.keys(saved).forEach(k => { if (f[k]) f[k][k === 'whole' ? 'checked' : 'value'] = saved[k]; }); } catch (e) {}
+  function render() {
+    const q = f.q.value.trim().toLowerCase();
+    const shown = books.filter(b => (!q || [b.title, b.title_en, b.author, b.item].join(' ').toLowerCase().includes(q)) &&
+      (!f.kind.value || b.kind === f.kind.value) && (!f.period.value || b.period === f.period.value) &&
+      (!f.lang.value || b.language_group === f.lang.value) && (!f.whole.checked || isWhole(b)));
+    try { sessionStorage.setItem('gpura-lib', JSON.stringify({q: f.q.value, kind: f.kind.value, period: f.period.value, lang: f.lang.value, whole: f.whole.checked})); } catch (e) {}
+    const pages = shown.reduce((n, b) => n + (b.pages || 0), 0);
+    document.getElementById('count').textContent = `${shown.length} of ${books.length} books · ${pages.toLocaleString()} pages encoded`;
+    document.getElementById('grid').innerHTML = shown.length ? shown.map(card).join('') : '<p>No books match these filters.</p>';
+  }
+  Object.values(f).forEach(el => el.addEventListener(el.type === 'search' ? 'input' : 'change', render));
+  function card(b) {
     const q = encodeURIComponent(b.item);
-    const whole = b.pages_total && String(b.pages) === String(b.pages_total);
+    const whole = isWhole(b);
     return `<article class="card">
-      <a href="../book/?b=${q}"><img loading="lazy" src="../specimen/${b.item}/${b.cover || 'p001'}.jpg" alt=""></a>
+      <a href="../book/?b=${q}"><img loading="lazy" src="${b.cover_url || `../specimen/${b.item}/${b.cover || 'p001'}.jpg`}" alt=""></a>
       <div>
         <h2><a href="../book/?b=${q}">${esc(b.title)}</a></h2>
         <div class="meta">${esc([b.title_en, b.author, b.date].filter(Boolean).join(' · '))}</div>
         <div class="meta">${whole ? 'complete book, ' : ''}${b.pages} of ${esc(b.pages_total || '?')} pages${b.lines ? ' · ' + b.lines.toLocaleString() + ' lines' : ''}</div>
-        <span class="tag">${b.automatic ? 'automatic, not reviewed' : 'checked line by line'}</span>
+        <span class="tag">${b.automatic ? 'automatic, not reviewed' : 'checked line by line'}</span>${b.kind ? ` <span class="tag">${esc(KIND[b.kind] || b.kind)}</span>` : ''}
         <div class="btns">
           <a class="btn primary" href="../read/?b=${q}">Read</a>
           <a class="btn" href="../book/?b=${q}">About</a>
-          ${dl[b.item] ? `<a class="btn" href="../downloads/${b.item}.zip" download>ZIP</a>` : ''}
+          ${dl[b.item] ? `<a class="btn" href="${zipHref(dl[b.item], '../')}" download>ZIP</a>` : ''}
         </div>
       </div>
     </article>`;
-  }).join('');
+  }
+  render();
 })().catch(e => { document.getElementById('grid').innerHTML = '<p>Could not load the library: ' + e.message + '</p>'; });
 </script>
 </body>

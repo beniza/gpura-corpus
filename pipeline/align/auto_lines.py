@@ -246,6 +246,28 @@ def surya_python():
     return None
 
 
+class gpu_lock:
+    """Cross-process lock (a lock file); a lock older than 30 minutes is taken to be left by a crashed run."""
+    path = REPO / ".cache" / "surya-gpu.lock"
+
+    def __enter__(self):
+        import time
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        while True:
+            try:
+                os.close(os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)); return self
+            except FileExistsError:
+                try:
+                    if time.time() - self.path.stat().st_mtime > 1800:
+                        self.path.unlink(missing_ok=True); continue
+                except FileNotFoundError:
+                    continue
+                time.sleep(1)
+
+    def __exit__(self, *exc):
+        self.path.unlink(missing_ok=True)
+
+
 def surya_boxes(pids):
     """Surya line boxes for these pages, cached per page in ocr/<page>.surya.json."""
     out, todo = {}, []
@@ -262,8 +284,9 @@ def surya_boxes(pids):
         tmp = ROOT / "ocr" / "_surya_batch.json"
         paths = [str(page_image(p)) for p in todo]
         print(f"  surya: detecting lines on {len(todo)} complex page(s)", flush=True)
-        subprocess.run([str(py), str(REPO / "pipeline" / "align" / "surya_lines.py"), str(tmp)] + paths, check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with gpu_lock():   # books encoded in parallel share one GPU: one Surya process at a time
+            subprocess.run([str(py), str(REPO / "pipeline" / "align" / "surya_lines.py"), str(tmp)] + paths, check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         res = json.loads(tmp.read_text(encoding="utf-8"))
         tmp.unlink()
         for pid, p in zip(todo, paths):
@@ -357,6 +380,8 @@ def ocr_lines(img, lines, pid):
     """One Tesseract call per page on a strip of the detected line crops stacked vertically (psm 6).
 
     Every detected line gets a reading, which the page-level layout analysis does not guarantee."""
+    if not lines:          # nothing detected on the page (blank, or a picture only)
+        return
     cache = ROOT / "ocr" / f"{pid}.tess.tsv"
     pad = 30
     grey = img.convert("L")
