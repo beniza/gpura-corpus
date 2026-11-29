@@ -223,9 +223,15 @@ body{margin:0}
     return s.replace(/\u0001/g,'<span class="xa">').replace(/\u0003/g,'<span class="xk">').replace(/\u0004/g,'<span class="xc">').replace(/\u0002/g,'</span>');
   }
   async function getText(u){ const r=await fetch(u); if(!r.ok) throw new Error(u+' '+r.status); return r.text(); }
+  // Light books (pages.json has image_base / corpus_base): scans come from Gpura's IIIF server and the corpus
+  // files from the repository, instead of copies next to this page.
+  const SRC={corpus:'', image:'', suffix:'', canvas:{}};
+  const imgUrl=p=>SRC.image ? SRC.image+String(SRC.canvas[p]||+p.slice(1)).padStart(4,'0')+SRC.suffix : p+'.jpg';
+  const corpusUrl=(dir,f)=>SRC.corpus ? SRC.corpus+dir+'/'+f : f;
   async function loadPage(p){
     if(cache[p]) return cache[p];
-    const [pageXml, altoXml, cur] = await Promise.all([getText(p+'.page.xml'), getText(p+'.alto.xml'), getText('gpura_existing_'+p.slice(1).padStart(4,'0')+'.txt').catch(()=>'(no archive text for this page)')]);
+    const n4=p.slice(1).padStart(4,'0');
+    const [pageXml, altoXml, cur] = await Promise.all([getText(corpusUrl('page',p+'.page.xml')), getText(corpusUrl('page',p+'.alto.xml')), getText(corpusUrl('ocr','gpura_existing_'+n4+'.txt')).catch(()=>'(no archive text for this page)')]);
     const doc=new DOMParser().parseFromString(pageXml,'application/xml');
     cache[p]={pageXml, altoXml, cur, doc};
     return cache[p];
@@ -247,7 +253,7 @@ body{margin:0}
     const pg=doc.getElementsByTagNameNS(NS,'Page')[0];
     const W=+pg.getAttribute('imageWidth')||2374, H=+pg.getAttribute('imageHeight')||3495;   // each scan has its own size
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    let h=`<image href="${p}.jpg" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`;
+    let h=`<image href="${imgUrl(p)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`;
     let nLines=0;
     regs.forEach(r=>{
       const c=clsFor(r);
@@ -404,9 +410,13 @@ body{margin:0}
   }).catch(e=>{document.getElementById('readwrap').innerHTML='<p class="empty">Could not load the TEI files.</p>';});
   getText('pages.json').then(t=>{
     const meta=JSON.parse(t); PAGES=meta.pages.map(p=>p.id);
+    if(meta.image_base){ SRC.image=meta.image_base; SRC.suffix=meta.image_suffix||'.jpg/full/1200,/0/default.jpg'; }
+    if(meta.corpus_base) SRC.corpus=meta.corpus_base;
+    meta.pages.forEach(x=>{ if(x.canvas) SRC.canvas[x.id]=x.canvas; });
     document.getElementById('itemTitle').textContent=meta.title||meta.item;
     document.getElementById('pdfLink').href='../../print.html?item='+encodeURIComponent(meta.item);
     document.getElementById('zipLink').href='../../downloads/'+encodeURIComponent(meta.item)+'.zip';
+    fetch('../../downloads/index.json').then(r=>r.json()).then(ds=>{const d=ds.find(x=>x.item===meta.item); if(d&&d.url) document.getElementById('zipLink').href=/^https?:/.test(d.url)?d.url:'../../'+d.url;}).catch(()=>{});
     if(meta.tei) document.getElementById('teiName').textContent=meta.tei;
     const NUM=['','One page','Two pages','Three pages','Four pages','Five pages','Six pages'];
     document.getElementById('pagesHead').textContent=(NUM[meta.pages.length]||meta.pages.length+' pages')+', encoded end to end';
