@@ -123,19 +123,29 @@ This is a sample shared for comment. Please tell us what works, what is missing 
 """
 
 
-STALE_RIGHTS = re.compile(r"\bCC0\b|creativecommons\.org/publicdomain/zero|public domain \(per Gpura\)|"
-                          r"in the public domain according to its Gpura item record", re.I)
+# The blanket claims older versions of the pipeline wrote (fetch's "rights" fallback; the TEI builders' publication
+# statements). Only these exact phrases count: a licence Gpura states, CC0 included, or "CC0" in a book's text is fine.
+OLD_RIGHTS_VALUE = "public domain (per gpura)"
+OLD_TEI_CLAIMS = re.compile(r"The source is in the public domain \(per Gpura\)|This encoding is released under CC0 1\.0|"
+                            r"Gpura corpus pipeline; CC0 1\.0|in the public domain according to its Gpura item record")
+
+
+def publication_stmt(f):
+    """The TEI header's <publicationStmt> as text ("" if none): where the builders write rights statements."""
+    m = re.search(r"<publicationStmt\b.*?</publicationStmt>", f.read_text(encoding="utf-8"), re.S)
+    return m.group(0) if m else ""
 
 
 def check_rights(item, meta):
-    """Refuse to package an item whose metadata or TEI still carries the old rights claims (CC0, "Public domain
-    (per Gpura)"): the files are copied as they are, and the README must not contradict them."""
-    stale = (["item.json"] if STALE_RIGHTS.search(str(meta.get("rights") or "")) else []) + \
-        [f"tei/{f.name}" for f in sorted((item / "tei").glob("*.xml")) if STALE_RIGHTS.search(f.read_text(encoding="utf-8"))]
+    """Refuse to package an item whose metadata or TEI still carries the old blanket rights claims: the files are
+    copied as they are, and the README must not contradict them."""
+    stale = (["item.json"] if str(meta.get("rights") or "").strip().lower() == OLD_RIGHTS_VALUE else []) + \
+        [f"tei/{f.name}" for f in sorted((item / "tei").glob("*.xml")) if OLD_TEI_CLAIMS.search(publication_stmt(f))]
     if stale:
         raise SystemExit(f"{item.name}: old rights claims in {', '.join(stale)}. Set item.json \"rights\" to Gpura's "
                          f"licence or \"not stated by Gpura\" and rebuild the TEI (run.py {item.as_posix()} --stages "
-                         f"tei,html,check,site) before packaging.")
+                         f"tei,html,check,site; a dictionary encoding with pipeline/dict/make_dict_tei.py) before "
+                         f"packaging.")
 
 
 def package(item):
