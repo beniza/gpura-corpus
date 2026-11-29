@@ -90,12 +90,19 @@ def remove(slug):
         shutil.rmtree(site, ignore_errors=True)
 
 
+def write_json(f, value):
+    """item.json written atomically: a run stopped mid-write must not leave a file every resume fails on."""
+    tmp = f.with_name(f.name + ".part")
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    os.replace(tmp, f)
+
+
 def claim(slug):
     """Mark a new item folder as this run's before anything is fetched into it."""
     f = REPO / "items" / slug / "item.json"
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(json.dumps({"showcase_run": True}, indent=2) + "\n", encoding="utf-8", newline="\n")
+        write_json(f, {"showcase_run": True})
 
 
 def tag(slug):
@@ -104,7 +111,7 @@ def tag(slug):
         m = json.loads(f.read_text(encoding="utf-8"))
         if not m.get("showcase_run"):
             m["showcase_run"] = True
-            f.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+            write_json(f, m)
 
 
 def probe(b, n, results):
