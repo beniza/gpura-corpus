@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1935-12-dec-ernakulam-maharajas-college-magazine__0363.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1935-12-dec-ernakulam-maharajas-college-magazine/canvas/363</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p363.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p363_r01_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-27 (end-exclusive) of TextLine p363_r01_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 39.0)."/>
+  </Tags>
+  <Layout>
+    <Page ID="p363" PAGECLASS="content" PHYSICAL_IMG_NR="363" WIDTH="2531" HEIGHT="3781" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p363_ps" HPOS="0" VPOS="0" WIDTH="2531" HEIGHT="3781">
+        <TextBlock ID="p363_r01" HPOS="312" VPOS="3629" WIDTH="1720" HEIGHT="47" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="312,3629 2032,3629 2032,3676 312,3676"/>
+          </Shape>
+          <TextLine ID="p363_r01_l001" HPOS="312" VPOS="3629" WIDTH="1720" HEIGHT="47" BASELINE="312,3674 2032,3674" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="312,3629 2032,3629 2032,3676 312,3676"/>
+            </Shape>
+            <String ID="p363_r01_l001_w001" CONTENT="മഹാരാജകീയ" HPOS="312" VPOS="3629" WIDTH="573" HEIGHT="47" TAGREFS="p363_r01_l001_t01"/>
+            <SP HPOS="885" VPOS="3629" WIDTH="64" HEIGHT="47"/>
+            <String ID="p363_r01_l001_w002" CONTENT="കലാശാലാ" HPOS="949" VPOS="3629" WIDTH="446" HEIGHT="47" TAGREFS="p363_r01_l001_t01"/>
+            <SP HPOS="1395" VPOS="3629" WIDTH="64" HEIGHT="47"/>
+            <String ID="p363_r01_l001_w003" CONTENT="മാസികയുടെ" HPOS="1459" VPOS="3629" WIDTH="573" HEIGHT="47" TAGREFS="p363_r01_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

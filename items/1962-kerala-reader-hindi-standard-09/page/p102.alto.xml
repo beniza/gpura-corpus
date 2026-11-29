@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1962-kerala-reader-hindi-standard-09__0102.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1962-kerala-reader-hindi-standard-09/canvas/102</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p102.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_page-number" TYPE="structure" LABEL="page-number" DESCRIPTION="PAGE TextRegion/@type=page-number"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p102_r02_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-9 (end-exclusive) of TextLine p102_r02_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+  </Tags>
+  <Layout>
+    <Page ID="p102" PAGECLASS="content" PHYSICAL_IMG_NR="102" PRINTED_IMG_NR="96" WIDTH="1901" HEIGHT="2818" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p102_ps" HPOS="0" VPOS="0" WIDTH="1901" HEIGHT="2818">
+        <TextBlock ID="p102_r01" HPOS="1651" VPOS="88" WIDTH="64" HEIGHT="45" LANG="ml" TAGREFS="lt_page-number prod_printed" IDNEXT="p102_r02">
+          <Shape>
+            <Polygon POINTS="1651,88 1715,88 1715,133 1651,133"/>
+          </Shape>
+          <TextLine ID="p102_r01_l001" HPOS="1651" VPOS="88" WIDTH="64" HEIGHT="45" BASELINE="1651,128 1715,128" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1651,88 1715,88 1715,133 1651,133"/>
+            </Shape>
+            <String ID="p102_r01_l001_w001" CONTENT="96" HPOS="1651" VPOS="88" WIDTH="64" HEIGHT="45"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p102_r02" HPOS="852" VPOS="2380" WIDTH="259" HEIGHT="73" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="852,2380 1111,2380 1111,2453 852,2453"/>
+          </Shape>
+          <TextLine ID="p102_r02_l001" HPOS="852" VPOS="2380" WIDTH="259" HEIGHT="73" BASELINE="852,2428 1111,2428" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="852,2380 1111,2380 1111,2453 852,2453"/>
+            </Shape>
+            <String ID="p102_r02_l001_w001" CONTENT="[" HPOS="852" VPOS="2380" WIDTH="29" HEIGHT="73" TAGREFS="p102_r02_l001_t01"/>
+            <SP HPOS="881" VPOS="2380" WIDTH="29" HEIGHT="73"/>
+            <String ID="p102_r02_l001_w002" CONTENT="foams" HPOS="910" VPOS="2380" WIDTH="144" HEIGHT="73" TAGREFS="p102_r02_l001_t01"/>
+            <SP HPOS="1053" VPOS="2380" WIDTH="29" HEIGHT="73"/>
+            <String ID="p102_r02_l001_w003" CONTENT="]" HPOS="1082" VPOS="2380" WIDTH="29" HEIGHT="73" TAGREFS="p102_r02_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

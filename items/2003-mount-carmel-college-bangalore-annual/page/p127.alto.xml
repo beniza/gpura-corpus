@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/2003-mount-carmel-college-bangalore-annual__0127.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/2003-mount-carmel-college-bangalore-annual/canvas/127</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p127.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_header" TYPE="structure" LABEL="header" DESCRIPTION="PAGE TextRegion/@type=header"/>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p127_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-18 (end-exclusive) of TextLine p127_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 51.4)."/>
+    <OtherTag ID="p127_r03_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-98 (end-exclusive) of TextLine p127_r03_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+  </Tags>
+  <Layout>
+    <Page ID="p127" PAGECLASS="content" PHYSICAL_IMG_NR="127" WIDTH="2802" HEIGHT="3566" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p127_ps" HPOS="0" VPOS="0" WIDTH="2802" HEIGHT="3566">
+        <TextBlock ID="p127_r01" HPOS="2405" VPOS="202" WIDTH="126" HEIGHT="29" LANG="ml" TAGREFS="lt_header prod_printed" IDNEXT="p127_r02">
+          <Shape>
+            <Polygon POINTS="2405,202 2531,202 2531,231 2405,231"/>
+          </Shape>
+          <TextLine ID="p127_r01_l001" HPOS="2405" VPOS="202" WIDTH="126" HEIGHT="29" BASELINE="2405,225 2531,225" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="2405,202 2531,202 2531,231 2405,231"/>
+            </Shape>
+            <String ID="p127_r01_l001_w001" CONTENT="Presents" HPOS="2405" VPOS="202" WIDTH="126" HEIGHT="29"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p127_r02" HPOS="146" VPOS="2130" WIDTH="485" HEIGHT="36" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p127_r03">
+          <Shape>
+            <Polygon POINTS="146,2130 631,2130 631,2166 146,2166"/>
+          </Shape>
+          <TextLine ID="p127_r02_l001" HPOS="146" VPOS="2130" WIDTH="485" HEIGHT="36" BASELINE="146,2158 631,2158" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="146,2130 631,2130 631,2166 146,2166"/>
+            </Shape>
+            <String ID="p127_r02_l001_w001" CONTENT="UNT" HPOS="146" VPOS="2130" WIDTH="81" HEIGHT="36" TAGREFS="p127_r02_l001_t01"/>
+            <SP HPOS="227" VPOS="2130" WIDTH="27" HEIGHT="36"/>
+            <String ID="p127_r02_l001_w002" CONTENT="CARMEL" HPOS="254" VPOS="2130" WIDTH="162" HEIGHT="36" TAGREFS="p127_r02_l001_t01"/>
+            <SP HPOS="415" VPOS="2130" WIDTH="27" HEIGHT="36"/>
+            <String ID="p127_r02_l001_w003" CONTENT="COLLEGE" HPOS="442" VPOS="2130" WIDTH="189" HEIGHT="36" TAGREFS="p127_r02_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p127_r03" HPOS="547" VPOS="3082" WIDTH="1785" HEIGHT="390" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="547,3082 2332,3082 2332,3472 547,3472"/>
+          </Shape>
+          <TextLine ID="p127_r03_l001" HPOS="547" VPOS="3082" WIDTH="1785" HEIGHT="390" BASELINE="547,3394 2332,3394" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="547,3082 2332,3082 2332,3472 547,3472"/>
+            </Shape>
+            <String ID="p127_r03_l001_w001" CONTENT="കൾ" HPOS="547" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">കള്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="583" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w002" CONTENT="y-" HPOS="602" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="638" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w003" CONTENT="ഇ" HPOS="656" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="674" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w004" CONTENT="—" HPOS="693" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="711" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w005" CONTENT="So" HPOS="729" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="766" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w006" CONTENT=":" HPOS="784" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="802" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w007" CONTENT="ത്വാശം" HPOS="820" VPOS="3082" WIDTH="109" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="930" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w008" CONTENT="സ" HPOS="948" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="966" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w009" CONTENT="ray" HPOS="984" VPOS="3082" WIDTH="55" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1039" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w010" CONTENT="ME" HPOS="1057" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1093" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w011" CONTENT="r" HPOS="1112" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1130" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w012" CONTENT="@" HPOS="1148" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1166" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w013" CONTENT="നാകം" HPOS="1184" VPOS="3082" WIDTH="73" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1257" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w014" CONTENT="Ve" HPOS="1276" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1312" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w015" CONTENT="bi" HPOS="1330" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1367" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w016" CONTENT="ൾ" HPOS="1385" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ള്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="1403" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w017" CONTENT="ral" HPOS="1421" VPOS="3082" WIDTH="55" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1476" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w018" CONTENT="y" HPOS="1494" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1512" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w019" CONTENT="/" HPOS="1531" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1549" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w020" CONTENT="\:" HPOS="1567" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1603" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w021" CONTENT="/" HPOS="1622" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1640" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w022" CONTENT="JY" HPOS="1658" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1694" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w023" CONTENT="കി" HPOS="1713" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1749" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w024" CONTENT="pA" HPOS="1767" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1804" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w025" CONTENT="”" HPOS="1822" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1840" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w026" CONTENT="7" HPOS="1858" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1877" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w027" CONTENT="oy" HPOS="1895" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1931" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w028" CONTENT="by" HPOS="1950" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="1986" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w029" CONTENT="oN" HPOS="2004" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="2041" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w030" CONTENT="ണ്‌" HPOS="2059" VPOS="3082" WIDTH="55" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="2113" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w031" CONTENT="i" HPOS="2132" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="2150" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w032" CONTENT="കം" HPOS="2168" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="2204" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w033" CONTENT="ഗവ" HPOS="2223" VPOS="3082" WIDTH="36" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="2259" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w034" CONTENT="_" HPOS="2277" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+            <SP HPOS="2296" VPOS="3082" WIDTH="18" HEIGHT="390"/>
+            <String ID="p127_r03_l001_w035" CONTENT="." HPOS="2314" VPOS="3082" WIDTH="18" HEIGHT="390" TAGREFS="p127_r03_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1996-mount-carmel-college-bangalore-annual__0003.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1996-mount-carmel-college-bangalore-annual/canvas/3</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p003.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p003_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-10 (end-exclusive) of TextLine p003_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
+  </Tags>
+  <Layout>
+    <Page ID="p003" PAGECLASS="content" PHYSICAL_IMG_NR="3" WIDTH="2748" HEIGHT="3638" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p003_ps" HPOS="0" VPOS="0" WIDTH="2748" HEIGHT="3638">
+        <TextBlock ID="p003_r01" HPOS="912" VPOS="2494" WIDTH="832" HEIGHT="77" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p003_r02">
+          <Shape>
+            <Polygon POINTS="912,2494 1744,2494 1744,2571 912,2571"/>
+          </Shape>
+          <TextLine ID="p003_r01_l001" HPOS="912" VPOS="2494" WIDTH="832" HEIGHT="77" BASELINE="912,2551 1744,2551" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="912,2494 1744,2494 1744,2571 912,2571"/>
+            </Shape>
+            <String ID="p003_r01_l001_w001" CONTENT="To" HPOS="912" VPOS="2494" WIDTH="76" HEIGHT="77"/>
+            <SP HPOS="988" VPOS="2494" WIDTH="38" HEIGHT="77"/>
+            <String ID="p003_r01_l001_w002" CONTENT="Mary," HPOS="1025" VPOS="2494" WIDTH="189" HEIGHT="77">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">M</ALTERNATIVE>
+            </String>
+            <SP HPOS="1215" VPOS="2494" WIDTH="38" HEIGHT="77"/>
+            <String ID="p003_r01_l001_w003" CONTENT="Mother" HPOS="1252" VPOS="2494" WIDTH="227" HEIGHT="77"/>
+            <SP HPOS="1479" VPOS="2494" WIDTH="38" HEIGHT="77"/>
+            <String ID="p003_r01_l001_w004" CONTENT="of" HPOS="1517" VPOS="2494" WIDTH="76" HEIGHT="77"/>
+            <SP HPOS="1593" VPOS="2494" WIDTH="38" HEIGHT="77"/>
+            <String ID="p003_r01_l001_w005" CONTENT="God" HPOS="1631" VPOS="2494" WIDTH="113" HEIGHT="77"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p003_r02" HPOS="1159" VPOS="2642" WIDTH="334" HEIGHT="49" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p003_r03">
+          <Shape>
+            <Polygon POINTS="1159,2642 1493,2642 1493,2691 1159,2691"/>
+          </Shape>
+          <TextLine ID="p003_r02_l001" HPOS="1159" VPOS="2642" WIDTH="334" HEIGHT="49" BASELINE="1159,2688 1493,2688" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1159,2642 1493,2642 1493,2691 1159,2691"/>
+            </Shape>
+            <String ID="p003_r02_l001_w001" CONTENT="we" HPOS="1159" VPOS="2642" WIDTH="67" HEIGHT="49" TAGREFS="p003_r02_l001_t01"/>
+            <SP HPOS="1226" VPOS="2642" WIDTH="33" HEIGHT="49"/>
+            <String ID="p003_r02_l001_w002" CONTENT="entrust" HPOS="1259" VPOS="2642" WIDTH="234" HEIGHT="49" TAGREFS="p003_r02_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p003_r03" HPOS="838" VPOS="2775" WIDTH="966" HEIGHT="77" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="838,2775 1804,2775 1804,2852 838,2852"/>
+          </Shape>
+          <TextLine ID="p003_r03_l001" HPOS="838" VPOS="2775" WIDTH="966" HEIGHT="77" BASELINE="838,2831 1804,2831" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="838,2775 1804,2775 1804,2852 838,2852"/>
+            </Shape>
+            <String ID="p003_r03_l001_w001" CONTENT="the" HPOS="838" VPOS="2775" WIDTH="93" HEIGHT="77"/>
+            <SP HPOS="931" VPOS="2775" WIDTH="31" HEIGHT="77"/>
+            <String ID="p003_r03_l001_w002" CONTENT="youth" HPOS="963" VPOS="2775" WIDTH="156" HEIGHT="77"/>
+            <SP HPOS="1118" VPOS="2775" WIDTH="31" HEIGHT="77"/>
+            <String ID="p003_r03_l001_w003" CONTENT="confided" HPOS="1150" VPOS="2775" WIDTH="249" HEIGHT="77"/>
+            <SP HPOS="1399" VPOS="2775" WIDTH="31" HEIGHT="77"/>
+            <String ID="p003_r03_l001_w004" CONTENT="to" HPOS="1430" VPOS="2775" WIDTH="62" HEIGHT="77"/>
+            <SP HPOS="1492" VPOS="2775" WIDTH="31" HEIGHT="77"/>
+            <String ID="p003_r03_l001_w005" CONTENT="our" HPOS="1524" VPOS="2775" WIDTH="93" HEIGHT="77"/>
+            <SP HPOS="1617" VPOS="2775" WIDTH="31" HEIGHT="77"/>
+            <String ID="p003_r03_l001_w006" CONTENT="care." HPOS="1648" VPOS="2775" WIDTH="156" HEIGHT="77"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

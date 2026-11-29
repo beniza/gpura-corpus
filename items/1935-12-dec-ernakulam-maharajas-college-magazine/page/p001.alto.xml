@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1935-12-dec-ernakulam-maharajas-college-magazine__0001.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1935-12-dec-ernakulam-maharajas-college-magazine/canvas/1</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p001.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p001_r04_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-18 (end-exclusive) of TextLine p001_r04_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+  </Tags>
+  <Layout>
+    <Page ID="p001" PAGECLASS="content" PHYSICAL_IMG_NR="1" WIDTH="2531" HEIGHT="3781" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p001_ps" HPOS="0" VPOS="0" WIDTH="2531" HEIGHT="3781">
+        <TextBlock ID="p001_r01" HPOS="1161" VPOS="832" WIDTH="189" HEIGHT="57" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p001_r02">
+          <Shape>
+            <Polygon POINTS="1161,832 1350,832 1350,889 1161,889"/>
+          </Shape>
+          <TextLine ID="p001_r01_l001" HPOS="1161" VPOS="832" WIDTH="189" HEIGHT="57" BASELINE="1161,887 1350,887" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1161,832 1350,832 1350,889 1161,889"/>
+            </Shape>
+            <String ID="p001_r01_l001_w001" CONTENT="THE" HPOS="1161" VPOS="832" WIDTH="189" HEIGHT="57"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r02" HPOS="666" VPOS="996" WIDTH="1175" HEIGHT="36" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r03">
+          <Shape>
+            <Polygon POINTS="666,996 1841,996 1841,1032 666,1032"/>
+          </Shape>
+          <TextLine ID="p001_r02_l001" HPOS="666" VPOS="996" WIDTH="1175" HEIGHT="36" BASELINE="666,1031 1841,1031" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="666,996 1841,996 1841,1032 666,1032"/>
+            </Shape>
+            <String ID="p001_r02_l001_w001" CONTENT="MAHARAJA'S" HPOS="666" VPOS="996" WIDTH="653" HEIGHT="36">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">MAMARAIAITES</ALTERNATIVE>
+            </String>
+            <SP HPOS="1319" VPOS="996" WIDTH="65" HEIGHT="36"/>
+            <String ID="p001_r02_l001_w002" CONTENT="COLLEGE" HPOS="1384" VPOS="996" WIDTH="457" HEIGHT="36"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r03" HPOS="1684" VPOS="3141" WIDTH="532" HEIGHT="41" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r04">
+          <Shape>
+            <Polygon POINTS="1684,3141 2216,3141 2216,3182 1684,3182"/>
+          </Shape>
+          <TextLine ID="p001_r03_l001" HPOS="1684" VPOS="3141" WIDTH="532" HEIGHT="41" BASELINE="1684,3181 2216,3181" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1684,3141 2216,3141 2216,3182 1684,3182"/>
+            </Shape>
+            <String ID="p001_r03_l001_w001" CONTENT="December," HPOS="1684" VPOS="3141" WIDTH="319" HEIGHT="41">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">December.</ALTERNATIVE>
+            </String>
+            <SP HPOS="2003" VPOS="3141" WIDTH="35" HEIGHT="41"/>
+            <String ID="p001_r03_l001_w002" CONTENT="1935." HPOS="2039" VPOS="3141" WIDTH="177" HEIGHT="41"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r04" HPOS="305" VPOS="3280" WIDTH="744" HEIGHT="47" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r05">
+          <Shape>
+            <Polygon POINTS="305,3280 1049,3280 1049,3327 305,3327"/>
+          </Shape>
+          <TextLine ID="p001_r04_l001" HPOS="305" VPOS="3280" WIDTH="744" HEIGHT="47" BASELINE="305,3326 1049,3326" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="305,3280 1049,3280 1049,3327 305,3327"/>
+            </Shape>
+            <String ID="p001_r04_l001_w001" CONTENT="Vol." HPOS="305" VPOS="3280" WIDTH="165" HEIGHT="47" TAGREFS="p001_r04_l001_t01"/>
+            <SP HPOS="470" VPOS="3280" WIDTH="41" HEIGHT="47"/>
+            <String ID="p001_r04_l001_w002" CONTENT="XVill—" HPOS="512" VPOS="3280" WIDTH="248" HEIGHT="47" TAGREFS="p001_r04_l001_t01"/>
+            <SP HPOS="760" VPOS="3280" WIDTH="41" HEIGHT="47"/>
+            <String ID="p001_r04_l001_w003" CONTENT="Ne?" HPOS="801" VPOS="3280" WIDTH="124" HEIGHT="47" TAGREFS="p001_r04_l001_t01"/>
+            <SP HPOS="925" VPOS="3280" WIDTH="41" HEIGHT="47"/>
+            <String ID="p001_r04_l001_w004" CONTENT="1." HPOS="966" VPOS="3280" WIDTH="83" HEIGHT="47" TAGREFS="p001_r04_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r05" HPOS="1648" VPOS="3282" WIDTH="568" HEIGHT="45" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="1648,3282 2216,3282 2216,3327 1648,3327"/>
+          </Shape>
+          <TextLine ID="p001_r05_l001" HPOS="1648" VPOS="3282" WIDTH="568" HEIGHT="45" BASELINE="1648,3324 2216,3324" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1648,3282 2216,3282 2216,3327 1648,3327"/>
+            </Shape>
+            <String ID="p001_r05_l001_w001" CONTENT="Regd." HPOS="1648" VPOS="3282" WIDTH="218" HEIGHT="45"/>
+            <SP HPOS="1866" VPOS="3282" WIDTH="44" HEIGHT="45"/>
+            <String ID="p001_r05_l001_w002" CONTENT="No." HPOS="1910" VPOS="3282" WIDTH="131" HEIGHT="45"/>
+            <SP HPOS="2041" VPOS="3282" WIDTH="44" HEIGHT="45"/>
+            <String ID="p001_r05_l001_w003" CONTENT="30." HPOS="2085" VPOS="3282" WIDTH="131" HEIGHT="45"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

@@ -1,0 +1,846 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1932-census-of-india-travancore-1931__0007.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/1932-census-of-india-travancore-1931/canvas/7</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p007.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p007_r13_l008_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-3 (end-exclusive) of TextLine p007_r13_l008; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 54.5)."/>
+    <OtherTag ID="p007_r14_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-2 (end-exclusive) of TextLine p007_r14_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+  </Tags>
+  <Layout>
+    <Page ID="p007" PAGECLASS="content" PHYSICAL_IMG_NR="7" WIDTH="2496" HEIGHT="4006" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p007_ps" HPOS="0" VPOS="0" WIDTH="2496" HEIGHT="4006">
+        <TextBlock ID="p007_r01" HPOS="771" VPOS="512" WIDTH="343" HEIGHT="49" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p007_r02">
+          <Shape>
+            <Polygon POINTS="771,512 1114,512 1114,561 771,561"/>
+          </Shape>
+          <TextLine ID="p007_r01_l001" HPOS="771" VPOS="512" WIDTH="343" HEIGHT="49" BASELINE="771,551 1114,551" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="771,512 1114,512 1114,561 771,561"/>
+            </Shape>
+            <String ID="p007_r01_l001_w001" CONTENT="CONTENTS" HPOS="771" VPOS="512" WIDTH="343" HEIGHT="49"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r02" HPOS="1765" VPOS="578" WIDTH="119" HEIGHT="36" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p007_r03">
+          <Shape>
+            <Polygon POINTS="1765,578 1884,578 1884,614 1765,614"/>
+          </Shape>
+          <TextLine ID="p007_r02_l001" HPOS="1765" VPOS="578" WIDTH="119" HEIGHT="36" BASELINE="1765,606 1884,606" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1765,578 1884,578 1884,614 1765,614"/>
+            </Shape>
+            <String ID="p007_r02_l001_w001" CONTENT="PAGE" HPOS="1765" VPOS="578" WIDTH="119" HEIGHT="36"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r03" HPOS="112" VPOS="649" WIDTH="1722" HEIGHT="209" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p007_r04">
+          <Shape>
+            <Polygon POINTS="112,649 1834,649 1834,858 112,858"/>
+          </Shape>
+          <TextLine ID="p007_r03_l001" HPOS="376" VPOS="649" WIDTH="1050" HEIGHT="40" BASELINE="376,681 1426,681" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="376,649 1426,649 1426,689 376,689"/>
+            </Shape>
+            <String ID="p007_r03_l001_w001" CONTENT="Distribution" HPOS="376" VPOS="649" WIDTH="229" HEIGHT="40"/>
+            <SP HPOS="605" VPOS="649" WIDTH="19" HEIGHT="40"/>
+            <String ID="p007_r03_l001_w002" CONTENT="of" HPOS="624" VPOS="649" WIDTH="38" HEIGHT="40"/>
+            <SP HPOS="662" VPOS="649" WIDTH="19" HEIGHT="40"/>
+            <String ID="p007_r03_l001_w003" CONTENT="taluks" HPOS="681" VPOS="649" WIDTH="115" HEIGHT="40"/>
+            <SP HPOS="796" VPOS="649" WIDTH="19" HEIGHT="40"/>
+            <String ID="p007_r03_l001_w004" CONTENT="and" HPOS="815" VPOS="649" WIDTH="57" HEIGHT="40"/>
+            <SP HPOS="872" VPOS="649" WIDTH="19" HEIGHT="40"/>
+            <String ID="p007_r03_l001_w005" CONTENT="pakuthis" HPOS="891" VPOS="649" WIDTH="153" HEIGHT="40"/>
+            <SP HPOS="1044" VPOS="649" WIDTH="19" HEIGHT="40"/>
+            <String ID="p007_r03_l001_w006" CONTENT="by" HPOS="1063" VPOS="649" WIDTH="38" HEIGHT="40"/>
+            <SP HPOS="1101" VPOS="649" WIDTH="19" HEIGHT="40"/>
+            <String ID="p007_r03_l001_w007" CONTENT="natural" HPOS="1121" VPOS="649" WIDTH="134" HEIGHT="40"/>
+            <SP HPOS="1254" VPOS="649" WIDTH="19" HEIGHT="40"/>
+            <String ID="p007_r03_l001_w008" CONTENT="division" HPOS="1273" VPOS="649" WIDTH="153" HEIGHT="40"/>
+          </TextLine>
+          <TextLine ID="p007_r03_l002" HPOS="112" VPOS="706" WIDTH="946" HEIGHT="40" BASELINE="112,738 1058,738" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="112,706 1058,706 1058,746 112,746"/>
+            </Shape>
+            <String ID="p007_r03_l002_w001" CONTENT="Imperial" HPOS="112" VPOS="706" WIDTH="168" HEIGHT="40"/>
+            <SP HPOS="280" VPOS="706" WIDTH="21" HEIGHT="40"/>
+            <String ID="p007_r03_l002_w002" CONTENT="Table" HPOS="301" VPOS="706" WIDTH="105" HEIGHT="40"/>
+            <SP HPOS="406" VPOS="706" WIDTH="21" HEIGHT="40"/>
+            <String ID="p007_r03_l002_w003" CONTENT="I." HPOS="427" VPOS="706" WIDTH="42" HEIGHT="40"/>
+            <SP HPOS="469" VPOS="706" WIDTH="21" HEIGHT="40"/>
+            <String ID="p007_r03_l002_w004" CONTENT="Area," HPOS="490" VPOS="706" WIDTH="105" HEIGHT="40"/>
+            <SP HPOS="596" VPOS="706" WIDTH="21" HEIGHT="40"/>
+            <String ID="p007_r03_l002_w005" CONTENT="houses" HPOS="617" VPOS="706" WIDTH="126" HEIGHT="40"/>
+            <SP HPOS="743" VPOS="706" WIDTH="21" HEIGHT="40"/>
+            <String ID="p007_r03_l002_w006" CONTENT="and" HPOS="764" VPOS="706" WIDTH="63" HEIGHT="40"/>
+            <SP HPOS="827" VPOS="706" WIDTH="21" HEIGHT="40"/>
+            <String ID="p007_r03_l002_w007" CONTENT="population" HPOS="848" VPOS="706" WIDTH="210" HEIGHT="40"/>
+          </TextLine>
+          <TextLine ID="p007_r03_l003" HPOS="266" VPOS="762" WIDTH="1568" HEIGHT="42" BASELINE="266,795 1834,795" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="266,762 1834,762 1834,804 266,804"/>
+            </Shape>
+            <String ID="p007_r03_l003_w001" CONTENT="II" HPOS="266" VPOS="762" WIDTH="85" HEIGHT="42"/>
+            <SP HPOS="351" VPOS="762" WIDTH="42" HEIGHT="42"/>
+            <String ID="p007_r03_l003_w002" CONTENT="Variation" HPOS="393" VPOS="762" WIDTH="381" HEIGHT="42"/>
+            <SP HPOS="775" VPOS="762" WIDTH="42" HEIGHT="42"/>
+            <String ID="p007_r03_l003_w003" CONTENT="in" HPOS="817" VPOS="762" WIDTH="85" HEIGHT="42"/>
+            <SP HPOS="902" VPOS="762" WIDTH="42" HEIGHT="42"/>
+            <String ID="p007_r03_l003_w004" CONTENT="population" HPOS="944" VPOS="762" WIDTH="424" HEIGHT="42"/>
+            <SP HPOS="1368" VPOS="762" WIDTH="42" HEIGHT="42"/>
+            <String ID="p007_r03_l003_w005" CONTENT="since" HPOS="1410" VPOS="762" WIDTH="212" HEIGHT="42"/>
+            <SP HPOS="1622" VPOS="762" WIDTH="42" HEIGHT="42"/>
+            <String ID="p007_r03_l003_w006" CONTENT="1881" HPOS="1664" VPOS="762" WIDTH="170" HEIGHT="42"/>
+          </TextLine>
+          <TextLine ID="p007_r03_l004" HPOS="409" VPOS="826" WIDTH="67" HEIGHT="32" BASELINE="409,851 476,851" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="409,826 476,826 476,858 409,858"/>
+            </Shape>
+            <String ID="p007_r03_l004_w001" CONTENT="211" HPOS="409" VPOS="826" WIDTH="67" HEIGHT="32">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">111</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r04" HPOS="268" VPOS="823" WIDTH="1572" HEIGHT="260" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p007_r05">
+          <Shape>
+            <Polygon POINTS="268,823 1840,823 1840,1083 268,1083"/>
+          </Shape>
+          <TextLine ID="p007_r04_l001" HPOS="511" VPOS="823" WIDTH="834" HEIGHT="38" BASELINE="511,853 1345,853" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="511,823 1345,823 1345,861 511,861"/>
+            </Shape>
+            <String ID="p007_r04_l001_w001" CONTENT="Towns" HPOS="511" VPOS="823" WIDTH="97" HEIGHT="38"/>
+            <SP HPOS="608" VPOS="823" WIDTH="19" HEIGHT="38"/>
+            <String ID="p007_r04_l001_w002" CONTENT="and" HPOS="627" VPOS="823" WIDTH="58" HEIGHT="38"/>
+            <SP HPOS="686" VPOS="823" WIDTH="19" HEIGHT="38"/>
+            <String ID="p007_r04_l001_w003" CONTENT="villages" HPOS="705" VPOS="823" WIDTH="155" HEIGHT="38"/>
+            <SP HPOS="860" VPOS="823" WIDTH="19" HEIGHT="38"/>
+            <String ID="p007_r04_l001_w004" CONTENT="classified" HPOS="880" VPOS="823" WIDTH="194" HEIGHT="38"/>
+            <SP HPOS="1073" VPOS="823" WIDTH="19" HEIGHT="38"/>
+            <String ID="p007_r04_l001_w005" CONTENT="by" HPOS="1093" VPOS="823" WIDTH="39" HEIGHT="38"/>
+            <SP HPOS="1132" VPOS="823" WIDTH="19" HEIGHT="38"/>
+            <String ID="p007_r04_l001_w006" CONTENT="population" HPOS="1151" VPOS="823" WIDTH="194" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r04_l002" HPOS="270" VPOS="879" WIDTH="1568" HEIGHT="41" BASELINE="270,911 1838,911" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="270,879 1838,879 1838,920 270,920"/>
+            </Shape>
+            <String ID="p007_r04_l002_w001" CONTENT="Towns" HPOS="270" VPOS="879" WIDTH="138" HEIGHT="41"/>
+            <SP HPOS="408" VPOS="879" WIDTH="28" HEIGHT="41"/>
+            <String ID="p007_r04_l002_w002" CONTENT="classified" HPOS="435" VPOS="879" WIDTH="275" HEIGHT="41"/>
+            <SP HPOS="710" VPOS="879" WIDTH="28" HEIGHT="41"/>
+            <String ID="p007_r04_l002_w003" CONTENT="by" HPOS="738" VPOS="879" WIDTH="55" HEIGHT="41"/>
+            <SP HPOS="793" VPOS="879" WIDTH="28" HEIGHT="41"/>
+            <String ID="p007_r04_l002_w004" CONTENT="population" HPOS="820" VPOS="879" WIDTH="275" HEIGHT="41"/>
+            <SP HPOS="1095" VPOS="879" WIDTH="28" HEIGHT="41"/>
+            <String ID="p007_r04_l002_w005" CONTENT="with" HPOS="1123" VPOS="879" WIDTH="110" HEIGHT="41"/>
+            <SP HPOS="1233" VPOS="879" WIDTH="28" HEIGHT="41"/>
+            <String ID="p007_r04_l002_w006" CONTENT="variations" HPOS="1260" VPOS="879" WIDTH="275" HEIGHT="41"/>
+            <SP HPOS="1535" VPOS="879" WIDTH="28" HEIGHT="41"/>
+            <String ID="p007_r04_l002_w007" CONTENT="since" HPOS="1563" VPOS="879" WIDTH="138" HEIGHT="41"/>
+            <SP HPOS="1700" VPOS="879" WIDTH="28" HEIGHT="41"/>
+            <String ID="p007_r04_l002_w008" CONTENT="1881" HPOS="1728" VPOS="879" WIDTH="110" HEIGHT="41"/>
+          </TextLine>
+          <TextLine ID="p007_r04_l003" HPOS="270" VPOS="935" WIDTH="1570" HEIGHT="39" BASELINE="270,966 1840,966" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="270,935 1840,935 1840,974 270,974"/>
+            </Shape>
+            <String ID="p007_r04_l003_w001" CONTENT="Towns" HPOS="270" VPOS="935" WIDTH="140" HEIGHT="39"/>
+            <SP HPOS="410" VPOS="935" WIDTH="28" HEIGHT="39"/>
+            <String ID="p007_r04_l003_w002" CONTENT="arranged" HPOS="438" VPOS="935" WIDTH="224" HEIGHT="39"/>
+            <SP HPOS="662" VPOS="935" WIDTH="28" HEIGHT="39"/>
+            <String ID="p007_r04_l003_w003" CONTENT="territorially" HPOS="691" VPOS="935" WIDTH="364" HEIGHT="39"/>
+            <SP HPOS="1055" VPOS="935" WIDTH="28" HEIGHT="39"/>
+            <String ID="p007_r04_l003_w004" CONTENT="with" HPOS="1083" VPOS="935" WIDTH="112" HEIGHT="39"/>
+            <SP HPOS="1195" VPOS="935" WIDTH="28" HEIGHT="39"/>
+            <String ID="p007_r04_l003_w005" CONTENT="population" HPOS="1223" VPOS="935" WIDTH="280" HEIGHT="39"/>
+            <SP HPOS="1504" VPOS="935" WIDTH="28" HEIGHT="39"/>
+            <String ID="p007_r04_l003_w006" CONTENT="by" HPOS="1532" VPOS="935" WIDTH="56" HEIGHT="39"/>
+            <SP HPOS="1588" VPOS="935" WIDTH="28" HEIGHT="39"/>
+            <String ID="p007_r04_l003_w007" CONTENT="religion" HPOS="1616" VPOS="935" WIDTH="224" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r04_l004" HPOS="268" VPOS="988" WIDTH="1570" HEIGHT="42" BASELINE="268,1021 1838,1021" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="268,988 1838,988 1838,1030 268,1030"/>
+            </Shape>
+            <String ID="p007_r04_l004_w001" CONTENT="Birthplace" HPOS="268" VPOS="988" WIDTH="1570" HEIGHT="42"/>
+          </TextLine>
+          <TextLine ID="p007_r04_l005" HPOS="409" VPOS="1051" WIDTH="79" HEIGHT="32" BASELINE="409,1076 488,1076" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="409,1051 488,1051 488,1083 409,1083"/>
+            </Shape>
+            <String ID="p007_r04_l005_w001" CONTENT="VII" HPOS="409" VPOS="1051" WIDTH="79" HEIGHT="32"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r05" HPOS="278" VPOS="1047" WIDTH="1569" HEIGHT="264" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p007_r06">
+          <Shape>
+            <Polygon POINTS="278,1047 1847,1047 1847,1311 278,1311"/>
+          </Shape>
+          <TextLine ID="p007_r05_l001" HPOS="517" VPOS="1047" WIDTH="762" HEIGHT="39" BASELINE="517,1078 1279,1078" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="517,1047 1279,1047 1279,1086 517,1086"/>
+            </Shape>
+            <String ID="p007_r05_l001_w001" CONTENT="Age," HPOS="517" VPOS="1047" WIDTH="76" HEIGHT="39"/>
+            <SP HPOS="593" VPOS="1047" WIDTH="19" HEIGHT="39"/>
+            <String ID="p007_r05_l001_w002" CONTENT="sex" HPOS="612" VPOS="1047" WIDTH="57" HEIGHT="39"/>
+            <SP HPOS="669" VPOS="1047" WIDTH="19" HEIGHT="39"/>
+            <String ID="p007_r05_l001_w003" CONTENT="and" HPOS="688" VPOS="1047" WIDTH="57" HEIGHT="39"/>
+            <SP HPOS="746" VPOS="1047" WIDTH="19" HEIGHT="39"/>
+            <String ID="p007_r05_l001_w004" CONTENT="civil" HPOS="765" VPOS="1047" WIDTH="95" HEIGHT="39"/>
+            <SP HPOS="860" VPOS="1047" WIDTH="19" HEIGHT="39"/>
+            <String ID="p007_r05_l001_w005" CONTENT="condition" HPOS="879" VPOS="1047" WIDTH="171" HEIGHT="39"/>
+            <SP HPOS="1050" VPOS="1047" WIDTH="19" HEIGHT="39"/>
+            <String ID="p007_r05_l001_w006" CONTENT="by" HPOS="1069" VPOS="1047" WIDTH="38" HEIGHT="39"/>
+            <SP HPOS="1108" VPOS="1047" WIDTH="19" HEIGHT="39"/>
+            <String ID="p007_r05_l001_w007" CONTENT="religion" HPOS="1127" VPOS="1047" WIDTH="152" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r05_l002" HPOS="561" VPOS="1103" WIDTH="1281" HEIGHT="37" BASELINE="561,1132 1842,1132" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="561,1103 1842,1103 1842,1140 561,1140"/>
+            </Shape>
+            <String ID="p007_r05_l002_w001" CONTENT="Part" HPOS="561" VPOS="1103" WIDTH="427" HEIGHT="37"/>
+            <SP HPOS="988" VPOS="1103" WIDTH="107" HEIGHT="37"/>
+            <String ID="p007_r05_l002_w002" CONTENT="I-State" HPOS="1095" VPOS="1103" WIDTH="747" HEIGHT="37"/>
+          </TextLine>
+          <TextLine ID="p007_r05_l003" HPOS="561" VPOS="1158" WIDTH="1286" HEIGHT="40" BASELINE="561,1190 1847,1190" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="561,1158 1847,1158 1847,1198 561,1198"/>
+            </Shape>
+            <String ID="p007_r05_l003_w001" CONTENT="Part" HPOS="561" VPOS="1158" WIDTH="117" HEIGHT="40"/>
+            <SP HPOS="678" VPOS="1158" WIDTH="29" HEIGHT="40"/>
+            <String ID="p007_r05_l003_w002" CONTENT="II-Administrative" HPOS="707" VPOS="1158" WIDTH="497" HEIGHT="40"/>
+            <SP HPOS="1204" VPOS="1158" WIDTH="29" HEIGHT="40"/>
+            <String ID="p007_r05_l003_w003" CONTENT="and" HPOS="1233" VPOS="1158" WIDTH="88" HEIGHT="40"/>
+            <SP HPOS="1321" VPOS="1158" WIDTH="29" HEIGHT="40"/>
+            <String ID="p007_r05_l003_w004" CONTENT="natural" HPOS="1350" VPOS="1158" WIDTH="205" HEIGHT="40"/>
+            <SP HPOS="1555" VPOS="1158" WIDTH="29" HEIGHT="40"/>
+            <String ID="p007_r05_l003_w005" CONTENT="divisions" HPOS="1584" VPOS="1158" WIDTH="263" HEIGHT="40"/>
+          </TextLine>
+          <TextLine ID="p007_r05_l004" HPOS="278" VPOS="1218" WIDTH="1569" HEIGHT="41" BASELINE="278,1250 1847,1250" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="278,1218 1847,1218 1847,1259 278,1259"/>
+            </Shape>
+            <String ID="p007_r05_l004_w001" CONTENT="Civil" HPOS="278" VPOS="1218" WIDTH="133" HEIGHT="41"/>
+            <SP HPOS="411" VPOS="1218" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r05_l004_w002" CONTENT="condition" HPOS="438" VPOS="1218" WIDTH="239" HEIGHT="41"/>
+            <SP HPOS="677" VPOS="1218" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r05_l004_w003" CONTENT="by" HPOS="703" VPOS="1218" WIDTH="53" HEIGHT="41"/>
+            <SP HPOS="757" VPOS="1218" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r05_l004_w004" CONTENT="age" HPOS="783" VPOS="1218" WIDTH="80" HEIGHT="41"/>
+            <SP HPOS="863" VPOS="1218" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r05_l004_w005" CONTENT="for" HPOS="890" VPOS="1218" WIDTH="80" HEIGHT="41"/>
+            <SP HPOS="969" VPOS="1218" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r05_l004_w006" CONTENT="selected" HPOS="996" VPOS="1218" WIDTH="213" HEIGHT="41"/>
+            <SP HPOS="1209" VPOS="1218" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r05_l004_w007" CONTENT="castes," HPOS="1235" VPOS="1218" WIDTH="186" HEIGHT="41"/>
+            <SP HPOS="1422" VPOS="1218" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r05_l004_w008" CONTENT="tribes" HPOS="1448" VPOS="1218" WIDTH="160" HEIGHT="41"/>
+            <SP HPOS="1608" VPOS="1218" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r05_l004_w009" CONTENT="or" HPOS="1634" VPOS="1218" WIDTH="53" HEIGHT="41"/>
+            <SP HPOS="1687" VPOS="1218" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r05_l004_w010" CONTENT="races" HPOS="1714" VPOS="1218" WIDTH="133" HEIGHT="41"/>
+          </TextLine>
+          <TextLine ID="p007_r05_l005" HPOS="413" VPOS="1278" WIDTH="75" HEIGHT="33" BASELINE="413,1304 488,1304" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="413,1278 488,1278 488,1311 413,1311"/>
+            </Shape>
+            <String ID="p007_r05_l005_w001" CONTENT="IX" HPOS="413" VPOS="1278" WIDTH="75" HEIGHT="33"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r06" HPOS="505" VPOS="1276" WIDTH="691" HEIGHT="154" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p007_r07">
+          <Shape>
+            <Polygon POINTS="505,1276 1196,1276 1196,1430 505,1430"/>
+          </Shape>
+          <TextLine ID="p007_r06_l001" HPOS="505" VPOS="1276" WIDTH="214" HEIGHT="37" BASELINE="505,1305 719,1305" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="505,1276 719,1276 719,1313 505,1313"/>
+            </Shape>
+            <String ID="p007_r06_l001_w001" CONTENT="Infirmities" HPOS="505" VPOS="1276" WIDTH="214" HEIGHT="37"/>
+          </TextLine>
+          <TextLine ID="p007_r06_l002" HPOS="563" VPOS="1334" WIDTH="556" HEIGHT="38" BASELINE="563,1364 1119,1364" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="563,1334 1119,1334 1119,1372 563,1372"/>
+            </Shape>
+            <String ID="p007_r06_l002_w001" CONTENT="Part" HPOS="563" VPOS="1334" WIDTH="86" HEIGHT="38"/>
+            <SP HPOS="649" VPOS="1334" WIDTH="21" HEIGHT="38"/>
+            <String ID="p007_r06_l002_w002" CONTENT="I-Distribution" HPOS="670" VPOS="1334" WIDTH="299" HEIGHT="38">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">I—Distribution</ALTERNATIVE>
+            </String>
+            <SP HPOS="969" VPOS="1334" WIDTH="21" HEIGHT="38"/>
+            <String ID="p007_r06_l002_w003" CONTENT="by" HPOS="991" VPOS="1334" WIDTH="43" HEIGHT="38"/>
+            <SP HPOS="1033" VPOS="1334" WIDTH="21" HEIGHT="38"/>
+            <String ID="p007_r06_l002_w004" CONTENT="age" HPOS="1055" VPOS="1334" WIDTH="64" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r06_l003" HPOS="563" VPOS="1391" WIDTH="633" HEIGHT="39" BASELINE="563,1422 1196,1422" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="563,1391 1196,1391 1196,1430 563,1430"/>
+            </Shape>
+            <String ID="p007_r06_l003_w001" CONTENT="Part" HPOS="563" VPOS="1391" WIDTH="77" HEIGHT="39"/>
+            <SP HPOS="640" VPOS="1391" WIDTH="19" HEIGHT="39"/>
+            <String ID="p007_r06_l003_w002" CONTENT="II-" HPOS="659" VPOS="1391" WIDTH="58" HEIGHT="39">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">11--</ALTERNATIVE>
+            </String>
+            <SP HPOS="716" VPOS="1391" WIDTH="19" HEIGHT="39"/>
+            <String ID="p007_r06_l003_w003" CONTENT="Distribution" HPOS="736" VPOS="1391" WIDTH="230" HEIGHT="39"/>
+            <SP HPOS="966" VPOS="1391" WIDTH="19" HEIGHT="39"/>
+            <String ID="p007_r06_l003_w004" CONTENT="by" HPOS="985" VPOS="1391" WIDTH="38" HEIGHT="39"/>
+            <SP HPOS="1023" VPOS="1391" WIDTH="19" HEIGHT="39"/>
+            <String ID="p007_r06_l003_w005" CONTENT="division" HPOS="1043" VPOS="1391" WIDTH="153" HEIGHT="39"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r07" HPOS="1632" VPOS="1353" WIDTH="215" HEIGHT="38" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p007_r08">
+          <Shape>
+            <Polygon POINTS="1632,1353 1847,1353 1847,1391 1632,1391"/>
+          </Shape>
+          <TextLine ID="p007_r07_l001" HPOS="1632" VPOS="1353" WIDTH="215" HEIGHT="38" BASELINE="1632,1383 1847,1383" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1632,1353 1847,1353 1847,1391 1632,1391"/>
+            </Shape>
+            <String ID="p007_r07_l001_w001" CONTENT="47" HPOS="1632" VPOS="1353" WIDTH="215" HEIGHT="38"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r08" HPOS="445" VPOS="1451" WIDTH="52" HEIGHT="30" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p007_r09">
+          <Shape>
+            <Polygon POINTS="445,1451 497,1451 497,1481 445,1481"/>
+          </Shape>
+          <TextLine ID="p007_r08_l001" HPOS="445" VPOS="1451" WIDTH="52" HEIGHT="30" BASELINE="445,1475 497,1475" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="445,1451 497,1451 497,1481 445,1481"/>
+            </Shape>
+            <String ID="p007_r08_l001_w001" CONTENT="XX" HPOS="445" VPOS="1451" WIDTH="52" HEIGHT="30">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">X</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r09" HPOS="289" VPOS="1445" WIDTH="1570" HEIGHT="380" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p007_r10">
+          <Shape>
+            <Polygon POINTS="289,1445 1859,1445 1859,1825 289,1825"/>
+          </Shape>
+          <TextLine ID="p007_r09_l001" HPOS="521" VPOS="1445" WIDTH="662" HEIGHT="42" BASELINE="521,1478 1183,1478" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="521,1445 1183,1445 1183,1487 521,1487"/>
+            </Shape>
+            <String ID="p007_r09_l001_w001" CONTENT="X" HPOS="521" VPOS="1445" WIDTH="19" HEIGHT="42"/>
+            <SP HPOS="540" VPOS="1445" WIDTH="19" HEIGHT="42"/>
+            <String ID="p007_r09_l001_w002" CONTENT="Occupation" HPOS="559" VPOS="1445" WIDTH="189" HEIGHT="42"/>
+            <SP HPOS="748" VPOS="1445" WIDTH="19" HEIGHT="42"/>
+            <String ID="p007_r09_l001_w003" CONTENT="or" HPOS="767" VPOS="1445" WIDTH="38" HEIGHT="42"/>
+            <SP HPOS="805" VPOS="1445" WIDTH="19" HEIGHT="42"/>
+            <String ID="p007_r09_l001_w004" CONTENT="means" HPOS="824" VPOS="1445" WIDTH="95" HEIGHT="42"/>
+            <SP HPOS="918" VPOS="1445" WIDTH="19" HEIGHT="42"/>
+            <String ID="p007_r09_l001_w005" CONTENT="of" HPOS="937" VPOS="1445" WIDTH="38" HEIGHT="42"/>
+            <SP HPOS="975" VPOS="1445" WIDTH="19" HEIGHT="42"/>
+            <String ID="p007_r09_l001_w006" CONTENT="livelihood" HPOS="994" VPOS="1445" WIDTH="189" HEIGHT="42"/>
+          </TextLine>
+          <TextLine ID="p007_r09_l002" HPOS="567" VPOS="1505" WIDTH="1284" HEIGHT="38" BASELINE="567,1535 1851,1535" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="567,1505 1851,1505 1851,1543 567,1543"/>
+            </Shape>
+            <String ID="p007_r09_l002_w001" CONTENT="Part" HPOS="567" VPOS="1505" WIDTH="257" HEIGHT="38"/>
+            <SP HPOS="824" VPOS="1505" WIDTH="64" HEIGHT="38"/>
+            <String ID="p007_r09_l002_w002" CONTENT="I-State" HPOS="888" VPOS="1505" WIDTH="449" HEIGHT="38"/>
+            <SP HPOS="1337" VPOS="1505" WIDTH="64" HEIGHT="38"/>
+            <String ID="p007_r09_l002_w003" CONTENT="summary" HPOS="1402" VPOS="1505" WIDTH="449" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r09_l003" HPOS="569" VPOS="1561" WIDTH="1284" HEIGHT="40" BASELINE="569,1593 1853,1593" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="569,1561 1853,1561 1853,1601 569,1601"/>
+            </Shape>
+            <String ID="p007_r09_l003_w001" CONTENT="Part" HPOS="569" VPOS="1561" WIDTH="109" HEIGHT="40"/>
+            <SP HPOS="678" VPOS="1561" WIDTH="27" HEIGHT="40"/>
+            <String ID="p007_r09_l003_w002" CONTENT="II-Distribution" HPOS="706" VPOS="1561" WIDTH="410" HEIGHT="40"/>
+            <SP HPOS="1115" VPOS="1561" WIDTH="27" HEIGHT="40"/>
+            <String ID="p007_r09_l003_w003" CONTENT="by" HPOS="1143" VPOS="1561" WIDTH="55" HEIGHT="40"/>
+            <SP HPOS="1197" VPOS="1561" WIDTH="27" HEIGHT="40"/>
+            <String ID="p007_r09_l003_w004" CONTENT="administrative" HPOS="1225" VPOS="1561" WIDTH="382" HEIGHT="40"/>
+            <SP HPOS="1607" VPOS="1561" WIDTH="27" HEIGHT="40"/>
+            <String ID="p007_r09_l003_w005" CONTENT="division" HPOS="1634" VPOS="1561" WIDTH="219" HEIGHT="40"/>
+          </TextLine>
+          <TextLine ID="p007_r09_l004" HPOS="569" VPOS="1618" WIDTH="1286" HEIGHT="42" BASELINE="569,1651 1855,1651" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="569,1618 1855,1618 1855,1660 569,1660"/>
+            </Shape>
+            <String ID="p007_r09_l004_w001" CONTENT="Part" HPOS="569" VPOS="1618" WIDTH="125" HEIGHT="42"/>
+            <SP HPOS="694" VPOS="1618" WIDTH="31" HEIGHT="42"/>
+            <String ID="p007_r09_l004_w002" CONTENT="III-Distribution" HPOS="726" VPOS="1618" WIDTH="502" HEIGHT="42"/>
+            <SP HPOS="1228" VPOS="1618" WIDTH="31" HEIGHT="42"/>
+            <String ID="p007_r09_l004_w003" CONTENT="by" HPOS="1259" VPOS="1618" WIDTH="63" HEIGHT="42"/>
+            <SP HPOS="1322" VPOS="1618" WIDTH="31" HEIGHT="42"/>
+            <String ID="p007_r09_l004_w004" CONTENT="natural" HPOS="1353" VPOS="1618" WIDTH="220" HEIGHT="42"/>
+            <SP HPOS="1573" VPOS="1618" WIDTH="31" HEIGHT="42"/>
+            <String ID="p007_r09_l004_w005" CONTENT="division" HPOS="1604" VPOS="1618" WIDTH="251" HEIGHT="42"/>
+          </TextLine>
+          <TextLine ID="p007_r09_l005" HPOS="571" VPOS="1677" WIDTH="1282" HEIGHT="38" BASELINE="571,1707 1853,1707" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="571,1677 1853,1677 1853,1715 571,1715"/>
+            </Shape>
+            <String ID="p007_r09_l005_w001" CONTENT="Part" HPOS="571" VPOS="1677" WIDTH="160" HEIGHT="38"/>
+            <SP HPOS="731" VPOS="1677" WIDTH="40" HEIGHT="38"/>
+            <String ID="p007_r09_l005_w002" CONTENT="IV-Distribution" HPOS="771" VPOS="1677" WIDTH="601" HEIGHT="38"/>
+            <SP HPOS="1372" VPOS="1677" WIDTH="40" HEIGHT="38"/>
+            <String ID="p007_r09_l005_w003" CONTENT="by" HPOS="1412" VPOS="1677" WIDTH="80" HEIGHT="38"/>
+            <SP HPOS="1492" VPOS="1677" WIDTH="40" HEIGHT="38"/>
+            <String ID="p007_r09_l005_w004" CONTENT="religion" HPOS="1532" VPOS="1677" WIDTH="320" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r09_l006" HPOS="289" VPOS="1734" WIDTH="1570" HEIGHT="38" BASELINE="289,1764 1859,1764" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="289,1734 1859,1734 1859,1772 289,1772"/>
+            </Shape>
+            <String ID="p007_r09_l006_w001" CONTENT="Occupation" HPOS="289" VPOS="1734" WIDTH="341" HEIGHT="38"/>
+            <SP HPOS="630" VPOS="1734" WIDTH="34" HEIGHT="38"/>
+            <String ID="p007_r09_l006_w002" CONTENT="of" HPOS="664" VPOS="1734" WIDTH="68" HEIGHT="38"/>
+            <SP HPOS="733" VPOS="1734" WIDTH="34" HEIGHT="38"/>
+            <String ID="p007_r09_l006_w003" CONTENT="selected" HPOS="767" VPOS="1734" WIDTH="273" HEIGHT="38"/>
+            <SP HPOS="1040" VPOS="1734" WIDTH="34" HEIGHT="38"/>
+            <String ID="p007_r09_l006_w004" CONTENT="castes," HPOS="1074" VPOS="1734" WIDTH="239" HEIGHT="38"/>
+            <SP HPOS="1313" VPOS="1734" WIDTH="34" HEIGHT="38"/>
+            <String ID="p007_r09_l006_w005" CONTENT="tribes" HPOS="1347" VPOS="1734" WIDTH="205" HEIGHT="38"/>
+            <SP HPOS="1552" VPOS="1734" WIDTH="34" HEIGHT="38"/>
+            <String ID="p007_r09_l006_w006" CONTENT="or" HPOS="1586" VPOS="1734" WIDTH="68" HEIGHT="38"/>
+            <SP HPOS="1654" VPOS="1734" WIDTH="34" HEIGHT="38"/>
+            <String ID="p007_r09_l006_w007" CONTENT="races" HPOS="1688" VPOS="1734" WIDTH="171" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r09_l007" HPOS="420" VPOS="1791" WIDTH="83" HEIGHT="34" BASELINE="420,1818 503,1818" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="420,1791 503,1791 503,1825 420,1825"/>
+            </Shape>
+            <String ID="p007_r09_l007_w001" CONTENT="XII" HPOS="420" VPOS="1791" WIDTH="83" HEIGHT="34"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r10" HPOS="536" VPOS="1791" WIDTH="1323" HEIGHT="152" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p007_r11">
+          <Shape>
+            <Polygon POINTS="536,1791 1859,1791 1859,1943 536,1943"/>
+          </Shape>
+          <TextLine ID="p007_r10_l001" HPOS="536" VPOS="1791" WIDTH="493" HEIGHT="37" BASELINE="536,1820 1029,1820" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="536,1791 1029,1791 1029,1828 536,1828"/>
+            </Shape>
+            <String ID="p007_r10_l001_w001" CONTENT="Educated" HPOS="536" VPOS="1791" WIDTH="188" HEIGHT="37"/>
+            <SP HPOS="724" VPOS="1791" WIDTH="23" HEIGHT="37"/>
+            <String ID="p007_r10_l001_w002" CONTENT="unemployment" HPOS="747" VPOS="1791" WIDTH="282" HEIGHT="37"/>
+          </TextLine>
+          <TextLine ID="p007_r10_l002" HPOS="576" VPOS="1848" WIDTH="1279" HEIGHT="38" BASELINE="576,1878 1855,1878" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="576,1848 1855,1848 1855,1886 576,1886"/>
+            </Shape>
+            <String ID="p007_r10_l002_w001" CONTENT="Part" HPOS="576" VPOS="1848" WIDTH="341" HEIGHT="38"/>
+            <SP HPOS="917" VPOS="1848" WIDTH="85" HEIGHT="38"/>
+            <String ID="p007_r10_l002_w002" CONTENT="I-By" HPOS="1002" VPOS="1848" WIDTH="341" HEIGHT="38"/>
+            <SP HPOS="1343" VPOS="1848" WIDTH="85" HEIGHT="38"/>
+            <String ID="p007_r10_l002_w003" CONTENT="class" HPOS="1429" VPOS="1848" WIDTH="426" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r10_l003" HPOS="576" VPOS="1904" WIDTH="1283" HEIGHT="39" BASELINE="576,1935 1859,1935" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="576,1904 1859,1904 1859,1943 576,1943"/>
+            </Shape>
+            <String ID="p007_r10_l003_w001" CONTENT="Part" HPOS="576" VPOS="1904" WIDTH="302" HEIGHT="39"/>
+            <SP HPOS="878" VPOS="1904" WIDTH="75" HEIGHT="39"/>
+            <String ID="p007_r10_l003_w002" CONTENT="II-By" HPOS="953" VPOS="1904" WIDTH="377" HEIGHT="39"/>
+            <SP HPOS="1331" VPOS="1904" WIDTH="75" HEIGHT="39"/>
+            <String ID="p007_r10_l003_w003" CONTENT="degree" HPOS="1406" VPOS="1904" WIDTH="453" HEIGHT="39"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r11" HPOS="399" VPOS="1963" WIDTH="110" HEIGHT="33" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p007_r12">
+          <Shape>
+            <Polygon POINTS="399,1963 509,1963 509,1996 399,1996"/>
+          </Shape>
+          <TextLine ID="p007_r11_l001" HPOS="399" VPOS="1963" WIDTH="110" HEIGHT="33" BASELINE="399,1989 509,1989" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="399,1963 509,1963 509,1996 399,1996"/>
+            </Shape>
+            <String ID="p007_r11_l001_w001" CONTENT="III" HPOS="399" VPOS="1963" WIDTH="110" HEIGHT="33">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">XIII</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r12" HPOS="297" VPOS="1961" WIDTH="1570" HEIGHT="263" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p007_r13">
+          <Shape>
+            <Polygon POINTS="297,1961 1867,1961 1867,2224 297,2224"/>
+          </Shape>
+          <TextLine ID="p007_r12_l001" HPOS="524" VPOS="1961" WIDTH="561" HEIGHT="39" BASELINE="524,1992 1085,1992" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="524,1961 1085,1961 1085,2000 524,2000"/>
+            </Shape>
+            <String ID="p007_r12_l001_w001" CONTENT="XIII" HPOS="524" VPOS="1961" WIDTH="68" HEIGHT="39"/>
+            <SP HPOS="592" VPOS="1961" WIDTH="17" HEIGHT="39"/>
+            <String ID="p007_r12_l001_w002" CONTENT="Literacy" HPOS="609" VPOS="1961" WIDTH="136" HEIGHT="39"/>
+            <SP HPOS="745" VPOS="1961" WIDTH="17" HEIGHT="39"/>
+            <String ID="p007_r12_l001_w003" CONTENT="by" HPOS="762" VPOS="1961" WIDTH="34" HEIGHT="39"/>
+            <SP HPOS="796" VPOS="1961" WIDTH="17" HEIGHT="39"/>
+            <String ID="p007_r12_l001_w004" CONTENT="religion" HPOS="813" VPOS="1961" WIDTH="136" HEIGHT="39"/>
+            <SP HPOS="949" VPOS="1961" WIDTH="17" HEIGHT="39"/>
+            <String ID="p007_r12_l001_w005" CONTENT="and" HPOS="966" VPOS="1961" WIDTH="51" HEIGHT="39"/>
+            <SP HPOS="1017" VPOS="1961" WIDTH="17" HEIGHT="39"/>
+            <String ID="p007_r12_l001_w006" CONTENT="age" HPOS="1034" VPOS="1961" WIDTH="51" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r12_l002" HPOS="580" VPOS="2015" WIDTH="1281" HEIGHT="39" BASELINE="580,2046 1861,2046" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="580,2015 1861,2015 1861,2054 580,2054"/>
+            </Shape>
+            <String ID="p007_r12_l002_w001" CONTENT="Part" HPOS="580" VPOS="2015" WIDTH="197" HEIGHT="39"/>
+            <SP HPOS="777" VPOS="2015" WIDTH="49" HEIGHT="39"/>
+            <String ID="p007_r12_l002_w002" CONTENT="I-General" HPOS="826" VPOS="2015" WIDTH="443" HEIGHT="39"/>
+            <SP HPOS="1270" VPOS="2015" WIDTH="49" HEIGHT="39"/>
+            <String ID="p007_r12_l002_w003" CONTENT="table-State" HPOS="1319" VPOS="2015" WIDTH="542" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r12_l003" HPOS="586" VPOS="2072" WIDTH="1281" HEIGHT="39" BASELINE="586,2103 1867,2103" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="586,2072 1867,2072 1867,2111 586,2111"/>
+            </Shape>
+            <String ID="p007_r12_l003_w001" CONTENT="Part" HPOS="586" VPOS="2072" WIDTH="116" HEIGHT="39"/>
+            <SP HPOS="702" VPOS="2072" WIDTH="29" HEIGHT="39"/>
+            <String ID="p007_r12_l003_w002" CONTENT="II-Administrative" HPOS="732" VPOS="2072" WIDTH="495" HEIGHT="39"/>
+            <SP HPOS="1226" VPOS="2072" WIDTH="29" HEIGHT="39"/>
+            <String ID="p007_r12_l003_w003" CONTENT="and" HPOS="1256" VPOS="2072" WIDTH="87" HEIGHT="39"/>
+            <SP HPOS="1343" VPOS="2072" WIDTH="29" HEIGHT="39"/>
+            <String ID="p007_r12_l003_w004" CONTENT="natural" HPOS="1372" VPOS="2072" WIDTH="204" HEIGHT="39"/>
+            <SP HPOS="1576" VPOS="2072" WIDTH="29" HEIGHT="39"/>
+            <String ID="p007_r12_l003_w005" CONTENT="divisions" HPOS="1605" VPOS="2072" WIDTH="262" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r12_l004" HPOS="297" VPOS="2132" WIDTH="1566" HEIGHT="39" BASELINE="297,2163 1863,2163" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="297,2132 1863,2132 1863,2171 297,2171"/>
+            </Shape>
+            <String ID="p007_r12_l004_w001" CONTENT="Literacy" HPOS="297" VPOS="2132" WIDTH="285" HEIGHT="39"/>
+            <SP HPOS="582" VPOS="2132" WIDTH="36" HEIGHT="39"/>
+            <String ID="p007_r12_l004_w002" CONTENT="by" HPOS="617" VPOS="2132" WIDTH="71" HEIGHT="39"/>
+            <SP HPOS="688" VPOS="2132" WIDTH="36" HEIGHT="39"/>
+            <String ID="p007_r12_l004_w003" CONTENT="selected" HPOS="724" VPOS="2132" WIDTH="285" HEIGHT="39"/>
+            <SP HPOS="1009" VPOS="2132" WIDTH="36" HEIGHT="39"/>
+            <String ID="p007_r12_l004_w004" CONTENT="castes," HPOS="1044" VPOS="2132" WIDTH="249" HEIGHT="39"/>
+            <SP HPOS="1294" VPOS="2132" WIDTH="36" HEIGHT="39"/>
+            <String ID="p007_r12_l004_w005" CONTENT="tribes" HPOS="1329" VPOS="2132" WIDTH="214" HEIGHT="39"/>
+            <SP HPOS="1543" VPOS="2132" WIDTH="36" HEIGHT="39"/>
+            <String ID="p007_r12_l004_w006" CONTENT="or" HPOS="1578" VPOS="2132" WIDTH="71" HEIGHT="39"/>
+            <SP HPOS="1649" VPOS="2132" WIDTH="36" HEIGHT="39"/>
+            <String ID="p007_r12_l004_w007" CONTENT="races" HPOS="1685" VPOS="2132" WIDTH="178" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r12_l005" HPOS="428" VPOS="2190" WIDTH="69" HEIGHT="34" BASELINE="428,2217 497,2217" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="428,2190 497,2190 497,2224 428,2224"/>
+            </Shape>
+            <String ID="p007_r12_l005_w001" CONTENT="XV" HPOS="428" VPOS="2190" WIDTH="69" HEIGHT="34"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r13" HPOS="153" VPOS="2188" WIDTH="1725" HEIGHT="551" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p007_r14">
+          <Shape>
+            <Polygon POINTS="153,2188 1878,2188 1878,2739 153,2739"/>
+          </Shape>
+          <TextLine ID="p007_r13_l001" HPOS="536" VPOS="2188" WIDTH="549" HEIGHT="38" BASELINE="536,2218 1085,2218" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="536,2188 1085,2188 1085,2226 536,2226"/>
+            </Shape>
+            <String ID="p007_r13_l001_w001" CONTENT="Language" HPOS="536" VPOS="2188" WIDTH="169" HEIGHT="38"/>
+            <SP HPOS="705" VPOS="2188" WIDTH="21" HEIGHT="38"/>
+            <String ID="p007_r13_l001_w002" CONTENT="and" HPOS="726" VPOS="2188" WIDTH="63" HEIGHT="38"/>
+            <SP HPOS="789" VPOS="2188" WIDTH="21" HEIGHT="38"/>
+            <String ID="p007_r13_l001_w003" CONTENT="Bi-lingualism" HPOS="810" VPOS="2188" WIDTH="274" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r13_l002" HPOS="586" VPOS="2246" WIDTH="1281" HEIGHT="38" BASELINE="586,2276 1867,2276" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="586,2246 1867,2246 1867,2284 586,2284"/>
+            </Shape>
+            <String ID="p007_r13_l002_w001" CONTENT="Part" HPOS="586" VPOS="2246" WIDTH="342" HEIGHT="38"/>
+            <SP HPOS="928" VPOS="2246" WIDTH="85" HEIGHT="38"/>
+            <String ID="p007_r13_l002_w002" CONTENT="I-Language" HPOS="1013" VPOS="2246" WIDTH="854" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r13_l003" HPOS="586" VPOS="2302" WIDTH="1279" HEIGHT="38" BASELINE="586,2332 1865,2332" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="586,2302 1865,2302 1865,2340 586,2340"/>
+            </Shape>
+            <String ID="p007_r13_l003_w001" CONTENT="Part" HPOS="586" VPOS="2302" WIDTH="244" HEIGHT="38"/>
+            <SP HPOS="830" VPOS="2302" WIDTH="61" HEIGHT="38"/>
+            <String ID="p007_r13_l003_w002" CONTENT="II-Bi-lingualism" HPOS="891" VPOS="2302" WIDTH="974" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r13_l004" HPOS="303" VPOS="2359" WIDTH="1558" HEIGHT="43" BASELINE="303,2393 1861,2393" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="303,2359 1861,2359 1861,2402 303,2402"/>
+            </Shape>
+            <String ID="p007_r13_l004_w001" CONTENT="Religion" HPOS="303" VPOS="2359" WIDTH="1558" HEIGHT="43"/>
+          </TextLine>
+          <TextLine ID="p007_r13_l005" HPOS="305" VPOS="2417" WIDTH="1562" HEIGHT="39" BASELINE="305,2448 1867,2448" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="305,2417 1867,2417 1867,2456 305,2456"/>
+            </Shape>
+            <String ID="p007_r13_l005_w001" CONTENT="XVII" HPOS="305" VPOS="2417" WIDTH="164" HEIGHT="39"/>
+            <SP HPOS="469" VPOS="2417" WIDTH="41" HEIGHT="39"/>
+            <String ID="p007_r13_l005_w002" CONTENT="Caste," HPOS="511" VPOS="2417" WIDTH="247" HEIGHT="39"/>
+            <SP HPOS="757" VPOS="2417" WIDTH="41" HEIGHT="39"/>
+            <String ID="p007_r13_l005_w003" CONTENT="Tribe," HPOS="798" VPOS="2417" WIDTH="247" HEIGHT="39"/>
+            <SP HPOS="1045" VPOS="2417" WIDTH="41" HEIGHT="39"/>
+            <String ID="p007_r13_l005_w004" CONTENT="Race" HPOS="1086" VPOS="2417" WIDTH="164" HEIGHT="39"/>
+            <SP HPOS="1250" VPOS="2417" WIDTH="41" HEIGHT="39"/>
+            <String ID="p007_r13_l005_w005" CONTENT="or" HPOS="1292" VPOS="2417" WIDTH="82" HEIGHT="39"/>
+            <SP HPOS="1374" VPOS="2417" WIDTH="41" HEIGHT="39"/>
+            <String ID="p007_r13_l005_w006" CONTENT="Nationality" HPOS="1415" VPOS="2417" WIDTH="452" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r13_l006" HPOS="376" VPOS="2474" WIDTH="1496" HEIGHT="38" BASELINE="376,2504 1872,2504" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="376,2474 1872,2474 1872,2512 376,2512"/>
+            </Shape>
+            <String ID="p007_r13_l006_w001" CONTENT="XVIII" HPOS="376" VPOS="2474" WIDTH="156" HEIGHT="38"/>
+            <SP HPOS="532" VPOS="2474" WIDTH="31" HEIGHT="38"/>
+            <String ID="p007_r13_l006_w002" CONTENT="Variation" HPOS="563" VPOS="2474" WIDTH="280" HEIGHT="38"/>
+            <SP HPOS="844" VPOS="2474" WIDTH="31" HEIGHT="38"/>
+            <String ID="p007_r13_l006_w003" CONTENT="of" HPOS="875" VPOS="2474" WIDTH="62" HEIGHT="38"/>
+            <SP HPOS="937" VPOS="2474" WIDTH="31" HEIGHT="38"/>
+            <String ID="p007_r13_l006_w004" CONTENT="population" HPOS="968" VPOS="2474" WIDTH="312" HEIGHT="38"/>
+            <SP HPOS="1280" VPOS="2474" WIDTH="31" HEIGHT="38"/>
+            <String ID="p007_r13_l006_w005" CONTENT="of" HPOS="1311" VPOS="2474" WIDTH="62" HEIGHT="38"/>
+            <SP HPOS="1373" VPOS="2474" WIDTH="31" HEIGHT="38"/>
+            <String ID="p007_r13_l006_w006" CONTENT="selected" HPOS="1404" VPOS="2474" WIDTH="249" HEIGHT="38"/>
+            <SP HPOS="1654" VPOS="2474" WIDTH="31" HEIGHT="38"/>
+            <String ID="p007_r13_l006_w007" CONTENT="tribes" HPOS="1685" VPOS="2474" WIDTH="187" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r13_l007" HPOS="411" VPOS="2530" WIDTH="1240" HEIGHT="39" BASELINE="411,2561 1651,2561" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="411,2530 1651,2530 1651,2569 411,2569"/>
+            </Shape>
+            <String ID="p007_r13_l007_w001" CONTENT="European" HPOS="411" VPOS="2530" WIDTH="180" HEIGHT="39"/>
+            <SP HPOS="591" VPOS="2530" WIDTH="23" HEIGHT="39"/>
+            <String ID="p007_r13_l007_w002" CONTENT="and" HPOS="614" VPOS="2530" WIDTH="68" HEIGHT="39"/>
+            <SP HPOS="682" VPOS="2530" WIDTH="23" HEIGHT="39"/>
+            <String ID="p007_r13_l007_w003" CONTENT="allied" HPOS="704" VPOS="2530" WIDTH="135" HEIGHT="39"/>
+            <SP HPOS="839" VPOS="2530" WIDTH="23" HEIGHT="39"/>
+            <String ID="p007_r13_l007_w004" CONTENT="races" HPOS="862" VPOS="2530" WIDTH="113" HEIGHT="39"/>
+            <SP HPOS="975" VPOS="2530" WIDTH="23" HEIGHT="39"/>
+            <String ID="p007_r13_l007_w005" CONTENT="and" HPOS="997" VPOS="2530" WIDTH="68" HEIGHT="39"/>
+            <SP HPOS="1065" VPOS="2530" WIDTH="23" HEIGHT="39"/>
+            <String ID="p007_r13_l007_w006" CONTENT="Anglo-Indians" HPOS="1087" VPOS="2530" WIDTH="293" HEIGHT="39"/>
+            <SP HPOS="1380" VPOS="2530" WIDTH="23" HEIGHT="39"/>
+            <String ID="p007_r13_l007_w007" CONTENT="by" HPOS="1403" VPOS="2530" WIDTH="45" HEIGHT="39"/>
+            <SP HPOS="1448" VPOS="2530" WIDTH="23" HEIGHT="39"/>
+            <String ID="p007_r13_l007_w008" CONTENT="race" HPOS="1471" VPOS="2530" WIDTH="90" HEIGHT="39"/>
+            <SP HPOS="1561" VPOS="2530" WIDTH="23" HEIGHT="39"/>
+            <String ID="p007_r13_l007_w009" CONTENT="and" HPOS="1583" VPOS="2530" WIDTH="68" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r13_l008" HPOS="594" VPOS="2591" WIDTH="1275" HEIGHT="36" BASELINE="594,2619 1869,2619" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="594,2591 1869,2591 1869,2627 594,2627"/>
+            </Shape>
+            <String ID="p007_r13_l008_w001" CONTENT="169" HPOS="594" VPOS="2591" WIDTH="1275" HEIGHT="36" TAGREFS="p007_r13_l008_t01"/>
+          </TextLine>
+          <TextLine ID="p007_r13_l009" HPOS="307" VPOS="2643" WIDTH="1569" HEIGHT="41" BASELINE="307,2675 1876,2675" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="307,2643 1876,2643 1876,2684 307,2684"/>
+            </Shape>
+            <String ID="p007_r13_l009_w001" CONTENT="Summary" HPOS="307" VPOS="2643" WIDTH="379" HEIGHT="41"/>
+            <SP HPOS="686" VPOS="2643" WIDTH="54" HEIGHT="41"/>
+            <String ID="p007_r13_l009_w002" CONTENT="figures" HPOS="740" VPOS="2643" WIDTH="379" HEIGHT="41"/>
+            <SP HPOS="1119" VPOS="2643" WIDTH="54" HEIGHT="41"/>
+            <String ID="p007_r13_l009_w003" CONTENT="for" HPOS="1173" VPOS="2643" WIDTH="162" HEIGHT="41"/>
+            <SP HPOS="1335" VPOS="2643" WIDTH="54" HEIGHT="41"/>
+            <String ID="p007_r13_l009_w004" CONTENT="districts" HPOS="1389" VPOS="2643" WIDTH="487" HEIGHT="41"/>
+          </TextLine>
+          <TextLine ID="p007_r13_l010" HPOS="153" VPOS="2701" WIDTH="1725" HEIGHT="38" BASELINE="153,2731 1878,2731" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="153,2701 1878,2701 1878,2739 153,2739"/>
+            </Shape>
+            <String ID="p007_r13_l010_w001" CONTENT="Area" HPOS="153" VPOS="2701" WIDTH="177" HEIGHT="38"/>
+            <SP HPOS="330" VPOS="2701" WIDTH="44" HEIGHT="38"/>
+            <String ID="p007_r13_l010_w002" CONTENT="and" HPOS="374" VPOS="2701" WIDTH="133" HEIGHT="38"/>
+            <SP HPOS="507" VPOS="2701" WIDTH="44" HEIGHT="38"/>
+            <String ID="p007_r13_l010_w003" CONTENT="population" HPOS="551" VPOS="2701" WIDTH="442" HEIGHT="38"/>
+            <SP HPOS="993" VPOS="2701" WIDTH="44" HEIGHT="38"/>
+            <String ID="p007_r13_l010_w004" CONTENT="of" HPOS="1038" VPOS="2701" WIDTH="88" HEIGHT="38"/>
+            <SP HPOS="1126" VPOS="2701" WIDTH="44" HEIGHT="38"/>
+            <String ID="p007_r13_l010_w005" CONTENT="taluks" HPOS="1170" VPOS="2701" WIDTH="265" HEIGHT="38"/>
+            <SP HPOS="1436" VPOS="2701" WIDTH="44" HEIGHT="38"/>
+            <String ID="p007_r13_l010_w006" CONTENT="and" HPOS="1480" VPOS="2701" WIDTH="133" HEIGHT="38"/>
+            <SP HPOS="1613" VPOS="2701" WIDTH="44" HEIGHT="38"/>
+            <String ID="p007_r13_l010_w007" CONTENT="towns" HPOS="1657" VPOS="2701" WIDTH="221" HEIGHT="38"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r14" HPOS="453" VPOS="2704" WIDTH="94" HEIGHT="32" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p007_r15">
+          <Shape>
+            <Polygon POINTS="453,2704 547,2704 547,2736 453,2736"/>
+          </Shape>
+          <TextLine ID="p007_r14_l001" HPOS="453" VPOS="2704" WIDTH="94" HEIGHT="32" BASELINE="453,2729 547,2729" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="453,2704 547,2704 547,2736 453,2736"/>
+            </Shape>
+            <String ID="p007_r14_l001_w001" CONTENT="Lt" HPOS="453" VPOS="2704" WIDTH="94" HEIGHT="32" TAGREFS="p007_r14_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r15" HPOS="459" VPOS="2761" WIDTH="54" HEIGHT="30" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p007_r16">
+          <Shape>
+            <Polygon POINTS="459,2761 513,2761 513,2791 459,2791"/>
+          </Shape>
+          <TextLine ID="p007_r15_l001" HPOS="459" VPOS="2761" WIDTH="54" HEIGHT="30" BASELINE="459,2785 513,2785" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="459,2761 513,2761 513,2791 459,2791"/>
+            </Shape>
+            <String ID="p007_r15_l001_w001" CONTENT="II" HPOS="459" VPOS="2761" WIDTH="54" HEIGHT="30"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r16" HPOS="289" VPOS="2756" WIDTH="1595" HEIGHT="496" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="289,2756 1884,2756 1884,3252 289,3252"/>
+          </Shape>
+          <TextLine ID="p007_r16_l001" HPOS="540" VPOS="2756" WIDTH="1117" HEIGHT="39" BASELINE="540,2787 1657,2787" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="540,2756 1657,2756 1657,2795 540,2795"/>
+            </Shape>
+            <String ID="p007_r16_l001_w001" CONTENT="Population" HPOS="540" VPOS="2756" WIDTH="207" HEIGHT="39">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">‘Population</ALTERNATIVE>
+            </String>
+            <SP HPOS="747" VPOS="2756" WIDTH="21" HEIGHT="39"/>
+            <String ID="p007_r16_l001_w002" CONTENT="of" HPOS="768" VPOS="2756" WIDTH="41" HEIGHT="39"/>
+            <SP HPOS="809" VPOS="2756" WIDTH="21" HEIGHT="39"/>
+            <String ID="p007_r16_l001_w003" CONTENT="divisions," HPOS="830" VPOS="2756" WIDTH="207" HEIGHT="39"/>
+            <SP HPOS="1036" VPOS="2756" WIDTH="21" HEIGHT="39"/>
+            <String ID="p007_r16_l001_w004" CONTENT="taluks" HPOS="1057" VPOS="2756" WIDTH="124" HEIGHT="39"/>
+            <SP HPOS="1181" VPOS="2756" WIDTH="21" HEIGHT="39"/>
+            <String ID="p007_r16_l001_w005" CONTENT="and" HPOS="1202" VPOS="2756" WIDTH="62" HEIGHT="39"/>
+            <SP HPOS="1264" VPOS="2756" WIDTH="21" HEIGHT="39"/>
+            <String ID="p007_r16_l001_w006" CONTENT="municipal" HPOS="1285" VPOS="2756" WIDTH="186" HEIGHT="39"/>
+            <SP HPOS="1471" VPOS="2756" WIDTH="21" HEIGHT="39"/>
+            <String ID="p007_r16_l001_w007" CONTENT="towns" HPOS="1492" VPOS="2756" WIDTH="103" HEIGHT="39"/>
+            <SP HPOS="1595" VPOS="2756" WIDTH="21" HEIGHT="39"/>
+            <String ID="p007_r16_l001_w008" CONTENT="by" HPOS="1616" VPOS="2756" WIDTH="41" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r16_l002" HPOS="586" VPOS="2814" WIDTH="1290" HEIGHT="38" BASELINE="586,2844 1876,2844" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="586,2814 1876,2814 1876,2852 586,2852"/>
+            </Shape>
+            <String ID="p007_r16_l002_w001" CONTENT="religion" HPOS="586" VPOS="2814" WIDTH="491" HEIGHT="38"/>
+            <SP HPOS="1077" VPOS="2814" WIDTH="61" HEIGHT="38"/>
+            <String ID="p007_r16_l002_w002" CONTENT="and" HPOS="1139" VPOS="2814" WIDTH="184" HEIGHT="38"/>
+            <SP HPOS="1323" VPOS="2814" WIDTH="61" HEIGHT="38"/>
+            <String ID="p007_r16_l002_w003" CONTENT="literacy" HPOS="1385" VPOS="2814" WIDTH="491" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r16_l003" HPOS="289" VPOS="2870" WIDTH="1589" HEIGHT="40" BASELINE="289,2902 1878,2902" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="289,2870 1878,2870 1878,2910 289,2910"/>
+            </Shape>
+            <String ID="p007_r16_l003_w001" CONTENT="Organised" HPOS="289" VPOS="2870" WIDTH="715" HEIGHT="40"/>
+            <SP HPOS="1004" VPOS="2870" WIDTH="79" HEIGHT="40"/>
+            <String ID="p007_r16_l003_w002" CONTENT="industries" HPOS="1084" VPOS="2870" WIDTH="794" HEIGHT="40"/>
+          </TextLine>
+          <TextLine ID="p007_r16_l004" HPOS="536" VPOS="2926" WIDTH="1080" HEIGHT="39" BASELINE="536,2957 1616,2957" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="536,2926 1616,2926 1616,2965 536,2965"/>
+            </Shape>
+            <String ID="p007_r16_l004_w001" CONTENT="Sales," HPOS="536" VPOS="2926" WIDTH="130" HEIGHT="39">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">‘Sales,</ALTERNATIVE>
+            </String>
+            <SP HPOS="666" VPOS="2926" WIDTH="22" HEIGHT="39"/>
+            <String ID="p007_r16_l004_w002" CONTENT="mortgages" HPOS="687" VPOS="2926" WIDTH="194" HEIGHT="39"/>
+            <SP HPOS="882" VPOS="2926" WIDTH="22" HEIGHT="39"/>
+            <String ID="p007_r16_l004_w003" CONTENT="and" HPOS="903" VPOS="2926" WIDTH="65" HEIGHT="39"/>
+            <SP HPOS="968" VPOS="2926" WIDTH="22" HEIGHT="39"/>
+            <String ID="p007_r16_l004_w004" CONTENT="hypothecations" HPOS="990" VPOS="2926" WIDTH="302" HEIGHT="39"/>
+            <SP HPOS="1292" VPOS="2926" WIDTH="22" HEIGHT="39"/>
+            <String ID="p007_r16_l004_w005" CONTENT="of" HPOS="1314" VPOS="2926" WIDTH="43" HEIGHT="39"/>
+            <SP HPOS="1357" VPOS="2926" WIDTH="22" HEIGHT="39"/>
+            <String ID="p007_r16_l004_w006" CONTENT="land" HPOS="1378" VPOS="2926" WIDTH="86" HEIGHT="39"/>
+            <SP HPOS="1465" VPOS="2926" WIDTH="22" HEIGHT="39"/>
+            <String ID="p007_r16_l004_w007" CONTENT="during" HPOS="1486" VPOS="2926" WIDTH="130" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r16_l005" HPOS="594" VPOS="2983" WIDTH="1284" HEIGHT="39" BASELINE="594,3014 1878,3014" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="594,2983 1878,2983 1878,3022 594,3022"/>
+            </Shape>
+            <String ID="p007_r16_l005_w001" CONTENT="1095-1099" HPOS="594" VPOS="2983" WIDTH="330" HEIGHT="39"/>
+            <SP HPOS="924" VPOS="2983" WIDTH="37" HEIGHT="39"/>
+            <String ID="p007_r16_l005_w002" CONTENT="M." HPOS="961" VPOS="2983" WIDTH="73" HEIGHT="39"/>
+            <SP HPOS="1034" VPOS="2983" WIDTH="37" HEIGHT="39"/>
+            <String ID="p007_r16_l005_w003" CONTENT="E." HPOS="1071" VPOS="2983" WIDTH="73" HEIGHT="39"/>
+            <SP HPOS="1144" VPOS="2983" WIDTH="37" HEIGHT="39"/>
+            <String ID="p007_r16_l005_w004" CONTENT="and" HPOS="1181" VPOS="2983" WIDTH="110" HEIGHT="39"/>
+            <SP HPOS="1291" VPOS="2983" WIDTH="37" HEIGHT="39"/>
+            <String ID="p007_r16_l005_w005" CONTENT="1100-1104" HPOS="1328" VPOS="2983" WIDTH="330" HEIGHT="39"/>
+            <SP HPOS="1658" VPOS="2983" WIDTH="37" HEIGHT="39"/>
+            <String ID="p007_r16_l005_w006" CONTENT="M." HPOS="1695" VPOS="2983" WIDTH="73" HEIGHT="39"/>
+            <SP HPOS="1768" VPOS="2983" WIDTH="37" HEIGHT="39"/>
+            <String ID="p007_r16_l005_w007" CONTENT="E," HPOS="1805" VPOS="2983" WIDTH="73" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p007_r16_l006" HPOS="465" VPOS="3039" WIDTH="1186" HEIGHT="40" BASELINE="465,3071 1651,3071" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="465,3039 1651,3039 1651,3079 465,3079"/>
+            </Shape>
+            <String ID="p007_r16_l006_w001" CONTENT="V" HPOS="465" VPOS="3039" WIDTH="20" HEIGHT="40">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">NV</ALTERNATIVE>
+            </String>
+            <SP HPOS="485" VPOS="3039" WIDTH="20" HEIGHT="40"/>
+            <String ID="p007_r16_l006_w002" CONTENT="Particulars" HPOS="506" VPOS="3039" WIDTH="225" HEIGHT="40"/>
+            <SP HPOS="731" VPOS="3039" WIDTH="20" HEIGHT="40"/>
+            <String ID="p007_r16_l006_w003" CONTENT="of" HPOS="751" VPOS="3039" WIDTH="41" HEIGHT="40"/>
+            <SP HPOS="792" VPOS="3039" WIDTH="20" HEIGHT="40"/>
+            <String ID="p007_r16_l006_w004" CONTENT="partition" HPOS="813" VPOS="3039" WIDTH="184" HEIGHT="40"/>
+            <SP HPOS="997" VPOS="3039" WIDTH="20" HEIGHT="40"/>
+            <String ID="p007_r16_l006_w005" CONTENT="deeds" HPOS="1017" VPOS="3039" WIDTH="102" HEIGHT="40"/>
+            <SP HPOS="1119" VPOS="3039" WIDTH="20" HEIGHT="40"/>
+            <String ID="p007_r16_l006_w006" CONTENT="executed" HPOS="1140" VPOS="3039" WIDTH="164" HEIGHT="40"/>
+            <SP HPOS="1303" VPOS="3039" WIDTH="20" HEIGHT="40"/>
+            <String ID="p007_r16_l006_w007" CONTENT="during" HPOS="1324" VPOS="3039" WIDTH="123" HEIGHT="40">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">‘during</ALTERNATIVE>
+            </String>
+            <SP HPOS="1447" VPOS="3039" WIDTH="20" HEIGHT="40"/>
+            <String ID="p007_r16_l006_w008" CONTENT="the" HPOS="1467" VPOS="3039" WIDTH="61" HEIGHT="40"/>
+            <SP HPOS="1528" VPOS="3039" WIDTH="20" HEIGHT="40"/>
+            <String ID="p007_r16_l006_w009" CONTENT="years" HPOS="1549" VPOS="3039" WIDTH="102" HEIGHT="40"/>
+          </TextLine>
+          <TextLine ID="p007_r16_l007" HPOS="596" VPOS="3095" WIDTH="1282" HEIGHT="38" BASELINE="596,3125 1878,3125" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="596,3095 1878,3095 1878,3133 596,3133"/>
+            </Shape>
+            <String ID="p007_r16_l007_w001" CONTENT="201" HPOS="596" VPOS="3095" WIDTH="1282" HEIGHT="38"/>
+          </TextLine>
+          <TextLine ID="p007_r16_l008" HPOS="295" VPOS="3153" WIDTH="1589" HEIGHT="41" BASELINE="295,3185 1884,3185" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="295,3153 1884,3153 1884,3194 295,3194"/>
+            </Shape>
+            <String ID="p007_r16_l008_w001" CONTENT="Statistics" HPOS="295" VPOS="3153" WIDTH="836" HEIGHT="41"/>
+            <SP HPOS="1131" VPOS="3153" WIDTH="84" HEIGHT="41"/>
+            <String ID="p007_r16_l008_w002" CONTENT="of" HPOS="1215" VPOS="3153" WIDTH="167" HEIGHT="41"/>
+            <SP HPOS="1382" VPOS="3153" WIDTH="84" HEIGHT="41"/>
+            <String ID="p007_r16_l008_w003" CONTENT="wages" HPOS="1466" VPOS="3153" WIDTH="418" HEIGHT="41"/>
+          </TextLine>
+          <TextLine ID="p007_r16_l009" HPOS="297" VPOS="3211" WIDTH="1585" HEIGHT="41" BASELINE="297,3243 1882,3243" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="297,3211 1882,3211 1882,3252 297,3252"/>
+            </Shape>
+            <String ID="p007_r16_l009_w001" CONTENT="VII" HPOS="297" VPOS="3211" WIDTH="81" HEIGHT="41"/>
+            <SP HPOS="378" VPOS="3211" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r16_l009_w002" CONTENT="Statistics" HPOS="404" VPOS="3211" WIDTH="269" HEIGHT="41"/>
+            <SP HPOS="673" VPOS="3211" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r16_l009_w003" CONTENT="of" HPOS="700" VPOS="3211" WIDTH="54" HEIGHT="41"/>
+            <SP HPOS="754" VPOS="3211" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r16_l009_w004" CONTENT="agricultural" HPOS="781" VPOS="3211" WIDTH="322" HEIGHT="41"/>
+            <SP HPOS="1103" VPOS="3211" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r16_l009_w005" CONTENT="livestock," HPOS="1130" VPOS="3211" WIDTH="269" HEIGHT="41"/>
+            <SP HPOS="1398" VPOS="3211" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r16_l009_w006" CONTENT="ploughs" HPOS="1425" VPOS="3211" WIDTH="188" HEIGHT="41"/>
+            <SP HPOS="1613" VPOS="3211" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r16_l009_w007" CONTENT="and" HPOS="1640" VPOS="3211" WIDTH="81" HEIGHT="41"/>
+            <SP HPOS="1721" VPOS="3211" WIDTH="27" HEIGHT="41"/>
+            <String ID="p007_r16_l009_w008" CONTENT="carts" HPOS="1748" VPOS="3211" WIDTH="134" HEIGHT="41"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

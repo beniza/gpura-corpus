@@ -1,0 +1,989 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/2017-university-college-thiruvanathapuram-magzine__0081.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://artifacts.gpura.org/public/2017-university-college-thiruvanathapuram-magzine/canvas/81</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p081.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <LayoutTag ID="lt_page-number" TYPE="structure" LABEL="page-number" DESCRIPTION="PAGE TextRegion/@type=page-number"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p081_r01_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-19 (end-exclusive) of TextLine p081_r01_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 6.1)."/>
+    <OtherTag ID="p081_r01_l002_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-17 (end-exclusive) of TextLine p081_r01_l002; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 9.5)."/>
+    <OtherTag ID="p081_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-6 (end-exclusive) of TextLine p081_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
+    <OtherTag ID="p081_r07_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-12 (end-exclusive) of TextLine p081_r07_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
+  </Tags>
+  <Layout>
+    <Page ID="p081" PAGECLASS="content" PHYSICAL_IMG_NR="81" PRINTED_IMG_NR="81" WIDTH="2807" HEIGHT="3560" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p081_ps" HPOS="0" VPOS="0" WIDTH="2807" HEIGHT="3560">
+        <TextBlock ID="p081_r01" HPOS="590" VPOS="461" WIDTH="1508" HEIGHT="150" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p081_r02">
+          <Shape>
+            <Polygon POINTS="590,461 2098,461 2098,611 590,611"/>
+          </Shape>
+          <TextLine ID="p081_r01_l001" HPOS="615" VPOS="461" WIDTH="1483" HEIGHT="71" BASELINE="615,531 2098,531" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="615,461 2098,461 2098,532 615,532"/>
+            </Shape>
+            <String ID="p081_r01_l001_w001" CONTENT="A" HPOS="615" VPOS="461" WIDTH="78" HEIGHT="71" TAGREFS="p081_r01_l001_t01"/>
+            <SP HPOS="693" VPOS="461" WIDTH="78" HEIGHT="71"/>
+            <String ID="p081_r01_l001_w002" CONTENT="RECAPITULATION" HPOS="771" VPOS="461" WIDTH="1093" HEIGHT="71" TAGREFS="p081_r01_l001_t01"/>
+            <SP HPOS="1864" VPOS="461" WIDTH="78" HEIGHT="71"/>
+            <String ID="p081_r01_l001_w003" CONTENT="OF" HPOS="1942" VPOS="461" WIDTH="156" HEIGHT="71" TAGREFS="p081_r01_l001_t01"/>
+          </TextLine>
+          <TextLine ID="p081_r01_l002" HPOS="590" VPOS="532" WIDTH="1460" HEIGHT="79" BASELINE="590,598 2050,598" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="590,532 2050,532 2050,611 590,611"/>
+            </Shape>
+            <String ID="p081_r01_l002_w001" CONTENT="VIRTUAL" HPOS="590" VPOS="532" WIDTH="601" HEIGHT="79" TAGREFS="p081_r01_l002_t01"/>
+            <SP HPOS="1191" VPOS="532" WIDTH="86" HEIGHT="79"/>
+            <String ID="p081_r01_l002_w002" CONTENT="REALITIES" HPOS="1277" VPOS="532" WIDTH="773" HEIGHT="79" TAGREFS="p081_r01_l002_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p081_r02" HPOS="728" VPOS="655" WIDTH="1248" HEIGHT="90" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p081_r03">
+          <Shape>
+            <Polygon POINTS="728,655 1976,655 1976,745 728,745"/>
+          </Shape>
+          <TextLine ID="p081_r02_l001" HPOS="728" VPOS="655" WIDTH="1248" HEIGHT="90" BASELINE="728,715 1976,715" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="728,655 1976,655 1976,745 728,745"/>
+            </Shape>
+            <String ID="p081_r02_l001_w001" CONTENT="Sarika" HPOS="728" VPOS="655" WIDTH="1248" HEIGHT="90" TAGREFS="p081_r02_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p081_r03" HPOS="2327" VPOS="655" WIDTH="254" HEIGHT="90" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p081_r04">
+          <Shape>
+            <Polygon POINTS="2327,655 2581,655 2581,745 2327,745"/>
+          </Shape>
+          <TextLine ID="p081_r03_l001" HPOS="2327" VPOS="655" WIDTH="254" HEIGHT="90" BASELINE="2327,736 2581,736" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="2327,655 2581,655 2581,745 2327,745"/>
+            </Shape>
+            <String ID="p081_r03_l001_w001" CONTENT="II" HPOS="2327" VPOS="655" WIDTH="36" HEIGHT="90"/>
+            <SP HPOS="2363" VPOS="655" WIDTH="18" HEIGHT="90"/>
+            <String ID="p081_r03_l001_w002" CONTENT="M" HPOS="2381" VPOS="655" WIDTH="18" HEIGHT="90"/>
+            <SP HPOS="2400" VPOS="655" WIDTH="18" HEIGHT="90"/>
+            <String ID="p081_r03_l001_w003" CONTENT="A" HPOS="2418" VPOS="655" WIDTH="18" HEIGHT="90"/>
+            <SP HPOS="2436" VPOS="655" WIDTH="18" HEIGHT="90"/>
+            <String ID="p081_r03_l001_w004" CONTENT="English" HPOS="2454" VPOS="655" WIDTH="127" HEIGHT="90"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p081_r04" HPOS="167" VPOS="945" WIDTH="2419" HEIGHT="471" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p081_r05">
+          <Shape>
+            <Polygon POINTS="167,945 2586,945 2586,1416 167,1416"/>
+          </Shape>
+          <TextLine ID="p081_r04_l001" HPOS="167" VPOS="945" WIDTH="2415" HEIGHT="57" BASELINE="167,996 2582,996" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="167,945 2582,945 2582,1002 167,1002"/>
+            </Shape>
+            <String ID="p081_r04_l001_w001" CONTENT="The" HPOS="167" VPOS="945" WIDTH="79" HEIGHT="57"/>
+            <SP HPOS="246" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w002" CONTENT="concept" HPOS="272" VPOS="945" WIDTH="184" HEIGHT="57"/>
+            <SP HPOS="456" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w003" CONTENT="'state'" HPOS="482" VPOS="945" WIDTH="184" HEIGHT="57">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">‘state’</ALTERNATIVE>
+            </String>
+            <SP HPOS="666" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w004" CONTENT="itself" HPOS="692" VPOS="945" WIDTH="157" HEIGHT="57"/>
+            <SP HPOS="850" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w005" CONTENT="can" HPOS="876" VPOS="945" WIDTH="79" HEIGHT="57"/>
+            <SP HPOS="954" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w006" CONTENT="be" HPOS="981" VPOS="945" WIDTH="52" HEIGHT="57"/>
+            <SP HPOS="1033" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w007" CONTENT="termed" HPOS="1060" VPOS="945" WIDTH="158" HEIGHT="57"/>
+            <SP HPOS="1217" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w008" CONTENT="as" HPOS="1243" VPOS="945" WIDTH="53" HEIGHT="57"/>
+            <SP HPOS="1296" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w009" CONTENT="'bisexual'" HPOS="1322" VPOS="945" WIDTH="263" HEIGHT="57">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">‘bisexual’</ALTERNATIVE>
+            </String>
+            <SP HPOS="1585" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w010" CONTENT="when" HPOS="1611" VPOS="945" WIDTH="105" HEIGHT="57"/>
+            <SP HPOS="1716" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w011" CONTENT="it" HPOS="1742" VPOS="945" WIDTH="52" HEIGHT="57"/>
+            <SP HPOS="1794" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w012" CONTENT="adheres" HPOS="1821" VPOS="945" WIDTH="184" HEIGHT="57"/>
+            <SP HPOS="2005" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w013" CONTENT="to" HPOS="2031" VPOS="945" WIDTH="52" HEIGHT="57"/>
+            <SP HPOS="2083" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w014" CONTENT="its" HPOS="2110" VPOS="945" WIDTH="79" HEIGHT="57"/>
+            <SP HPOS="2188" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w015" CONTENT="dual" HPOS="2214" VPOS="945" WIDTH="105" HEIGHT="57"/>
+            <SP HPOS="2320" VPOS="945" WIDTH="26" HEIGHT="57"/>
+            <String ID="p081_r04_l001_w016" CONTENT="'genital'" HPOS="2346" VPOS="945" WIDTH="236" HEIGHT="57">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">‘genital’</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p081_r04_l002" HPOS="169" VPOS="1016" WIDTH="2416" HEIGHT="62" BASELINE="169,1065 2585,1065" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,1016 2585,1016 2585,1078 169,1078"/>
+            </Shape>
+            <String ID="p081_r04_l002_w001" CONTENT="notions" HPOS="169" VPOS="1016" WIDTH="201" HEIGHT="62"/>
+            <SP HPOS="370" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w002" CONTENT="such" HPOS="399" VPOS="1016" WIDTH="115" HEIGHT="62"/>
+            <SP HPOS="514" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w003" CONTENT="as" HPOS="543" VPOS="1016" WIDTH="58" HEIGHT="62"/>
+            <SP HPOS="600" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w004" CONTENT="media" HPOS="629" VPOS="1016" WIDTH="144" HEIGHT="62"/>
+            <SP HPOS="773" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w005" CONTENT="(Masculine)" HPOS="802" VPOS="1016" WIDTH="316" HEIGHT="62"/>
+            <SP HPOS="1118" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w006" CONTENT="and" HPOS="1147" VPOS="1016" WIDTH="86" HEIGHT="62"/>
+            <SP HPOS="1233" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w007" CONTENT="democracy" HPOS="1262" VPOS="1016" WIDTH="259" HEIGHT="62"/>
+            <SP HPOS="1521" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w008" CONTENT="(feminine)." HPOS="1550" VPOS="1016" WIDTH="316" HEIGHT="62"/>
+            <SP HPOS="1866" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w009" CONTENT="For" HPOS="1895" VPOS="1016" WIDTH="86" HEIGHT="62"/>
+            <SP HPOS="1981" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w010" CONTENT="a" HPOS="2010" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <SP HPOS="2039" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w011" CONTENT="democratic" HPOS="2067" VPOS="1016" WIDTH="288" HEIGHT="62"/>
+            <SP HPOS="2355" VPOS="1016" WIDTH="29" HEIGHT="62"/>
+            <String ID="p081_r04_l002_w012" CONTENT="country" HPOS="2384" VPOS="1016" WIDTH="201" HEIGHT="62"/>
+          </TextLine>
+          <TextLine ID="p081_r04_l003" HPOS="169" VPOS="1083" WIDTH="2417" HEIGHT="65" BASELINE="169,1134 2586,1134" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,1083 2586,1083 2586,1148 169,1148"/>
+            </Shape>
+            <String ID="p081_r04_l003_w001" CONTENT="like" HPOS="169" VPOS="1083" WIDTH="106" HEIGHT="65"/>
+            <SP HPOS="275" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w002" CONTENT="India," HPOS="302" VPOS="1083" WIDTH="159" HEIGHT="65"/>
+            <SP HPOS="461" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w003" CONTENT="where" HPOS="488" VPOS="1083" WIDTH="133" HEIGHT="65"/>
+            <SP HPOS="621" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w004" CONTENT="unity" HPOS="647" VPOS="1083" WIDTH="133" HEIGHT="65"/>
+            <SP HPOS="780" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w005" CONTENT="usurped" HPOS="806" VPOS="1083" WIDTH="186" HEIGHT="65"/>
+            <SP HPOS="992" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w006" CONTENT="the" HPOS="1019" VPOS="1083" WIDTH="80" HEIGHT="65"/>
+            <SP HPOS="1099" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w007" CONTENT="power" HPOS="1125" VPOS="1083" WIDTH="133" HEIGHT="65"/>
+            <SP HPOS="1258" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w008" CONTENT="of" HPOS="1285" VPOS="1083" WIDTH="53" HEIGHT="65"/>
+            <SP HPOS="1338" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w009" CONTENT="autocracy," HPOS="1364" VPOS="1083" WIDTH="266" HEIGHT="65"/>
+            <SP HPOS="1630" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w010" CONTENT="the" HPOS="1656" VPOS="1083" WIDTH="80" HEIGHT="65"/>
+            <SP HPOS="1736" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w011" CONTENT="fourth" HPOS="1763" VPOS="1083" WIDTH="159" HEIGHT="65"/>
+            <SP HPOS="1922" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w012" CONTENT="estate" HPOS="1949" VPOS="1083" WIDTH="159" HEIGHT="65"/>
+            <SP HPOS="2108" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w013" CONTENT="or" HPOS="2134" VPOS="1083" WIDTH="53" HEIGHT="65"/>
+            <SP HPOS="2188" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w014" CONTENT="the" HPOS="2214" VPOS="1083" WIDTH="80" HEIGHT="65"/>
+            <SP HPOS="2294" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w015" CONTENT="press" HPOS="2320" VPOS="1083" WIDTH="133" HEIGHT="65"/>
+            <SP HPOS="2453" VPOS="1083" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l003_w016" CONTENT="(Ed-" HPOS="2480" VPOS="1083" WIDTH="106" HEIGHT="65"/>
+          </TextLine>
+          <TextLine ID="p081_r04_l004" HPOS="169" VPOS="1152" WIDTH="2416" HEIGHT="65" BASELINE="169,1203 2585,1203" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,1152 2585,1152 2585,1217 169,1217"/>
+            </Shape>
+            <String ID="p081_r04_l004_w001" CONTENT="mund" HPOS="169" VPOS="1152" WIDTH="110" HEIGHT="65"/>
+            <SP HPOS="279" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w002" CONTENT="Burke's" HPOS="306" VPOS="1152" WIDTH="192" HEIGHT="65"/>
+            <SP HPOS="498" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w003" CONTENT="coinage)" HPOS="526" VPOS="1152" WIDTH="220" HEIGHT="65"/>
+            <SP HPOS="746" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w004" CONTENT="celebrates" HPOS="773" VPOS="1152" WIDTH="275" HEIGHT="65"/>
+            <SP HPOS="1048" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w005" CONTENT="the" HPOS="1075" VPOS="1152" WIDTH="82" HEIGHT="65"/>
+            <SP HPOS="1157" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w006" CONTENT="'diversities'" HPOS="1185" VPOS="1152" WIDTH="357" HEIGHT="65">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">‘diversities’</ALTERNATIVE>
+            </String>
+            <SP HPOS="1542" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w007" CONTENT="in" HPOS="1569" VPOS="1152" WIDTH="55" HEIGHT="65"/>
+            <SP HPOS="1624" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w008" CONTENT="opinion" HPOS="1652" VPOS="1152" WIDTH="192" HEIGHT="65"/>
+            <SP HPOS="1844" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w009" CONTENT="and" HPOS="1871" VPOS="1152" WIDTH="82" HEIGHT="65"/>
+            <SP HPOS="1954" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w010" CONTENT="ideologies." HPOS="1981" VPOS="1152" WIDTH="302" HEIGHT="65"/>
+            <SP HPOS="2283" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w011" CONTENT="But" HPOS="2310" VPOS="1152" WIDTH="82" HEIGHT="65"/>
+            <SP HPOS="2393" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w012" CONTENT="in" HPOS="2420" VPOS="1152" WIDTH="55" HEIGHT="65"/>
+            <SP HPOS="2475" VPOS="1152" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r04_l004_w013" CONTENT="the" HPOS="2503" VPOS="1152" WIDTH="82" HEIGHT="65"/>
+          </TextLine>
+          <TextLine ID="p081_r04_l005" HPOS="168" VPOS="1221" WIDTH="2416" HEIGHT="66" BASELINE="168,1271 2584,1271" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="168,1221 2584,1221 2584,1287 168,1287"/>
+            </Shape>
+            <String ID="p081_r04_l005_w001" CONTENT="contemporary" HPOS="168" VPOS="1221" WIDTH="326" HEIGHT="66"/>
+            <SP HPOS="494" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w002" CONTENT="society," HPOS="521" VPOS="1221" WIDTH="217" HEIGHT="66"/>
+            <SP HPOS="738" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w003" CONTENT="the" HPOS="765" VPOS="1221" WIDTH="81" HEIGHT="66"/>
+            <SP HPOS="847" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w004" CONTENT="fifth" HPOS="874" VPOS="1221" WIDTH="136" HEIGHT="66"/>
+            <SP HPOS="1010" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w005" CONTENT="estate" HPOS="1037" VPOS="1221" WIDTH="163" HEIGHT="66"/>
+            <SP HPOS="1200" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w006" CONTENT="or" HPOS="1227" VPOS="1221" WIDTH="54" HEIGHT="66"/>
+            <SP HPOS="1281" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w007" CONTENT="the" HPOS="1308" VPOS="1221" WIDTH="81" HEIGHT="66"/>
+            <SP HPOS="1390" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w008" CONTENT="social" HPOS="1417" VPOS="1221" WIDTH="163" HEIGHT="66"/>
+            <SP HPOS="1580" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w009" CONTENT="media" HPOS="1607" VPOS="1221" WIDTH="136" HEIGHT="66"/>
+            <SP HPOS="1742" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w010" CONTENT="shatters" HPOS="1770" VPOS="1221" WIDTH="217" HEIGHT="66"/>
+            <SP HPOS="1987" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w011" CONTENT="the" HPOS="2014" VPOS="1221" WIDTH="81" HEIGHT="66"/>
+            <SP HPOS="2095" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w012" CONTENT="demarcation" HPOS="2123" VPOS="1221" WIDTH="299" HEIGHT="66"/>
+            <SP HPOS="2421" VPOS="1221" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r04_l005_w013" CONTENT="which" HPOS="2448" VPOS="1221" WIDTH="136" HEIGHT="66"/>
+          </TextLine>
+          <TextLine ID="p081_r04_l006" HPOS="168" VPOS="1290" WIDTH="2418" HEIGHT="62" BASELINE="168,1341 2586,1341" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="168,1290 2586,1290 2586,1352 168,1352"/>
+            </Shape>
+            <String ID="p081_r04_l006_w001" CONTENT="separates" HPOS="168" VPOS="1290" WIDTH="245" HEIGHT="62"/>
+            <SP HPOS="413" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w002" CONTENT="an" HPOS="440" VPOS="1290" WIDTH="54" HEIGHT="62"/>
+            <SP HPOS="494" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w003" CONTENT="individual" HPOS="521" VPOS="1290" WIDTH="272" HEIGHT="62"/>
+            <SP HPOS="793" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w004" CONTENT="from" HPOS="820" VPOS="1290" WIDTH="109" HEIGHT="62"/>
+            <SP HPOS="929" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w005" CONTENT="society" HPOS="956" VPOS="1290" WIDTH="190" HEIGHT="62"/>
+            <SP HPOS="1146" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w006" CONTENT="and" HPOS="1173" VPOS="1290" WIDTH="82" HEIGHT="62"/>
+            <SP HPOS="1255" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w007" CONTENT="prompts" HPOS="1282" VPOS="1290" WIDTH="190" HEIGHT="62"/>
+            <SP HPOS="1472" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w008" CONTENT="us" HPOS="1499" VPOS="1290" WIDTH="54" HEIGHT="62"/>
+            <SP HPOS="1554" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w009" CONTENT="to" HPOS="1581" VPOS="1290" WIDTH="54" HEIGHT="62"/>
+            <SP HPOS="1635" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w010" CONTENT="think" HPOS="1662" VPOS="1290" WIDTH="136" HEIGHT="62"/>
+            <SP HPOS="1798" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w011" CONTENT="more" HPOS="1825" VPOS="1290" WIDTH="109" HEIGHT="62"/>
+            <SP HPOS="1934" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w012" CONTENT="rationally" HPOS="1961" VPOS="1290" WIDTH="272" HEIGHT="62"/>
+            <SP HPOS="2233" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w013" CONTENT="or" HPOS="2260" VPOS="1290" WIDTH="54" HEIGHT="62"/>
+            <SP HPOS="2314" VPOS="1290" WIDTH="27" HEIGHT="62"/>
+            <String ID="p081_r04_l006_w014" CONTENT="sometimes" HPOS="2341" VPOS="1290" WIDTH="245" HEIGHT="62"/>
+          </TextLine>
+          <TextLine ID="p081_r04_l007" HPOS="169" VPOS="1373" WIDTH="279" HEIGHT="43" BASELINE="169,1413 448,1413" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,1373 448,1373 448,1416 169,1416"/>
+            </Shape>
+            <String ID="p081_r04_l007_w001" CONTENT="irrationally." HPOS="169" VPOS="1373" WIDTH="279" HEIGHT="43"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p081_r05" HPOS="163" VPOS="1494" WIDTH="2430" HEIGHT="822" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p081_r06">
+          <Shape>
+            <Polygon POINTS="163,1494 2593,1494 2593,2316 163,2316"/>
+          </Shape>
+          <TextLine ID="p081_r05_l001" HPOS="166" VPOS="1494" WIDTH="2419" HEIGHT="66" BASELINE="166,1544 2585,1544" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="166,1494 2585,1494 2585,1560 166,1560"/>
+            </Shape>
+            <String ID="p081_r05_l001_w001" CONTENT="According" HPOS="166" VPOS="1494" WIDTH="253" HEIGHT="66"/>
+            <SP HPOS="419" VPOS="1494" WIDTH="28" HEIGHT="66"/>
+            <String ID="p081_r05_l001_w002" CONTENT="to" HPOS="447" VPOS="1494" WIDTH="56" HEIGHT="66"/>
+            <SP HPOS="504" VPOS="1494" WIDTH="28" HEIGHT="66"/>
+            <String ID="p081_r05_l001_w003" CONTENT="noted" HPOS="532" VPOS="1494" WIDTH="141" HEIGHT="66"/>
+            <SP HPOS="672" VPOS="1494" WIDTH="28" HEIGHT="66"/>
+            <String ID="p081_r05_l001_w004" CONTENT="American" HPOS="700" VPOS="1494" WIDTH="225" HEIGHT="66"/>
+            <SP HPOS="925" VPOS="1494" WIDTH="28" HEIGHT="66"/>
+            <String ID="p081_r05_l001_w005" CONTENT="conservationist" HPOS="954" VPOS="1494" WIDTH="422" HEIGHT="66"/>
+            <SP HPOS="1376" VPOS="1494" WIDTH="28" HEIGHT="66"/>
+            <String ID="p081_r05_l001_w006" CONTENT="and" HPOS="1404" VPOS="1494" WIDTH="84" HEIGHT="66"/>
+            <SP HPOS="1488" VPOS="1494" WIDTH="28" HEIGHT="66"/>
+            <String ID="p081_r05_l001_w007" CONTENT="activist" HPOS="1516" VPOS="1494" WIDTH="225" HEIGHT="66"/>
+            <SP HPOS="1741" VPOS="1494" WIDTH="28" HEIGHT="66"/>
+            <String ID="p081_r05_l001_w008" CONTENT="Terry" HPOS="1769" VPOS="1494" WIDTH="141" HEIGHT="66"/>
+            <SP HPOS="1910" VPOS="1494" WIDTH="28" HEIGHT="66"/>
+            <String ID="p081_r05_l001_w009" CONTENT="Tempest" HPOS="1938" VPOS="1494" WIDTH="197" HEIGHT="66"/>
+            <SP HPOS="2135" VPOS="1494" WIDTH="28" HEIGHT="66"/>
+            <String ID="p081_r05_l001_w010" CONTENT="Williams" HPOS="2163" VPOS="1494" WIDTH="225" HEIGHT="66"/>
+            <SP HPOS="2388" VPOS="1494" WIDTH="28" HEIGHT="66"/>
+            <String ID="p081_r05_l001_w011" CONTENT="&quot;human" HPOS="2416" VPOS="1494" WIDTH="169" HEIGHT="66">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">“human</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p081_r05_l002" HPOS="169" VPOS="1563" WIDTH="2420" HEIGHT="57" BASELINE="169,1613 2589,1613" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,1563 2589,1563 2589,1620 169,1620"/>
+            </Shape>
+            <String ID="p081_r05_l002_w001" CONTENT="heart" HPOS="169" VPOS="1563" WIDTH="138" HEIGHT="57"/>
+            <SP HPOS="306" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w002" CONTENT="is" HPOS="334" VPOS="1563" WIDTH="55" HEIGHT="57"/>
+            <SP HPOS="389" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w003" CONTENT="the" HPOS="416" VPOS="1563" WIDTH="82" HEIGHT="57"/>
+            <SP HPOS="499" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w004" CONTENT="home" HPOS="526" VPOS="1563" WIDTH="110" HEIGHT="57"/>
+            <SP HPOS="636" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w005" CONTENT="of" HPOS="664" VPOS="1563" WIDTH="55" HEIGHT="57"/>
+            <SP HPOS="719" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w006" CONTENT="democracy&quot;" HPOS="746" VPOS="1563" WIDTH="275" HEIGHT="57">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">democracy”</ALTERNATIVE>
+            </String>
+            <SP HPOS="1022" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w007" CONTENT="and" HPOS="1049" VPOS="1563" WIDTH="82" HEIGHT="57"/>
+            <SP HPOS="1132" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w008" CONTENT="such" HPOS="1159" VPOS="1563" WIDTH="110" HEIGHT="57"/>
+            <SP HPOS="1269" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w009" CONTENT="a" HPOS="1296" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <SP HPOS="1324" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w010" CONTENT="democratic" HPOS="1352" VPOS="1563" WIDTH="275" HEIGHT="57"/>
+            <SP HPOS="1626" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w011" CONTENT="state" HPOS="1654" VPOS="1563" WIDTH="137" HEIGHT="57"/>
+            <SP HPOS="1792" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w012" CONTENT="imparts" HPOS="1819" VPOS="1563" WIDTH="193" HEIGHT="57"/>
+            <SP HPOS="2012" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w013" CONTENT="complete" HPOS="2039" VPOS="1563" WIDTH="220" HEIGHT="57"/>
+            <SP HPOS="2259" VPOS="1563" WIDTH="28" HEIGHT="57"/>
+            <String ID="p081_r05_l002_w014" CONTENT="sovereignty" HPOS="2286" VPOS="1563" WIDTH="302" HEIGHT="57"/>
+          </TextLine>
+          <TextLine ID="p081_r05_l003" HPOS="167" VPOS="1632" WIDTH="2422" HEIGHT="65" BASELINE="167,1683 2589,1683" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="167,1632 2589,1632 2589,1697 167,1697"/>
+            </Shape>
+            <String ID="p081_r05_l003_w001" CONTENT="of" HPOS="167" VPOS="1632" WIDTH="50" HEIGHT="65"/>
+            <SP HPOS="217" VPOS="1632" WIDTH="25" HEIGHT="65"/>
+            <String ID="p081_r05_l003_w002" CONTENT="the" HPOS="242" VPOS="1632" WIDTH="75" HEIGHT="65"/>
+            <SP HPOS="317" VPOS="1632" WIDTH="25" HEIGHT="65"/>
+            <String ID="p081_r05_l003_w003" CONTENT="populace." HPOS="342" VPOS="1632" WIDTH="225" HEIGHT="65"/>
+            <SP HPOS="567" VPOS="1632" WIDTH="25" HEIGHT="65"/>
+            <String ID="p081_r05_l003_w004" CONTENT="Political" HPOS="591" VPOS="1632" WIDTH="225" HEIGHT="65"/>
+            <SP HPOS="816" VPOS="1632" WIDTH="25" HEIGHT="65"/>
+            <String ID="p081_r05_l003_w005" CONTENT="equality," HPOS="841" VPOS="1632" WIDTH="225" HEIGHT="65"/>
+            <SP HPOS="1066" VPOS="1632" WIDTH="25" HEIGHT="65"/>
+            <String ID="p081_r05_l003_w006" CONTENT="provision" HPOS="1091" VPOS="1632" WIDTH="225" HEIGHT="65"/>
+            <SP HPOS="1316" VPOS="1632" WIDTH="25" HEIGHT="65"/>
+            <String ID="p081_r05_l003_w007" CONTENT="for" HPOS="1341" VPOS="1632" WIDTH="75" HEIGHT="65"/>
+            <SP HPOS="1415" VPOS="1632" WIDTH="25" HEIGHT="65"/>
+            <String ID="p081_r05_l003_w008" CONTENT="rights," HPOS="1440" VPOS="1632" WIDTH="175" HEIGHT="65"/>
+            <SP HPOS="1615" VPOS="1632" WIDTH="25" HEIGHT="65"/>
+            <String ID="p081_r05_l003_w009" CONTENT="collective" HPOS="1640" VPOS="1632" WIDTH="250" HEIGHT="65"/>
+            <SP HPOS="1890" VPOS="1632" WIDTH="25" HEIGHT="65"/>
+            <String ID="p081_r05_l003_w010" CONTENT="responsibility," HPOS="1915" VPOS="1632" WIDTH="375" HEIGHT="65"/>
+            <SP HPOS="2289" VPOS="1632" WIDTH="25" HEIGHT="65"/>
+            <String ID="p081_r05_l003_w011" CONTENT="independent" HPOS="2314" VPOS="1632" WIDTH="275" HEIGHT="65"/>
+          </TextLine>
+          <TextLine ID="p081_r05_l004" HPOS="163" VPOS="1697" WIDTH="2426" HEIGHT="71" BASELINE="163,1752 2589,1752" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="163,1697 2589,1697 2589,1768 163,1768"/>
+            </Shape>
+            <String ID="p081_r05_l004_w001" CONTENT="judiciary" HPOS="163" VPOS="1697" WIDTH="235" HEIGHT="71"/>
+            <SP HPOS="398" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w002" CONTENT="etc." HPOS="424" VPOS="1697" WIDTH="104" HEIGHT="71"/>
+            <SP HPOS="528" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w003" CONTENT="are" HPOS="554" VPOS="1697" WIDTH="78" HEIGHT="71"/>
+            <SP HPOS="633" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w004" CONTENT="some" HPOS="659" VPOS="1697" WIDTH="104" HEIGHT="71"/>
+            <SP HPOS="763" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w005" CONTENT="of" HPOS="789" VPOS="1697" WIDTH="52" HEIGHT="71"/>
+            <SP HPOS="841" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w006" CONTENT="the" HPOS="867" VPOS="1697" WIDTH="78" HEIGHT="71"/>
+            <SP HPOS="946" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w007" CONTENT="features" HPOS="972" VPOS="1697" WIDTH="209" HEIGHT="71"/>
+            <SP HPOS="1180" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w008" CONTENT="of" HPOS="1206" VPOS="1697" WIDTH="52" HEIGHT="71"/>
+            <SP HPOS="1259" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w009" CONTENT="a" HPOS="1285" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <SP HPOS="1311" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w010" CONTENT="democratic" HPOS="1337" VPOS="1697" WIDTH="261" HEIGHT="71"/>
+            <SP HPOS="1598" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w011" CONTENT="state." HPOS="1624" VPOS="1697" WIDTH="157" HEIGHT="71"/>
+            <SP HPOS="1780" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w012" CONTENT="In" HPOS="1806" VPOS="1697" WIDTH="52" HEIGHT="71"/>
+            <SP HPOS="1859" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w013" CONTENT="order" HPOS="1885" VPOS="1697" WIDTH="130" HEIGHT="71"/>
+            <SP HPOS="2015" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w014" CONTENT="to" HPOS="2041" VPOS="1697" WIDTH="52" HEIGHT="71"/>
+            <SP HPOS="2093" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w015" CONTENT="sustain" HPOS="2119" VPOS="1697" WIDTH="183" HEIGHT="71"/>
+            <SP HPOS="2302" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w016" CONTENT="the" HPOS="2328" VPOS="1697" WIDTH="78" HEIGHT="71"/>
+            <SP HPOS="2406" VPOS="1697" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l004_w017" CONTENT="credi-" HPOS="2432" VPOS="1697" WIDTH="157" HEIGHT="71"/>
+          </TextLine>
+          <TextLine ID="p081_r05_l005" HPOS="170" VPOS="1769" WIDTH="2417" HEIGHT="68" BASELINE="170,1821 2587,1821" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="170,1769 2587,1769 2587,1837 170,1837"/>
+            </Shape>
+            <String ID="p081_r05_l005_w001" CONTENT="bility" HPOS="170" VPOS="1769" WIDTH="161" HEIGHT="68"/>
+            <SP HPOS="331" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w002" CONTENT="and" HPOS="358" VPOS="1769" WIDTH="81" HEIGHT="68"/>
+            <SP HPOS="439" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w003" CONTENT="functioning" HPOS="465" VPOS="1769" WIDTH="295" HEIGHT="68"/>
+            <SP HPOS="761" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w004" CONTENT="of" HPOS="788" VPOS="1769" WIDTH="54" HEIGHT="68"/>
+            <SP HPOS="841" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w005" CONTENT="such" HPOS="868" VPOS="1769" WIDTH="107" HEIGHT="68"/>
+            <SP HPOS="976" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w006" CONTENT="a" HPOS="1003" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <SP HPOS="1029" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w007" CONTENT="country" HPOS="1056" VPOS="1769" WIDTH="188" HEIGHT="68"/>
+            <SP HPOS="1244" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w008" CONTENT="which" HPOS="1271" VPOS="1769" WIDTH="134" HEIGHT="68"/>
+            <SP HPOS="1405" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w009" CONTENT="focuses" HPOS="1432" VPOS="1769" WIDTH="188" HEIGHT="68"/>
+            <SP HPOS="1620" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w010" CONTENT="on" HPOS="1647" VPOS="1769" WIDTH="54" HEIGHT="68"/>
+            <SP HPOS="1701" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w011" CONTENT="the" HPOS="1728" VPOS="1769" WIDTH="81" HEIGHT="68"/>
+            <SP HPOS="1808" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w012" CONTENT="ultimate" HPOS="1835" VPOS="1769" WIDTH="215" HEIGHT="68"/>
+            <SP HPOS="2050" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w013" CONTENT="sovereignty" HPOS="2077" VPOS="1769" WIDTH="295" HEIGHT="68"/>
+            <SP HPOS="2372" VPOS="1769" WIDTH="27" HEIGHT="68"/>
+            <String ID="p081_r05_l005_w014" CONTENT="through" HPOS="2399" VPOS="1769" WIDTH="188" HEIGHT="68"/>
+          </TextLine>
+          <TextLine ID="p081_r05_l006" HPOS="166" VPOS="1838" WIDTH="2420" HEIGHT="58" BASELINE="166,1889 2586,1889" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="166,1838 2586,1838 2586,1896 166,1896"/>
+            </Shape>
+            <String ID="p081_r05_l006_w001" CONTENT="franchise," HPOS="166" VPOS="1838" WIDTH="252" HEIGHT="58"/>
+            <SP HPOS="418" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w002" CONTENT="the" HPOS="443" VPOS="1838" WIDTH="76" HEIGHT="58"/>
+            <SP HPOS="519" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w003" CONTENT="role" HPOS="544" VPOS="1838" WIDTH="101" HEIGHT="58"/>
+            <SP HPOS="645" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w004" CONTENT="of" HPOS="670" VPOS="1838" WIDTH="50" HEIGHT="58"/>
+            <SP HPOS="721" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w005" CONTENT="all" HPOS="746" VPOS="1838" WIDTH="76" HEIGHT="58"/>
+            <SP HPOS="821" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w006" CONTENT="other" HPOS="847" VPOS="1838" WIDTH="126" HEIGHT="58"/>
+            <SP HPOS="973" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w007" CONTENT="structures" HPOS="998" VPOS="1838" WIDTH="252" HEIGHT="58"/>
+            <SP HPOS="1250" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w008" CONTENT="are" HPOS="1275" VPOS="1838" WIDTH="76" HEIGHT="58"/>
+            <SP HPOS="1351" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w009" CONTENT="indispensible." HPOS="1376" VPOS="1838" WIDTH="353" HEIGHT="58"/>
+            <SP HPOS="1729" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w010" CONTENT="Religious" HPOS="1754" VPOS="1838" WIDTH="227" HEIGHT="58"/>
+            <SP HPOS="1981" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w011" CONTENT="institutions," HPOS="2006" VPOS="1838" WIDTH="328" HEIGHT="58"/>
+            <SP HPOS="2334" VPOS="1838" WIDTH="25" HEIGHT="58"/>
+            <String ID="p081_r05_l006_w012" CONTENT="political" HPOS="2359" VPOS="1838" WIDTH="227" HEIGHT="58"/>
+          </TextLine>
+          <TextLine ID="p081_r05_l007" HPOS="168" VPOS="1910" WIDTH="2420" HEIGHT="65" BASELINE="168,1959 2588,1959" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="168,1910 2588,1910 2588,1975 168,1975"/>
+            </Shape>
+            <String ID="p081_r05_l007_w001" CONTENT="organisations," HPOS="168" VPOS="1910" WIDTH="381" HEIGHT="65"/>
+            <SP HPOS="549" VPOS="1910" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r05_l007_w002" CONTENT="educational" HPOS="576" VPOS="1910" WIDTH="299" HEIGHT="65"/>
+            <SP HPOS="875" VPOS="1910" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r05_l007_w003" CONTENT="institutions," HPOS="902" VPOS="1910" WIDTH="353" HEIGHT="65"/>
+            <SP HPOS="1256" VPOS="1910" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r05_l007_w004" CONTENT="judicial" HPOS="1283" VPOS="1910" WIDTH="218" HEIGHT="65"/>
+            <SP HPOS="1500" VPOS="1910" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r05_l007_w005" CONTENT="organs" HPOS="1528" VPOS="1910" WIDTH="163" HEIGHT="65"/>
+            <SP HPOS="1691" VPOS="1910" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r05_l007_w006" CONTENT="media" HPOS="1718" VPOS="1910" WIDTH="136" HEIGHT="65"/>
+            <SP HPOS="1854" VPOS="1910" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r05_l007_w007" CONTENT="or" HPOS="1881" VPOS="1910" WIDTH="54" HEIGHT="65"/>
+            <SP HPOS="1935" VPOS="1910" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r05_l007_w008" CONTENT="press" HPOS="1963" VPOS="1910" WIDTH="136" HEIGHT="65"/>
+            <SP HPOS="2099" VPOS="1910" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r05_l007_w009" CONTENT="etc" HPOS="2126" VPOS="1910" WIDTH="82" HEIGHT="65"/>
+            <SP HPOS="2207" VPOS="1910" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r05_l007_w010" CONTENT="comprises" HPOS="2235" VPOS="1910" WIDTH="245" HEIGHT="65"/>
+            <SP HPOS="2479" VPOS="1910" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r05_l007_w011" CONTENT="the" HPOS="2506" VPOS="1910" WIDTH="82" HEIGHT="65"/>
+          </TextLine>
+          <TextLine ID="p081_r05_l008" HPOS="170" VPOS="1978" WIDTH="2419" HEIGHT="66" BASELINE="170,2028 2589,2028" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="170,1978 2589,1978 2589,2044 170,2044"/>
+            </Shape>
+            <String ID="p081_r05_l008_w001" CONTENT="building" HPOS="170" VPOS="1978" WIDTH="217" HEIGHT="66"/>
+            <SP HPOS="387" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w002" CONTENT="block" HPOS="415" VPOS="1978" WIDTH="136" HEIGHT="66"/>
+            <SP HPOS="551" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w003" CONTENT="of" HPOS="578" VPOS="1978" WIDTH="54" HEIGHT="66"/>
+            <SP HPOS="632" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w004" CONTENT="democracy." HPOS="659" VPOS="1978" WIDTH="272" HEIGHT="66"/>
+            <SP HPOS="931" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w005" CONTENT="All" HPOS="958" VPOS="1978" WIDTH="82" HEIGHT="66"/>
+            <SP HPOS="1040" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w006" CONTENT="these" HPOS="1067" VPOS="1978" WIDTH="136" HEIGHT="66"/>
+            <SP HPOS="1203" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w007" CONTENT="ideological" HPOS="1230" VPOS="1978" WIDTH="299" HEIGHT="66"/>
+            <SP HPOS="1529" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w008" CONTENT="arms" HPOS="1556" VPOS="1978" WIDTH="109" HEIGHT="66"/>
+            <SP HPOS="1665" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w009" CONTENT="have" HPOS="1692" VPOS="1978" WIDTH="109" HEIGHT="66"/>
+            <SP HPOS="1801" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w010" CONTENT="its" HPOS="1828" VPOS="1978" WIDTH="82" HEIGHT="66"/>
+            <SP HPOS="1910" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w011" CONTENT="own" HPOS="1937" VPOS="1978" WIDTH="82" HEIGHT="66"/>
+            <SP HPOS="2018" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w012" CONTENT="stated" HPOS="2045" VPOS="1978" WIDTH="163" HEIGHT="66"/>
+            <SP HPOS="2208" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w013" CONTENT="objectives" HPOS="2236" VPOS="1978" WIDTH="272" HEIGHT="66"/>
+            <SP HPOS="2507" VPOS="1978" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r05_l008_w014" CONTENT="to" HPOS="2535" VPOS="1978" WIDTH="54" HEIGHT="66"/>
+          </TextLine>
+          <TextLine ID="p081_r05_l009" HPOS="170" VPOS="2048" WIDTH="2422" HEIGHT="63" BASELINE="170,2095 2592,2095" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="170,2048 2592,2048 2592,2111 170,2111"/>
+            </Shape>
+            <String ID="p081_r05_l009_w001" CONTENT="put" HPOS="170" VPOS="2048" WIDTH="81" HEIGHT="63"/>
+            <SP HPOS="251" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w002" CONTENT="forth" HPOS="278" VPOS="2048" WIDTH="135" HEIGHT="63"/>
+            <SP HPOS="412" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w003" CONTENT="which" HPOS="439" VPOS="2048" WIDTH="135" HEIGHT="63"/>
+            <SP HPOS="574" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w004" CONTENT="sometimes" HPOS="601" VPOS="2048" WIDTH="242" HEIGHT="63"/>
+            <SP HPOS="843" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w005" CONTENT="turn" HPOS="870" VPOS="2048" WIDTH="108" HEIGHT="63"/>
+            <SP HPOS="977" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w006" CONTENT="to" HPOS="1004" VPOS="2048" WIDTH="54" HEIGHT="63"/>
+            <SP HPOS="1058" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w007" CONTENT="be" HPOS="1085" VPOS="2048" WIDTH="54" HEIGHT="63"/>
+            <SP HPOS="1139" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w008" CONTENT="oppressive" HPOS="1166" VPOS="2048" WIDTH="269" HEIGHT="63"/>
+            <SP HPOS="1435" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w009" CONTENT="in" HPOS="1462" VPOS="2048" WIDTH="54" HEIGHT="63"/>
+            <SP HPOS="1516" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w010" CONTENT="nature." HPOS="1542" VPOS="2048" WIDTH="188" HEIGHT="63"/>
+            <SP HPOS="1731" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w011" CONTENT="Above" HPOS="1758" VPOS="2048" WIDTH="135" HEIGHT="63"/>
+            <SP HPOS="1892" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w012" CONTENT="all," HPOS="1919" VPOS="2048" WIDTH="108" HEIGHT="63"/>
+            <SP HPOS="2027" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w013" CONTENT="the" HPOS="2054" VPOS="2048" WIDTH="81" HEIGHT="63"/>
+            <SP HPOS="2135" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w014" CONTENT="fourth" HPOS="2161" VPOS="2048" WIDTH="161" HEIGHT="63"/>
+            <SP HPOS="2323" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w015" CONTENT="estate" HPOS="2350" VPOS="2048" WIDTH="161" HEIGHT="63"/>
+            <SP HPOS="2511" VPOS="2048" WIDTH="27" HEIGHT="63"/>
+            <String ID="p081_r05_l009_w016" CONTENT="or" HPOS="2538" VPOS="2048" WIDTH="54" HEIGHT="63"/>
+          </TextLine>
+          <TextLine ID="p081_r05_l010" HPOS="167" VPOS="2111" WIDTH="2426" HEIGHT="71" BASELINE="167,2166 2593,2166" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="167,2111 2593,2111 2593,2182 167,2182"/>
+            </Shape>
+            <String ID="p081_r05_l010_w001" CONTENT="the" HPOS="167" VPOS="2111" WIDTH="79" HEIGHT="71"/>
+            <SP HPOS="246" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w002" CONTENT="press" HPOS="272" VPOS="2111" WIDTH="132" HEIGHT="71"/>
+            <SP HPOS="404" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w003" CONTENT="projects" HPOS="431" VPOS="2111" WIDTH="211" HEIGHT="71"/>
+            <SP HPOS="642" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w004" CONTENT="all" HPOS="668" VPOS="2111" WIDTH="79" HEIGHT="71"/>
+            <SP HPOS="747" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w005" CONTENT="these" HPOS="774" VPOS="2111" WIDTH="132" HEIGHT="71"/>
+            <SP HPOS="905" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w006" CONTENT="ideological" HPOS="932" VPOS="2111" WIDTH="290" HEIGHT="71"/>
+            <SP HPOS="1222" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w007" CONTENT="conflicts." HPOS="1248" VPOS="2111" WIDTH="264" HEIGHT="71"/>
+            <SP HPOS="1512" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w008" CONTENT="But" HPOS="1538" VPOS="2111" WIDTH="79" HEIGHT="71"/>
+            <SP HPOS="1617" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w009" CONTENT="the" HPOS="1644" VPOS="2111" WIDTH="79" HEIGHT="71"/>
+            <SP HPOS="1723" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w010" CONTENT="gradual" HPOS="1749" VPOS="2111" WIDTH="185" HEIGHT="71"/>
+            <SP HPOS="1934" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w011" CONTENT="and" HPOS="1960" VPOS="2111" WIDTH="79" HEIGHT="71"/>
+            <SP HPOS="2039" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w012" CONTENT="parallel" HPOS="2066" VPOS="2111" WIDTH="211" HEIGHT="71"/>
+            <SP HPOS="2277" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w013" CONTENT="upheaval" HPOS="2303" VPOS="2111" WIDTH="211" HEIGHT="71"/>
+            <SP HPOS="2514" VPOS="2111" WIDTH="26" HEIGHT="71"/>
+            <String ID="p081_r05_l010_w014" CONTENT="of" HPOS="2540" VPOS="2111" WIDTH="53" HEIGHT="71"/>
+          </TextLine>
+          <TextLine ID="p081_r05_l011" HPOS="167" VPOS="2186" WIDTH="2423" HEIGHT="56" BASELINE="167,2233 2590,2233" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="167,2186 2590,2186 2590,2242 167,2242"/>
+            </Shape>
+            <String ID="p081_r05_l011_w001" CONTENT="the" HPOS="167" VPOS="2186" WIDTH="82" HEIGHT="56"/>
+            <SP HPOS="249" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w002" CONTENT="social" HPOS="276" VPOS="2186" WIDTH="163" HEIGHT="56"/>
+            <SP HPOS="439" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w003" CONTENT="media" HPOS="466" VPOS="2186" WIDTH="136" HEIGHT="56"/>
+            <SP HPOS="603" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w004" CONTENT="which" HPOS="630" VPOS="2186" WIDTH="136" HEIGHT="56"/>
+            <SP HPOS="766" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w005" CONTENT="sidelined" HPOS="793" VPOS="2186" WIDTH="245" HEIGHT="56"/>
+            <SP HPOS="1038" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w006" CONTENT="the" HPOS="1065" VPOS="2186" WIDTH="82" HEIGHT="56"/>
+            <SP HPOS="1147" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w007" CONTENT="wide" HPOS="1174" VPOS="2186" WIDTH="109" HEIGHT="56"/>
+            <SP HPOS="1283" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w008" CONTENT="reach" HPOS="1310" VPOS="2186" WIDTH="136" HEIGHT="56"/>
+            <SP HPOS="1447" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w009" CONTENT="of" HPOS="1474" VPOS="2186" WIDTH="54" HEIGHT="56"/>
+            <SP HPOS="1528" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w010" CONTENT="the" HPOS="1555" VPOS="2186" WIDTH="82" HEIGHT="56"/>
+            <SP HPOS="1637" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w011" CONTENT="printed" HPOS="1664" VPOS="2186" WIDTH="191" HEIGHT="56"/>
+            <SP HPOS="1855" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w012" CONTENT="mechanism" HPOS="1882" VPOS="2186" WIDTH="245" HEIGHT="56"/>
+            <SP HPOS="2127" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w013" CONTENT="echoes" HPOS="2154" VPOS="2186" WIDTH="163" HEIGHT="56"/>
+            <SP HPOS="2318" VPOS="2186" WIDTH="27" HEIGHT="56"/>
+            <String ID="p081_r05_l011_w014" CONTENT="repercur-" HPOS="2345" VPOS="2186" WIDTH="245" HEIGHT="56"/>
+          </TextLine>
+          <TextLine ID="p081_r05_l012" HPOS="169" VPOS="2266" WIDTH="754" HEIGHT="50" BASELINE="169,2307 923,2307" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,2266 923,2266 923,2316 169,2316"/>
+            </Shape>
+            <String ID="p081_r05_l012_w001" CONTENT="sions" HPOS="169" VPOS="2266" WIDTH="140" HEIGHT="50"/>
+            <SP HPOS="309" VPOS="2266" WIDTH="28" HEIGHT="50"/>
+            <String ID="p081_r05_l012_w002" CONTENT="of" HPOS="337" VPOS="2266" WIDTH="56" HEIGHT="50"/>
+            <SP HPOS="392" VPOS="2266" WIDTH="28" HEIGHT="50"/>
+            <String ID="p081_r05_l012_w003" CONTENT="the" HPOS="420" VPOS="2266" WIDTH="84" HEIGHT="50"/>
+            <SP HPOS="504" VPOS="2266" WIDTH="28" HEIGHT="50"/>
+            <String ID="p081_r05_l012_w004" CONTENT="modern" HPOS="532" VPOS="2266" WIDTH="168" HEIGHT="50"/>
+            <SP HPOS="700" VPOS="2266" WIDTH="28" HEIGHT="50"/>
+            <String ID="p081_r05_l012_w005" CONTENT="psyche." HPOS="728" VPOS="2266" WIDTH="195" HEIGHT="50"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p081_r06" HPOS="168" VPOS="2391" WIDTH="2425" HEIGHT="550" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p081_r07">
+          <Shape>
+            <Polygon POINTS="168,2391 2593,2391 2593,2941 168,2941"/>
+          </Shape>
+          <TextLine ID="p081_r06_l001" HPOS="168" VPOS="2391" WIDTH="2420" HEIGHT="65" BASELINE="168,2443 2588,2443" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="168,2391 2588,2391 2588,2456 168,2456"/>
+            </Shape>
+            <String ID="p081_r06_l001_w001" CONTENT="Thus," HPOS="168" VPOS="2391" WIDTH="136" HEIGHT="65"/>
+            <SP HPOS="304" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w002" CONTENT="social" HPOS="331" VPOS="2391" WIDTH="163" HEIGHT="65"/>
+            <SP HPOS="494" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w003" CONTENT="media" HPOS="521" VPOS="2391" WIDTH="136" HEIGHT="65"/>
+            <SP HPOS="657" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w004" CONTENT="provide" HPOS="685" VPOS="2391" WIDTH="190" HEIGHT="65"/>
+            <SP HPOS="875" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w005" CONTENT="a" HPOS="902" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <SP HPOS="929" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w006" CONTENT="platform" HPOS="957" VPOS="2391" WIDTH="218" HEIGHT="65"/>
+            <SP HPOS="1174" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w007" CONTENT="for" HPOS="1201" VPOS="2391" WIDTH="82" HEIGHT="65"/>
+            <SP HPOS="1283" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w008" CONTENT="entertainment," HPOS="1310" VPOS="2391" WIDTH="381" HEIGHT="65"/>
+            <SP HPOS="1691" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w009" CONTENT="discussion" HPOS="1718" VPOS="2391" WIDTH="272" HEIGHT="65"/>
+            <SP HPOS="1990" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w010" CONTENT="and" HPOS="2017" VPOS="2391" WIDTH="82" HEIGHT="65"/>
+            <SP HPOS="2099" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w011" CONTENT="education." HPOS="2126" VPOS="2391" WIDTH="272" HEIGHT="65"/>
+            <SP HPOS="2398" VPOS="2391" WIDTH="27" HEIGHT="65"/>
+            <String ID="p081_r06_l001_w012" CONTENT="Though" HPOS="2425" VPOS="2391" WIDTH="163" HEIGHT="65"/>
+          </TextLine>
+          <TextLine ID="p081_r06_l002" HPOS="168" VPOS="2461" WIDTH="2422" HEIGHT="61" BASELINE="168,2512 2590,2512" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="168,2461 2590,2461 2590,2522 168,2522"/>
+            </Shape>
+            <String ID="p081_r06_l002_w001" CONTENT="the" HPOS="168" VPOS="2461" WIDTH="81" HEIGHT="61"/>
+            <SP HPOS="249" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w002" CONTENT="distorted" HPOS="276" VPOS="2461" WIDTH="242" HEIGHT="61"/>
+            <SP HPOS="518" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w003" CONTENT="and" HPOS="545" VPOS="2461" WIDTH="81" HEIGHT="61"/>
+            <SP HPOS="625" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w004" CONTENT="biased" HPOS="652" VPOS="2461" WIDTH="161" HEIGHT="61"/>
+            <SP HPOS="814" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w005" CONTENT="news" HPOS="841" VPOS="2461" WIDTH="108" HEIGHT="61"/>
+            <SP HPOS="948" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w006" CONTENT="reporting" HPOS="975" VPOS="2461" WIDTH="242" HEIGHT="61"/>
+            <SP HPOS="1218" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w007" CONTENT="or" HPOS="1244" VPOS="2461" WIDTH="54" HEIGHT="61"/>
+            <SP HPOS="1298" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w008" CONTENT="propagation" HPOS="1325" VPOS="2461" WIDTH="296" HEIGHT="61"/>
+            <SP HPOS="1621" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w009" CONTENT="bears" HPOS="1648" VPOS="2461" WIDTH="135" HEIGHT="61"/>
+            <SP HPOS="1783" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w010" CONTENT="testimony" HPOS="1810" VPOS="2461" WIDTH="242" HEIGHT="61"/>
+            <SP HPOS="2052" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w011" CONTENT="for" HPOS="2079" VPOS="2461" WIDTH="81" HEIGHT="61"/>
+            <SP HPOS="2159" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w012" CONTENT="the" HPOS="2186" VPOS="2461" WIDTH="81" HEIGHT="61"/>
+            <SP HPOS="2267" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w013" CONTENT="highly" HPOS="2294" VPOS="2461" WIDTH="161" HEIGHT="61"/>
+            <SP HPOS="2455" VPOS="2461" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l002_w014" CONTENT="com-" HPOS="2482" VPOS="2461" WIDTH="108" HEIGHT="61"/>
+          </TextLine>
+          <TextLine ID="p081_r06_l003" HPOS="170" VPOS="2529" WIDTH="2419" HEIGHT="58" BASELINE="170,2581 2589,2581" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="170,2529 2589,2529 2589,2587 170,2587"/>
+            </Shape>
+            <String ID="p081_r06_l003_w001" CONTENT="petitive" HPOS="170" VPOS="2529" WIDTH="206" HEIGHT="58"/>
+            <SP HPOS="376" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w002" CONTENT="and" HPOS="402" VPOS="2529" WIDTH="77" HEIGHT="58"/>
+            <SP HPOS="479" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w003" CONTENT="unreliable" HPOS="505" VPOS="2529" WIDTH="257" HEIGHT="58"/>
+            <SP HPOS="762" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w004" CONTENT="world" HPOS="788" VPOS="2529" WIDTH="129" HEIGHT="58"/>
+            <SP HPOS="916" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w005" CONTENT="of" HPOS="942" VPOS="2529" WIDTH="51" HEIGHT="58"/>
+            <SP HPOS="993" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w006" CONTENT="information," HPOS="1019" VPOS="2529" WIDTH="309" HEIGHT="58"/>
+            <SP HPOS="1328" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w007" CONTENT="it" HPOS="1354" VPOS="2529" WIDTH="51" HEIGHT="58"/>
+            <SP HPOS="1405" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w008" CONTENT="also" HPOS="1431" VPOS="2529" WIDTH="103" HEIGHT="58"/>
+            <SP HPOS="1534" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w009" CONTENT="creates" HPOS="1560" VPOS="2529" WIDTH="180" HEIGHT="58"/>
+            <SP HPOS="1740" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w010" CONTENT="room" HPOS="1766" VPOS="2529" WIDTH="103" HEIGHT="58"/>
+            <SP HPOS="1868" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w011" CONTENT="for" HPOS="1894" VPOS="2529" WIDTH="77" HEIGHT="58"/>
+            <SP HPOS="1971" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w012" CONTENT="the" HPOS="1997" VPOS="2529" WIDTH="77" HEIGHT="58"/>
+            <SP HPOS="2074" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w013" CONTENT="public" HPOS="2100" VPOS="2529" WIDTH="154" HEIGHT="58"/>
+            <SP HPOS="2254" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w014" CONTENT="issues" HPOS="2280" VPOS="2529" WIDTH="154" HEIGHT="58"/>
+            <SP HPOS="2435" VPOS="2529" WIDTH="26" HEIGHT="58"/>
+            <String ID="p081_r06_l003_w015" CONTENT="which" HPOS="2460" VPOS="2529" WIDTH="129" HEIGHT="58"/>
+          </TextLine>
+          <TextLine ID="p081_r06_l004" HPOS="169" VPOS="2599" WIDTH="2418" HEIGHT="58" BASELINE="169,2650 2587,2650" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,2599 2587,2599 2587,2657 169,2657"/>
+            </Shape>
+            <String ID="p081_r06_l004_w001" CONTENT="sans" HPOS="169" VPOS="2599" WIDTH="107" HEIGHT="58"/>
+            <SP HPOS="276" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w002" CONTENT="news" HPOS="303" VPOS="2599" WIDTH="107" HEIGHT="58"/>
+            <SP HPOS="411" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w003" CONTENT="value." HPOS="438" VPOS="2599" WIDTH="161" HEIGHT="58"/>
+            <SP HPOS="599" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w004" CONTENT="It" HPOS="626" VPOS="2599" WIDTH="54" HEIGHT="58"/>
+            <SP HPOS="679" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w005" CONTENT="also" HPOS="706" VPOS="2599" WIDTH="107" HEIGHT="58"/>
+            <SP HPOS="814" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w006" CONTENT="focuses" HPOS="841" VPOS="2599" WIDTH="188" HEIGHT="58"/>
+            <SP HPOS="1029" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w007" CONTENT="on" HPOS="1056" VPOS="2599" WIDTH="54" HEIGHT="58"/>
+            <SP HPOS="1109" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w008" CONTENT="the" HPOS="1136" VPOS="2599" WIDTH="81" HEIGHT="58"/>
+            <SP HPOS="1217" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w009" CONTENT="problems" HPOS="1244" VPOS="2599" WIDTH="215" HEIGHT="58"/>
+            <SP HPOS="1459" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w010" CONTENT="of" HPOS="1485" VPOS="2599" WIDTH="54" HEIGHT="58"/>
+            <SP HPOS="1539" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w011" CONTENT="the" HPOS="1566" VPOS="2599" WIDTH="81" HEIGHT="58"/>
+            <SP HPOS="1647" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w012" CONTENT="oppressed" HPOS="1674" VPOS="2599" WIDTH="242" HEIGHT="58"/>
+            <SP HPOS="1915" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w013" CONTENT="sections" HPOS="1942" VPOS="2599" WIDTH="215" HEIGHT="58"/>
+            <SP HPOS="2157" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w014" CONTENT="of" HPOS="2184" VPOS="2599" WIDTH="54" HEIGHT="58"/>
+            <SP HPOS="2238" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w015" CONTENT="the" HPOS="2265" VPOS="2599" WIDTH="81" HEIGHT="58"/>
+            <SP HPOS="2345" VPOS="2599" WIDTH="27" HEIGHT="58"/>
+            <String ID="p081_r06_l004_w016" CONTENT="society." HPOS="2372" VPOS="2599" WIDTH="215" HEIGHT="58"/>
+          </TextLine>
+          <TextLine ID="p081_r06_l005" HPOS="172" VPOS="2669" WIDTH="2417" HEIGHT="61" BASELINE="172,2719 2589,2719" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="172,2669 2589,2669 2589,2730 172,2730"/>
+            </Shape>
+            <String ID="p081_r06_l005_w001" CONTENT="For" HPOS="172" VPOS="2669" WIDTH="80" HEIGHT="61"/>
+            <SP HPOS="252" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w002" CONTENT="instance," HPOS="278" VPOS="2669" WIDTH="239" HEIGHT="61"/>
+            <SP HPOS="517" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w003" CONTENT="the" HPOS="544" VPOS="2669" WIDTH="80" HEIGHT="61"/>
+            <SP HPOS="624" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w004" CONTENT="lion's" HPOS="650" VPOS="2669" WIDTH="159" HEIGHT="61"/>
+            <SP HPOS="809" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w005" CONTENT="share" HPOS="836" VPOS="2669" WIDTH="133" HEIGHT="61"/>
+            <SP HPOS="969" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w006" CONTENT="of" HPOS="995" VPOS="2669" WIDTH="53" HEIGHT="61"/>
+            <SP HPOS="1048" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w007" CONTENT="the" HPOS="1075" VPOS="2669" WIDTH="80" HEIGHT="61"/>
+            <SP HPOS="1155" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w008" CONTENT="acclaim" HPOS="1181" VPOS="2669" WIDTH="186" HEIGHT="61"/>
+            <SP HPOS="1367" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w009" CONTENT="goes" HPOS="1394" VPOS="2669" WIDTH="106" HEIGHT="61"/>
+            <SP HPOS="1500" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w010" CONTENT="to" HPOS="1527" VPOS="2669" WIDTH="53" HEIGHT="61"/>
+            <SP HPOS="1580" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w011" CONTENT="them" HPOS="1606" VPOS="2669" WIDTH="106" HEIGHT="61"/>
+            <SP HPOS="1713" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w012" CONTENT="for" HPOS="1739" VPOS="2669" WIDTH="80" HEIGHT="61"/>
+            <SP HPOS="1819" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w013" CONTENT="their" HPOS="1845" VPOS="2669" WIDTH="133" HEIGHT="61"/>
+            <SP HPOS="1978" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w014" CONTENT="effort" HPOS="2005" VPOS="2669" WIDTH="159" HEIGHT="61"/>
+            <SP HPOS="2164" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w015" CONTENT="on" HPOS="2191" VPOS="2669" WIDTH="53" HEIGHT="61"/>
+            <SP HPOS="2244" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w016" CONTENT="organising" HPOS="2270" VPOS="2669" WIDTH="266" HEIGHT="61"/>
+            <SP HPOS="2536" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+            <String ID="p081_r06_l005_w017" CONTENT="a" HPOS="2562" VPOS="2669" WIDTH="27" HEIGHT="61"/>
+          </TextLine>
+          <TextLine ID="p081_r06_l006" HPOS="171" VPOS="2737" WIDTH="2417" HEIGHT="66" BASELINE="171,2788 2588,2788" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="171,2737 2588,2737 2588,2803 171,2803"/>
+            </Shape>
+            <String ID="p081_r06_l006_w001" CONTENT="nation" HPOS="171" VPOS="2737" WIDTH="159" HEIGHT="66"/>
+            <SP HPOS="330" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w002" CONTENT="wide" HPOS="357" VPOS="2737" WIDTH="106" HEIGHT="66"/>
+            <SP HPOS="463" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w003" CONTENT="campaign" HPOS="490" VPOS="2737" WIDTH="212" HEIGHT="66"/>
+            <SP HPOS="702" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w004" CONTENT="to" HPOS="729" VPOS="2737" WIDTH="53" HEIGHT="66"/>
+            <SP HPOS="782" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w005" CONTENT="protest" HPOS="808" VPOS="2737" WIDTH="186" HEIGHT="66"/>
+            <SP HPOS="994" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w006" CONTENT="against" HPOS="1021" VPOS="2737" WIDTH="186" HEIGHT="66"/>
+            <SP HPOS="1207" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w007" CONTENT="the" HPOS="1233" VPOS="2737" WIDTH="80" HEIGHT="66"/>
+            <SP HPOS="1313" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w008" CONTENT="Delhi" HPOS="1340" VPOS="2737" WIDTH="133" HEIGHT="66"/>
+            <SP HPOS="1472" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w009" CONTENT="gang" HPOS="1499" VPOS="2737" WIDTH="106" HEIGHT="66"/>
+            <SP HPOS="1605" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w010" CONTENT="rape" HPOS="1632" VPOS="2737" WIDTH="106" HEIGHT="66"/>
+            <SP HPOS="1738" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w011" CONTENT="case" HPOS="1765" VPOS="2737" WIDTH="106" HEIGHT="66"/>
+            <SP HPOS="1871" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w012" CONTENT="or" HPOS="1897" VPOS="2737" WIDTH="53" HEIGHT="66"/>
+            <SP HPOS="1951" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w013" CONTENT="the" HPOS="1977" VPOS="2737" WIDTH="80" HEIGHT="66"/>
+            <SP HPOS="2057" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w014" CONTENT="'Nirbhaya'" HPOS="2083" VPOS="2737" WIDTH="266" HEIGHT="66">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">‘Nirbhaya’</ALTERNATIVE>
+            </String>
+            <SP HPOS="2349" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w015" CONTENT="issue" HPOS="2376" VPOS="2737" WIDTH="133" HEIGHT="66"/>
+            <SP HPOS="2508" VPOS="2737" WIDTH="27" HEIGHT="66"/>
+            <String ID="p081_r06_l006_w016" CONTENT="in" HPOS="2535" VPOS="2737" WIDTH="53" HEIGHT="66"/>
+          </TextLine>
+          <TextLine ID="p081_r06_l007" HPOS="169" VPOS="2808" WIDTH="2424" HEIGHT="59" BASELINE="169,2858 2593,2858" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,2808 2593,2808 2593,2867 169,2867"/>
+            </Shape>
+            <String ID="p081_r06_l007_w001" CONTENT="2012." HPOS="169" VPOS="2808" WIDTH="139" HEIGHT="59"/>
+            <SP HPOS="308" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w002" CONTENT="Severe" HPOS="336" VPOS="2808" WIDTH="167" HEIGHT="59"/>
+            <SP HPOS="503" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w003" CONTENT="protests" HPOS="531" VPOS="2808" WIDTH="223" HEIGHT="59"/>
+            <SP HPOS="754" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w004" CONTENT="were" HPOS="782" VPOS="2808" WIDTH="111" HEIGHT="59"/>
+            <SP HPOS="893" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w005" CONTENT="also" HPOS="921" VPOS="2808" WIDTH="111" HEIGHT="59"/>
+            <SP HPOS="1033" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w006" CONTENT="launched" HPOS="1061" VPOS="2808" WIDTH="223" HEIGHT="59"/>
+            <SP HPOS="1283" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w007" CONTENT="against" HPOS="1311" VPOS="2808" WIDTH="195" HEIGHT="59"/>
+            <SP HPOS="1506" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w008" CONTENT="the" HPOS="1534" VPOS="2808" WIDTH="84" HEIGHT="59"/>
+            <SP HPOS="1618" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w009" CONTENT="government" HPOS="1646" VPOS="2808" WIDTH="279" HEIGHT="59"/>
+            <SP HPOS="1924" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w010" CONTENT="for" HPOS="1952" VPOS="2808" WIDTH="84" HEIGHT="59"/>
+            <SP HPOS="2036" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w011" CONTENT="not" HPOS="2064" VPOS="2808" WIDTH="84" HEIGHT="59"/>
+            <SP HPOS="2147" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w012" CONTENT="adopting" HPOS="2175" VPOS="2808" WIDTH="223" HEIGHT="59"/>
+            <SP HPOS="2398" VPOS="2808" WIDTH="28" HEIGHT="59"/>
+            <String ID="p081_r06_l007_w013" CONTENT="proper" HPOS="2426" VPOS="2808" WIDTH="167" HEIGHT="59"/>
+          </TextLine>
+          <TextLine ID="p081_r06_l008" HPOS="170" VPOS="2887" WIDTH="1069" HEIGHT="54" BASELINE="170,2928 1239,2928" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="170,2887 1239,2887 1239,2941 170,2941"/>
+            </Shape>
+            <String ID="p081_r06_l008_w001" CONTENT="security" HPOS="170" VPOS="2887" WIDTH="231" HEIGHT="54"/>
+            <SP HPOS="401" VPOS="2887" WIDTH="29" HEIGHT="54"/>
+            <String ID="p081_r06_l008_w002" CONTENT="measures" HPOS="430" VPOS="2887" WIDTH="231" HEIGHT="54"/>
+            <SP HPOS="661" VPOS="2887" WIDTH="29" HEIGHT="54"/>
+            <String ID="p081_r06_l008_w003" CONTENT="to" HPOS="690" VPOS="2887" WIDTH="58" HEIGHT="54"/>
+            <SP HPOS="748" VPOS="2887" WIDTH="29" HEIGHT="54"/>
+            <String ID="p081_r06_l008_w004" CONTENT="safeguard" HPOS="777" VPOS="2887" WIDTH="260" HEIGHT="54"/>
+            <SP HPOS="1037" VPOS="2887" WIDTH="29" HEIGHT="54"/>
+            <String ID="p081_r06_l008_w005" CONTENT="women." HPOS="1066" VPOS="2887" WIDTH="173" HEIGHT="54"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p081_r07" HPOS="1358" VPOS="3026" WIDTH="1201" HEIGHT="271" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p081_r08">
+          <Shape>
+            <Polygon POINTS="1358,3026 2559,3026 2559,3297 1358,3297"/>
+          </Shape>
+          <TextLine ID="p081_r07_l001" HPOS="2304" VPOS="3026" WIDTH="255" HEIGHT="70" BASELINE="2304,3080 2559,3080" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="2304,3026 2559,3026 2559,3096 2304,3096"/>
+            </Shape>
+            <String ID="p081_r07_l001_w001" CONTENT="രാഷ്ട്രീയം" HPOS="2304" VPOS="3026" WIDTH="212" HEIGHT="70" TAGREFS="p081_r07_l001_t01"/>
+            <SP HPOS="2516" VPOS="3026" WIDTH="21" HEIGHT="70"/>
+            <String ID="p081_r07_l001_w002" CONTENT=":" HPOS="2538" VPOS="3026" WIDTH="21" HEIGHT="70" TAGREFS="p081_r07_l001_t01"/>
+          </TextLine>
+          <TextLine ID="p081_r07_l002" HPOS="1358" VPOS="3096" WIDTH="1197" HEIGHT="66" BASELINE="1358,3143 2555,3143" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1358,3096 2555,3096 2555,3162 1358,3162"/>
+            </Shape>
+            <String ID="p081_r07_l002_w001" CONTENT="മൂല്യബോധമുള്ള" HPOS="1358" VPOS="3096" WIDTH="294" HEIGHT="66"/>
+            <SP HPOS="1652" VPOS="3096" WIDTH="23" HEIGHT="66"/>
+            <String ID="p081_r07_l002_w002" CONTENT="മനുഷ്യന്റെ" HPOS="1674" VPOS="3096" WIDTH="226" HEIGHT="66"/>
+            <SP HPOS="1900" VPOS="3096" WIDTH="23" HEIGHT="66"/>
+            <String ID="p081_r07_l002_w003" CONTENT="പ്രകാശനമാർഗ്ഗമാണ്" HPOS="1923" VPOS="3096" WIDTH="384" HEIGHT="66"/>
+            <SP HPOS="2307" VPOS="3096" WIDTH="23" HEIGHT="66"/>
+            <String ID="p081_r07_l002_w004" CONTENT="രാഷ്ട്രീയം" HPOS="2329" VPOS="3096" WIDTH="226" HEIGHT="66"/>
+          </TextLine>
+          <TextLine ID="p081_r07_l003" HPOS="2106" VPOS="3162" WIDTH="444" HEIGHT="53" BASELINE="2106,3198 2550,3198" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="2106,3162 2550,3162 2550,3215 2106,3215"/>
+            </Shape>
+            <String ID="p081_r07_l003_w001" CONTENT="വൈഷ്‌ണവി" HPOS="2106" VPOS="3162" WIDTH="222" HEIGHT="53"/>
+            <SP HPOS="2328" VPOS="3162" WIDTH="28" HEIGHT="53"/>
+            <String ID="p081_r07_l003_w002" CONTENT="എസ്.കെ." HPOS="2356" VPOS="3162" WIDTH="194" HEIGHT="53"/>
+          </TextLine>
+          <TextLine ID="p081_r07_l004" HPOS="2059" VPOS="3215" WIDTH="500" HEIGHT="82" BASELINE="2059,3257 2559,3257" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="2059,3215 2559,3215 2559,3297 2059,3297"/>
+            </Shape>
+            <String ID="p081_r07_l004_w001" CONTENT="|" HPOS="2059" VPOS="3215" WIDTH="20" HEIGHT="82"/>
+            <SP HPOS="2079" VPOS="3215" WIDTH="20" HEIGHT="82"/>
+            <String ID="p081_r07_l004_w002" CONTENT="ബി." HPOS="2099" VPOS="3215" WIDTH="60" HEIGHT="82">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ബി.എസ്‌.</ALTERNATIVE>
+            </String>
+            <SP HPOS="2159" VPOS="3215" WIDTH="20" HEIGHT="82"/>
+            <String ID="p081_r07_l004_w003" CONTENT="എസ്." HPOS="2179" VPOS="3215" WIDTH="80" HEIGHT="82">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">സി.</ALTERNATIVE>
+            </String>
+            <SP HPOS="2259" VPOS="3215" WIDTH="20" HEIGHT="82"/>
+            <String ID="p081_r07_l004_w004" CONTENT="സി." HPOS="2279" VPOS="3215" WIDTH="60" HEIGHT="82">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">കെടിസ്ട്രി</ALTERNATIVE>
+            </String>
+            <SP HPOS="2339" VPOS="3215" WIDTH="20" HEIGHT="82"/>
+            <String ID="p081_r07_l004_w005" CONTENT="കെമിസ്ട്രി" HPOS="2359" VPOS="3215" WIDTH="200" HEIGHT="82">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">൫</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p081_r08" HPOS="1358" VPOS="3344" WIDTH="42" HEIGHT="30" LANG="ml" TAGREFS="lt_page-number prod_printed">
+          <Shape>
+            <Polygon POINTS="1358,3344 1400,3344 1400,3374 1358,3374"/>
+          </Shape>
+          <TextLine ID="p081_r08_l001" HPOS="1358" VPOS="3344" WIDTH="42" HEIGHT="30" BASELINE="1358,3373 1400,3373" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1358,3344 1400,3344 1400,3374 1358,3374"/>
+            </Shape>
+            <String ID="p081_r08_l001_w001" CONTENT="81" HPOS="1358" VPOS="3344" WIDTH="42" HEIGHT="30"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
