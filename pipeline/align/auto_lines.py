@@ -731,12 +731,9 @@ def build_page(pid, prev_tail, det):
     for a_, b_ in zip(flow, flow[1:]):
         a_["hyphen_end"] = word_split(a_["text"], b_["text"])
     paras = [r for r in out_regions if r["type"] == "paragraph"]
-    if prev_tail and paras:
-        pr, pl = prev_tail
-        if not pl["text"].rstrip().endswith(END_PUNCT):
-            paras[0]["continues"] = pr["id"]
-            pl["hyphen_end"] = word_split(pl["text"], paras[0]["lines"][0]["text"])
-    tail = (paras[-1], paras[-1]["lines"][-1]) if paras else None
+    if prev_tail:
+        join(prev_tail, paras)
+    tail = page_tail(out_regions)
 
     data = {"page": pid, "canvas": n, "printed_page": next((r["lines"][0]["text"] for r in out_regions
                                                              if r["type"] == "page-number"), None),
@@ -759,21 +756,59 @@ def build_page(pid, prev_tail, det):
     return data, tail
 
 
-def tail_on_disk(n):
-    """Last paragraph and line of canvas n's automatic lines.json, with (path, data) for rewriting it; (None, None)
-    when there is no such page. A reviewed page is never read for this, as in a full run."""
+def page_tail(regions):
+    """(last paragraph, its last line, whether that line ends the page's running text) or None. Only a line that
+    ends the running text can carry a hyphen_end set by the next page; otherwise its hyphen_end belongs to the
+    heading that follows it on its own page."""
+    paras = [r for r in regions if r["type"] == "paragraph"]
+    if not paras:
+        return None
+    flow = [l for r in regions if r["type"] in ("paragraph", "heading") for l in r["lines"]]
+    last = paras[-1]["lines"][-1]
+    return paras[-1], last, bool(flow) and flow[-1] is last
+
+
+def join(prev_tail, paras):
+    """Join a page's first paragraph to the previous page's last one (a paragraph or a word running on), or clear
+    a join recorded earlier that no longer holds. Changes both pages' records in place."""
+    pr, pl, ends_flow = prev_tail
+    if paras and not pl["text"].rstrip().endswith(END_PUNCT):
+        paras[0]["continues"] = pr["id"]
+        if ends_flow:
+            pl["hyphen_end"] = word_split(pl["text"], paras[0]["lines"][0]["text"])
+    else:
+        if paras:
+            paras[0].pop("continues", None)
+        if ends_flow:
+            pl["hyphen_end"] = False
+
+
+def disk_page(n, disk):
+    """(path, data) of canvas n's automatic lines.json, read once per run (cached in `disk`), or None: no such
+    page, a reviewed page (never changed by align), or a page not in item.json's canvases_encoded (a stale file)."""
+    if n in disk:
+        return disk[n]
     f = ROOT / "ocr" / f"{page_id(n)}.lines.json" if n >= 1 else None
-    if f is None or not f.exists():
-        return None, None
-    data = json.loads(f.read_text(encoding="utf-8"))
-    paras = [r for r in data.get("regions", []) if r["type"] == "paragraph"]
-    if not data.get("automatic") or not paras:
-        return None, None
-    return (paras[-1], paras[-1]["lines"][-1]), (f, data)
+    enc = ITEM.get("canvases_encoded")
+    rec = None
+    if f is not None and f.exists() and (enc is None or n in enc):
+        data = json.loads(f.read_text(encoding="utf-8"))
+        if data.get("automatic"):
+            rec = (f, data)
+    disk[n] = rec
+    return rec
+
+
+def tail_on_disk(n, disk):
+    """The tail (see page_tail) of canvas n's lines.json on disk, with (path, data) for rewriting it."""
+    rec = disk_page(n, disk)
+    tail = page_tail(rec[1].get("regions", [])) if rec else None
+    return (tail, rec) if tail else (None, None)
 
 
 def main():
-    pages = sys.argv[1:] or [page_id(n) for n in ITEM.get("canvases_encoded", [])]
+    # in page order, whatever order they were given in: joins run from each page to the next
+    pages = sorted(set(sys.argv[1:] or [page_id(n) for n in ITEM.get("canvases_encoded", [])]), key=canvas_no)
     # detector: "auto" (default) uses ours and switches a page to Surya when it looks complex;
     # "ours" or "surya" forces one.  Set in item.json ("detector") or GPURA_DETECTOR.
     mode = os.environ.get("GPURA_DETECTOR") or ITEM.get("detector", "auto")
@@ -800,7 +835,7 @@ def main():
                 d["info"] = {"name": "surya", "version": found[pid]["surya"], "reasons": d["reasons"]}
             else:
                 d["info"]["looks_complex"] = d["reasons"]
-    tail, done, prev_n = None, [], None
+    tail, done, prev_n, disk, built = None, {}, None, {}, {}
     for pid in pages:
         out = ROOT / "ocr" / f"{pid}.lines.json"
         if pid in reviewed:
@@ -811,15 +846,33 @@ def main():
         if prev_n is None or n != prev_n + 1:
             # a paragraph or hyphenated word only runs on to the very next page (sampled books skip pages); when
             # that page is not in this run (the run covers some pages only), its last paragraph comes from disk
-            tail, prev_file = tail_on_disk(n - 1)
+            tail, prev_file = tail_on_disk(n - 1, disk)
         prev_n = n
         prev_hyphen = tail[1]["hyphen_end"] if tail else None
         data, next_tail = build_page(pid, tail, dets[pid])
         if prev_file and tail[1]["hyphen_end"] != prev_hyphen:
-            done.append(prev_file)    # the join changed the previous page's last hyphen_end: write that page too
+            done[prev_file[0]] = prev_file[1]   # the join changed the previous page's last hyphen_end: write it too
         tail = next_tail
-        done.append((out, data))      # written at the end: the next page can still set this page's last hyphen_end
-    for out, data in done:
+        built[n] = (data, next_tail)
+        done[out] = data              # written at the end: the next page can still set this page's last hyphen_end
+    # the other direction: a rebuilt page whose next page is not in this run may start, end or change that page's
+    # join (its first paragraph's `continues`, this page's last hyphen_end)
+    for n, (data, t) in built.items():
+        if n + 1 in built or page_id(n + 1) in reviewed:
+            continue
+        rec = disk_page(n + 1, disk)
+        if not rec:
+            continue
+        f, nxt = rec
+        paras = [r for r in nxt.get("regions", []) if r["type"] == "paragraph"]
+        before = json.dumps([paras[0].get("continues") if paras else None])
+        if t:
+            join(t, paras)
+        elif paras:
+            paras[0].pop("continues", None)
+        if json.dumps([paras[0].get("continues") if paras else None]) != before:
+            done[f] = nxt
+    for out, data in sorted(done.items(), key=lambda kv: canvas_no(kv[1]["page"])):
         write_atomic(out, json.dumps(data, ensure_ascii=False, indent=1, default=int) + "\n")
         pid = data["page"]
         nl = sum(len(r["lines"]) for r in data["regions"])
