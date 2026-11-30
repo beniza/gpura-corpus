@@ -1,10 +1,12 @@
 # Gpura Corpus
 
 A proposal and working harness for a structured, standards-based text corpus of
-[Gpura (ഗ്രന്ഥപ്പുര / Granthappura)](https://gpura.org), the Kerala digital archive.
+[Gpura (ഗ്രന്ഥപ്പുര / Granthappura)](https://gpura.org), the Keralam Digital Archive.
 
-**Site:** https://beniza.github.io/gpura-corpus/ — proposal (English and Malayalam), a walkthrough
-of what the current transcription misses, a reviewed specimen, and automatic encodings of any Gpura book.
+**Site:** https://beniza.github.io/gpura-corpus/ — a library of 108 books to read beside their scans, the
+scores of the 100-book run, a draft proposal prepared for Gpura (for public review), how the corpus is
+made, what we tried, a walkthrough of what Gpura's text misses, and a specimen checked line by line by an
+AI model. This is an independent project, not gpura.org.
 
 ## The idea
 
@@ -36,8 +38,8 @@ Needs Tesseract 5 on `PATH`, or set `GPURA_TESSERACT`. On Windows: `winget insta
    (canvases, image service, Gpura's per-page OCR text, full-text rendering).
 2. **align**: finds printed text lines by projection profiles on dark, grey pixels. Coloured reader ink
    (ballpoint underlining) is ignored, so it does not merge lines. One Tesseract pass reads the detected
-   lines. Each line then gets **Gpura's own text**, aligned to it by fuzzy matching against the Tesseract
-   reading. Gpura's OCR is far better than Tesseract on these books, so Tesseract is used only to
+   lines. Each line then gets **Gpura's text** (machine-made), aligned to it by fuzzy matching against the Tesseract
+   reading. Gpura's text is far better than Tesseract on these books, so Tesseract is used only to
    decide which line is which. Anything that does not match is reported, not hidden:
    - a printed line Gpura's text lacks keeps the Tesseract reading, marked `<unclear cert="low">`;
    - a line of Gpura's text found nowhere on the page is listed as **unplaced**.
@@ -45,16 +47,18 @@ Needs Tesseract 5 on `PATH`, or set `GPURA_TESSERACT`. On Windows: `winget insta
    - Words split across lines (the print uses no hyphen) are **estimated** from the book's own vocabulary.
 3. **page**, **alto**, **tei**, **html**, **check**, **site**: as for the specimen (below).
 
-**Measured** on the three specimen pages, scored against the reviewed inventory with `pipeline/tools/score_auto.py`:
+**Measured** on the three specimen pages, scored against the checked inventory with `pipeline/tools/score_auto.py`:
 - 90% of printed lines found (93% and 92% on the two text pages; the map page is not handled);
 - 0.83% character error rate on those lines;
-- word-split estimate agrees with the review on 55 of 62 lines.
+- word-split estimate agrees with the checked reading on 55 of 62 lines.
 
 On *നാരായണ വാമന തിലക്* (1950), viewer pages 20–22, 88 of Gpura's 89 text lines were placed (that test item is in the git history, commit 7adf224).
 
-**Not handled yet:** multi-column pages, maps and illustrations, tables, and reader handwriting. Some
-Gpura items have no OCR text; for those, every line is a Tesseract reading marked unclear unless the
-optional AI step (below) is run, as for *സർ ഐസക്ക് ന്യൂട്ടൻ* (1957), viewer pages 15–17.
+**Not handled yet:** maps and illustrations, tables, and reader handwriting. Multi-column pages are
+handled only in part: they go to the Surya detector (see "Complex pages" below), but their reading order
+and text placement are incomplete. Some Gpura items have no text; for those, every line is a Tesseract
+reading marked unclear unless Sarvam Vision or the optional AI step (below) supplies the text, as for
+*സർ ഐസക്ക് ന്യൂട്ടൻ* (1957), all 163 pages of which carry Sarvam Vision's text.
 
 ## Repository layout
 
@@ -81,15 +85,18 @@ items/<item>/
 docs/                      GitHub Pages site (landing, proposal, walkthrough, specimens)
 ```
 
-## The reviewed specimen
+## The checked specimen
 
 ```bash
-python3 run.py items/american-aikyanadu-1971                  # align skips reviewed pages; output is byte-identical
+python3 run.py items/american-aikyanadu-1971                  # align skips checked (non-automatic) pages
 python3 run.py items/american-aikyanadu-1971 --stages ocr,compare  # re-run its OCR research
 ```
 
-Its `lines.json` files were reviewed by reading each line against the image (a model, pending human
-verification). They record handwriting, underlines, damage, map labels and uncertainty that the automatic
+Batch runs give every generated file one fixed timestamp (`SOURCE_DATE_EPOCH`), so an unchanged item run
+again in a batch gives the same files; some outputs still differ between runs (issue #29).
+
+Its `lines.json` files were checked line by line against the image by an AI model (Claude); no person
+has verified them. They record handwriting, underlines, damage, map labels and uncertainty that the automatic
 path does not. Its TEI is built by `pipeline/tei/custom/american_aikyanadu_1971.py`.
 
 The `check` stage validates every PAGE file against the official PAGE 2019 XSD, every ALTO file against
@@ -98,10 +105,14 @@ text matches the inventory, and every flag is encoded.
 
 ## Status
 
-- Automatic encoding works on single-column Gpura books from their link.
-- The reviewed specimen: viewer pages 17–19 of *അമേരിക്കൻ ഐക്യനാടിന്റെ ചരിത്രം* (1971).
+- The 100-book run (29 November 2026) encoded 3,061 pages of 100 books chosen across eight periods and
+  ten kinds of book: five books whole and about 25 pages of each of the others. Every page's scores are on
+  the site's Results page (`docs/results/results.json`, made by `pipeline/tools/results.py`).
+- The site's library has 108 books (3,236 pages): the run's 100 and 8 books encoded earlier.
+- Automatic encoding works best on single-column books; see "Known issues" and the open issues.
+- The checked specimen: viewer pages 17–19 of *അമേരിക്കൻ ഐക്യനാടിന്റെ ചരിത്രം* (1971).
   Its readings are model-made and **not yet human-verified**.
-- No automatic reading has been checked by a person.
+- No page has been checked by a person.
 
 ## Known issues
 
@@ -123,7 +134,7 @@ The open work is listed in `TODO.md`.
 
 ## Sources
 
-Page images and archive text: Gpura (gpura.org), Indic Digital Archive Foundation. The corpus is published
+Page images and archive text: Gpura, the Keralam Digital Archive (gpura.org), Indic Digital Archive Foundation. The corpus is published
 with the agreement of Gpura / the Indic Digital Archive Foundation. This is an independent proposal, not a
 Gpura publication.
 
@@ -168,7 +179,7 @@ in `TODO.md`.
 ## Site: Showcase, PDF view and script style
 
 - **Showcase** (navigation bar): one encoded page per layout type, listed in `docs/showcase.json`,
-  followed by every book. Pages with no Gpura text are AI-read, so none shows raw OCR.
+  followed by every book. Lines with no source text keep Tesseract's reading and are marked uncertain.
 - **PDF view** (`docs/print.html`): A4 pages to print or save as PDF. `print.html?doc=paper` shows the
   paper; `print.html?item=<book>[&pages=7,15-17]` shows a book as a *layout facsimile* (each page
   re-typeset from its PAGE-XML coordinates, beside the scan) followed by a *reading edition* from TEI.
@@ -185,8 +196,10 @@ in `TODO.md`.
 
 The `sarvam` stage sends each page with no Gpura text to Sarvam AI's Document AI *Parse* (Sarvam Vision)
 and keeps the result (`ocr/sarvam_NNNN.json`, `.txt`). Its text is used exactly like Gpura's and is
-labelled as Sarvam's in PAGE-XML and TEI. Sarvam's output matched Gpura's existing text character for
-character on the pages compared, so the corpus stays consistent. About 0.50 credits (₹0.50) per page.
+labelled as Sarvam's in PAGE-XML and TEI. On 3 November 2026 Sarvam's output matched Gpura's text
+exactly on two pages of one book; since Gpura's relaunch most pages of Gpura's text carry a disclaimer
+naming Gemini 2.0 Flash, so where Gpura's text comes from is to be confirmed with Gpura. About 0.50
+credits (₹0.50) per page; each use needs approval, and it was not used in the 100-book run.
 Reproduction benchmark: `python3 pipeline/tools/repro_bench.py` (cases in `pipeline/tools/repro_cases.json`).
 
 ## Dictionary pages: entries and their parts (TEI dictionaries module)
@@ -206,7 +219,9 @@ derived words as nested entries. Example: Gundert's dictionary (1872), p. 264, i
 `python3 pipeline/tools/package.py` (also run by the `site` stage) writes `docs/downloads/<item>.zip` for
 every book: README (contents, provenance of the text, licence, how to give feedback), `item.json`, TEI,
 PAGE-XML and ALTO for every page, plain text in reading order, IIIF image links and `NOTICE.txt`; and
-`docs/downloads/gpura-corpus-sample.zip` with all of them. Linked from the Showcase and each book's page.
+`gpura-corpus-sample.zip` with all of them. Light books' ZIPs and the all-books ZIP go to `dist/downloads/`
+and are attached to the GitHub Release `corpus-sample` by `pipeline/tools/release.py`; the other books'
+ZIPs stay in `docs/downloads/`. Linked from the Library and each book's page.
 Feedback: GitHub issue form `.github/ISSUE_TEMPLATE/corpus-feedback.md`.
 
 ## Reading the corpus online

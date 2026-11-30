@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gpura Corpus Paper</title>
+<title>Paper · Gpura Corpus</title>
 <meta name="description" content="A proposal, written as a paper: a standards-based structured corpus for the Gpura digital archive — encoding model, pipeline, experiments and challenges.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,10 +16,12 @@
 :root[data-theme="dark"]{--page:#E3A266;--tei:#B79BE3;--warn:#E0B060}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16.5px;line-height:1.7}
-.wrap{max-width:780px;margin:0 auto;padding-block:48px 24px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:var(--container-max);margin:0 auto;padding-block:40px 24px;padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.wrap > *{max-width:780px}
+.dated{border-left:3px solid var(--primary);background:var(--sunk);padding:10px 16px;border-radius:0 var(--radius) var(--radius) 0;font-size:.95rem}
 h1,h2,h3{line-height:1.25;text-wrap:balance}
 h1{font-family:var(--f-display);font-size:var(--text-1);font-weight:400;margin:.2em 0 .3em}
-h2{font-family:var(--f-display);font-size:1.45rem;margin:2.4em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
+h2{font-family:var(--f-display);font-size:var(--text-2);margin:2.4em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
 h3{font-size:1.02rem;font-weight:400;margin:1.6em 0 .4em}
 p,li{max-width:70ch}
 p{margin:.7em 0}
@@ -52,21 +54,22 @@ pre{background:var(--sunk);border-radius:var(--radius);padding:12px 14px;overflo
 .note{font-size:.9rem;color:var(--muted)}
 .refs{font-size:.9rem;padding-left:1.4em}
 .refs li{margin:.3em 0}
-@media print{nav.gnav{display:none}body{background:#fff;color:#000}.wrap{padding:0}a{color:inherit}}
+@media print{body{background:#fff;color:#000}.wrap{padding:0}a{color:inherit}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header>
-    <span class="eyebrow">Proposal to Gpura · draft paper</span>
+    <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">Paper</li></ol></nav>
     <h1>A Structured, Standards-Based Corpus for Gpura</h1>
-    <p class="byline">Encoding model, pipeline and first experimental results · Proposal team (names to be added) · Draft, 3 November 2026</p>
+    <p class="byline">Encoding model, pipeline and first experimental results · Draft, 3 November 2026</p>
     <span class="status">Draft for discussion with the Gpura team</span>
     <p class="byline"><a href="../print.html?doc=paper">PDF view</a> · A4 pages, print or save as PDF</p>
+    <p class="dated">This paper describes the work as of 3 November 2026. The 100-book run of 29 November 2026 is on the <a href="../results/">Results</a> and <a href="../experiments/">What we tried</a> pages; the current pipeline is described in <a href="../how-it-works/">How it’s made</a>. Some facts below were corrected later; the rest is unchanged.</p>
   </header>
 
   <section class="abstract" aria-label="Abstract">
-    <p><b>Abstract.</b> Gpura (<span class="ml">ഗ്രന്ഥപ്പുര</span>, gpura.org) preserves public-domain Malayalam print as page images with machine-generated text. We propose a companion corpus that records, for every page, not only the words but where and how they appear: a PAGE-XML layout file as the master, an ALTO export, and a TEI P5 edition per item, all sharing one set of region and line identifiers and linked to the page images Gpura already serves through IIIF. We built a working pipeline that produces these files from a Gpura item link alone, validates them against the official schemas, and publishes a browsable specimen. On three reviewed pages, Gpura's existing text has 0.5–0.8% character error on body text against 22–25% for fresh open-source OCR, so the pipeline keeps Gpura's text and adds structure, provenance and checkability. For books Gpura has no text for, an AI model reading individual line images reached 1.6% character error on a 60-line test. A complete 163-page book with no Gpura text was encoded with Sarvam Vision, whose output proved identical to Gpura's existing text; across its 151 text pages the median page keeps 99.9% of its printed ink in encoded lines and reproduces 99.8% of its text. A benchmark of 16 pages across layouts shows books reproduced essentially completely, while magazine and newspaper pages are only partly captured. We report what works, what does not yet, and what it costs.</p>
+    <p><b>Abstract.</b> Gpura (<span class="ml">ഗ്രന്ഥപ്പുര</span>, gpura.org) holds scans of printed works from Kerala, most of them in Malayalam, with machine-made text. We propose a companion corpus that records, for every page, not only the words but where and how they appear: a PAGE-XML layout file as the master, an ALTO export, and a TEI P5 edition per item, all sharing one set of region and line identifiers and linked to the page images Gpura already serves through IIIF. We built a working pipeline that produces these files from a Gpura item link alone, validates them against the official schemas, and publishes a browsable specimen. On three pages checked line by line by an AI model, Gpura's existing text has 0.5–0.8% character error on body text against 22–25% for fresh open-source OCR, so the pipeline keeps Gpura's text and adds structure, provenance and checkability. For books Gpura has no text for, an AI model reading individual line images reached 1.6% character error on a 60-line test. A complete 163-page book with no Gpura text was encoded with Sarvam Vision, whose output had matched Gpura's text exactly on two test pages of another book; across its 157 text pages the median page keeps 99.9% of its printed ink in encoded lines and reproduces 99.8% of its text. A benchmark of 16 pages across layouts shows books reproduced essentially completely, while magazine and newspaper pages are only partly captured. We report what works, what does not yet, and what it costs.</p>
   </section>
 
   <nav aria-label="Contents">
@@ -108,7 +111,7 @@ pre{background:var(--sunk);border-radius:var(--radius);padding:12px 14px;overflo
     <div><b style="color:var(--tei)">TEI P5 (edition)</b>Logical structure, metadata, reader annotations, damage and uncertainty; each line points back to its zone on the image.</div>
   </div>
   <h3>Why PAGE-XML, not ALTO, as the master</h3>
-  <p>On the reviewed specimen, PAGE-XML kept everything we needed: reading order with unordered groups for marginalia and map labels, printed versus handwritten text, rotated regions, links from reader marks to the lines they touch, and several alternative readings per line with their confidence. The ALTO export validates, but flattens: word boxes have to be estimated, handwriting becomes a tag, unordered groups and most links disappear, and many alternative readings cannot be kept. We therefore keep PAGE-XML as the master and generate ALTO for partners who need it.</p>
+  <p>On the 1971 specimen, PAGE-XML kept everything we needed: reading order with unordered groups for marginalia and map labels, printed versus handwritten text, rotated regions, links from reader marks to the lines they touch, and several alternative readings per line with their confidence. The ALTO export validates, but flattens: word boxes have to be estimated, handwriting becomes a tag, unordered groups and most links disappear, and many alternative readings cannot be kept. We therefore keep PAGE-XML as the master and generate ALTO for partners who need it.</p>
   <h3>Provenance and certainty</h3>
   <p>Every reading records where it came from and how far it can be trusted. In PAGE-XML each line carries up to three readings: the line text (Gpura's, or an AI reading where Gpura has none), the Tesseract reading used for alignment with its confidence, and Gpura's original string where the encoding rules changed it. In TEI a doubtful line is wrapped in <code>&lt;unclear&gt;</code> with a certainty and a reason (<code>no-archive-text</code>, <code>weak-match</code> or <code>ai-reading</code>) and a pointer to the responsible source, including the named AI model. Lines of Gpura's text that match nothing on the page are listed, not hidden.</p>
 
@@ -131,12 +134,12 @@ pre{background:var(--sunk);border-radius:var(--radius);padding:12px 14px;overflo
     <li><b>page, alto, tei</b> — write PAGE-XML, export ALTO, build the TEI edition with facsimile zones for every region and line.</li>
     <li><b>html, check, site</b> — render a reading view from TEI; validate PAGE-XML against the PRImA 2019-07-15 XSD, ALTO against the 4.4 XSD and TEI against <code>tei_all</code> (P5 4.12.0); run a contract check that every line has its zone and <code>&lt;lb&gt;</code>, the text round-trips, and every flag is accounted for; publish the specimen explorer.</li>
   </ol>
-  <p>Runs are reproducible: generated files carry a pinned timestamp, so re-running an unchanged item gives byte-identical output. Page scans are not kept in the repository; missing ones are downloaded again from Gpura's IIIF service.</p>
+  <p>Batch runs give every generated file one fixed timestamp, so an unchanged item run again in a batch gives the same files; some outputs still differ between runs (issue <a href="https://github.com/beniza/gpura-corpus/issues/29">#29</a> is open). Page scans are not kept in the repository; missing ones are downloaded again from Gpura's IIIF service.</p>
 
   <h2 id="experiments">6. Experiments and findings</h2>
 
-  <h3>6.1 A reviewed specimen: is re-running OCR worthwhile?</h3>
-  <p>Three pages of <span class="ml">അമേരിക്കൻ ഐക്യനാടിന്റെ ചരിത്രം</span> (1971; viewer pages 17–19): two text pages with reader underlining and handwriting, and a map. Each line was reviewed against the scan and encoded by hand.</p>
+  <h3>6.1 A checked specimen: is re-running OCR worthwhile?</h3>
+  <p>Three pages of <span class="ml">അമേരിക്കൻ ഐക്യനാടിന്റെ ചരിത്രം</span> (1971; viewer pages 17–19): two text pages with reader underlining and handwriting, and a map. Each line was checked against the zoomed scan by an AI model (Claude), with Gpura's text in view, and encoded by hand. No person has verified this reading.</p>
   <div class="tw"><table>
     <thead><tr><th>Page</th><th class="n">Fresh Tesseract (CER / WER)</th><th class="n">Gpura's current text (CER / WER)</th></tr></thead>
     <tbody>
@@ -145,9 +148,9 @@ pre{background:var(--sunk);border-radius:var(--radius);padding:12px 14px;overflo
       <tr><td>Printed p. 3 (map)</td><td class="n">52.9% / 81.3%</td><td class="n">80.4% / 100%</td></tr>
     </tbody>
   </table></div>
-  <p class="cap">Character and word error rates against the reviewed reading. The reviewer had Gpura's text open, so its low error partly reflects agreement rather than independent accuracy. The map page has only about 100 reference characters.</p>
+  <p class="cap">Character and word error rates against the checked reading. The model that made it had Gpura's text open, so its low error partly reflects agreement rather than independent accuracy. The map page has only about 100 reference characters.</p>
   <p>Gpura's text reads body type very well, so re-running OCR is not where the value lies. Its failures are <b>structural</b>: a reader's annotation (“CMS”) fused into a chapter title, handwriting presented as a printed paragraph, a running head reworded, and a footnote on the map page that does not exist on the page. A plain-text transcript cannot show any of these; a layout-linked encoding exposes all of them.</p>
-  <p>The automatic path, scored against this reviewed inventory, found 90% of the printed lines (93% and 92% on the two text pages; the map page is not handled), with 0.83% character error on those lines, and its estimate of words broken across lines agreed with the review on 55 of 62 lines. It also surfaced the invented footnote and the misread handwriting on its own, as lines of Gpura's text that match nothing printed on the page.</p>
+  <p>The automatic path, scored against this checked inventory, found 90% of the printed lines (93% and 92% on the two text pages; the map page is not handled), with 0.83% character error on those lines, and its estimate of words broken across lines agreed with the checked reading on 55 of 62 lines. It also surfaced the invented footnote and the misread handwriting on its own, as lines of Gpura's text that match nothing printed on the page.</p>
 
   <h3>6.2 A book Gpura has text for</h3>
   <p>On <span class="ml">നാരായണ വാമന തിലക്</span> (1950), viewer pages 20–22, the automatic path placed 88 of Gpura's 89 text lines on detected printed lines. Across the first 27 pages, only 13 printed lines had no Gpura text: a pasted library rules slip in English, a few front-matter lines, and two printed rules that the AI step correctly reported as having no text.</p>
@@ -174,16 +177,16 @@ pre{background:var(--sunk);border-radius:var(--radius);padding:12px 14px;overflo
   </ul>
 
   <h3>6.5 Sarvam Vision, and where Gpura's text comes from</h3>
-  <p>We ran Sarvam AI's Document AI <em>Parse</em> (Sarvam Vision 2.1) on the two pages used in the AI test above. Its output was <b>identical to Gpura's existing text, character for character and line for line</b> (0.0% difference over 2,750 characters). Independent OCR systems do not agree that closely, so Gpura's existing text was very likely produced with Sarvam Vision; this should be confirmed with the Gpura team. Two consequences: Gpura's text cannot serve as an independent yardstick for Sarvam, and using Sarvam for the pages Gpura has no text for keeps the whole corpus in one consistent reading. Parse returns typed blocks (heading, paragraph, table, image, page number) with coordinates and a reading order, keeps one printed line per text line, and returns tables as HTML rows and cells. It cost about 0.50 credits (rupees) and 8 seconds per page (85.5 credits for 171 pages).</p>
+  <p>We ran Sarvam AI's Document AI <em>Parse</em> (Sarvam Vision 2.1) on the two pages used in the AI test above. On 3 November its output <b>matched Gpura's text exactly on those two pages of one book</b>, character for character and line for line (0.0% difference over 2,750 characters). Since Gpura's relaunch as the Keralam Digital Archive, most pages of Gpura's text carry a disclaimer naming Google's Gemini 2.0 Flash (260 of 276 sampled pages), so the source may differ from book to book; it is to be confirmed with Gpura. Where the two do match, Gpura's text cannot serve as an independent yardstick for Sarvam. Parse returns typed blocks (heading, paragraph, table, image, page number) with coordinates and a reading order, keeps one printed line per text line, and returns tables as HTML rows and cells. It cost about 0.50 credits (rupees) and 8 seconds per page (85.5 credits for 171 pages).</p>
   <p>It also showed a failure that matters for an archive: on three pages of the Newton book that end half-way down, Sarvam added paragraphs of invented text (repetitive phrases, probably read from show-through on blank paper). None of it entered the corpus. Because the pipeline places text only on lines it detects on the page, the invented lines matched nothing and are listed as unplaced in the page's notes. Detecting the lines independently of the text is what makes this safe.</p>
 
   <h3>6.6 Can a page be rebuilt from the corpus?</h3>
-  <p>The claim of the corpus is that a page can be reconstructed from its files alone. We test it on 16 pages chosen to cover the layouts in Gpura's collection: prose, reader marks, a map, title and contents pages, a ruled table, a picture page, two weekly-magazine pages and a newspaper front page, from books dated 1903 to 1971, with text from a reviewer, from Gpura or from Sarvam. For each page, from the corpus files and the scan only, we measure: the share of the printed text ink that lies inside an encoded line box (pictures, ornaments and rules excluded); the share of the page's known text that the corpus reproduces (character level); and whether consecutive lines keep their order. The PDF view of each book shows the same thing visually: every page re-typeset from its PAGE-XML coordinates beside the scan.</p>
+  <p>The claim of the corpus is that a page can be reconstructed from its files alone. We test it on 16 pages chosen to cover the layouts in Gpura's collection: prose, reader marks, a map, title and contents pages, a ruled table, a picture page, two weekly-magazine pages and a newspaper front page, from books dated 1903 to 1971, with text from the AI-checked reading, from Gpura or from Sarvam. For each page, from the corpus files and the scan only, we measure: the share of the printed text ink that lies inside an encoded line box (pictures, ornaments and rules excluded); the share of the page's known text that the corpus reproduces (character level); and whether consecutive lines keep their order. The PDF view of each book shows the same thing visually: every page re-typeset from its PAGE-XML coordinates beside the scan.</p>
   <div class="tw"><table>
     <thead><tr><th>Layout</th><th>Text from</th><th class="n">Ink in line boxes</th><th class="n">Text reproduced</th><th class="n">Order kept</th></tr></thead>
     <tbody>
-      <tr><td>Prose with reader underlining and handwriting (1971)</td><td>reviewer</td><td class="n">99.3%</td><td class="n">100%</td><td class="n">100%</td></tr>
-      <tr><td>Prose (1971)</td><td>reviewer</td><td class="n">99.7%</td><td class="n">100%</td><td class="n">100%</td></tr>
+      <tr><td>Prose with reader underlining and handwriting (1971)</td><td>AI-checked reading</td><td class="n">99.3%</td><td class="n">100%</td><td class="n">100%</td></tr>
+      <tr><td>Prose (1971)</td><td>AI-checked reading</td><td class="n">99.7%</td><td class="n">100%</td><td class="n">100%</td></tr>
       <tr><td>Prose (1950)</td><td>Gpura</td><td class="n">100%</td><td class="n">99.5%</td><td class="n">100%</td></tr>
       <tr><td>Prose, chapter opening, late chapter (1957; 3 pages)</td><td>Sarvam</td><td class="n">96.0–99.9%</td><td class="n">98.5–99.8%</td><td class="n">100%</td></tr>
       <tr><td>Contents with dotted leaders (1903)</td><td>Sarvam</td><td class="n">99.3%</td><td class="n">100%</td><td class="n">100%</td></tr>
@@ -194,16 +197,16 @@ pre{background:var(--sunk);border-radius:var(--radius);padding:12px 14px;overflo
       <tr><td>Four-column weekly with pictures and adverts (1951)</td><td>Sarvam</td><td class="n">90.6%</td><td class="n">76.1%</td><td class="n">80.2%</td></tr>
       <tr><td>Weekly page with a cartoon (1951)</td><td>Sarvam</td><td class="n">93.2%</td><td class="n">42.7%</td><td class="n">56.4%</td></tr>
       <tr><td>Newspaper front page (1965)</td><td>Sarvam</td><td class="n">87.5%</td><td class="n">62.3%</td><td class="n">63.0%</td></tr>
-      <tr><td>Map with labels (1971)</td><td>reviewer</td><td class="n">18.0%</td><td class="n">100%</td><td class="n">100%</td></tr>
+      <tr><td>Map with labels (1971)</td><td>AI-checked reading</td><td class="n">18.0%</td><td class="n">100%</td><td class="n">100%</td></tr>
       <tr><td>Contents in columns (1950)</td><td>Gpura</td><td class="n">9.8%</td><td class="n">40.1%</td><td class="n">83.3%</td></tr>
     </tbody>
   </table></div>
-  <p class="cap">"Text reproduced" is measured against the page's known text, not against a fresh reading, so it tests that nothing is lost or garbled between source and corpus, not OCR accuracy. Map labels are deliberately left unencoded in the reviewed specimen.</p>
-  <p><b>A complete book.</b> We encoded every page of <span class="ml">സർ ഐസക്ക് ന്യൂട്ടൻ</span> (1957, 163 pages, no Gpura text). All 163 pages validate. Of 151 text pages, the median page has 99.9% of its printed ink in line boxes, 99.8% of its text reproduced and its reading order fully kept; 3,544 of its 3,575 lines carry Sarvam's text, 27 Tesseract's and 4 an AI reading. Eight covers and endpapers are correctly empty. The pages that score lower are the title page (large display type), the contents page, three chapter endings where Sarvam invented text (the corpus is right; the reference is wrong) and the back cover.</p>
+  <p class="cap">"Text reproduced" is measured against the page's known text, not against a fresh reading, so it tests that nothing is lost or garbled between source and corpus, not OCR accuracy. Map labels are deliberately left unencoded in the 1971 specimen.</p>
+  <p><b>A complete book.</b> We encoded every page of <span class="ml">സർ ഐസക്ക് ന്യൂട്ടൻ</span> (1957, 163 pages, no Gpura text). All 163 pages validate. Of 157 text pages, the median page has 99.9% of its printed ink in line boxes, 99.8% of its text reproduced and its reading order fully kept; 3,544 of its 3,575 lines carry Sarvam's text, 27 Tesseract's and 4 an AI reading. Eight pages have no encoded lines: five covers and endpapers that the pipeline marks as having no text (the book page counts these five), a plate, a blank page and a page that carries only a library stamp. The pages that score lower are the title page (large display type), the contents page, three chapter endings where Sarvam invented text (the corpus is right; the reference is wrong) and the back cover.</p>
   <p><b>What this establishes.</b> For books, which make up most of Gpura's collection, a page can be rebuilt from the corpus essentially completely: single-column prose, chapter openings, contents with dotted leaders and ruled tables all reach 95–100% on every measure. For magazines and newspapers the layout is largely captured (87–93% of the ink) but text placement is incomplete (43–76%): on many-column pages our line boxes and Sarvam's lines do not yet agree. Two contents pages fail, one because Tesseract cannot read it well enough to place Gpura's text. These are the next targets (section 8).</p>
 
   <h2 id="cost">7. Cost and scalability</h2>
-  <p>The pipeline itself uses no AI: detection, alignment, encoding and validation run locally, at roughly 13 seconds per page including download. For books Gpura has text for, the cost of the corpus is therefore compute and review time, not model use.</p>
+  <p>The pipeline itself uses no AI: detection, alignment, encoding and validation run locally, at roughly 13 seconds per page including download. (The 100-book run of 29 November measured about 7.5 seconds per page per worker: 22,822 worker-seconds for 3,061 pages, with five workers.) For books Gpura has text for, the cost of the corpus is therefore compute and review time, not model use.</p>
   <p>AI is needed only for lines Gpura has no text for, so its cost grows with the number of such pages, not with the size of the collection.</p>
   <div class="tw"><table>
     <thead><tr><th>Route</th><th class="n">Per text page</th><th>Basis</th></tr></thead>
@@ -220,17 +223,17 @@ pre{background:var(--sunk);border-radius:var(--radius);padding:12px 14px;overflo
   <h2 id="challenges">8. Challenges and limitations</h2>
   <ul>
     <li><b>Tables and contents pages.</b> The line detector originally cut rows at wide gaps, and the automatic region typing knows only page numbers, running heads, headings and paragraphs. A contents page therefore lost its table structure even when every line was read correctly. Rows are now kept whole (a narrow right-hand column aligned on three or more rows marks a table row), but recognising the table itself — <code>TableRegion</code> in PAGE-XML, <code>&lt;list type="toc"&gt;</code> or <code>&lt;table&gt;</code> in TEI — is open work and needs examples from more books.</li>
-    <li><b>Layouts not yet handled automatically:</b> multi-column pages, maps, illustrations and reader handwriting. The reviewed specimen shows how they should be encoded; the automatic path does not yet produce that.</li>
+    <li><b>Layouts not yet handled automatically:</b> maps, illustrations and reader handwriting; multi-column pages only in part (they now go to the Surya detector, see "Tools under evaluation", but their reading order and text placement are incomplete). The 1971 specimen shows how they should be encoded; the automatic path does not yet produce that.</li>
     <li><b>Line detection errors.</b> Occasionally two printed lines merge into one box.</li>
     <li><b>Estimates, not facts.</b> Word breaks across lines and region types are estimated in automatic encodings.</li>
-    <li><b>References are themselves machine-made.</b> Error rates are measured against Gpura's text or a review made with Gpura's text in view, and samples are small (a few pages, three books).</li>
+    <li><b>References are themselves machine-made.</b> Error rates are measured against Gpura's text or a reading checked by an AI model with Gpura's text in view, and samples are small (a few pages, three books). The 100-book run of 29 November is larger, but scores the corpus against machine-made text too.</li>
     <li><b>No human verification yet.</b> Every reading in the corpus so far is machine-generated, and the files say so.</li>
   </ul>
 
   <h3>Tools under evaluation</h3>
   <p>Tesseract plays a small part in the pipeline: it only decides which line of Gpura's text belongs to which detected line, so replacing it would not change the text. The open questions are elsewhere:</p>
   <ul>
-    <li><b>Finding lines and layout.</b> Our detector is classical image processing (projection profiles, the kind of technique OpenCV provides). We compared it with two neural tools, <b>Kraken</b> (default model) and <b>Surya</b>, on 17 pages of six types. On plain prose all three were close (65, 62 and 63 of 67 reviewed lines), and ours was far faster (under a second per page against about 6 for Surya and 30 for Kraken). On everything else ours failed outright: on newspapers, multi-column pages and pages with pictures it reads the page as horizontal stripes and glues neighbouring columns or a picture into one "line". Surya was best or joint best on newspapers, columns, pictures and ruled tables; ours was best at keeping contents rows whole. The pipeline therefore now <b>switches automatically</b>: it runs our detector, and sends a page to Surya when the detected lines are more than four character heights tall or a column gap runs through the text. On 62 test pages this sent every newspaper, column, picture and decorated page to Surya and kept every plain text and contents page. Reading order on many-column pages still needs work.</li>
+    <li><b>Finding lines and layout.</b> Our detector is classical image processing (projection profiles, the kind of technique OpenCV provides). We compared it with two neural tools, <b>Kraken</b> (default model) and <b>Surya</b>, on 17 pages of six types. On plain prose all three were close (65, 62 and 63 of the 67 lines of the checked reading), and ours was far faster (under a second per page against about 6 for Surya and 30 for Kraken). On everything else ours failed outright: on newspapers, multi-column pages and pages with pictures it reads the page as horizontal stripes and glues neighbouring columns or a picture into one "line". Surya was best or joint best on newspapers, columns, pictures and ruled tables; ours was best at keeping contents rows whole. The pipeline therefore now <b>switches automatically</b>: it runs our detector, and sends a page to Surya when the detected lines are more than four character heights tall or a column gap runs through the text. On 62 test pages this sent every newspaper, column, picture and decorated page to Surya and kept every plain text and contents page. Reading order on many-column pages still needs work.</li>
     <li><b>Reading books with no Gpura text.</b> <b>Sarvam Vision</b>, a document model for 22 Indian languages and English, reports Malayalam word accuracy of 91.6 on its own benchmark, against 87.1 for Gemini 3 Pro, 88.3 for Google Cloud Vision, 83.8 for Surya and 82.9 for Claude Opus 4.5 [7]. These figures are company-reported and use a different measure from ours; our test is reported in section 6.5.</li>
   </ul>
 
@@ -248,10 +251,10 @@ pre{background:var(--sunk);border-radius:var(--radius);padding:12px 14px;overflo
 
   <h2 id="availability">10. Availability</h2>
   <ul>
-    <li><b>Sample corpus to download</b> (published with Gpura's agreement): every book in the showcase as TEI, PAGE-XML, ALTO, plain text and metadata, in one ZIP or book by book, from the <a href="../showcase/">Showcase</a>; feedback via <a href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">the project's issue tracker</a>.</li>
+    <li><b>Sample corpus to download</b> (published with Gpura's agreement): every book on the site as TEI, PAGE-XML, ALTO, plain text and metadata, book by book from the <a href="../library/">Library</a>, or all in one ZIP from the <a href="https://github.com/beniza/gpura-corpus/releases/tag/corpus-sample">GitHub Release</a>; feedback via <a href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">the project's issue tracker</a>.</li>
     <li>Code and data: <a href="https://github.com/beniza/gpura-corpus">github.com/beniza/gpura-corpus</a> (code MIT; corpus files published with Gpura's agreement, see <code>NOTICE-data</code>). Open work is listed in <code>TODO.md</code>.</li>
-    <li>Reviewed specimen: <a href="../specimen/american-aikyanadu-1971/">1971, viewer pages 17–19</a>, with <a href="../walkthrough/">a walkthrough of the findings</a>.</li>
-    <li>Automatic encoding of a book with no Gpura text: <a href="../specimen/1957-sir-isaac-newton/">Sir Isaac Newton (1957), viewer pages 1–50</a>.</li>
+    <li>Specimen checked line by line by an AI model: <a href="../specimen/american-aikyanadu-1971/">1971, viewer pages 17–19</a>, with <a href="../walkthrough/">a walkthrough of the findings</a>.</li>
+    <li>Automatic encoding of a book with no Gpura text: <a href="../read/?b=1957-sir-isaac-newton">Sir Isaac Newton (1957), all 163 pages</a>.</li>
     <li>Showcase of layout types (navigation bar): prose with reader marks, a map, title and contents pages, a multi-column weekly with pictures and advertisements, a ruled table, and text around a picture. Each book also has a <b>PDF view</b> that re-typesets every page from its PAGE-XML coordinates beside the scan, followed by a reading edition from TEI, in either the old or the new Malayalam script style.</li>
   </ul>
 
