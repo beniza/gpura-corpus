@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Gpura Corpus PDF View</title>
+<title>PDF view · Gpura Corpus</title>
 <meta name="description" content="A4 'mock PDF' view of the paper, or of a book's encoding: a layout facsimile re-typeset from PAGE-XML beside each scan, and a reading edition from TEI. Print or save as PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,7 +187,7 @@ html[data-desk=dark] .bar .status{color:#a1a1aa}
   } else {
     html = '<p>Nothing to show: open this page as print.html?doc=paper or print.html?item=&lt;book&gt;.</p>';
   }
-  document.title = (title ? title + ' · ' : '') + 'PDF view';
+  document.title = (title ? title + ' · ' : '') + 'PDF view · Gpura Corpus';
   const wait = document.createElement('div');        // covers the raw content while Paged.js lays out pages
   wait.id = 'wait';
   wait.style.cssText = 'position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;font:15px "Open Sans",sans-serif;' +
