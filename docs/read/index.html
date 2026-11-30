@@ -287,6 +287,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
     text.querySelectorAll('.rd-line[aria-current]').forEach(e => { e.removeAttribute('aria-current'); e.tabIndex = -1; });
     text.querySelectorAll('.strip').forEach(e => e.remove());
     selId = id;
+    syncHit(id);
     if (!id) return;
     const t = text.querySelector(`.rd-line[data-id="${id}"]`), r = svg.querySelector(`rect[data-id="${id}"]`), l = lineOf(id);
     if (t) {          // roving tabindex: the selected line is the one Tab reaches in the text
@@ -340,7 +341,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 
   async function show(p, line) {
     if (!byId[p]) p = ids[0];
-    cur = p; selId = null;
+    cur = p; selId = null; syncHit(null);
     img.onload = null;
     const i = ids.indexOf(p);
     sel.value = p; chap.value = chapterOf(p);
@@ -470,13 +471,26 @@ body{display:flex;flex-direction:column;min-height:100vh}
     if (at >= 0) markHit(at);
     else if (jump && hits.length) goHit(nextFrom(1));
   }
-  // the next line found after (dir 1) or before (dir -1) the current one, or else from the page on screen
+  // The next line found after (dir 1) or before (dir -1) where the reader is now: the selected line, or else the top
+  // of the page on screen. Works from the reader's position, so paging or choosing a line by hand moves it too.
   function nextFrom(dir) {
-    if (hitAt >= 0) return (hitAt + dir + hits.length) % hits.length;
-    const pi = ids.indexOf(cur);
-    if (dir > 0) { const i = hits.findIndex(h => ids.indexOf(h.page) >= pi); return i >= 0 ? i : 0; }
-    for (let i = hits.length - 1; i >= 0; i--) if (ids.indexOf(hits[i].page) < pi) return i;
-    return hits.length - 1;
+    const n = hits.length, at = hits.findIndex(h => h.id === selId);
+    if (at >= 0) return (at + dir + n) % n;
+    const pi = ids.indexOf(cur), order = [...text.querySelectorAll('.rd-line')].map(x => x.dataset.id);
+    const li = selId ? order.indexOf(selId) : -1;
+    const rel = h => { const p = ids.indexOf(h.page); return p !== pi ? (p - pi) * 1e6 : order.indexOf(h.id) - li; };
+    if (dir > 0) { const i = hits.findIndex(h => rel(h) > 0); return i >= 0 ? i : 0; }
+    for (let i = n - 1; i >= 0; i--) if (rel(hits[i]) < 0) return i;
+    return n - 1;
+  }
+  // keep "3 of 17" and the list in step with the selected line, however it was chosen
+  function syncHit(id) {
+    if (!hits.length) return;
+    const i = id ? hits.findIndex(h => h.id === id) : -1;
+    if (i >= 0) { if (i !== hitAt) markHit(i); return; }
+    hitAt = -1;
+    flist.querySelectorAll('a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
+    fcount.textContent = `${fmtN(hits.length)} ${hits.length === 1 ? 'line' : 'lines'}`;
   }
   function markHit(i) {
     hitAt = i;
@@ -505,14 +519,14 @@ body{display:flex;flex-direction:column;min-height:100vh}
     fin.focus(); fin.select();
     if (fin.value.trim() && fin.value !== fq) runFind(fin.value, false);
   }
+  let timer = null;                // the field's search-as-you-type, 250 ms after the last key
   function closeFind() {
     findBox.hidden = true; fbtn.setAttribute('aria-expanded', 'false');
-    frun++; fq = ''; fts = []; hits = []; hitAt = -1; found = new Set(); flist.innerHTML = ''; fcount.textContent = '';
+    clearTimeout(timer); frun++; fq = ''; fts = []; hits = []; hitAt = -1; found = new Set(); flist.innerHTML = ''; fcount.textContent = '';
     setQueryParam(''); repaint(); fbtn.focus();
   }
   if (F) {
     fbtn.addEventListener('click', () => { if (findBox.hidden) openFind(); else closeFind(); });
-    let timer = null;
     fin.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => runFind(fin.value, false), 250); });
     $('find-form').addEventListener('submit', e => { e.preventDefault(); clearTimeout(timer); step(1); });
     fin.addEventListener('keydown', e => {
