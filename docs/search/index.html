@@ -127,7 +127,7 @@ section.block > .note{font-size:var(--text-8);color:var(--muted-foreground);marg
 
   function cover(b) { return b.c ? (/^https?:/.test(b.c) ? b.c : '../' + b.c) : ''; }
   function catalogue(books, ts) {
-    return books.filter(b => F.matches(F.norm([b.t, b.te, b.a, b.am, b.b].filter(Boolean).join('   ')), ts));
+    return books.filter(b => F.matches(F.norm([b.t, b.te, b.a, b.am, b.b].filter(Boolean).join(' | ')), ts));
   }
 
   async function search(q, push) {
