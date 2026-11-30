@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What we tried · Gpura Corpus</title>
+<meta name="description" content="Every experiment behind the Gpura Corpus so far, in the order we ran them: the question, what we did, the result and what we decided, failures included.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script src="../nav.js"></script>
+</head>
+<body>
+<main class="container article" id="main">
+  <header class="article-head">
+    <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../">Home</a></li><li aria-hidden="true">/</li><li>About</li><li aria-hidden="true">/</li><li aria-current="page">What we tried</li></ol></nav>
+    <h1>What we tried</h1>
+    
+  </header>
+  <nav class="on-page" aria-labelledby="h-onpage"><h2 id="h-onpage">On this page</h2><ol><li><a href="#1-is-gpuras-text-worth-keeping-or-should-we-run-ocr-again">1. Is Gpura's text worth keeping, or should we run OCR again?</a></li><li><a href="#2-can-a-program-place-gpuras-text-on-the-scan-by-itself">2. Can a program place Gpura's text on the scan by itself?</a></li><li><a href="#3-can-an-ai-model-read-the-lines-gpura-has-no-text-for">3. Can an AI model read the lines Gpura has no text for?</a></li><li><a href="#4-which-tool-finds-the-lines-best">4. Which tool finds the lines best?</a></li><li><a href="#5-sarvam-vision-for-books-gpura-has-no-text-for">5. Sarvam Vision for books Gpura has no text for</a></li><li><a href="#6-can-a-page-be-rebuilt-from-the-corpus-files-alone">6. Can a page be rebuilt from the corpus files alone?</a></li><li><a href="#7-a-dictionary-page-as-structured-entries">7. A dictionary page as structured entries</a></li><li><a href="#8-which-of-gpuras-items-have-text-and-what-is-that-text">8. Which of Gpura's items have text, and what is that text?</a></li><li><a href="#9-does-gpuras-text-match-the-scan-the-text-check">9. Does Gpura's text match the scan? The text check</a></li><li><a href="#the-100-book-run">10. The 100-book run</a></li><li><a href="#11-what-failed-and-what-is-still-open">11. What failed, and what is still open</a></li></ol></nav>
+  <div class="article-body">
+<p>This page lists every experiment behind the Gpura Corpus so far, in the order we ran them. Each one gives the question, what we did, the result, and what we decided because of it. The failures are here too.</p>
+<p>Two things hold for everything below. All the text is machine-made (by Gpura's AI models, Sarvam Vision, Claude or Tesseract), and no page has yet been checked by a person. And the test sets are small: often a few pages from one or two books. Treat the numbers as a direction, not a guarantee.</p>
+<p>For how the pipeline fits together, with diagrams, and why we chose each tool and standard, see <a href="../how-it-works/">How it's made</a>. This page is the evidence behind those choices.</p>
+<p>A note on terms. <em>Character error rate</em> (CER) is the share of characters a reading gets wrong against a reference. <em>Gpura's text</em> is the page text Gpura publishes with its scans; it is machine-made.</p>
+<h2 id="1-is-gpuras-text-worth-keeping-or-should-we-run-ocr-again">1. Is Gpura's text worth keeping, or should we run OCR again?</h2>
+<p><strong>What we did.</strong> We took three pages of a 1971 history of the United States in Malayalam, <em><span lang="ml">അമേരിക്കൻ ഐക്യനാടിന്റെ ചരിത്രം</span></em> (viewer pages 17–19): two text pages with a reader's underlining and handwriting, and a map. Each line was read against the zoomed scan and encoded by hand. That careful reading was made by a model with Gpura's text in view, and a person has not yet checked it. We then scored fresh Tesseract 5 OCR and Gpura's text against it.</p>
+<p><strong>Result.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Tesseract (CER / word error)</th>
+<th>Gpura's text (CER / word error)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Printed p. 1</td>
+<td>22.2% / 52.8%</td>
+<td>0.8% / 3.9%</td>
+</tr>
+<tr>
+<td>Printed p. 2</td>
+<td>24.7% / 56.6%</td>
+<td>0.5% / 3.6%</td>
+</tr>
+<tr>
+<td>Printed p. 3 (map, about 100 characters)</td>
+<td>52.9% / 81.3%</td>
+<td>80.4% / 100%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gpura's text reads body type well. Because the reference was made with Gpura's text open, its low error partly reflects agreement rather than independent accuracy. Its failures were about structure: a reader's note ("CMS") fused into a chapter title, handwriting presented as a printed paragraph, a running head reworded, and a footnote on the map page that is not on the page.</p>
+<p><strong>Decision.</strong> Keep Gpura's text and add what it lacks: where each line is, the page's structure, and a record of where each reading came from. Use Tesseract only to work out which line of Gpura's text belongs to which printed line, never as the text itself unless nothing else exists.</p>
+<p>See the <a href="../walkthrough/">walkthrough</a> for these three pages.</p>
+<h2 id="2-can-a-program-place-gpuras-text-on-the-scan-by-itself">2. Can a program place Gpura's text on the scan by itself?</h2>
+<p><strong>What we did.</strong> We wrote the automatic path: find the printed lines on the scan by projection profiles (rows of dark ink), read each line once with Tesseract, then give each line the piece of Gpura's text that matches it best. Printed lines with no match keep the Tesseract reading, marked as uncertain. Lines of Gpura's text that match nothing on the page are listed as <em>unplaced</em> rather than dropped.</p>
+<p><strong>Result.</strong> On the three 1971 pages it found 90% of the printed lines (93% and 92% on the two text pages; it does not handle the map), with 0.83% character error on those lines. Its guess at words broken across lines agreed with the careful reading on 55 of 62 lines. It also flagged the invented footnote and the misread handwriting on its own: both were lines of Gpura's text that matched nothing printed. On <em><span lang="ml">നാരായണ വാമന തിലക്</span></em> (1950), viewer pages 20–22, it placed 88 of Gpura's 89 text lines.</p>
+<p><strong>Decision.</strong> This became the pipeline. One command turns a Gpura item link into PAGE-XML, ALTO and TEI files, checked against their official schemas.</p>
+<h2 id="3-can-an-ai-model-read-the-lines-gpura-has-no-text-for">3. Can an AI model read the lines Gpura has no text for?</h2>
+<p><strong>What we did.</strong> We cut detected lines into numbered image strips, six lines to a strip, and asked models to copy them exactly as printed. We scored them against Gpura's text on two pages that have it: 60 lines, 2,661 characters, from <em><span lang="ml">നാരായണ വാമന തിലക്</span></em>.</p>
+<p><strong>Result.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Reader</th>
+<th>Character error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tesseract 5 (Malayalam + English)</td>
+<td>12.7%</td>
+</tr>
+<tr>
+<td>Claude Haiku</td>
+<td>3.2%</td>
+</tr>
+<tr>
+<td>Claude Sonnet</td>
+<td>1.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gpura's own text is about 0.5–0.8% wrong, so part of the AI figure is Gpura's error. Sonnet handled pre-reform letter shapes well. Its weak point was very short fragments seen without the rest of the line: one single-word fragment was misread entirely, and <span lang="ml">ന്യൂട്ടനും</span> was read as <span lang="ml">നൃത്തനം</span>.</p>
+<p>We then used the same method on a 1957 Malayalam biography of Isaac Newton, <em><span lang="ml">സർ ഐസക്ക് ന്യൂട്ടൻ</span></em>, which has no Gpura text, for viewer pages 1–50. Six pages (cover, endpapers, plates) read as noise; a simple rule now skips them (no Gpura text and a median Tesseract confidence below 0.45). On the 44 text pages about 970 lines were read by AI. Two of 169 strips came back incomplete; a line-count check caught both and they were read again.</p>
+<p><strong>Cost.</strong> Run through Claude Code agents, the AI step used about 12,500 tokens per text page (551,000 tokens for 44 pages), most of it agent overhead. Through the API, we estimate about US$0.03 a page with Sonnet, or US$0.02 with the batch discount. Those two figures are estimates from published prices, not measurements.</p>
+<p><strong>Decision.</strong> Keep the AI step as an optional extra, never in the main run. Every AI reading is tied to its line's box, labelled with the model's name and marked as uncertain in the TEI. At scale it should run through the batch API, not through agents.</p>
+<h2 id="4-which-tool-finds-the-lines-best">4. Which tool finds the lines best?</h2>
+<p><strong>What we did.</strong> We compared our projection-profile detector with two neural tools, Kraken 7.1 (default model) and Surya 0.23, on 17 pages of six types. Plain prose was scored against the 67 lines of the careful 1971 reading; the other types were judged from overlays of each tool's boxes on the scan.</p>
+<p><strong>Result.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Page type</th>
+<th>Ours</th>
+<th>Kraken</th>
+<th>Surya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain prose (67 lines)</td>
+<td>65 found</td>
+<td>62</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Newspaper (3 pages)</td>
+<td>fails: bands across all columns</td>
+<td>partial, misses small print</td>
+<td>good</td>
+</tr>
+<tr>
+<td>Multi-column weekly (3)</td>
+<td>fails: lines cross the column gap</td>
+<td>partial</td>
+<td>good</td>
+</tr>
+<tr>
+<td>Pages with pictures (3)</td>
+<td>fails: lines through pictures</td>
+<td>good</td>
+<td>good</td>
+</tr>
+<tr>
+<td>Contents (4)</td>
+<td>rows whole on 3; fails on a bordered cover</td>
+<td>rows broken</td>
+<td>rows whole only with dotted leaders</td>
+</tr>
+<tr>
+<td>Ruled tables (2)</td>
+<td>cells merged across columns</td>
+<td>one box per cell</td>
+<td>one box per cell</td>
+</tr>
+</tbody>
+</table></div>
+<p>Speed: ours under 1 s a page; Surya about 6 s a page plus about 10 s to start; Kraken about 30 s a page.</p>
+<p><strong>Decision.</strong> Use both. The pipeline runs our detector first and sends a page to Surya when the detected "lines" are more than four character heights tall (lines glued together by columns or pictures) or when a gap with text on both sides runs down the page. On 62 test pages this sent every newspaper, column, picture and decorated page to Surya and kept every plain text and contents page with ours (except one dotted-leader contents page, which Surya handles well). Kraken's default model was not adopted.</p>
+<h2 id="5-sarvam-vision-for-books-gpura-has-no-text-for">5. Sarvam Vision for books Gpura has no text for</h2>
+<p><strong>What we did.</strong> We sent the two test pages from section 3 to Sarvam AI's Document AI (Sarvam Vision 2.1), then the whole Newton book.</p>
+<p><strong>Result.</strong> On the two test pages Sarvam's output was identical to Gpura's text, character for character and line for line (0% difference over 2,750 characters). Independent OCR systems rarely agree that closely, so Gpura's text for that book was very likely made with Sarvam Vision; Gpura can confirm this. (Our later survey, section 8, found that most of Gpura's text elsewhere came from a different model, Gemini 2.0 Flash, so the source may differ from book to book.)</p>
+<p>Sarvam cost about 0.50 credits (about ₹0.50) and 8 s a page: 85.5 credits for 171 pages.</p>
+<p>It also failed in a way that matters for an archive. On three Newton pages that end half-way down, Sarvam added paragraphs of invented text, probably read from print showing through from the other side of the paper. None of it entered the corpus: the pipeline places text only on lines it finds on the scan itself, so the invented lines matched nothing and were listed as unplaced.</p>
+<p><strong>Decision.</strong> Use Sarvam Vision, when approved, for pages with no Gpura text. Its text is labelled as Sarvam's in every file. Because each call costs money, it is optional and each use is approved in advance. It was not used in the 100-book run.</p>
+<h2 id="6-can-a-page-be-rebuilt-from-the-corpus-files-alone">6. Can a page be rebuilt from the corpus files alone?</h2>
+<p><strong>What we did.</strong> This is the claim the corpus makes, so we built a benchmark for it. For each page, using only the corpus files and the scan, we measure three things:</p>
+<ul>
+<li><strong>Ink:</strong> the share of printed text ink on the scan that lies inside an encoded line box (pictures, ornaments and rules left out);</li>
+<li><strong>Text:</strong> the share of the page's source text the corpus reproduces, by character (100% minus the character error rate);</li>
+<li><strong>Order:</strong> the share of consecutive source lines that stay in the same order.</li>
+</ul>
+<p>"Text" checks that nothing is lost between the source text and the corpus. It does not check whether the source text is right.</p>
+<p>We ran it on 16 pages covering the layouts in Gpura's collection, from books dated 1903 to 1971, and on the whole Newton book.</p>
+<p><strong>Result.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Text from</th>
+<th>Ink</th>
+<th>Text</th>
+<th>Order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prose with reader underlining and handwriting (1971)</td>
+<td>careful reading</td>
+<td>99.3%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Prose (1950)</td>
+<td>Gpura</td>
+<td>100%</td>
+<td>99.5%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Prose, chapter openings (1957; 3 pages)</td>
+<td>Sarvam</td>
+<td>96.0–99.9%</td>
+<td>98.5–99.8%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Contents with dotted leaders (1903)</td>
+<td>Sarvam</td>
+<td>99.3%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Ruled table (1903)</td>
+<td>Sarvam</td>
+<td>94.8%</td>
+<td>99.1%</td>
+<td>95.7%</td>
+</tr>
+<tr>
+<td>Title page, large display type (1957)</td>
+<td>Sarvam</td>
+<td>58.5%</td>
+<td>88.5%</td>
+<td>90.9%</td>
+</tr>
+<tr>
+<td>Four-column weekly with pictures and adverts (1951)</td>
+<td>Sarvam</td>
+<td>90.6%</td>
+<td>76.1%</td>
+<td>80.2%</td>
+</tr>
+<tr>
+<td>Weekly page with a cartoon (1951)</td>
+<td>Sarvam</td>
+<td>93.2%</td>
+<td>42.7%</td>
+<td>56.4%</td>
+</tr>
+<tr>
+<td>Newspaper front page (1965)</td>
+<td>Sarvam</td>
+<td>87.5%</td>
+<td>62.3%</td>
+<td>63.0%</td>
+</tr>
+<tr>
+<td>Contents in columns (1950)</td>
+<td>Gpura</td>
+<td>9.8%</td>
+<td>40.1%</td>
+<td>83.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Selected rows; the full table is in the <a href="../paper/#experiments">paper</a>.)</p>
+<p>The whole Newton book (163 pages): all pages pass schema validation. Of its 151 text pages, the median page keeps 99.9% of its ink in line boxes, reproduces 99.8% of its text and keeps 100% of its reading order. 3,544 of its 3,575 lines carry Sarvam's text, 27 Tesseract's and 4 an AI reading. <a href="../read/?b=1957-sir-isaac-newton#p011">Read it here</a>.</p>
+<p><strong>Decision.</strong> For ordinary books, which make up most of Gpura, a page can be rebuilt from the corpus almost completely. Magazines and newspapers cannot yet: 87–93% of their ink is in line boxes, but only 43–76% of their text is placed. Many-column pages and contents pages became the next targets, and these three measures became the scores on the <a href="../results/">Results</a> page.</p>
+<h2 id="7-a-dictionary-page-as-structured-entries">7. A dictionary page as structured entries</h2>
+<p><strong>What we did.</strong> We took one page of Hermann Gundert's Malayalam–English dictionary (1872, printed p. 264). A script split the page into entries using the hanging indent. An AI model then labelled the parts of each entry. A check accepts a labelled part only if it is an exact, in-order piece of the printed text; otherwise the entry is kept unlabelled. The result is encoded with the TEI dictionaries module.</p>
+<p><strong>Result.</strong> 19 entries, 6 of them derived words nested under a main entry, plus the running head. The parts found include headword, transliteration, etymology, part of speech, sense number, gloss, examples with their sources, usage labels and cross-references. The TEI is valid. Some errors remain: a proper-noun entry with no transliteration was nested as a derived word, the running head was caught inside one entry, and some derived words are nested one level too deep. Labelling cost about 70,000 Claude tokens for the page through an agent. <a href="../specimen/1872-malayalam-english-google-hermann-gundert/dictionary.html">See the entries</a>.</p>
+<p><strong>Decision.</strong> The method works and cannot change the printed text. The layout rule ("a main entry has a transliteration") is Gundert's own; every other dictionary will need its own profile. Not scaled yet.</p>
+<h2 id="8-which-of-gpuras-items-have-text-and-what-is-that-text">8. Which of Gpura's items have text, and what is that text?</h2>
+<p><strong>What we did.</strong> On 28 November 2026, after Gpura's relaunch as the Keralam Digital Archive, we read the IIIF manifest of every one of the 9,260 items in Gpura's catalogue.</p>
+<p><strong>Result.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Text on Gpura</th>
+<th>Items</th>
+<th>Pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every page</td>
+<td>2,258</td>
+<td>181,000</td>
+</tr>
+<tr>
+<td>90% or more of the pages</td>
+<td>487</td>
+<td>78,000</td>
+</tr>
+<tr>
+<td>Some pages</td>
+<td>53</td>
+<td>3,000</td>
+</tr>
+<tr>
+<td>A whole-book text file only (about half of these files are missing)</td>
+<td>3,094</td>
+<td>363,000</td>
+</tr>
+<tr>
+<td>None</td>
+<td>2,291</td>
+<td>229,000</td>
+</tr>
+<tr>
+<td>No IIIF manifest yet</td>
+<td>1,077</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading the text showed that it is chat-model output. Of 276 sampled pages, 260 ended with a disclaimer naming Google's Gemini 2.0 Flash, 45 began with the model's preamble ("Here is the text extracted from the image:"), and 12 held a reply instead of a transcription. About 3% of pages run whole paragraphs into single lines, which cannot be placed line by line. On some pages the model invented the text: on page 8 of an 1893 issue of <em>Malankara Idavaka Pathrika</em>, Gpura's text is a modern-sounding essay, with a paragraph repeated, unrelated to the printed page.</p>
+<p><strong>Decision.</strong> The fetch stage now strips the preamble, the disclaimer and whole-page replies, and records every string it removes, so Gpura's original can be rebuilt. The 100-book run took only items with Gpura text on 90% or more of their pages. And because some text is invented, we added a text check (next section).</p>
+<h2 id="9-does-gpuras-text-match-the-scan-the-text-check">9. Does Gpura's text match the scan? The text check</h2>
+<p><strong>What we did.</strong> Before the long run, we probed 3 typical pages of each chosen book. For each page we measured the share of Gpura's lines that the aligner placed on a printed line (at its usual similarity threshold of 35), and the share of printed lines that got Gpura's text. A page scores the higher of the two. A book whose median page scores below 0.5 is marked unreliable and replaced by another book of the same kind.</p>
+<p><strong>Result.</strong> 118 books probed, 117 checked (one download failed). 100 passed. 17 failed, 5 of them handwritten manuscripts. Among the printed books that failed: an 1879 medical dictionary scored 0.05, and several books scored 0. All results are kept in <code>data/gpura-text-check.json</code>, as a list for Gpura of items whose text does not match their scans.</p>
+<p><strong>Decision.</strong> Keep the probe as a cheap gate before a run. It cannot catch a bad page inside a book that passed, so we propose to score every page during the run itself, at no extra cost, and hold back pages that fail. That is not built yet.</p>
+<h2 id="the-100-book-run">10. The 100-book run</h2>
+<p><strong>Selection.</strong> From the books with Gpura text on 90% or more of their pages, a script chose 100 books spread over eight periods (before 1875 to after 2000), language groups, ten kinds of book and five page types (title and picture pages, contents, tables, verse, prose). Five books were encoded whole (786 pages); from each of the others about 25 pages were chosen, skipping blank and library pages at the start. Total: 3,061 pages.</p>
+<p><strong>Before the run.</strong> Two independent code reviews (an AI review and a GitHub Copilot review) produced 22 findings; 20 were fixed and 2 kept by design (issues #2–#23). A later round of performance and code reviews is tracked in issues #25–#51.</p>
+<p><strong>The run.</strong> It ran on 29 November 2026 with five workers on one laptop (16 GB of memory, one 8 GB GPU shared by the workers for Surya). It started at about 18:35 and the last book finished at 20:24, so the run took under two hours. The workers used 22,822 s of computing time between them: about 7.5 s a page on average, from 1.6 to 17.3 s a page depending on the book. With Gpura's text there was no other cost.</p>
+<p><strong>A fix after the run.</strong> Checking the weakest pages showed 29 pages in 22 books whose Gpura text was a chat reply the filter had missed ("I'm unable to find any text in the image you sent.", "The image doesn't contain any text."). We widened the filter, cleaned the text again and re-scored (issue #53).</p>
+<p><strong>Scores.</strong> 3,018 pages had source text and were scored; 43 (covers, blank pages, plates) had none. The run encoded 90,403 lines.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pages</th>
+<th>Median ink</th>
+<th>Median text</th>
+<th>Median order</th>
+<th>Text at 95% or more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All pages</td>
+<td>3,018</td>
+<td>98.2%</td>
+<td>95.8%</td>
+<td>92.9%</td>
+<td>53% of pages</td>
+</tr>
+</tbody>
+</table></div>
+<p>By page type:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Page type</th>
+<th>Pages</th>
+<th>Ink</th>
+<th>Text</th>
+<th>Order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prose</td>
+<td>1,717</td>
+<td>99.6%</td>
+<td>98.2%</td>
+<td>96.0%</td>
+</tr>
+<tr>
+<td>Verse and other short lines</td>
+<td>730</td>
+<td>94.2%</td>
+<td>90.5%</td>
+<td>85.7%</td>
+</tr>
+<tr>
+<td>Title and picture pages (little text)</td>
+<td>265</td>
+<td>4.7%</td>
+<td>28.1%</td>
+<td>88.9%</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>154</td>
+<td>82.8%</td>
+<td>83.4%</td>
+<td>76.6%</td>
+</tr>
+<tr>
+<td>Contents</td>
+<td>148</td>
+<td>96.4%</td>
+<td>95.6%</td>
+<td>92.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>By period of printing:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Pages</th>
+<th>Ink</th>
+<th>Text</th>
+<th>Order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before 1875</td>
+<td>210</td>
+<td>95.2%</td>
+<td>81.5%</td>
+<td>84.6%</td>
+</tr>
+<tr>
+<td>1875–1899</td>
+<td>363</td>
+<td>97.1%</td>
+<td>93.3%</td>
+<td>90.3%</td>
+</tr>
+<tr>
+<td>1900–1924</td>
+<td>470</td>
+<td>99.3%</td>
+<td>94.9%</td>
+<td>92.3%</td>
+</tr>
+<tr>
+<td>1925–1949</td>
+<td>415</td>
+<td>96.5%</td>
+<td>95.3%</td>
+<td>90.2%</td>
+</tr>
+<tr>
+<td>1950–1974</td>
+<td>518</td>
+<td>99.4%</td>
+<td>99.0%</td>
+<td>96.9%</td>
+</tr>
+<tr>
+<td>1975–1999</td>
+<td>368</td>
+<td>97.8%</td>
+<td>97.1%</td>
+<td>93.9%</td>
+</tr>
+<tr>
+<td>2000 on</td>
+<td>343</td>
+<td>88.9%</td>
+<td>95.6%</td>
+<td>94.2%</td>
+</tr>
+<tr>
+<td>Undated</td>
+<td>331</td>
+<td>98.9%</td>
+<td>96.7%</td>
+<td>94.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Page types are guessed from Gpura's text, not checked by a person.</p>
+<p><strong>Weakest areas.</strong> By kind of book, dictionaries (50 pages: median text 84.5%, order 80.4%) and periodicals (534 pages: median ink 89.8%) score lowest. By period, pages printed before 1875 have the lowest text score (81.5%). Pages from 2000 on have the lowest ink score (88.9%). Every page's score, and the 30 weakest pages with links to the reader, are on the <a href="../results/">Results</a> page.</p>
+<p><strong>Decision.</strong> Publish all of it with its scores. The site now has 108 books (3,236 pages) in the <a href="../library/">Library</a>, downloadable as one 44.6 MB ZIP file, with the licence line "Licence not stated by Gpura for this item; published with Gpura's agreement."</p>
+<h2 id="11-what-failed-and-what-is-still-open">11. What failed, and what is still open</h2>
+<ul>
+<li><strong>No lines found on 96 pages</strong> (<a href="https://github.com/beniza/gpura-corpus/issues/56">#56</a>). On 96 of the 3,018 scored pages, in 45 books, the line detector found no lines at all, so the page is encoded empty. 90 came from our detector and 6 from Surya. In one traced case a dark shadow along the edge of the scan put ink in every row, so the detector saw no gaps between lines. These pages make up most of the weakest-pages list. Not fixed yet.</li>
+<li><strong>Model output still left in Gpura's text</strong> (<a href="https://github.com/beniza/gpura-corpus/issues/58">#58</a>). 5 pages hold JSON "text detections" instead of a transcription, 2 mix image descriptions with real text, 2 hold markdown tables describing blank paper, and about 9 have one short line repeated hundreds of times (some of these may be genuine dotted leaders). None of it is placed in the corpus unless a printed line matches it, but it lowers the page's score and the site still shows it as Gpura's text. Not fixed yet.</li>
+<li><strong>Contents pages and tables</strong> come out as lines and rows, not as structured tables. Rows are kept whole, but the table itself is not recognised.</li>
+<li><strong>Newspapers and many-column magazines</strong>: only 43–76% of their text is placed. Surya's lines and Sarvam's lines do not yet agree on these pages, and a few lines bridge narrow column gaps.</li>
+<li><strong>Large display type</strong> on title pages is found less reliably (58.5% ink on the test page).</li>
+<li><strong>A bad page can hide in a good book</strong> until every page is checked during the run (section 9).</li>
+<li><strong>One blank or flat page can stop a whole book's line detection</strong> (<a href="https://github.com/beniza/gpura-corpus/issues/25">#25</a>); output files are not yet identical between runs (<a href="https://github.com/beniza/gpura-corpus/issues/29">#29</a>).</li>
+<li><strong>Light books depend on Gpura's image server.</strong> To stay within GitHub Pages' 1 GB limit, the site shows Gpura's scans straight from its IIIF server.</li>
+<li><strong>No person has checked any page.</strong> All scores compare the corpus with machine-made text.</li>
+</ul>
+<p>The full list of open work is in the <a href="https://github.com/beniza/gpura-corpus/issues">issues</a> and in <code>TODO.md</code> in the repository. If you find a page that is wrong, the reader has a link on every page to report it.</p>
+  </div>
+  <aside class="related" aria-labelledby="h-related"><h2 id="h-related">Related pages</h2><ul><li><a href="../how-it-works/">How it’s made</a>: the pipeline these experiments shaped</li><li><a href="../results/">Results</a>: every page of the 100-book run, scored</li><li><a href="../proposal/">Proposal</a>: a draft proposal prepared for Gpura, for public review</li></ul></aside>
+</main>
+</body>
+</html>
