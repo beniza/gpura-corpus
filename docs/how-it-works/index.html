@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it’s made · Gpura Corpus</title>
+<meta name="description" content="How the Gpura Corpus is made: the pipeline from a Gpura item to PAGE-XML, ALTO and TEI files, the standards and tools it uses, and why we chose them.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script src="../nav.js"></script>
+</head>
+<body>
+<main class="container article" id="main">
+  <header class="article-head">
+    <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../">Home</a></li><li aria-hidden="true">/</li><li>About</li><li aria-hidden="true">/</li><li aria-current="page">How it’s made</li></ol></nav>
+    <h1>How the corpus is made</h1>
+    
+  </header>
+  <nav class="on-page" aria-labelledby="h-onpage"><h2 id="h-onpage">On this page</h2><ol><li><a href="#the-pipeline">The pipeline</a></li><li><a href="#run-it-yourself">Run it yourself</a></li><li><a href="#standards">Standards</a></li><li><a href="#tools-in-the-pipeline">Tools in the pipeline</a></li><li><a href="#publishing">Publishing</a></li><li><a href="#tried-and-dropped">Tried and dropped</a></li></ol></nav>
+  <div class="article-body">
+<p>This page describes how the Gpura Corpus is made: the pipeline, the standards it writes and the tools it uses, with the reason for each choice. What the corpus is for is in the <a href="../proposal/">proposal</a>; the experiments behind these choices, with their numbers, are on <a href="../experiments/">What we tried</a>.</p>
+<h2 id="the-pipeline">The pipeline</h2>
+<p>One command, <code>run.py</code>, turns one Gpura item into corpus files. Around it, a few batch tools choose books, check Gpura's text, run many books at once and score the results. The four diagrams below show the whole flow: choosing and checking books, one book through <code>run.py</code> in two parts, and publishing. Dashed lines are optional steps, not used in the 100-book run, or (for the survey) a step done once by hand.</p>
+<h3 id="1-choosing-and-checking-books">1. Choosing and checking books</h3>
+<figure class="diagram" id="diagram-1"><pre class="mermaid">flowchart TD
+  MAN[&quot;Gpura's IIIF manifests&lt;br/&gt;pages and page text&quot;]
+  SUR0[&quot;Survey of 9,260 items&lt;br/&gt;data/gpura-survey.csv&quot;]
+  SEL[&quot;select_books.py&lt;br/&gt;chooses books and pages&quot;]
+  PRB[&quot;probe_books.py&lt;br/&gt;text check on 3 pages a book&quot;]
+  CHK[(&quot;data/gpura-text-check.json&quot;)]
+  BAT[&quot;batch.py&lt;br/&gt;books in parallel, resumable&quot;]
+  RUN[[&quot;run.py for each book&lt;br/&gt;(diagrams 2 and 3)&quot;]]
+  PKG[[&quot;package.py&lt;br/&gt;(diagram 4)&quot;]]
+  RES[&quot;results.py with repro_bench.py&lt;br/&gt;scores every page&quot;]
+  WEB[&quot;Results page&lt;br/&gt;on this site&quot;]
+  MAN -. &quot;read once for every item&quot; .-&gt; SUR0
+  SUR0 --&gt; SEL
+  SEL -- &quot;data/showcase-books.json&quot; --&gt; PRB
+  PRB -- &quot;fetch and align 3 pages&quot; --&gt; RUN
+  PRB --&gt; CHK
+  CHK -- &quot;unreliable books replaced&quot; --&gt; SEL
+  SEL --&gt; BAT
+  CHK -- &quot;only checked books run&quot; --&gt; BAT
+  BAT -- &quot;fetch, mark the book light, run.py&quot; --&gt; RUN
+  BAT -- &quot;after all books&quot; --&gt; PKG
+  BAT -- &quot;dist/batch-status.json&quot; --&gt; RES
+  RUN -- &quot;PAGE-XML&quot; --&gt; RES
+  RES -- &quot;docs/results/results.json&quot; --&gt; WEB
+</pre><figcaption>Diagram 1. If it does not appear, the text above is its source.</figcaption></figure>
+<h3 id="2-one-book-runpy-from-gpura-to-line-data">2. One book: run.py, from Gpura to line data</h3>
+<figure class="diagram" id="diagram-2"><pre class="mermaid">flowchart TD
+  API[&quot;Catalogue API&lt;br/&gt;catalogue record&quot;]
+  MAN[&quot;IIIF manifest&lt;br/&gt;pages and page text&quot;]
+  IMG[&quot;IIIF image server&lt;br/&gt;page scans&quot;]
+  FET[&quot;fetch: gpura.py&lt;br/&gt;item.json, page text with&lt;br/&gt;chat-model wrapping removed&quot;]
+  CLN[(&quot;ocr/gpura_cleaning.json&lt;br/&gt;what was removed&quot;)]
+  SAR[&quot;sarvam: sarvam_text.py&lt;br/&gt;pages with no Gpura text&lt;br/&gt;(paid, optional)&quot;]
+  ALN[&quot;align: auto_lines.py&quot;]
+  PP[&quot;projection profiles&lt;br/&gt;on every page&quot;]
+  CX{&quot;page complex?&quot;}
+  SY[&quot;Surya line detection&quot;]
+  TES[&quot;Tesseract reads each line,&lt;br/&gt;only to match it to the text&quot;]
+  MAT[&quot;fuzzy matching (rapidfuzz):&lt;br/&gt;Gpura's or Sarvam's text&lt;br/&gt;onto lines&quot;]
+  LJ[(&quot;ocr/pNNN.lines.json&lt;br/&gt;one file per page&quot;)]
+  AIS[&quot;AI readings of unmatched&lt;br/&gt;lines (optional)&quot;]
+  API --&gt; FET
+  MAN --&gt; FET
+  FET --&gt; CLN
+  IMG -- &quot;scans, by curl&quot; --&gt; ALN
+  IMG -.-&gt; SAR
+  FET -- &quot;Gpura's page text&quot; --&gt; MAT
+  SAR -.-&gt; MAT
+  ALN --&gt; PP
+  PP --&gt; CX
+  CX -- &quot;no: plain page&quot; --&gt; TES
+  CX -- &quot;yes: columns,&lt;br/&gt;pictures&quot; --&gt; SY
+  SY --&gt; TES
+  TES --&gt; MAT
+  MAT --&gt; LJ
+  LJ -.-&gt; AIS
+  AIS -. &quot;ai_readings.json,&lt;br/&gt;used on the next align&quot; .-&gt; ALN
+</pre><figcaption>Diagram 2. If it does not appear, the text above is its source.</figcaption></figure>
+<p>The optional AI step is <code>export_strips.py</code>, a vision model reading the strips, and <code>import_readings.py</code>.</p>
+<h3 id="3-one-book-runpy-from-line-data-to-files">3. One book: run.py, from line data to files</h3>
+<figure class="diagram" id="diagram-3"><pre class="mermaid">flowchart TD
+  LJ[(&quot;ocr/pNNN.lines.json&lt;br/&gt;(diagram 2)&quot;)]
+  ITEM[(&quot;item.json&lt;br/&gt;from fetch&quot;)]
+  PG[&quot;page: json2page.py&lt;br/&gt;PAGE-XML 2019&quot;]
+  AL[&quot;alto: page2alto.py&lt;br/&gt;ALTO 4.4&quot;]
+  TE[&quot;tei: make_tei.py&lt;br/&gt;TEI P5&quot;]
+  HT[&quot;html: tei2html.py&lt;br/&gt;reading view&quot;]
+  CK[&quot;check: check_tei.py and validate()&lt;br/&gt;schemas, links, text&quot;]
+  ST[&quot;site: build_site()&lt;br/&gt;reader data, book page&lt;br/&gt;(diagram 4)&quot;]
+  LJ --&gt; PG
+  PG --&gt; AL
+  LJ --&gt; TE
+  ITEM --&gt; TE
+  TE --&gt; HT
+  PG --&gt; CK
+  AL --&gt; CK
+  TE --&gt; CK
+  CK -- &quot;checks.json&quot; --&gt; ST
+  LJ --&gt; ST
+  HT --&gt; ST
+</pre><figcaption>Diagram 3. If it does not appear, the text above is its source.</figcaption></figure>
+<h3 id="4-publishing">4. Publishing</h3>
+<figure class="diagram" id="diagram-4"><pre class="mermaid">flowchart TD
+  ST[&quot;site stage of run.py&lt;br/&gt;reader data, book page&lt;br/&gt;(diagram 3)&quot;]
+  BAT[&quot;batch.py&lt;br/&gt;(diagram 1)&quot;]
+  XML[&quot;PAGE-XML and ALTO files&lt;br/&gt;(diagram 3)&quot;]
+  IMG[&quot;Gpura's IIIF image server&lt;br/&gt;page scans&quot;]
+  PKG[&quot;package.py&lt;br/&gt;one ZIP per book, one for all&quot;]
+  REL[&quot;release.py&lt;br/&gt;GitHub Release&quot;]
+  RAW[&quot;repository on GitHub&lt;br/&gt;PAGE-XML and ALTO files&quot;]
+  GHP[&quot;GitHub Pages site&lt;br/&gt;library, reader, results&quot;]
+  ST --&gt; GHP
+  ST -- &quot;one book run alone&quot; --&gt; PKG
+  BAT -- &quot;after all books&quot; --&gt; PKG
+  PKG -- &quot;light books' ZIPs and&lt;br/&gt;the all-books ZIP&quot; --&gt; REL
+  XML --&gt; RAW
+  RAW -- &quot;light books: the page view&lt;br/&gt;reads the XML&quot; --&gt; GHP
+  IMG -- &quot;light books: scans&lt;br/&gt;shown from Gpura&quot; --&gt; GHP
+</pre><figcaption>Diagram 4. If it does not appear, the text above is its source.</figcaption></figure>
+<p>Not in the diagrams: the dictionary side road (<code>pipeline/dict/</code>), which turns the lines of a dictionary page into TEI dictionary entries, and two research stages used only for the 1971 specimen (<code>ocr</code> and <code>compare</code>).</p>
+<h2 id="run-it-yourself">Run it yourself</h2>
+<p>The <a href="https://github.com/beniza/gpura-corpus">repository</a> holds the pipeline. Each book is a folder of metadata and line data; scans are downloaded from Gpura when needed. One command rebuilds every encoding of a book, validates it against the official PAGE, ALTO and TEI schemas, and rebuilds the book's pages on this site:</p>
+<pre><code>python3 run.py items/american-aikyanadu-1971
+</code></pre>
+<p>Given a Gpura link instead, it fetches the catalogue record, the scans and Gpura's text, finds the printed lines, aligns the text to them, and builds the same files:</p>
+<pre><code>python3 run.py https://gpura.org/items/1971-american-aikyanadinte-charithram/ --pages 20-22
+</code></pre>
+<h2 id="standards">Standards</h2>
+<p><strong>IIIF (Image API and Presentation API).</strong> The International Image Interoperability Framework is the standard way digital libraries serve images. The Image API returns any region of a page, at any size, from a web address; the Presentation API describes an item's pages in a "manifest". Gpura already serves both. We read Gpura's page text from the manifests, download working copies of scans through the Image API, and the site shows scans straight from Gpura's server. Every coordinate in the corpus points into Gpura's own images, so the corpus never stores scans. We propose adding each line to the manifests as a W3C Web Annotation.</p>
+<p><strong>PAGE-XML 2019.</strong> An XML format from the PRImA Research Lab for the layout of a page: regions, each line as a polygon with a baseline, reading order, and the text with alternative readings. It is the master file. We chose it over ALTO because on the 1971 specimen it kept everything we needed: reading order with unordered groups for marginal notes and map labels, printed versus handwritten text, rotated regions, links from a reader's marks to the lines they touch, and several readings per line with their confidence.</p>
+<p><strong>ALTO 4.4.</strong> An XML format for OCR text and layout, maintained by the Library of Congress and the ALTO Board and read by many library and OCR systems. We make it from PAGE-XML, for partners who need it. We wrote our own converter (<code>page2alto.py</code>): the existing OCR-D converter, page-to-alto 2.2.12, stopped on these files, and even when worked around it kept only one word box per line and dropped orientation, baselines and alternative readings.</p>
+<p><strong>TEI P5.</strong> The Text Encoding Initiative's guidelines, the usual standard for scholarly text editions in XML. Each item gets one TEI edition: a header with the catalogue record and who made each reading, the running text with headings and paragraphs, page and line breaks linked to their place on the scan, and doubtful readings marked as unclear, with the reason. Its dictionaries module encodes dictionary entries (headword, pronunciation, etymology, senses, glosses, examples, cross-references); we have used it on one page of Gundert's dictionary.</p>
+<p><strong>Unicode NFC and our encoding rules.</strong> NFC is the Unicode form in which the same letter is always stored as the same sequence of code points. All text is normalised to NFC. Old and reformed letter shapes are stored as the standard sequences: <span lang="ml">ൻറ</span> and <span lang="ml">ൻ്റ</span> as <span lang="ml">ന്റ</span>, <span lang="ml">ററ</span> as <span lang="ml">റ്റ</span>, the dot reph as <span lang="ml">ർ</span>, and chillus as single characters. This makes old and new print searchable together. Where a rule changes Gpura's string, the PAGE-XML keeps Gpura's original.</p>
+<p><strong>Schema validation (XSD and RELAX NG).</strong> XSD and RELAX NG are languages for describing what a valid XML file looks like. Every PAGE-XML file is checked against the official PAGE 2019 XSD, every ALTO file against the ALTO 4.4 XSD, and every TEI file against TEI's <code>tei_all</code> RELAX NG schema (P5 4.12.0), using the lxml library. A further check confirms that every TEI line points to an existing place on the scan and carries exactly the text of its line. The run stops on any failure, so no invalid file is published.</p>
+<h2 id="tools-in-the-pipeline">Tools in the pipeline</h2>
+<p><strong>Our projection-profile line detector.</strong> A short program (Python with numpy) that counts dark ink in each row of pixels and cuts the page at the gaps between lines. Coloured ink, such as a reader's ballpoint underlining, is ignored. It handles a plain page in under 1 s and kept contents rows whole better than the other tools we tested. It fails on columns and pictures, and on some scans with a dark shadow along the page edge.</p>
+<p><strong>Surya</strong> (version 0.23, line detection only). An open-source neural model for document layout, from Datalab. The pipeline sends a page to Surya when our detector's lines are more than four character heights tall or a gap with text on both sides runs down the page. It was the best of the tools we tested on newspapers, columns and pictures, at about 6 s a page. Only one Surya job uses the laptop's GPU at a time.</p>
+<p><strong>Tesseract 5</strong> (Malayalam and English models). An open-source OCR engine. It reads each detected line once, only so the pipeline can tell which line of Gpura's text belongs to which printed line. Its own reading is kept only where nothing better exists, and is then marked uncertain. We do not use it as a text source: it got 12–25% of characters wrong on these books, against 0.5–0.8% for Gpura's text.</p>
+<p><strong>rapidfuzz.</strong> A Python library that measures how similar two strings are, on a scale of 0 to 100. The aligner uses it to pair Tesseract's reading of each line with the closest line of Gpura's text, in page order; pairs below 35 are never matched. The page scores use the same library.</p>
+<p><strong>Sarvam Vision</strong> (Document AI). A commercial document model from Sarvam AI that reads 22 Indian languages and English. We use it, when approved, for pages Gpura has no text for: about 0.50 credits (about ₹0.50) and 8 s a page. It read the whole Newton book. It is optional because it is paid, and it was not used in the 100-book run.</p>
+<p><strong>Claude</strong> (AI readings). Anthropic's models, given numbered image strips of lines with no text, copy them exactly as printed. Sonnet got 1.6% of characters wrong on a 60-line test. Through interactive agents this cost about 12,500 tokens a page, so it stays optional; at scale it would run through the batch API. A Claude model also labelled the parts of the Gundert dictionary entries.</p>
+<h2 id="publishing">Publishing</h2>
+<p><strong>Paged.js.</strong> An open-source library that lays out a web page as printed pages in the browser. The site's PDF view uses it to show each page re-typeset at its PAGE-XML position beside the scan, followed by a reading edition, ready to print or save as PDF. Whole long books are slow to lay out this way.</p>
+<p><strong>GitHub Pages and GitHub Releases.</strong> Free hosting for a website built from the repository, and for downloadable files attached to a release. The site runs on Pages; the ZIP files are attached to the <code>corpus-sample</code> release. Pages serves at most 1 GB, so the 100 books are "light": the site shows Gpura's scans from its image server and reads PAGE-XML and ALTO from the repository instead of copying them. For the whole archive (about 100 GB of corpus files) this will not do; the files would need object storage, a dataset host or Gpura's own servers.</p>
+<p><strong>Fonts.</strong> RIT Rachana draws the text in the traditional script and Noto Serif Malayalam in the reformed script. The text is the same Unicode either way; only the font changes.</p>
+<h2 id="tried-and-dropped">Tried and dropped</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>What we tried</th>
+<th>Why we dropped it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kraken 7.1 with its default model, for finding lines</td>
+<td>About 30 s a page, and it broke contents rows apart</td>
+</tr>
+<tr>
+<td>Tesseract as the source of the text</td>
+<td>12–25% of characters wrong, against 0.5–0.8% for Gpura's text</td>
+</tr>
+<tr>
+<td>OCR-D page-to-alto 2.2.12, for making ALTO</td>
+<td>Stopped on our files; kept one word box per line and dropped baselines and alternative readings</td>
+</tr>
+<tr>
+<td>Claude readings for every page without Gpura text</td>
+<td>Accurate (1.6% character error), but about 12,500 tokens a page through agents; kept as an optional step</td>
+</tr>
+<tr>
+<td>Copies of every scan on the site</td>
+<td>Images of up to 0.8 MB each against GitHub Pages' 1 GB limit; scans now come from Gpura's image server</td>
+</tr>
+<tr>
+<td>GitHub as the only host at full scale</td>
+<td>About 100 GB for the whole archive, far over GitHub's limits; hosting is an open question</td>
+</tr>
+</tbody>
+</table></div>
+  </div>
+  <aside class="related" aria-labelledby="h-related"><h2 id="h-related">Related pages</h2><ul><li><a href="../proposal/">Proposal</a>: a draft proposal prepared for Gpura, for public review</li><li><a href="../experiments/">What we tried</a>: the experiments behind these choices</li><li><a href="https://github.com/beniza/gpura-corpus">Code on GitHub</a>: the pipeline itself (MIT licence)</li></ul></aside>
+</main>
+<script type="module">
+// The pipeline diagrams, drawn in the page's theme (redrawn when the reader switches it). Mermaid from jsdelivr,
+// pinned. If it cannot load, each diagram's source stays readable as text.
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+const blocks = [...document.querySelectorAll('pre.mermaid')];
+blocks.forEach(b => { b.dataset.src = b.textContent; });
+async function draw() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  mermaid.initialize({startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'neutral',
+    fontFamily: '"Open Sans", sans-serif', flowchart: {htmlLabels: true, useMaxWidth: true, nodeSpacing: 30, rankSpacing: 40}});
+  blocks.forEach(b => { b.removeAttribute('data-processed'); b.textContent = b.dataset.src; });
+  await mermaid.run({nodes: blocks});
+  // on a phone a diagram keeps a readable size and scrolls sideways inside its box (site.css)
+  blocks.forEach(b => {
+    const f = b.closest('figure'), svg = b.querySelector('svg'), vb = svg && svg.viewBox.baseVal;
+    if (vb && vb.width) f.style.setProperty('--nat', Math.round(vb.width));
+    f.classList.add('drawn');
+  });
+}
+draw().catch(e => console.warn('Diagrams not drawn:', e));
+document.addEventListener('gpura-theme', () => draw().catch(() => {}));
+</script>
+</body>
+</html>

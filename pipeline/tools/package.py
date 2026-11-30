@@ -76,12 +76,14 @@ server. This is an independent project, not a Gpura publication."""
 
 
 def readme(meta, item, pages, src):
-    names = {"gpura": "Gpura's existing OCR text", "sarvam": "Sarvam Vision (Sarvam AI Document AI), where Gpura has no text",
+    names = {"gpura": "Gpura's text (machine-made)", "sarvam": "Sarvam Vision (Sarvam AI Document AI), where Gpura has no text",
              "ai": "an AI model reading the line image (Claude)", "tesseract": "Tesseract OCR only (marked uncertain)",
-             "reviewed": "transcribed and reviewed by a person"}
+             "reviewed": "checked line by line by an AI model (Claude); not verified by a person"}
     lines = "\n".join(f"  {v:6} lines  {names.get(k, k)}" for k, v in sorted(src.items(), key=lambda kv: -kv[1]))
     dict_note = ("\n  tei/*.dict.tei.xml   dictionary entries (TEI dictionaries module): headword, etymology,\n"
                  "                       senses, glosses, examples, cross-references\n") if any((item / "tei").glob("*.dict.tei.xml")) else ""
+    how = ("Line boxes, regions, reading order and text were\nchecked line by line against the scan by an AI model (Claude)." if "reviewed" in src else
+           "Line boxes, regions and reading order were\ndetected automatically.")
     return f"""GPURA CORPUS: SAMPLE PACKAGE
 {meta.get('title', '')}
 {meta.get('title_en', '')}{' · ' + meta['author'] if meta.get('author') else ''}{' · ' + meta['date'] if meta.get('date') else ''}
@@ -108,9 +110,8 @@ FILES
 
 WHERE THE TEXT COMES FROM
 {lines}
-Nothing in this package has been checked by a person unless marked "reviewed". Line boxes, regions and
-reading order are detected automatically. All files validate against the official PAGE 2019, ALTO 4.4
-and TEI P5 (tei_all) schemas.
+Nothing in this package has been checked by a person. {how}
+All files validate against the official PAGE 2019, ALTO 4.4 and TEI P5 (tei_all) schemas.
 
 LICENCE AND PUBLICATION
 {licence_text(meta)}

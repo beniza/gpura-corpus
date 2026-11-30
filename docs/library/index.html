@@ -3,52 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gpura Corpus Library</title>
+<title>Library · Gpura Corpus</title>
 <meta name="description" content="Every book in the Gpura sample corpus: read online, check the encoding, download the files, give feedback.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap">
-<script src="../nav.js" defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script src="../nav.js"></script>
 <style>
-/* Layout: intro and a download/feedback panel, then one card per book */
-:root{--bg:#F4F5F3;--surface:#FFFFFF;--sunk:#E9ECE8;--fg:#1B2220;--muted:#5A6662;--line:#D3D9D5;--accent:#2B6A8A;
-  --f-display:"Spectral",Georgia,serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--f-ml:"Noto Serif Malayalam",serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141917;--surface:#1C2320;--sunk:#232B28;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141917;--surface:#1C2320;--sunk:#232B28;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
-.wrap{max-width:1120px;margin:0 auto;padding-block:44px 80px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:30px}
-h1{font-family:var(--f-display);font-size:clamp(2rem,5vw,2.8rem);margin:0;line-height:1.15}
-p{margin:0;max-width:72ch} a{color:var(--accent)}
-.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.lede{color:var(--muted);font-size:1.05rem}
-.panel{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
-.panel p{font-size:.92rem;color:var(--muted)}
+/* Layout: as gpura.org's catalog: heading, a filter column beside a grid of covers on a shelf; the download and
+   feedback panel above */
+main{padding-bottom:24px}
+.page-heading{padding-block:40px 24px;display:flex;flex-direction:column;gap:12px}
+.page-heading h1{font-size:var(--text-1);margin:0}
+.page-heading p{margin:0;max-width:72ch}
+.panel{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--muted-fill);border-radius:var(--radius);padding:16px 20px;margin-bottom:32px}
+.panel p{font-size:var(--text-7);color:var(--muted-foreground);margin:0;max-width:62ch}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:7px 12px;text-decoration:none;color:var(--fg);font-size:.88rem;white-space:nowrap;background:var(--surface)}
-.btn:hover{border-color:var(--fg)} .btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
-.card{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
-.card img{width:110px;height:150px;object-fit:cover;object-position:top;border-radius:4px;border:1px solid var(--line);background:var(--sunk)}
-.card h2{margin:0;font-family:var(--f-ml);font-size:1.15rem;line-height:1.35}
-.card h2 a{color:var(--fg);text-decoration:none}
-.meta{font-size:.84rem;color:var(--muted)}
-.tag{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted);margin-top:4px}
-.card .btns{margin-top:10px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
-.filters label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--muted);font-weight:600}
-.filters input,.filters select{font:inherit;font-size:.9rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:6px 9px;min-width:0}
-.filters input[type=search]{width:min(260px,100%)}
-.filters .check{flex-direction:row;align-items:center;gap:6px;font-weight:500;color:var(--fg);padding-bottom:7px}
-.count{font-size:.88rem;color:var(--muted)}
-@media (max-width:520px){.filters label{flex:1 1 45%}.filters input[type=search]{width:100%}}
+.catalog{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.filters{display:flex;flex-direction:column;gap:14px;position:sticky;top:92px}
+.filters h2{font-size:1rem;margin:0}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:var(--text-8);color:var(--muted-foreground)}
+.filters input[type=search],.filters select{width:100%}
+.filters .check{flex-direction:row;align-items:center;gap:8px;font-size:var(--text-7);color:var(--foreground)}
+.filters .clear{align-self:flex-start;font-size:var(--text-8)}
+.results-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid var(--border)}
+.results-heading .count{font-size:var(--text-7);color:var(--muted-foreground)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:32px;row-gap:40px}
+.book{min-width:0;display:flex;flex-direction:column}
+.book-cover{position:relative;aspect-ratio:2/3;margin:0 0 14px;display:flex;align-items:flex-end;justify-content:center}
+.book-cover::after{content:"";position:absolute;left:-16px;right:-16px;bottom:-6px;height:6px;background:var(--ledge)}
+.book-cover img{max-width:100%;max-height:100%;min-width:60%;min-height:40%;object-fit:cover;object-position:top;box-shadow:var(--cover-shadow);border-radius:4px 4px 0 0;background:var(--muted-fill);transition:transform .12s}
+.book-cover a:hover img,.book-cover a:focus-visible img{transform:translateY(-6px)}
+.book-cover a{display:contents}
+.book-cover .year{position:absolute;right:6px;bottom:6px;padding:1px 6px;font-size:.75rem;color:#fff;background:rgb(30 22 21 / .72);border-radius:var(--radius);pointer-events:none}
+.book h2{font-size:var(--text-7);line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.book h2 a{color:var(--foreground);text-decoration:none}
+.book h2 a:hover{text-decoration:underline}
+.meta{font-size:var(--text-8);color:var(--muted-foreground);margin-top:2px;overflow-wrap:anywhere}
+.book .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.book .badges .badge{white-space:normal}
+.book .acts{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px;font-size:var(--text-7)}
+.book .acts a{display:inline-flex;align-items:center;min-height:32px}
+@media (max-width:900px){
+  .catalog{grid-template-columns:minmax(0,1fr);gap:20px}
+  .filters{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  .filters h2,.filters .q,.filters .check,.filters .clear{grid-column:1/-1}
+}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.book-cover::after{left:-10px;right:-10px}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <header style="display:flex;flex-direction:column;gap:12px">
-    <span class="eyebrow">Library</span>
+<main class="container" id="main">
+  <header class="page-heading">
+    <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../">Home</a></li><li aria-hidden="true">/</li><li>Library</li></ol></nav>
     <h1>The sample corpus</h1>
-    <p class="lede">Books from Gpura encoded by the corpus pipeline: read each one online page by page beside its scan, look inside the encoding, or download the files. Most are automatic and not yet reviewed; we are sharing them for feedback.</p>
+    <p class="lede">Books from Gpura, the Keralam Digital Archive, encoded by the corpus pipeline: read each one online page by page beside its scan, look inside the encoding, or download the files. All were made by machine; none has been checked by a person. We are sharing them for feedback.</p>
   </header>
   <section class="panel" aria-label="Download and feedback">
     <p>All books as TEI, PAGE-XML, ALTO, plain text and metadata, published with Gpura’s agreement. Gpura states no licence for the individual items: check a work’s copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura’s copyright notice</a>).</p>
@@ -59,15 +69,21 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
       <a class="btn" href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">Give feedback</a>
     </div>
   </section>
-  <section class="filters" aria-label="Filter the books">
-    <label>Search<input type="search" id="q" placeholder="Title or author"></label>
-    <label>Kind<select id="kind"><option value="">All kinds</option></select></label>
-    <label>Period<select id="period"><option value="">All periods</option></select></label>
-    <label>Language<select id="lang"><option value="">All languages</option></select></label>
-    <label class="check"><input type="checkbox" id="whole"> Complete books only</label>
-    <span class="count" id="count" aria-live="polite"></span>
-  </section>
-  <section class="grid" id="grid" aria-label="Books"><p>Loading…</p></section>
+  <div class="catalog">
+    <section class="filters" aria-labelledby="h-filters">
+      <h2 id="h-filters">Filter the books</h2>
+      <label class="q">Search<input type="search" id="q" placeholder="Title or author"></label>
+      <label>Kind<select id="kind"><option value="">All kinds</option></select></label>
+      <label>Period<select id="period"><option value="">All periods</option></select></label>
+      <label>Language<select id="lang"><option value="">All languages</option></select></label>
+      <label class="check"><input type="checkbox" id="whole"> Complete books only</label>
+      <button type="button" class="btn small clear" id="clear">Clear all</button>
+    </section>
+    <section aria-labelledby="h-books">
+      <div class="results-heading"><h2 id="h-books" class="visually-hidden">Books</h2><span class="count" id="count" aria-live="polite"></span></div>
+      <div class="grid" id="grid"><p>Loading…</p></div>
+    </section>
+  </div>
 </main>
 <script>
 (async function () {
@@ -84,13 +100,20 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
                 report: 'Report, manual, reference', religious: 'Religious', fiction: 'Fiction', biography: 'Biography and history', general: 'Other prose'};
   const isWhole = b => b.pages_total && String(b.pages) === String(b.pages_total);
   books.sort((a, b) => (isWhole(b) - isWhole(a)) || String(a.date).localeCompare(String(b.date)));
-  const fill = (id, vals, label) => { const el = document.getElementById(id);
-    [...new Set(vals.filter(Boolean))].sort().forEach(v => el.add(new Option(label ? label(v) : v, v))); };
+  // periods in date order (undated last), not alphabetically
+  const PERIODS = ['before 1875', '1875-1899', '1900-1924', '1925-1949', '1950-1974', '1975-1999', '2000 on', 'undated'];
+  const byPeriod = (a, b) => ((PERIODS.indexOf(a) + 1 || 99) - (PERIODS.indexOf(b) + 1 || 99)) || String(a).localeCompare(String(b));
+  const fill = (id, vals, label, order) => { const el = document.getElementById(id);
+    [...new Set(vals.filter(Boolean))].sort(order).forEach(v => el.add(new Option(label ? label(v) : v, v))); };
   fill('kind', books.map(b => b.kind), v => KIND[v] || v);
-  fill('period', books.map(b => b.period));
+  fill('period', books.map(b => b.period), v => v.replace('-', '–'), byPeriod);
   fill('lang', books.map(b => b.language_group));
   const f = Object.fromEntries(['q', 'kind', 'period', 'lang', 'whole'].map(k => [k, document.getElementById(k)]));
-  try { const saved = JSON.parse(sessionStorage.getItem('gpura-lib') || '{}'); Object.keys(saved).forEach(k => { if (f[k]) f[k][k === 'whole' ? 'checked' : 'value'] = saved[k]; }); } catch (e) {}
+  const urlQ = new URLSearchParams(location.search).get('q');   // from the search field in the site header
+  if (urlQ !== null) {   // a new search: the filters chosen earlier in this tab are not restored
+    f.q.value = urlQ;
+    history.replaceState(null, '', location.pathname + location.hash);   // so Back later restores the reader's own filters
+  } else try { const saved = JSON.parse(sessionStorage.getItem('gpura-lib') || '{}'); Object.keys(saved).forEach(k => { if (f[k]) f[k][k === 'whole' ? 'checked' : 'value'] = saved[k]; }); } catch (e) {}
   function render() {
     const q = f.q.value.trim().toLowerCase();
     const shown = books.filter(b => (!q || [b.title, b.title_en, b.author, b.item].join(' ').toLowerCase().includes(q)) &&
@@ -102,26 +125,23 @@ p{margin:0;max-width:72ch} a{color:var(--accent)}
     document.getElementById('grid').innerHTML = shown.length ? shown.map(card).join('') : '<p>No books match these filters.</p>';
   }
   Object.values(f).forEach(el => el.addEventListener(el.type === 'search' ? 'input' : 'change', render));
+  document.getElementById('clear').addEventListener('click', () => {
+    f.q.value = f.kind.value = f.period.value = f.lang.value = ''; f.whole.checked = false; render();
+  });
   function card(b) {
     const q = encodeURIComponent(b.item);
     const whole = isWhole(b);
-    return `<article class="card">
-      <a href="../book/?b=${q}"><img loading="lazy" src="${b.cover_url || `../specimen/${b.item}/${b.cover || 'p001'}.jpg`}" alt=""></a>
-      <div>
-        <h2><a href="../book/?b=${q}">${esc(b.title)}</a></h2>
-        <div class="meta">${esc([b.title_en, b.author, b.date].filter(Boolean).join(' · '))}</div>
-        <div class="meta">${whole ? 'complete book, ' : ''}${b.pages} of ${esc(b.pages_total || '?')} pages${b.lines ? ' · ' + b.lines.toLocaleString() + ' lines' : ''}</div>
-        <span class="tag">${b.automatic ? 'automatic, not reviewed' : 'checked line by line'}</span>${b.kind ? ` <span class="tag">${esc(KIND[b.kind] || b.kind)}</span>` : ''}
-        <div class="btns">
-          <a class="btn primary" href="../read/?b=${q}">Read</a>
-          <a class="btn" href="../book/?b=${q}">About</a>
-          ${dl[b.item] ? `<a class="btn" href="${zipHref(dl[b.item], '../')}" download>ZIP</a>` : ''}
-        </div>
-      </div>
+    return `<article class="book">
+      <figure class="book-cover" style="margin:0 0 14px"><a href="../book/?b=${q}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${esc(b.cover_url || `../specimen/${b.item}/${b.cover || 'p001'}.jpg`)}" alt=""></a>${b.date ? `<span class="year">${esc(b.date)}</span>` : ''}</figure>
+      <h2><a class="ml" href="../book/?b=${q}">${esc(b.title || b.title_en)}</a></h2>
+      <div class="meta">${esc([b.title_en && b.title_en.trim() !== String(b.title || '').trim() ? b.title_en : '', b.author].filter(Boolean).join(' · '))}</div>
+      <div class="meta">${whole ? 'complete book, ' : ''}${b.pages} of ${esc(b.pages_total || '?')} pages${b.lines ? ' · ' + b.lines.toLocaleString() + ' lines' : ''}</div>
+      <div class="badges"><span class="badge ${b.automatic ? 'automatic' : 'outline'}"><span class="dot"></span>${b.automatic ? GpuraSite.STATUS.automatic : GpuraSite.STATUS.reviewed}</span>${b.kind ? `<span class="badge outline">${esc(KIND[b.kind] || b.kind)}</span>` : ''}</div>
+      <div class="acts"><a href="../read/?b=${q}">Read</a><a href="../book/?b=${q}">About</a>${dl[b.item] ? `<a href="${zipHref(dl[b.item], '../')}" download>ZIP</a>` : ''}</div>
     </article>`;
   }
   render();
-})().catch(e => { document.getElementById('grid').innerHTML = '<p>Could not load the library: ' + e.message + '</p>'; });
+})().catch(e => { document.getElementById('grid').innerHTML = '<p>Could not load the library: ' + String(e.message).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</p>'; });
 </script>
 </body>
 </html>

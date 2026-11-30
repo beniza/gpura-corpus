@@ -3,43 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gpura Corpus PDF View</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>PDF view · Gpura Corpus</title>
 <meta name="description" content="A4 'mock PDF' view of the paper, or of a book's encoding: a layout facsimile re-typeset from PAGE-XML beside each scan, and a reading edition from TEI. Print or save as PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Malayalam:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;1,400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
 <script>window.PagedConfig = { auto: false };</script>
-<script src="https://unpkg.com/pagedjs@0.4.3/dist/paged.polyfill.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pagedjs@0.4.3/dist/paged.polyfill.min.js"></script>
 <style>
-/* Layout: A4 sheets on a grey desk (the ETS "mock PDF" pattern); a fixed toolbar that is not printed */
+/* Layout: A4 sheets on a grey desk (the ETS "mock PDF" pattern); a fixed toolbar that is not printed.
+   The sheets are always paper-white; the desk and toolbar follow the site's dark mode when the reader chose it.
+   Malayalam follows the site's script switch: old script (RIT Rachana, the default) or new (Noto Serif Malayalam). */
 @font-face{font-family:"RIT Rachana";src:url("fonts/rit-rachana/RIT-Rachana-Regular.woff2") format("woff2");font-weight:400}
 @font-face{font-family:"RIT Rachana";src:url("fonts/rit-rachana/RIT-Rachana-Bold.woff2") format("woff2");font-weight:700}
-:root{--ml-font:"Noto Serif Malayalam",serif}
-html[data-lipi="old"]{--ml-font:"RIT Rachana","Noto Serif Malayalam",serif}
-body{margin:0;background:#d9dde2;color:#1a242e;font-family:"IBM Plex Sans",system-ui,sans-serif}
+:root{--ml-font:"RIT Rachana","Noto Serif Malayalam",serif;--sans:"Open Sans",system-ui,sans-serif;
+  /* the tokens the paper's own styles use (print.html?doc=paper), light values */
+  --bg:#fff;--surface:#fff;--sunk:#f5f5f5;--fg:#262626;--muted:#66666e;--line:#e4e4e7;--accent:#ab4500;--link:#ab4500;--primary:#d65600;--radius:4px;--text-1:22pt;--text-2:14pt;
+  --f-display:var(--sans);--f-body:var(--sans);--f-mono:ui-monospace,Consolas,monospace;--f-ml:var(--ml-font);--font-reading:var(--ml-font);--font-ml:var(--ml-font)}
+html[data-lipi="new"]{--ml-font:"Noto Serif Malayalam",serif}
+body{margin:0;background:#e7e7e9;color:#262626;font-family:var(--sans)}
+.ml,[lang="ml"]{font-family:var(--ml-font)}
 @media screen and (max-width:900px){.pagedjs_pages{transform-origin:top center}}
 
 /* paged media */
-@page{size:A4;margin:18mm 17mm 20mm;@bottom-center{content:counter(page);font:9pt "IBM Plex Sans",sans-serif;color:#7a8591}
-  @top-right{content:string(runhead);font:8pt "IBM Plex Sans",sans-serif;color:#7a8591}}
+@page{size:A4;margin:18mm 17mm 20mm;@bottom-center{content:counter(page);font:9pt "Open Sans",sans-serif;color:#66666e}
+  @top-right{content:string(runhead);font:8pt "Open Sans",sans-serif;color:#66666e}}
 
 @page cover{@bottom-center{content:none}@top-right{content:none}}
 .runhead{string-set:runhead content(text)}
 .cover{page:cover;break-after:page;display:flex;flex-direction:column;justify-content:center;min-height:240mm}
-.cover h1{font-family:Spectral,Georgia,serif;font-size:28pt;margin:0 0 6mm}
-.cover p{font-size:10.5pt;color:#4a5663;max-width:140mm;line-height:1.5}
-.part{break-before:page;font-family:Spectral,Georgia,serif;font-size:16pt;margin:0 0 3mm}
-.part + p{font-size:9pt;color:#4a5663;margin:0 0 5mm;line-height:1.45}
+.cover h1{font-size:28pt;font-weight:400;margin:0 0 6mm}
+.cover p{font-size:10.5pt;color:#4a4a52;max-width:140mm;line-height:1.5}
+.cover a{color:#ab4500}
+.part{break-before:page;font-size:16pt;font-weight:400;margin:0 0 3mm}
+.part + p{font-size:9pt;color:#4a4a52;margin:0 0 5mm;line-height:1.45}
 
 /* layout facsimile sheet */
 .sheet{break-after:page;display:flex;gap:6mm;justify-content:center;align-items:flex-start}
 .sheet figure{margin:0;display:flex;flex-direction:column;gap:2mm}
-.sheet figcaption{font-size:7.5pt;color:#7a8591}
-.scan{display:block;border:.3mm solid #cfd5db;object-fit:contain}
-.rt{position:relative;border:.3mm solid #cfd5db;background:#fff;overflow:hidden}
-.rt-line{position:absolute;white-space:nowrap;line-height:1;transform-origin:0 50%;font-family:var(--ml-font);color:#1a242e}
+.sheet figcaption{font-size:7.5pt;color:#66666e}
+.scan{display:block;border:.3mm solid #dcdcdc;object-fit:contain}
+.rt{position:relative;border:.3mm solid #dcdcdc;background:#fff;overflow:hidden}
+.rt-line{position:absolute;white-space:nowrap;line-height:1;transform-origin:0 50%;font-family:var(--ml-font);color:#262626}
 .rt-line.head{font-weight:700}
-.rt-line.unclear{color:#5a3a8a}
-.rt-region{position:absolute;border:.2mm dashed #e2c9a0}
+.rt-line.unclear{color:#a65b00}
+.rt-region{position:absolute;border:.2mm dashed #f0b98f}
 
 /* reading edition: tei2html's own styles come with it */
 .edition .tei-reading{font-size:10.5pt}
@@ -48,9 +57,9 @@ body{margin:0;background:#d9dde2;color:#1a242e;font-family:"IBM Plex Sans",syste
 
 /* paper */
 .paper{font-size:10pt;line-height:1.55}
-.paper h1{font-family:Spectral,Georgia,serif;font-size:22pt;line-height:1.2;margin:0 0 3mm}
-.paper h2{font-family:Spectral,Georgia,serif;font-size:14pt;margin:8mm 0 2mm;break-after:avoid}
-.paper h3{font-size:10.5pt;margin:5mm 0 1.5mm;break-after:avoid}
+.paper h1{font-size:22pt;font-weight:400;line-height:1.25;margin:0 0 3mm}
+.paper h2{font-size:14pt;font-weight:400;margin:8mm 0 2mm;break-after:avoid}
+.paper h3{font-size:10.5pt;font-weight:400;margin:5mm 0 1.5mm;break-after:avoid}
 .paper p,.paper li{max-width:none}
 .paper .tw,.paper table,.paper .layers div,.paper pre{break-inside:avoid}
 .paper .ml,.paper [lang="ml"]{font-family:var(--ml-font)}
@@ -61,26 +70,45 @@ body{margin:0;background:#d9dde2;color:#1a242e;font-family:"IBM Plex Sans",syste
 <body>
 <script>
 (async function () {
-  const SCREEN_CSS = `html,body{background:#d9dde2!important}
+  const SCREEN_CSS = `html,body{background:#e7e7e9!important}
+html[data-desk=dark],html[data-desk=dark] body{background:#141416!important}
 .pagedjs_pages{padding:64px 0 40px;display:flex;flex-direction:column;align-items:center}
 .pagedjs_page{background:#fff!important;margin:0 auto 22px!important;box-shadow:0 2px 18px rgba(0,0,0,.18)!important}
-.bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;
-  background:#fff;border-bottom:1px solid #cfd5db;font-size:.88rem}
-.bar a,.bar button{font:inherit;color:#1a242e;background:none;border:1px solid #cfd5db;border-radius:7px;padding:5px 10px;cursor:pointer;text-decoration:none}
-.bar .primary{background:#1a242e;color:#fff;border-color:#1a242e}
-.bar [aria-pressed="true"]{background:#1a242e;color:#fff}
-.bar .title{font-weight:600;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar .status{color:#7a8591}
-@media print{.bar{display:none}.pagedjs_pages{padding:0}.pagedjs_page{margin:0!important;box-shadow:none!important}html,body{background:#fff!important}}
+.bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:10px 16px;
+  background:#fff;color:#262626;border-bottom:1px solid #e4e4e7;font:14px/1.4 var(--sans)}
+.bar a,.bar button{font:inherit;color:inherit;background:none;border:1px solid #d4d4d8;border-radius:4px;padding:6px 12px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.bar a:hover,.bar button:hover{background:#ededed}
+.bar a:focus-visible,.bar button:focus-visible{outline:2px solid #d65600;outline-offset:2px}
+.bar .brand{border:0;padding:0 8px 0 0;font-size:18px;white-space:nowrap}
+.bar .brand:hover{background:none;text-decoration:underline}
+.bar .brand span{color:#d65600}
+.bar .seg{display:inline-flex;border:1px solid #d4d4d8;border-radius:4px;overflow:hidden}
+.bar .seg button{border:0;border-radius:0}
+.bar .seg button+button{border-left:1px solid #d4d4d8}
+.bar .primary{background:#c04e00;color:#fff;border-color:#c04e00}
+.bar .primary:hover{background:#ab4500}
+.bar [aria-pressed="true"]{background:#c04e00;color:#fff}
+.bar .title{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .status{color:#66666e}
+html[data-desk=dark] .bar{background:#09090b;color:#e5e5e5;border-color:#303036}
+html[data-desk=dark] .bar a,html[data-desk=dark] .bar button,html[data-desk=dark] .bar .seg{border-color:#3f3f46}
+html[data-desk=dark] .bar a:hover,html[data-desk=dark] .bar button:hover{background:#2e2e33}
+html[data-desk=dark] .bar .brand span{color:#ff9a52}
+html[data-desk=dark] .bar .status{color:#a1a1aa}
+@media (max-width:600px){.bar .title{flex-basis:100%;order:-1}.bar .status{display:none}}
+@media screen{.pagedjs_pages{zoom:var(--sheet-zoom,1)}}
+@media print{.bar{display:none}.pagedjs_pages{padding:0!important;zoom:1}.pagedjs_page{margin:0!important;box-shadow:none!important}html,body{background:#fff!important}}
 `;
   const q = new URLSearchParams(location.search);
-  const item = q.get('item'), doc = q.get('doc');
+  const doc = q.get('doc'), item = /^[\w.-]+$/.test(q.get('item') || '') ? q.get('item') : null;   // a folder name, nothing else
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const getText = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.text(); });
   const NS = 'http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15';
-  let lipi = 'new';
-  try { lipi = localStorage.getItem('gpura-lipi') || 'new'; } catch (e) {}
+  // the site's choices (docs/nav.js): script old by default; dark mode only darkens the desk around the white sheets
+  let lipi = 'old';
+  try { lipi = localStorage.getItem('gpura-lipi') === 'new' ? 'new' : 'old'; } catch (e) {}
   document.documentElement.dataset.lipi = lipi;
+  try { if (localStorage.getItem('gpura-theme') === 'dark') document.documentElement.dataset.desk = 'dark'; } catch (e) {}
   let html = '', title = '', back = './';
 
   if (doc === 'paper') {
@@ -108,9 +136,10 @@ body{margin:0;background:#d9dde2;color:#1a242e;font-family:"IBM Plex Sans",syste
     html += `<section class="cover"><h1 lang="ml" class="ml">${esc(meta.title)}</h1>
       <p>${esc([meta.title_en, meta.author, meta.date].filter(Boolean).join(' · '))}</p>
       <p>Generated from the corpus files of this item: part 1 re-typesets every encoded line at its PAGE-XML position, beside the scan it was read from; part 2 is the reading text, rendered from the TEI file. Nothing here is drawn from the scan except the scan itself.</p>
-      <p>${esc(meta.status || '')}</p>
-      <p>Source: <a href="${esc(meta.gpura_item)}">${esc(meta.gpura_item)}</a> · Gpura Corpus · ${new Date().toISOString().slice(0,10)}</p></section>`;
-    html += `<h2 class="part runhead">Part 1. Layout facsimile</h2><p>Left: Gpura's scan. Right: the same page drawn only from the encoding — each line's text placed at its recorded coordinates. Purple lines are machine readings marked uncertain. Dashed boxes are regions.</p>`;
+      <p>${esc(meta.summary && meta.summary.reviewed ? 'Checked line by line by an AI model (Claude); not verified by a person.' : 'Automatic: not reviewed by a person. Line boxes, regions and reading order were found by the pipeline; the text is machine-made.')}</p>
+      <p>Licence not stated by Gpura for this item; published with Gpura's agreement. Check the work's copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura's copyright notice</a>).</p>
+      <p>Source: <a href="${esc(meta.gpura_item)}">${esc(meta.gpura_item)}</a> · Gpura Corpus (an independent project, not gpura.org) · ${new Date().toISOString().slice(0,10)}</p></section>`;
+    html += `<h2 class="part runhead">Part 1. Layout facsimile</h2><p>Left: Gpura's scan. Right: the same page drawn only from the encoding — each line's text placed at its recorded coordinates. Brown lines are machine readings marked uncertain. Dashed boxes are regions.</p>`;
     const W_MM = 80, H_MM = 200;
     for (const p of pages) {
       const xml = new DOMParser().parseFromString(await getText(meta.corpus_base ? meta.corpus_base + 'page/' + p.id + '.page.xml' : base + p.id + '.page.xml'), 'application/xml');
@@ -134,26 +163,35 @@ body{margin:0;background:#d9dde2;color:#1a242e;font-family:"IBM Plex Sans",syste
           rt += `<div class="rt-line${head ? ' head' : ''}${unclear ? ' unclear' : ''}" data-w="${lw*s}" style="left:${x*s}mm;top:${(y + lh*0.1)*s}mm;font-size:${lh*s*0.62}mm">${esc(t)}</div>`;
         }
       }
-      const label = `Viewer page ${p.canvas}${p.printed ? ' · printed p. ' + p.printed : ''}`;
+      const label = `Scan page ${p.canvas || +p.id.slice(1)}${p.printed ? ' · printed p. ' + p.printed : ''}`;
+      // Gpura's image server does not upscale: never ask for more than the scan's own width
+      const scanSrc = meta.image_base ? meta.image_base + String(p.canvas || +p.id.slice(1)).padStart(4, '0') + `.jpg/full/${Math.min(1600, W || 1600)},/0/default.jpg` : base + p.id + '.jpg';
       html += `<section class="sheet">
-        <figure><img class="scan" src="${meta.image_base ? meta.image_base + String(p.canvas || +p.id.slice(1)).padStart(4, '0') + '.jpg/full/1600,/0/default.jpg' : base + p.id + '.jpg'}" style="width:${w}mm;height:${h}mm" alt="Scan of ${esc(label)}"><figcaption>Scan · ${esc(label)}</figcaption></figure>
+        <figure><img class="scan" src="${esc(scanSrc)}" style="width:${w}mm;height:${h}mm" alt="Scan of ${esc(label)}"><figcaption>Scan · ${esc(label)}</figcaption></figure>
         <figure><div class="rt" lang="ml" style="width:${w}mm;height:${h}mm">${rt}</div><figcaption>Re-typeset from ${p.id}.page.xml</figcaption></figure>
       </section>`;
     }
     if (want) {
-      html += `<p style="font-size:9pt;color:#7a8591;margin-top:6mm">Reading edition omitted: a page selection (pages=${esc(want)}) was given. Open the PDF view without it for the whole text.</p>`;
+      html += `<p style="font-size:9pt;color:#4a4a52;margin-top:6mm">Reading edition omitted: a page selection (pages=${esc(want)}) was given. Open the PDF view without it for the whole text.</p>`;
     } else {
     const rd = new DOMParser().parseFromString(await getText(base + 'reading.html'), 'text/html');
     rd.querySelectorAll('style').forEach(st => { const e = document.createElement('style'); e.textContent = st.textContent; document.head.appendChild(e); st.remove(); });
+    // the fragment's own images (local map crops) are relative to the book's folder, and must load before paging
+    rd.querySelectorAll('img[src]').forEach(i => {
+      const s = i.getAttribute('src');
+      if (!/^(https?:|data:|\/)/.test(s)) i.setAttribute('src', base + s);
+      i.removeAttribute('loading');
+    });
     html += `<h2 class="part runhead">Part 2. Reading edition</h2><p>The running text as encoded in TEI: headings, paragraphs continued across pages, page numbers and running heads set apart; uncertain readings marked.</p><div class="edition">${rd.body.innerHTML}</div>`;
     }
   } else {
     html = '<p>Nothing to show: open this page as print.html?doc=paper or print.html?item=&lt;book&gt;.</p>';
   }
-  document.title = (title ? title + ' · ' : '') + 'PDF view';
+  document.title = (title ? title + ' · ' : '') + 'PDF view · Gpura Corpus';
   const wait = document.createElement('div');        // covers the raw content while Paged.js lays out pages
   wait.id = 'wait';
-  wait.style.cssText = 'position:fixed;inset:0;z-index:20;background:#d9dde2;display:flex;align-items:center;justify-content:center;font:15px "IBM Plex Sans",sans-serif;color:#4a5663';
+  wait.style.cssText = 'position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;font:15px "Open Sans",sans-serif;' +
+    (document.documentElement.dataset.desk === 'dark' ? 'background:#141416;color:#a1a1aa' : 'background:#e7e7e9;color:#4a4a52');
   wait.textContent = 'Laying out A4 pages…';
   document.documentElement.appendChild(wait);
   const src = document.createElement('div');
@@ -163,17 +201,32 @@ body{margin:0;background:#d9dde2;color:#1a242e;font-family:"IBM Plex Sans",syste
 
   // shrink or stretch each re-typeset line to its recorded width (the scan's type is not our font's width)
   function fit() {
+    const z = document.documentElement.style.getPropertyValue('--sheet-zoom');
+    document.documentElement.style.setProperty('--sheet-zoom', '1');   // measure at full size
     document.querySelectorAll('.rt-line').forEach(el => {
       el.style.transform = 'none';
       const want = parseFloat(el.dataset.w) * 96 / 25.4, got = el.getBoundingClientRect().width;
       if (got > 0) el.style.transform = `scaleX(${Math.max(0.45, Math.min(1.8, want / got))})`;
     });
+    if (z) document.documentElement.style.setProperty('--sheet-zoom', z);
+  }
+  // on narrow screens the A4 sheets are zoomed to the window's width (no sideways scrolling); print is unaffected
+  function fitSheets() {
+    const pg = document.querySelector('.pagedjs_page'), pages = document.querySelector('.pagedjs_pages'), bar = document.querySelector('.bar');
+    if (!pg || !pages) return;
+    const z = Math.min(1, (document.documentElement.clientWidth - 16) / pg.offsetWidth);
+    document.documentElement.style.setProperty('--sheet-zoom', String(Math.max(0.3, z)));
+    if (bar) pages.style.paddingTop = ((bar.offsetHeight + 16) / Math.max(0.3, z)) + 'px';
   }
   await document.fonts.ready;
   // paginate the body's content into A4 pages; finish() runs from Paged.js's own after-render hook
   class Done extends window.Paged.Handler { afterRendered() { finish(); } }
   window.Paged.registerHandlers(Done);
-  window.PagedPolyfill.preview().then(finish, e => console.error(e));
+  window.PagedPolyfill.preview().then(finish, e => {   // layout failed: say so instead of "Laying out…" for ever
+    console.error(e); clearInterval(poll);
+    const w = document.getElementById('wait');
+    if (w) w.innerHTML = `<p style="max-width:40em;padding:20px">Could not lay out the A4 pages: ${esc(e && e.message || e)}. <a href="${esc(back)}">Back</a></p>`;
+  });
   let last = -1;                                    // fallback: finish once the page count stops changing
   const poll = setInterval(() => {
     const n = document.querySelectorAll('.pagedjs_page').length;
@@ -184,18 +237,20 @@ body{margin:0;background:#d9dde2;color:#1a242e;font-family:"IBM Plex Sans",syste
   async function finish() {
   if (document.querySelector('.bar')) return;
   document.getElementById('wait')?.remove();
+  document.querySelector('.pagedjs_pages')?.setAttribute('role', 'main');   // the pages are the main content
   const late = document.createElement('style');     // added after pagination so Paged.js leaves it alone
   late.textContent = SCREEN_CSS;
   document.head.appendChild(late);
   await document.fonts.ready; fit();
   const bar = document.createElement('div');
   bar.className = 'bar';
-  bar.innerHTML = `<span class="title">${esc(title)}</span>
+  bar.innerHTML = `<a class="brand" href="./" aria-label="Gpura Corpus, home">Gpura <span>Corpus</span></a><span class="title">${esc(title)}</span>
     <span class="status"></span>
-    ${item ? '<button type="button" data-l="old">Old script</button><button type="button" data-l="new">New script</button>' : ''}
-    <a href="${back}">Back</a><button type="button" class="primary" id="pr">Print or save as PDF</button>`;
+    ${item ? '<span class="seg" role="group" aria-label="Malayalam script"><button type="button" data-l="old">Old script</button><button type="button" data-l="new">New script</button></span>' : ''}
+    <a href="${esc(back)}">Back</a><button type="button" class="primary" id="pr">Print or save as PDF</button>`;
   document.body.prepend(bar);
   bar.querySelector('#pr').onclick = () => window.print();
+  fitSheets(); addEventListener('resize', fitSheets);
   const count = () => { const n = document.querySelectorAll('.pagedjs_page').length; bar.querySelector('.status').textContent = n + (n === 1 ? ' A4 page' : ' A4 pages'); };
   count(); setTimeout(count, 1500); setTimeout(count, 5000);
   bar.querySelectorAll('[data-l]').forEach(b => {
@@ -208,7 +263,7 @@ body{margin:0;background:#d9dde2;color:#1a242e;font-family:"IBM Plex Sans",syste
     };
   });
   }
-})().catch(e => { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:80px 20px">Could not build the PDF view: ' + e.message + '</p>'); });
+})().catch(e => { document.body.insertAdjacentHTML('afterbegin', '<main><p style="padding:80px 20px">Could not build the PDF view: ' + String(e.message).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</p></main>'); });
 </script>
 </body>
 </html>

@@ -3,153 +3,392 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gpura Corpus Reader</title>
+<title>Reader · Gpura Corpus</title>
 <meta name="description" content="Read a book from the Gpura corpus page by page: the scan beside its encoded text, line by line.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap">
-<script src="../nav.js" defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script src="../nav.js"></script>
 <style>
-/* Layout: a toolbar (book, chapter, page); then scan | text side by side, stacked on narrow screens */
-:root{--bg:#F4F5F3;--surface:#FFFFFF;--sunk:#E9ECE8;--fg:#1B2220;--muted:#5A6662;--line:#D3D9D5;--accent:#2B6A8A;--sel:#d99a1e;--warn:#a1372c;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--f-ml:"Noto Serif Malayalam",serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141917;--surface:#1C2320;--sunk:#232B28;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;--sel:#e8b04a;--warn:#f08a7e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141917;--surface:#1C2320;--sunk:#232B28;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;--sel:#e8b04a;--warn:#f08a7e;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
-.wrap{max-width:1320px;margin:0 auto;padding:16px max(16px, env(safe-area-inset-left, 0px)) 60px;display:flex;flex-direction:column;gap:14px}
-a{color:var(--accent)}
-.tool{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.tool .book{font-weight:600;margin-right:auto;min-width:0;text-decoration:none;color:var(--fg);font-family:var(--f-ml)}
-.tool select,.tool button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:7px;padding:6px 9px;cursor:pointer;max-width:100%}
-.tool button:disabled{opacity:.4;cursor:default}
-.pos{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
-.view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:860px){.view{grid-template-columns:1fr}}
-.scan{position:sticky;top:56px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
-@media (max-width:860px){.scan{position:static}}
-.scan svg{display:block;width:100%;height:auto;max-height:calc(100vh - 110px)}
-.ln{fill:transparent;stroke:transparent;stroke-width:6;cursor:pointer;vector-effect:non-scaling-stroke}
-.boxes .ln{stroke:color-mix(in srgb,var(--accent) 70%,transparent);stroke-width:1.5px}
-.ln.on{fill:color-mix(in srgb,var(--sel) 30%,transparent);stroke:var(--sel);stroke-width:2.5px}
-.text{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;min-height:200px}
-.rg{margin:0 0 14px}
-.rg.heading,.rg.header{font-weight:700;text-align:center}
-.rg.page-number{color:var(--muted);text-align:center;font-size:.85rem}
-.l{display:block;font-family:var(--f-ml);font-size:1.12rem;line-height:1.85;border-radius:4px;padding:0 4px;margin:0 -4px;cursor:pointer}
-.l:hover,.l.on{background:color-mix(in srgb,var(--sel) 22%,transparent)}
-.l.flag{text-decoration:underline dotted var(--warn);text-underline-offset:4px}
-.l small{font-family:var(--f-body);font-size:.68rem;color:var(--muted);margin-left:6px;vertical-align:middle}
-.empty{color:var(--muted)}
-.foot{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-.legend{font-size:.8rem;color:var(--muted)}
-.chk{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--muted)}
+/* Layout: the site header scrolls away (not sticky here); a one-line book header; then the reader fills the rest
+   of the window: contents on the left (a chapter select on narrow screens), and on the right a compact toolbar
+   (pages, Scan | Both | Text, and behind "More" on a phone: script, line boxes, chapter), scan and text side by
+   side with every line linked both ways, and a one-line status bar (sources, copy link, inspect, report). */
+.site-header{position:static}
+html{scroll-padding-top:0}
+body{display:flex;flex-direction:column;min-height:100vh}
+.reader-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding:8px var(--gutter);border-bottom:1px solid var(--border)}
+.reader-head h1{font-size:var(--text-4);margin:0;min-width:0;flex:1 1 260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-head h1 a{color:var(--foreground);text-decoration:none}
+.reader-head h1 a:hover{text-decoration:underline}
+.reader-head h1 small{color:var(--muted-foreground);font-size:var(--text-7);margin-left:8px}
+.reader-head .links{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:var(--text-7)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);height:calc(100vh - var(--layout-top,120px));height:calc(100dvh - var(--layout-top,120px));min-height:420px}
+.toc{border-right:1px solid var(--border);overflow:auto;padding:16px 0}
+.toc h2{font-size:var(--text-8);text-transform:uppercase;letter-spacing:.08em;color:var(--muted-foreground);padding:0 16px 8px;margin:0}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 16px;font-size:var(--text-7);color:var(--foreground);text-decoration:none}
+.toc a:hover{background:var(--hover)}
+.toc a[aria-current]{box-shadow:inset 3px 0 0 var(--primary);background:var(--muted-fill)}
+.toc a span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc a span:last-child{color:var(--muted-foreground);font-size:var(--text-8)}
+.toc .about{padding:16px;margin-top:16px;border-top:1px solid var(--border);font-size:var(--text-8);color:var(--muted-foreground);display:flex;flex-direction:column;gap:8px}
+.toc .about .badge{align-self:flex-start;white-space:normal}
+.toc .empty-toc{padding:0 16px;font-size:var(--text-8);color:var(--muted-foreground)}
+.reader{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--card)}
+.rd-toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 12px;border-bottom:1px solid var(--border);background:var(--card)}
+.rd-pager{display:flex;align-items:center;gap:2px;min-width:0}
+.rd-pager select{min-height:2.25rem;max-width:min(280px,52vw)}
+.rd-pager .pos{font-size:var(--text-8);color:var(--muted-foreground);padding-inline:8px;white-space:nowrap}
+.rd-more{display:contents}
+.rd-more .spacer{flex:1}
+.more-btn{display:none;font-size:var(--text-8);gap:4px;padding:0 8px !important}
+#chap{min-height:2.25rem;max-width:100%;display:none}
+.reader[data-view=text] #boxes{display:none}
+.rd-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rd-body[data-view=scan],.rd-body[data-view=text]{grid-template-columns:minmax(0,1fr)}
+.rd-body[data-view=scan] .rd-text,.rd-body[data-view=text] .rd-scan{display:none}
+.rd-scan{position:relative;overflow:auto;background:var(--scan-bg)}
+.rd-scan .page{position:relative;margin:16px auto;width:calc(100% - 32px);max-width:900px;box-shadow:var(--page-shadow);background:var(--card);min-height:200px}
+.rd-scan .page img{display:block;width:100%;height:auto}
+.rd-scan svg{position:absolute;inset:0;width:100%;height:100%}
+.rd-scan svg rect{fill:transparent;stroke:transparent;cursor:pointer}
+.rd-scan.show-boxes svg rect{stroke:color-mix(in srgb,var(--primary) 50%,transparent);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.rd-scan svg rect.flag{stroke-dasharray:4 3}
+.rd-scan.show-boxes svg rect.flag{stroke:var(--unsure)}
+.rd-scan svg rect:hover,.rd-scan svg rect.hover{fill:var(--hl)}
+.rd-scan svg rect.sel{fill:color-mix(in srgb,var(--primary) 22%,transparent);stroke:var(--primary);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.rd-scan.failed svg{display:none}
+.rd-scan .no-scan{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:var(--text-7);color:var(--muted-foreground)}
+.rd-text{overflow:auto;background:var(--card);border-left:1px solid var(--border);padding:24px clamp(16px,3vw,40px) 64px}
+.rd-body[data-view=text] .rd-text{border-left:0}
+.rd-text .page-text{max-width:40em;margin-inline:auto;font-size:1.1rem}
+.rd-text .page-no{text-align:center;color:var(--muted-foreground);font-size:var(--text-7);margin:0 0 16px}
+.rd-text .region{margin-bottom:16px}
+.rd-text .region.heading{text-align:center;font-size:1.15em}
+.rd-text .region.header,.rd-text .region.page-number{color:var(--muted-foreground);font-size:.85em;text-align:center}
+.rd-text .rd-line{display:block;padding:1px 8px;margin-inline:-8px;border-radius:3px;line-height:1.9;cursor:pointer;overflow-wrap:anywhere}
+.rd-text .rd-line:hover,.rd-text .rd-line.hover{background:var(--hover)}
+.rd-text .rd-line.sel{background:var(--hl);box-shadow:inset 3px 0 0 var(--primary)}
+.rd-text .rd-line:focus-visible{outline-offset:0}
+.rd-text .rd-line.flag{text-decoration:underline dotted var(--unsure) 2px;text-underline-offset:.35em}
+.rd-text .rd-line .strip{display:block;margin:8px 0 4px;max-width:100%;border:1px solid var(--border);border-radius:3px;background-repeat:no-repeat}
+.rd-text .no-text{color:var(--muted-foreground);text-align:center;padding-top:40px}
+.rd-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:6px 16px;border-top:1px solid var(--border);font-size:var(--text-8);color:var(--muted-foreground);background:var(--card)}
+.rd-foot .src{display:inline-flex;align-items:center;gap:.4em;white-space:nowrap}
+.rd-foot .spacer{flex:1}
+.rd-foot a,.rd-foot button{white-space:nowrap}
+.rd-foot button{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;font-size:inherit}
+.legend-flag{display:inline-block;width:1.6em;border-bottom:2px dotted var(--unsure);vertical-align:middle}
+@media (max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+  #chap{display:block}
+}
+@media (max-width:768px){
+  .reader-head{padding-block:6px}
+  .reader-head h1 small{display:none}
+  .reader-head .links{font-size:var(--text-8)}
+  .rd-toolbar{flex-wrap:wrap;gap:6px;padding:6px 8px}
+  .rd-pager{flex:1 1 0}
+  .rd-pager select{flex:1 1 0;min-width:0;max-width:none;padding:0 1.1rem 0 .4rem}
+  .rd-pager .icon-btn{min-width:2rem}
+  .rd-toolbar .seg button{padding:.25rem .5rem}
+  .rd-toolbar .hide-sm{display:none}
+  .more-btn{display:inline-flex}
+  .rd-more{display:none}
+  .rd-toolbar.more-open .rd-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;flex-basis:100%}
+  .rd-more .spacer{display:none}
+  #chap{flex:1 1 100%}
+  .rd-body,.rd-body[data-view=both]{grid-template-columns:minmax(0,1fr);grid-template-rows:42% 58%}
+  .rd-body[data-view=scan],.rd-body[data-view=text]{grid-template-rows:minmax(0,1fr)}
+  .rd-text{border-left:0;border-top:1px solid var(--border);padding-inline:16px}
+  .rd-scan .page{width:calc(100% - 16px);margin:8px auto}
+  .rd-foot{flex-wrap:nowrap;overflow-x:auto;padding-inline:8px;gap:12px}
+  .rd-foot .spacer{display:none}
+}
 </style>
 </head>
-<body>
-<main class="wrap">
-  <div class="tool" role="navigation" aria-label="Book">
-    <a class="book" id="book" href="../library/">…</a>
-    <select id="chap" aria-label="Chapter"></select>
-    <button type="button" id="prev" aria-label="Previous page">‹</button>
-    <select id="page" aria-label="Page"></select>
-    <button type="button" id="next" aria-label="Next page">›</button>
-    <span class="pos" id="pos"></span>
-    <label class="chk"><input type="checkbox" id="boxes" checked> line boxes</label>
-  </div>
-  <div class="view">
-    <div class="scan"><svg id="svg" role="img" aria-label="Page scan with encoded lines"></svg></div>
-    <article class="text" id="text" lang="ml"><p class="empty">Loading…</p></article>
-  </div>
-</main>
+<body data-no-footer>
+<header class="reader-head">
+  <h1 id="title"><a id="book" href="../library/">…</a></h1>
+  <span class="links"><a id="back" href="../library/">About this book</a><a id="atgpura" href="https://gpura.org/" hidden>View this item on gpura.org ↗</a></span>
+</header>
+<div class="layout" id="layout">
+  <nav class="toc" aria-labelledby="h-toc">
+    <h2 id="h-toc">Contents</h2>
+    <ol id="toc"></ol>
+    <div class="about" id="about"></div>
+  </nav>
+  <main class="reader" id="main" data-view="both">
+    <div class="rd-toolbar" id="toolbar" role="toolbar" aria-label="Reader">
+      <div class="rd-pager" role="group" aria-label="Page">
+        <button type="button" class="icon-btn hide-sm" id="first" aria-label="First page"><svg viewBox="0 0 24 24"><path d="m17 6-6 6 6 6M7 6v12"/></svg></button>
+        <button type="button" class="icon-btn" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+        <select id="page" aria-label="Scan page"></select>
+        <button type="button" class="icon-btn" id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button type="button" class="icon-btn hide-sm" id="last" aria-label="Last page"><svg viewBox="0 0 24 24"><path d="m7 6 6 6-6 6M17 6v12"/></svg></button>
+        <span class="pos hide-sm" id="pos"></span>
+      </div>
+      <span class="seg" role="group" aria-label="View">
+        <button type="button" data-view="scan">Scan</button><button type="button" data-view="both">Both</button><button type="button" data-view="text">Text</button>
+      </span>
+      <button type="button" class="btn more-btn" id="more" aria-expanded="false" aria-controls="rd-more">More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="rd-more" id="rd-more">
+        <span id="lipi-seg"></span>
+        <button type="button" class="icon-btn" id="boxes" aria-pressed="true" aria-label="Line boxes on the scan" title="Show line boxes on the scan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><path d="M4 19h10"/></svg></button>
+        <span class="spacer"></span>
+        <select id="chap" aria-label="Chapter"></select>
+      </div>
+    </div>
+    <div class="rd-body" id="body" data-view="both">
+      <div class="rd-scan show-boxes" id="scanbox" tabindex="0" aria-label="Scan"><div class="page"><img id="img" alt=""><svg id="svg" aria-hidden="true"></svg></div></div>
+      <article class="rd-text" id="text" lang="ml" tabindex="-1" aria-label="Text"><p class="no-text ui">Loading…</p></article>
+    </div>
+    <div class="rd-foot" id="foot"></div>
+    <p class="visually-hidden" id="announce" aria-live="polite"></p>
+  </main>
+</div>
 <script>
 (async function () {
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const $ = id => document.getElementById(id);
+  const S = window.GpuraSite || {};
+  const STATUS = S.STATUS || {automatic: 'Automatic: not reviewed by a person', reviewed: 'Checked line by line by an AI model (Claude); not verified by a person'};
+  const SRC = S.SOURCES || {gpura: "Gpura's text (machine-made)", sarvam: 'Sarvam Vision', ai: 'AI reading of the line image', tesseract: 'Tesseract only (uncertain)', reviewed: 'checked line by line by an AI model'};
+  const SMOOTH = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  // the reader fills the window below the headers above it
+  const layout = $('layout');
+  const fit = () => document.documentElement.style.setProperty('--layout-top', Math.round(layout.getBoundingClientRect().top + scrollY) + 'px');
+  fit(); addEventListener('resize', fit);
+  const ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
+  ro?.observe(document.querySelector('.reader-head'));
   const item = new URLSearchParams(location.search).get('b');
-  if (!item) { document.getElementById('text').innerHTML = '<p>No book chosen. <a href="../library/">Go to the library</a>.</p>'; return; }
+  if (!item) { $('text').innerHTML = '<p class="no-text ui">No book chosen. <a href="../library/">Go to the library</a>.</p>'; return; }
   const base = `../specimen/${encodeURIComponent(item)}/`;
-  const b = await fetch(base + 'book.json').then(r => r.json());
+  const b = await fetch(base + 'book.json').then(r => { if (!r.ok) throw new Error('not found'); return r.json(); });
   const ids = b.pages.map(p => p.id);
   const byId = Object.fromEntries(b.pages.map(p => [p.id, p]));
-  // light books: scans from Gpura's IIIF image server (book.json image_base), others: copies next to the data
-  const scan = (m, p, canvas, base) => m.image_base ? m.image_base + String(canvas || +p.slice(1)).padStart(4, '0') + (m.image_suffix || '.jpg/full/1200,/0/default.jpg') : base + p + '.jpg';
+  // The scan of a page, from its data file: light books' scans come from Gpura's IIIF image server at most 1200 px
+  // wide (never wider than the scan: the server refuses to upscale), other books' are copies next to the data.
+  const scanOf = (p, dd) => {
+    if (dd && dd.image) return /^https?:/.test(dd.image) ? dd.image : base + dd.image;
+    const canvas = byId[p].canvas || +p.slice(1);
+    return b.image_base ? (S.scan ? S.scan(b.image_base, canvas, dd && dd.width) : b.image_base + String(canvas).padStart(4, '0') + '.jpg/full/max/0/default.jpg') : base + p + '.jpg';
+  };
   const cache = {};
-  const load = p => cache[p] || (cache[p] = fetch(`${base}data/${p}.json`).then(r => r.json()));
-  const svg = document.getElementById('svg'), text = document.getElementById('text');
-  const book = document.getElementById('book');
-  book.textContent = b.title_en ? `${b.title} · ${b.title_en}` : b.title;
-  book.href = `../book/?b=${encodeURIComponent(item)}`;
-  document.title = (b.title_en || b.title) + ' · Reader';
-  const label = p => `Page ${parseInt(p.id.slice(1), 10)}${p.printed ? ' · printed ' + p.printed : ''}`;
-  const sel = document.getElementById('page'), chap = document.getElementById('chap');
-  sel.innerHTML = b.pages.map(p => `<option value="${p.id}">${esc(label(p))}</option>`).join('');
+  const load = p => cache[p] || (cache[p] = fetch(`${base}data/${p}.json`).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }));
+  const svg = $('svg'), img = $('img'), text = $('text'), scanBox = $('scanbox'), body = $('body'), reader = $('main');
+  $('book').innerHTML = `<span class="ml">${esc(b.title)}</span>${b.title_en || b.date ? `<small>${esc([b.title_en, b.date].filter(Boolean).join(' · '))}</small>` : ''}`;
+  $('book').href = $('back').href = `../book/?b=${encodeURIComponent(item)}`;
+  if (b.gpura_item) { $('atgpura').href = b.gpura_item; $('atgpura').hidden = false; }
+  document.title = (b.title_en || b.title) + ' · Reader · Gpura Corpus';
+  $('lipi-seg').outerHTML = S.lipiSeg ? S.lipiSeg() : '';
+  const pnum = id => parseInt(id.slice(1), 10);
+  const label = p => S.pageLabel ? S.pageLabel(pnum(p.id), p.printed) : `Scan page ${pnum(p.id)}${p.printed ? ' · printed p. ' + p.printed : ''}`;
+  const sel = $('page'), chap = $('chap');
+  // the page menu: the full label, shortened on a phone so the page number stays visible
+  const phone = matchMedia('(max-width: 768px)');
+  const fillPages = () => { const v = sel.value; sel.innerHTML = b.pages.map(p => `<option value="${p.id}">${esc(phone.matches ? pnum(p.id) + (p.printed ? ' · printed p. ' + p.printed : '') : label(p))}</option>`).join(''); if (v) sel.value = v; };
+  fillPages(); phone.addEventListener?.('change', fillPages);
   chap.innerHTML = '<option value="">Chapters…</option>' + b.toc.map(t => `<option value="${t.page}">${esc(t.title)}</option>`).join('');
   if (!b.toc.length) chap.hidden = true;
+  $('toc').innerHTML = b.toc.map(t => `<li><a href="#${t.page}" data-p="${t.page}"><span class="ml">${esc(t.title)}</span><span>${pnum(t.page)}</span></a></li>`).join('') ||
+    '<li class="empty-toc">No contents list for this book.</li>';
+  const sm = b.summary || {};
+  // shares of lines by source, rounded so that they add up to 100% (largest remainder)
+  const shares = obj => {
+    const e = Object.entries(obj || {}).sort((x, y) => y[1] - x[1]), tot = e.reduce((a, [, v]) => a + v, 0) || 1;
+    const raw = e.map(([k, v]) => [k, v * 100 / tot]), out = raw.map(([k, v]) => [k, Math.floor(v)]);
+    let left = 100 - out.reduce((a, [, v]) => a + v, 0);
+    raw.map(([, v], i) => [v - Math.floor(v), i]).sort((x, y) => y[0] - x[0]).forEach(([, i]) => { if (left > 0) { out[i][1]++; left--; } });
+    return out;
+  };
+  const badge = reviewed => `<span class="badge ${reviewed ? 'outline' : 'automatic'}"><span class="dot"></span>${reviewed ? STATUS.reviewed : STATUS.automatic}</span>`;
+  $('about').innerHTML = `
+    ${badge(sm.reviewed)}
+    <span>${(sm.lines || 0).toLocaleString('en-IN')} lines on ${sm.pages_encoded || ids.length} pages. Text: ${shares(sm.sources).map(([k, v]) => esc(SRC[k] || k) + ' ' + v + '%').join(', ')}.</span>
+    <span>Keys: [ ] page, anywhere; ←/→ page and ↑/↓ line with the scan or text in focus. Choose a line to see it on the scan; in Text view its image appears under it.</span>
+    <span>Gpura Corpus is an independent project, not gpura.org.</span>
+    <a href="../book/?b=${encodeURIComponent(item)}#downloads">Download the files</a>`;
   const chapterOf = p => { let c = ''; for (const t of b.toc) if (ids.indexOf(t.page) <= ids.indexOf(p)) c = t.page; return c; };
-  const SRC = {sarvam: 'Sarvam', gpura: 'Gpura', ai: 'AI', tesseract: 'Tesseract', reviewed: 'checked'};
-  let cur = null;
+  const isFlag = l => l.unclear || l.src === 'tesseract' || l.src === 'ai';
+  let cur = null, d = null, selId = null;
+  let view = phone.matches ? 'text' : 'both';
 
+  function setView(v) {
+    view = v; body.dataset.view = v; reader.dataset.view = v;
+    document.querySelectorAll('button[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.view === v)));
+    if (selId) select(selId, 'view');
+  }
+  document.querySelectorAll('button[data-view]').forEach(x => x.addEventListener('click', () => setView(x.dataset.view)));
+  $('boxes').addEventListener('click', e => { const on = scanBox.classList.toggle('show-boxes'); e.currentTarget.setAttribute('aria-pressed', String(on)); });
+  $('more').addEventListener('click', e => {
+    const open = $('toolbar').classList.toggle('more-open');
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  });
+
+  const lineOf = id => { for (const r of (d && d.regions) || []) for (const l of r.lines) if (l.id === id) return l; return null; };
+  function strip(l) {    // the chosen line's image under its text (Text view)
+    const w = Math.min(text.clientWidth - 48, 640);
+    if (!d || w <= 0 || !l.bbox || scanBox.classList.contains('failed')) return '';
+    const [x, y, bw, bh] = l.bbox, pad = 6, s = w / (bw + 2 * pad);
+    return `<span class="strip" role="img" aria-label="This line on the scan" style="width:${w}px;height:${Math.round((bh + 2 * pad) * s)}px;background-image:url('${esc(img.src)}');background-size:${Math.round(d.width * s)}px auto;background-position:${-Math.round((x - pad) * s)}px ${-Math.round((y - pad) * s)}px"></span>`;
+  }
   function select(id, from) {
-    document.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+    document.querySelectorAll('.rd-line.sel, rect.sel').forEach(e => e.classList.remove('sel'));
+    text.querySelectorAll('.rd-line[aria-current]').forEach(e => { e.removeAttribute('aria-current'); e.tabIndex = -1; });
+    text.querySelectorAll('.strip').forEach(e => e.remove());
+    selId = id;
     if (!id) return;
-    const a = svg.querySelector(`[data-id="${id}"]`), t = text.querySelector(`[data-id="${id}"]`);
-    if (a) a.classList.add('on');
-    if (t) { t.classList.add('on'); if (from === 'scan') t.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+    const t = text.querySelector(`.rd-line[data-id="${id}"]`), r = svg.querySelector(`rect[data-id="${id}"]`), l = lineOf(id);
+    if (t) {          // roving tabindex: the selected line is the one Tab reaches in the text
+      text.querySelectorAll('.rd-line[tabindex="0"]').forEach(e => { e.tabIndex = -1; });
+      t.classList.add('sel'); t.setAttribute('aria-current', 'true'); t.tabIndex = 0;
+    }
+    if (r) r.classList.add('sel');
+    if (t && l && view === 'text') t.insertAdjacentHTML('beforeend', strip(l));
+    if (t && from === 'key') t.focus({preventScroll: true});
+    if (t && from !== 'text') t.scrollIntoView({block: 'nearest', behavior: from === 'load' ? 'auto' : SMOOTH});
+    if (r && l && from !== 'scan' && view !== 'text' && d && img.clientWidth) {
+      const s = img.clientWidth / d.width, top = scanBox.querySelector('.page').offsetTop + l.bbox[1] * s;
+      if (top < scanBox.scrollTop + 20 || top > scanBox.scrollTop + scanBox.clientHeight - 40 || from === 'load')
+        scanBox.scrollTo({top: Math.max(0, top - scanBox.clientHeight / 3), behavior: from === 'load' ? 'auto' : SMOOTH});
+    }
+    if (from !== 'load' && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
   }
 
-  async function show(p) {
+  function renderText(p) {
+    const regs = (d.regions || []).filter(r => r.lines.length);
+    if (!regs.some(r => r.lines.some(l => l.text))) {
+      text.innerHTML = `<p class="no-text ui">${d.non_text ? 'No text: a cover, endpaper, blank page or plate.' : 'No encoded lines on this page.'}</p>`;
+      return 0;
+    }
+    let n = 0;
+    text.innerHTML = `<div class="page-text"><p class="page-no ui">${esc(label(byId[p]))}</p>` + regs.map(r => `<div class="region ${esc(r.type)}">` + r.lines.map(l => {
+      const f = isFlag(l);
+      return `<span class="rd-line${f ? ' flag' : ''}" data-id="${l.id}" tabindex="${n++ ? -1 : 0}" title="${l.id} · ${esc(SRC[l.src] || l.src)}${l.unclear ? ' · uncertain' : ''}">${esc(l.text) || '&nbsp;'}</span>`;
+    }).join('') + '</div>').join('') + '</div>';
+    return n;
+  }
+  function renderBoxes() {
+    svg.setAttribute('viewBox', `0 0 ${d.width} ${d.height}`);
+    svg.innerHTML = (d.regions || []).flatMap(r => r.lines.map(l => {
+      const [x, y, w, h] = l.bbox;
+      return `<rect data-id="${l.id}" x="${x}" y="${y}" width="${w}" height="${h}"${isFlag(l) ? ' class="flag"' : ''}><title>${esc(l.text)}</title></rect>`;
+    })).join('');
+  }
+  function foot(p, n) {
+    const counts = {}; let flagged = 0, reviewed = 0;
+    (d.regions || []).forEach(r => r.lines.forEach(l => { counts[l.src] = (counts[l.src] || 0) + 1; if (isFlag(l)) flagged++; if (l.src === 'reviewed') reviewed++; }));
+    const srcs = Object.entries(counts).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${esc(SRC[k] || k)} ${v}`).join(' · ');
+    const report = `https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md&title=${encodeURIComponent(`Feedback: ${b.title_en || item}, page ${pnum(p)}`)}`;
+    $('foot').innerHTML = (n ? `${badge(reviewed === n)}
+      <span class="src" title="Where the text of each line comes from">${n} lines: ${srcs}</span>
+      ${flagged ? `<span class="src"><span class="legend-flag"></span>${flagged} uncertain</span>` : ''}
+      ${d.unplaced ? `<span class="src">${d.unplaced} source lines not placed on this page</span>` : ''}` : `<span>No lines on this page.</span>`) +
+      `<span class="spacer"></span><button type="button" id="copy">Copy link to this line</button><a href="${base}#${p}">Inspect this page</a><a href="${report}">Report a problem</a><span>Independent project, not gpura.org</span>`;
+  }
+
+  async function show(p, line) {
     if (!byId[p]) p = ids[0];
-    cur = p;
-    const d = await load(p);
-    if (cur !== p) return;
+    cur = p; selId = null;
+    img.onload = null;
     const i = ids.indexOf(p);
     sel.value = p; chap.value = chapterOf(p);
-    document.getElementById('prev').disabled = i <= 0;
-    document.getElementById('next').disabled = i >= ids.length - 1;
-    document.getElementById('pos').textContent = `${i + 1} / ${ids.length}`;
-    if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p);
-    svg.setAttribute('viewBox', `0 0 ${d.width} ${d.height}`);
-    let s = `<image href="${/^https?:/.test(d.image) ? d.image : base + d.image}" x="0" y="0" width="${d.width}" height="${d.height}" preserveAspectRatio="none"/>`;
-    let h = '', n = 0;
-    for (const r of d.regions) {
-      if (!r.lines.length) continue;
-      h += `<div class="rg ${esc(r.type)}">`;
-      for (const l of r.lines) {
-        const [x, y, w, hh] = l.bbox;
-        s += `<rect class="ln" data-id="${l.id}" x="${x}" y="${y}" width="${w}" height="${hh}"><title>${esc(l.text)}</title></rect>`;
-        const flag = l.unclear || l.src === 'tesseract' || l.src === 'ai';
-        h += `<span class="l${flag ? ' flag' : ''}" data-id="${l.id}" title="${l.id} · ${SRC[l.src] || l.src}${l.unclear ? ' · uncertain' : ''}">${esc(l.text) || '&nbsp;'}${flag ? `<small>${l.unclear && !(l.src === 'tesseract' || l.src === 'ai') ? 'uncertain' : (SRC[l.src] || l.src)}</small>` : ''}</span>`;
-        n++;
-      }
-      h += '</div>';
-    }
-    if (!n) h = `<p class="empty">${d.non_text ? 'No text: a cover, endpaper, blank page or plate.' : 'No encoded lines on this page.'}</p>`;
-    const report = `https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md&title=${encodeURIComponent(`Feedback: ${b.title_en || item}, page ${parseInt(p.slice(1), 10)}`)}`;
-    h += `<div class="foot"><span>${n} lines${d.unplaced ? ` · ${d.unplaced} source lines not placed on this page` : ''}</span>
-      <a href="${base}#${p}">Inspect the encoding of this page</a><a href="${report}">Report a problem on this page</a></div>
-      <div class="legend">Dotted underline: text from Tesseract or an AI reading, or marked uncertain. Hover a line for its ID and source.</div>`;
-    svg.innerHTML = s; text.innerHTML = h;
+    $('prev').disabled = $('first').disabled = i <= 0;
+    $('next').disabled = $('last').disabled = i >= ids.length - 1;
+    $('pos').textContent = `${i + 1} / ${ids.length}`;
+    $('announce').textContent = `${label(byId[p])}, page ${i + 1} of ${ids.length}`;
+    const c = chapterOf(p);
+    document.querySelectorAll('#toc a').forEach(a => { if (a.dataset.p === c) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    const want = line && line.startsWith(p + '_') ? line : null;
+    if (!want && location.hash !== '#' + p) history.replaceState(null, '', '#' + p);
+    text.innerHTML = '<p class="no-text ui">Loading…</p>';
+    try { d = await load(p); } catch (e) { d = {regions: [], width: 1, height: 1, image: ''}; }
+    if (cur !== p) return;
+    scanBox.querySelector('.no-scan')?.remove();
+    scanBox.classList.remove('failed');
+    img.alt = `Scan of ${label(byId[p]).toLowerCase()}`;
+    const src = scanOf(p, d);
+    if (img.getAttribute('src') !== src) { img.removeAttribute('data-iiif-retry'); img.src = src; }
+    const n = renderText(p); renderBoxes(); foot(p, n);
+    text.scrollTop = 0;
+    if (want) {   // the line is selected at once in Text view; with the scan shown, once the scan has its size
+      if (view === 'text' || (img.complete && img.naturalWidth)) select(want, 'load');
+      else img.onload = () => { img.onload = null; if (cur === p) select(want, 'load'); };
+    } else scanBox.scrollTop = 0;
     // preload the neighbours
-    [ids[i - 1], ids[i + 1]].filter(Boolean).forEach(q => { load(q); new Image().src = scan(b, q, byId[q].canvas, base); });
+    [ids[i - 1], ids[i + 1]].filter(Boolean).forEach(q => { load(q).then(dd => { new Image().src = scanOf(q, dd); }, () => {}); });
   }
+  img.addEventListener('error', () => {      // no scan: hide the line boxes, keep the text, still select a linked line
+    scanBox.classList.add('failed');
+    if (!scanBox.querySelector('.no-scan')) scanBox.insertAdjacentHTML('beforeend', '<p class="no-scan">The scan could not be loaded. The text is still here: choose Text.</p>');
+    if (img.onload) { const f = img.onload; img.onload = null; f(); }
+  });
 
-  svg.addEventListener('mouseover', e => { const id = e.target.dataset && e.target.dataset.id; if (id) select(id, 'scan'); });
-  svg.addEventListener('click', e => { const id = e.target.dataset && e.target.dataset.id; if (id) select(id, 'scan'); });
-  text.addEventListener('mouseover', e => { const el = e.target.closest('.l'); if (el) select(el.dataset.id, 'text'); });
-  document.getElementById('boxes').addEventListener('change', e => svg.classList.toggle('boxes', e.target.checked));
-  svg.classList.add('boxes');
-  const go = d => { const i = ids.indexOf(cur) + d; if (i >= 0 && i < ids.length) { show(ids[i]); window.scrollTo({top: 0}); } };
-  document.getElementById('prev').onclick = () => go(-1);
-  document.getElementById('next').onclick = () => go(1);
+  text.addEventListener('click', e => { const t = e.target.closest('.rd-line'); if (t) select(t.dataset.id, 'text'); });
+  text.addEventListener('keydown', e => {
+    const t = e.target.closest('.rd-line');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(t.dataset.id, 'text'); }
+  });
+  text.addEventListener('mouseover', e => {
+    const t = e.target.closest('.rd-line');
+    svg.querySelectorAll('rect.hover').forEach(r => r.classList.remove('hover'));
+    if (t) svg.querySelector(`rect[data-id="${t.dataset.id}"]`)?.classList.add('hover');
+  });
+  svg.addEventListener('click', e => { const r = e.target.closest('rect'); if (r) select(r.dataset.id, 'scan'); });
+  svg.addEventListener('mouseover', e => {
+    const r = e.target.closest('rect');
+    text.querySelectorAll('.rd-line.hover').forEach(x => x.classList.remove('hover'));
+    if (r) text.querySelector(`.rd-line[data-id="${r.dataset.id}"]`)?.classList.add('hover');
+  });
+  const go = delta => { const i = ids.indexOf(cur) + delta; if (i >= 0 && i < ids.length) show(ids[i]); };
+  $('prev').onclick = () => go(-1);
+  $('next').onclick = () => go(1);
+  $('first').onclick = () => show(ids[0]);
+  $('last').onclick = () => show(ids[ids.length - 1]);
   sel.onchange = () => show(sel.value);
   chap.onchange = () => chap.value && show(chap.value);
-  document.addEventListener('keydown', e => {
-    if (e.target.closest('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === '[' || e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-    if (e.key === ']' || e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  $('toc').addEventListener('click', e => { const a = e.target.closest('a[data-p]'); if (a) { e.preventDefault(); show(a.dataset.p); } });
+  $('foot').addEventListener('click', e => {
+    const a = e.target.closest('#copy');
+    if (!a) return;
+    const link = location.origin + location.pathname + location.search + '#' + (selId && selId.startsWith(cur + '_') ? selId : cur);
+    navigator.clipboard?.writeText(link).then(() => { a.textContent = 'Link copied'; setTimeout(() => { a.textContent = 'Copy link to this line'; }, 1500); }, () => {});
   });
-  window.addEventListener('hashchange', () => { const p = location.hash.slice(1); if (p && p !== cur) show(p); });
-  show(location.hash.slice(1) || (b.toc[0] && b.toc[0].page) || ids[0]);
-})().catch(e => { document.getElementById('text').innerHTML = '<p>Could not load this book: ' + e.message + '</p>'; });
+  document.addEventListener('keydown', e => {
+    const t = e.target;
+    if (t.closest('input,select,textarea,[contenteditable]') || e.ctrlKey || e.metaKey || e.altKey) return;
+    // [ and ] page from anywhere; arrow keys only with focus in the scan or text, or on the page itself
+    // (not in the contents list, the toolbar or the site header, where they keep their usual job)
+    const arrows = t === document.body || t === document.documentElement || !!t.closest('.rd-body');
+    if (e.key === '[' || (e.key === 'ArrowLeft' && arrows)) { e.preventDefault(); go(-1); }
+    else if (e.key === ']' || (e.key === 'ArrowRight' && arrows)) { e.preventDefault(); go(1); }
+    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && arrows) {
+      const all = [...text.querySelectorAll('.rd-line')].map(x => x.dataset.id);
+      if (!all.length) return;
+      const at = all.indexOf(selId);
+      select(all[Math.max(0, Math.min(all.length - 1, at < 0 ? 0 : at + (e.key === 'ArrowDown' ? 1 : -1)))], 'key');
+      e.preventDefault();
+    }
+  });
+  window.addEventListener('hashchange', () => {
+    const h = location.hash.slice(1), p = h.split('_')[0];
+    if (!/^p\d+(_|$)/.test(h)) return;
+    if (p && p !== cur) show(p, h);
+    else if (h.includes('_') && h !== selId) select(h, 'link');
+  });
+  window.addEventListener('resize', () => { if (selId && view === 'text') select(selId, 'text'); });
+  setView(view);
+  const sh = document.querySelector('.site-header');
+  if (sh) ro?.observe(sh);
+  fit();
+  const h = /^p\d+(_|$)/.test(location.hash.slice(1)) ? location.hash.slice(1) : '';
+  show(h.split('_')[0] || (b.toc[0] && b.toc[0].page) || ids[0], h);
+})().catch(e => { document.getElementById('text').innerHTML = '<p class="no-text ui">Could not load this book: ' + String(e.message).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</p>'; });
 </script>
 </body>
 </html>

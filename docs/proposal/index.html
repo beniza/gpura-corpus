@@ -3,50 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gpura Corpus Proposal</title>
+<title>Proposal · Gpura Corpus</title>
+<meta name="description" content="A draft proposal prepared for Gpura, for public review: what a text corpus of Gpura&#x27;s collection would let people do, what the 100-book pilot showed, and the questions for reviewers.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+Malayalam:wght@400;600&display=swap">
-<style>
-/* Layout: single reading column; English and Malayalam versions as two labelled blocks */
-:root{--bg:#F4F5F3;--surface:#FFFFFF;--fg:#1B2220;--muted:#5A6662;--line:#D3D9D5;--accent:#2B6A8A;
-  --f-display:"Spectral",Georgia,serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-ml:"Noto Serif Malayalam","Manjari","Rachana",serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141917;--surface:#1C2320;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141917;--surface:#1C2320;--fg:#E4EAE7;--muted:#9AA7A2;--line:#33403B;--accent:#7DB8D6;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.7}
-.wrap{max-width:760px;margin:0 auto;padding-block:48px 80px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:40px}
-h1,h2{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
-h1{font-size:clamp(2rem,5vw,2.6rem)} h2{font-size:1.3rem}
-a{color:var(--accent)}
-.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
-section{display:flex;flex-direction:column;gap:14px}
-p{margin:0}
-.ml p{font-family:var(--f-ml);line-height:2;font-size:1.02rem}
-.note{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
-</style>
-<script src="../nav.js" defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script src="../nav.js"></script>
 </head>
 <body>
-<div class="wrap">
-  <header style="display:flex;flex-direction:column;gap:12px">
-    <span class="eyebrow"><a href="../" style="color:inherit">Gpura corpus</a> · proposal</span>
-    <h1>A Gpura Corpus</h1>
-    <p style="color:var(--muted)">A short proposal to the Granthappura team, in English and Malayalam.</p>
+<main class="container article" id="main">
+  <header class="article-head">
+    <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../">Home</a></li><li aria-hidden="true">/</li><li>About</li><li aria-hidden="true">/</li><li aria-current="page">Proposal</li></ol></nav>
+    <h1>A text corpus for Gpura: a proposal for review</h1>
+    <p class="draft-label">Draft proposal prepared for Gpura, for public review. Gpura has not yet approved this wording.</p>
   </header>
-
-  <section lang="en" aria-labelledby="en">
-    <h2 id="en">English</h2>
-    <p>By a “Gpura corpus” I mean a structured, machine-readable companion to the scans: for every item, a standardised digital edition that records not just the words but how they appear on the page. Each page would have a layout file (ALTO or PAGE-XML) capturing text regions, line breaks, tables, illustrations and their exact positions on the scan. Each item would have a TEI XML edition encoding its logical structure (chapters, headings, verse, notes) together with its catalogue metadata, with every passage linked back to its page image through the IIIF service Gpura already runs. Plain-text exports would be generated from the same source. The goal is that nothing significant is lost in moving from paper to digital: someone working only from the corpus files should be able to reconstruct what the page said (the text), where it said it (the structure), and what the item is (the metadata).</p>
-    <p>This directly serves Gpura’s mission of preservation and open access. Scans preserve how a page looks, but its content stays locked in images, and OCR text without structure loses layout, tables and context. A standards-based corpus preserves both, in open formats that will outlive any particular website or software. With Gpura’s agreement, the corpus can be published openly in standard formats, and copies kept in several places make the collection far safer from loss. It also widens access: people could search the full text of the collection, quote and cite exact passages, and reuse the material in research, education and Malayalam language technology. The existing OCR output is a ready starting point, and recording it in a structured form makes later corrections easy to add and keep. Using established standards (TEI, ALTO/PAGE, IIIF) means Gpura’s work will work with existing digital-humanities tools instead of needing custom software.</p>
-  </section>
-
-  <section class="ml" lang="ml" aria-labelledby="ml">
-    <h2 id="ml">മലയാളം</h2>
-    <p>ഗ്രന്ഥപ്പുരയിലെ ഓരോ ഇനത്തിന്റെയും (പുസ്തകങ്ങൾ, ആനുകാലികങ്ങൾ, പത്രങ്ങൾ, കൈയെഴുത്തുപ്രതികൾ) സ്കാൻ ചെയ്ത പേജുകൾക്കൊപ്പം സൂക്ഷിക്കുന്ന, ഘടനാപരവും യന്ത്രങ്ങൾക്ക് വായിക്കാവുന്നതുമായ (machine-readable) ഡിജിറ്റൽ പതിപ്പാണ് ഗ്രന്ഥപ്പുര കോർപ്പസ് (Gpura Corpus) എന്നതുകൊണ്ട് ഉദ്ദേശിക്കുന്നത്. ഓരോ പേജിലെയും എഴുത്തുഭാഗങ്ങൾ, വരികൾ, തലക്കെട്ടുകൾ, പട്ടികകൾ, ചിത്രങ്ങൾ എന്നിവയും സ്കാനിൽ അവയുടെ കൃത്യമായ സ്ഥാനവും ALTO അല്ലെങ്കിൽ PAGE-XML ഫോർമാറ്റിൽ രേഖപ്പെടുത്തും. ഓരോ ഇനത്തിന്റെയും ഘടനയും (അധ്യായങ്ങൾ, തലക്കെട്ടുകൾ, പദ്യഭാഗങ്ങൾ, കുറിപ്പുകൾ) കാറ്റലോഗ് വിവരങ്ങളും (metadata) TEI-XML ഫോർമാറ്റിൽ സൂക്ഷിക്കും. ഗ്രന്ഥപ്പുര ഇപ്പോൾത്തന്നെ IIIF വഴി ലഭ്യമാക്കുന്ന പേജ് ചിത്രങ്ങളുമായി ഓരോ ഭാഗവും ബന്ധിപ്പിക്കും. ഇതേ ഉറവിടത്തിൽ നിന്ന് സാധാരണ ടെക്സ്റ്റ് രൂപങ്ങളും തയ്യാറാക്കാം. കടലാസിൽ നിന്ന് ഡിജിറ്റലിലേക്കുള്ള മാറ്റത്തിൽ പ്രധാനപ്പെട്ട ഒന്നും നഷ്ടപ്പെടരുത് എന്നതാണ് ലക്ഷ്യം. കോർപ്പസ് ഫയലുകൾ മാത്രം ഉപയോഗിച്ച് ഒരു പേജിൽ എന്ത് എഴുതിയിരുന്നു (പാഠം), എവിടെ എഴുതിയിരുന്നു (ഘടന), ആ ഇനം എന്താണ് (മെറ്റാഡാറ്റ) എന്നിവ പുനഃസൃഷ്ടിക്കാൻ കഴിയണം.</p>
-    <p>സംരക്ഷണവും സ്വതന്ത്ര ലഭ്യതയും എന്ന ഗ്രന്ഥപ്പുരയുടെ ലക്ഷ്യത്തെ ഇത് നേരിട്ട് പിന്തുണയ്ക്കുന്നു. സ്കാനുകൾ പേജിന്റെ രൂപം സംരക്ഷിക്കുന്നുണ്ടെങ്കിലും ഉള്ളടക്കം ചിത്രങ്ങളിൽ ഒതുങ്ങിനിൽക്കുന്നു. ഘടനയില്ലാത്ത OCR ടെക്സ്റ്റിലാകട്ടെ പേജ് വിന്യാസവും പട്ടികകളും സന്ദർഭവും നഷ്ടപ്പെടുന്നു. തുറന്ന മാനദണ്ഡങ്ങൾ (open standards) ഉപയോഗിച്ച് തയ്യാറാക്കുന്ന കോർപ്പസ് ഇവ രണ്ടും സംരക്ഷിക്കും. ഏതെങ്കിലും ഒരു വെബ്‌സൈറ്റിനെയോ സോഫ്റ്റ്‌വെയറിനെയോ ആശ്രയിക്കാതെ അത് ദീർഘകാലം നിലനിൽക്കുകയും ചെയ്യും. ഗ്രന്ഥപ്പുരയുടെ അനുമതിയോടെ കോർപ്പസ് തുറന്ന രൂപത്തിൽ പ്രസിദ്ധീകരിക്കാം; പല സ്ഥലങ്ങളിൽ പകർപ്പുകൾ സൂക്ഷിക്കാനും കഴിയും. ഇത് ശേഖരം നഷ്ടപ്പെടാനുള്ള സാധ്യത ഗണ്യമായി കുറയ്ക്കും. മുഴുവൻ ശേഖരത്തിലും ടെക്സ്റ്റ് തിരയാനും കൃത്യമായ ഭാഗങ്ങൾ ഉദ്ധരിക്കാനും ഗവേഷണത്തിനും വിദ്യാഭ്യാസത്തിനും മലയാളം ഭാഷാ സാങ്കേതികവിദ്യയ്ക്കും ഇത് ഉപയോഗിക്കാനും സാധിക്കും. നിലവിലുള്ള OCR ടെക്സ്റ്റ് ഒരു തുടക്കമായി ഉപയോഗിക്കാം. അതിലെ തെറ്റുകൾ തിരുത്താൻ ഇനിയും പരിശ്രമം വേണ്ടിവരും. എന്നാൽ ഘടനാപരമായ രൂപത്തിൽ സൂക്ഷിക്കുന്നതിനാൽ ഓരോ തിരുത്തലും കൃത്യമായ സ്ഥാനത്ത് ചേർക്കാനും നിലനിർത്താനും കഴിയും.</p>
-  </section>
-
-  <p class="note">See it applied: the <a href="../walkthrough/">walkthrough</a> explains the idea on three real pages, and the <a href="../specimen/american-aikyanadu-1971/">working specimen</a> shows those pages fully encoded.</p>
-</div>
+  <nav class="on-page" aria-labelledby="h-onpage"><h2 id="h-onpage">On this page</h2><ol><li><a href="#gpura-today">Gpura today</a></li><li><a href="#the-problem-with-the-text-we-have">The problem with the text we have</a></li><li><a href="#what-the-corpus-would-let-people-do">What the corpus would let people do</a></li><li><a href="#what-the-corpus-is">What the corpus is</a></li><li><a href="#what-the-pilot-has-shown">What the pilot has shown</a></li><li><a href="#questions-for-reviewers">Questions for reviewers</a></li><li><a href="#how-to-give-feedback">How to give feedback</a></li><li><a href="#licence-and-publication">Licence and publication</a></li></ol></nav>
+  <div class="article-body">
+<p>Gpura is a free online archive of Kerala and Malayalam material. Its scans can be read by anyone, but the text that comes with them cannot yet be searched, cited or built on. We propose to turn the archive into a corpus: for every page, the text, where each line sits on the scan, and the item's catalogue record, in open standard formats and linked to Gpura's own images. A pilot has already done this for 100 books.</p>
+<p>We would like librarians, scholars, language-technology people, Malayalam readers and funders to tell us whether this is the right plan. The questions we most need answered are <a href="#questions-for-reviewers">at the end</a>.</p>
+<h2 id="gpura-today">Gpura today</h2>
+<p>Gpura (<span lang="ml">ഗ്രന്ഥപ്പുര</span>, Granthappura), now called the Keralam Digital Archive, collects and digitises material related to Kerala, in every language and script: manuscripts, printed books, periodicals, pictures, audio and video. Everything is free to view at <a href="https://gpura.org">gpura.org</a>.</p>
+<p>It began in 2009 as Shiju Alex's own digitisation work. By 2021 that collection held more than 2,000 documents and 120,000 pages. In 2022 it became the main project of the <a href="https://indicarchive-org.pages.dev">Indic Digital Archive Foundation</a>, a non-profit that also runs the <a href="https://olam.in">Olam</a> dictionary.</p>
+<p>On 30 November 2026 gpura.org listed 10,975 documents and 1,233,212 pages in 17 languages, by 2,394 authors, in 48 collections.</p>
+<h2 id="the-problem-with-the-text-we-have">The problem with the text we have</h2>
+<p>Many of Gpura's items come with text. In our survey of the catalogue, about 2,800 items had text for each page and about 3,100 more named a whole-book text file. That text was made by AI models, and nobody has checked it.</p>
+<ul>
+<li><strong>Where it came from.</strong> In a sample of 276 pages, 260 ended with a disclaimer naming Google's Gemini 2.0 Flash. 45 started with the model's chat preamble ("Here is the text extracted from the image:"). 12 held a chat reply instead of a transcription. In the pilot we found replies such as "I'm unable to find any text in the image you sent."</li>
+<li><strong>Where it sits.</strong> The text is attached to each page as one block. Nothing records which printed line a sentence comes from, so a reader cannot check a sentence against the scan without hunting for it.</li>
+<li><strong>Whether it is true.</strong> On good pages the text is accurate: about 0.5–0.8% of characters wrong on the pages we compared. On some pages the model invented text. On page 8 of an 1893 issue of <em>Malankara Idavaka Pathrika</em>, Gpura's text is a modern-sounding essay, with one paragraph repeated, that has nothing to do with the printed page. When we checked 117 books before the pilot, the text of 17 did not match their scans (5 of those 17 were handwritten manuscripts).</li>
+<li><strong>Who can find it.</strong> Gpura's search covers catalogue records only: titles, alternate titles, abstracts and the names of people credited. A word printed inside a book cannot be found.</li>
+</ul>
+<h2 id="what-the-corpus-would-let-people-do">What the corpus would let people do</h2>
+<p>Each item below is something people cannot do with Gpura today. Some need only the corpus files; others need Gpura, Olam or another project to build on them.</p>
+<h3 id="search-the-words-inside-the-books">Search the words inside the books</h3>
+<p>Search gpura.org for <span lang="ml">വൂൾസ്തോർപ്പ്</span> (Woolsthorpe) and you get "0 documents" (30 November 2026). The word is printed on viewer page 156 of a 1957 Malayalam biography of Isaac Newton that Gpura holds. In the corpus that word is in a line with a known place on the scan, so a search can return the line and open the page at it: <a href="../read/?b=1957-sir-isaac-newton#p156_r04_l003">Newton, page 156</a>.</p>
+<p>A corpus search for Malayalam has to match old and new spellings (<span lang="ml">ൻറ</span> and <span lang="ml">ന്റ</span>, chillu forms) and transliterated queries. That work is part of the proposal; it is not built yet.</p>
+<h3 id="read-the-text-line-by-line-on-gpuras-own-viewer">Read the text line by line on Gpura's own viewer</h3>
+<p>Gpura already publishes its images through IIIF, a standard many digital libraries use. The corpus can add each line to Gpura's IIIF manifests as a W3C Web Annotation: the line's text and its outline on the scan. Any IIIF viewer that reads them, on gpura.org or elsewhere, could then show the text beside the line it belongs to and let a reader select a line on the scan and copy its text. With the IIIF Content Search API, readers could also search within a book. This needs Gpura to host the annotations; we propose that it does.</p>
+<h3 id="cite-a-passage">Cite a passage</h3>
+<p>Each release would be archived with a DOI (on Zenodo, for example), so a thesis can cite "Gpura Corpus v0.3" and a reader can get exactly that version later. Every book, page and line would have a permanent web address that survives new releases.</p>
+<h3 id="load-the-corpus-as-a-dataset">Load the corpus as a dataset</h3>
+<p>Each release would also be published as a dataset where language-technology people look for data. The main place would be Hugging Face, as Parquet files, with Zenodo giving each release its DOI. Kaggle Datasets could carry it too, and so could Indian-language collections such as AI4Bharat's (a research lab at IIT Madras that publishes datasets such as IndicCorp v2 on Hugging Face), if they agree.</p>
+<p>The dataset would have one row per printed line: its text, its coordinates, where the text came from, its quality scores, the book's catalogue record, and a link to the line's image. The image itself need not be copied, because Gpura's image server cuts any region out of a page on request. For example, this address returns the image of line 3 of region 4 on viewer page 156 of the 1957 Newton biography:</p>
+<p><code>https://iiif.gpura.org/iiif/3/1957-sir-isaac-newton__0156.jpg/137,2093,1495,88/max/0/default.jpg</code></p>
+<p>The corpus text for that line is <span lang="ml">വൂൾസ്തോർപ്പ് ന്യൂട്ടന്റെ പിതൃസഹോദരന്റെ</span>.</p>
+<p>With such a dataset, someone training or testing an OCR or language model could load every Malayalam line, each with its image link, in one line of code. The dataset name below is only an example; nothing is published yet:</p>
+<pre><code class="language-python">from datasets import load_dataset
+lines = load_dataset(&quot;gpura/gpura-corpus&quot;, split=&quot;train&quot;).filter(lambda r: r[&quot;language&quot;] == &quot;ml&quot;)
+</code></pre>
+<p>The source label and score on each row let them keep only the lines whose text matched the scan well. The 100-book pilot alone has 90,403 encoded lines.</p>
+<h3 id="give-dictionaries-dated-examples-of-words-in-use">Give dictionaries dated examples of words in use</h3>
+<p>The foundation runs <a href="https://olam.in">Olam</a>, an open English–Malayalam and Malayalam–Malayalam dictionary. A corpus can give Olam what a printed dictionary rarely has: dated examples of each word, each one a click away from the page it was printed on.</p>
+<ul>
+<li><strong>Dated citations.</strong> <span lang="ml">ആകർഷണശക്തി</span> ("force of attraction") is printed on pages <a href="../read/?b=1957-sir-isaac-newton#p034">34</a> and <a href="../read/?b=1957-sir-isaac-newton#p079">79</a> of the 1957 Newton biography. Across the whole archive, the same search gives each headword a list of uses by year, and its earliest use in Gpura's holdings.</li>
+<li><strong>New words and old spellings.</strong> The corpus vocabulary minus Olam's headwords is a list of candidate entries. Old spellings mapped to modern headwords (<span lang="ml">ഉണ്ടു്</span> with its samvruthokaram, beside <span lang="ml">ഉണ്ട്</span>) let a dictionary find both.</li>
+<li><strong>Gpura's printed dictionaries as data.</strong> Gpura holds printed dictionaries, among them Hermann Gundert's Malayalam–English dictionary of 1872 and an English–Malayalam dictionary of 1907. The pilot has already turned <a href="../specimen/1872-malayalam-english-google-hermann-gundert/dictionary.html">one page of Gundert</a> into 19 structured entries, split into parts such as headword, transliteration, etymology, gloss, and examples with their sources. A dictionary site can load entries in that form.</li>
+</ul>
+<h3 id="train-ocr-for-old-malayalam-print">Train OCR for old Malayalam print</h3>
+<p>Open-source OCR does badly on these books: Tesseract got 12–25% of characters wrong in our tests, against 0.5–0.8% for Gpura's text. Every line in the corpus pairs an image (its box on the scan, which Gpura's image server can cut out, as in the dataset example above) with text and a label saying where the text came from and how well it matched. That is training data for Malayalam OCR, and it is strongest where OCR is weakest: old orthography and old typefaces. A small subset checked by people would make a test set.</p>
+<h3 id="let-the-malayalam-wikisource-community-correct-the-text">Let the Malayalam Wikisource community correct the text</h3>
+<p>Malayalam Wikisource already proofreads scanned books page by page, with the scan beside the text. Corpus pages could go there for proofreading, and corrections could come back into the corpus as reviewed readings with the reviewer named, while the machine reading stays on record. That would bring in human review from an existing community of proofreaders. It needs agreement with the Wikisource community and a licence that allows it (see the licence question below).</p>
+<h3 id="study-the-language-over-time-across-the-1971-script-reform">Study the language over time, across the 1971 script reform</h3>
+<p>Every page carries its item's date, so word counts can be made by decade. The pilot's 100 books run from before 1875 to after 2000. A linguist could ask, for example, how often <span lang="ml">ഉണ്ടു്</span> and <span lang="ml">ഉണ്ട്</span> are printed in each decade before and after the 1971 script reform. Letter shapes that changed in the reform (<span lang="ml">ൻറ</span> for <span lang="ml">ന്റ</span>, <span lang="ml">ററ</span> for <span lang="ml">റ്റ</span>) are stored as the same standard Unicode, so old and new print can be searched together; the site can still show either script style. The Newton line above is an example: the scan prints <span lang="ml">ന്യൂട്ടന്റെ</span> with the old <span lang="ml">ൻറ</span> shape, and the corpus stores it as <span lang="ml">ന്റ</span>.</p>
+<h3 id="link-people-and-places">Link people and places</h3>
+<p>Gpura's catalogue already names authors, translators, publishers and printers, in both scripts and with their roles. Linking those names, and the people and places named in the text, to Wikidata connects Gpura to other archives. Hermann Gundert, for example, is <a href="https://www.wikidata.org/wiki/Q76578">Q76578</a> on Wikidata. With that link, "every book by or about Gundert" works across spellings and across collections.</p>
+<h3 id="keep-the-text-in-formats-libraries-can-preserve">Keep the text in formats libraries can preserve</h3>
+<p>The corpus uses three published standards, each checked against its official schema on every run:</p>
+<ul>
+<li>PAGE-XML 2019, the master file, for the layout: regions, lines, reading order;</li>
+<li>ALTO 4.4, maintained by the Library of Congress and the ALTO Board, which library and OCR systems read;</li>
+<li>TEI P5, the standard for scholarly text editions, for the book's structure and catalogue record.</li>
+</ul>
+<p>None of these depends on Gpura's website or software, so another library can keep a copy and read it with standard tools. The scans are not copied: every file points to Gpura's own image of the page.</p>
+<h2 id="what-the-corpus-is">What the corpus is</h2>
+<p>For every page of an item, the corpus holds:</p>
+<ul>
+<li>the text, line by line, with a label on each line saying where the text came from (Gpura, Sarvam Vision, an AI model, Tesseract or a reviewer) and how well it matched the scan;</li>
+<li>where each line is on the scan, and the order the lines are read in;</li>
+<li>the item's catalogue record from Gpura, with names in both scripts.</li>
+</ul>
+<p>These are stored as PAGE-XML, ALTO and TEI, plus plain text, and each page links to Gpura's IIIF image. The pipeline that makes them uses Gpura's text where it matches the scan; it does not re-read pages that already have good text.</p>
+<p>How the files are made, with a diagram of the pipeline, and why we chose each standard and tool, is on <a href="../how-it-works/">How it's made</a>.</p>
+<h2 id="what-the-pilot-has-shown">What the pilot has shown</h2>
+<p>The pilot ran on 100 books chosen to cover the collection: eight periods from before 1875 to after 2000, many languages and ten kinds of book. It encoded 3,061 pages: five books whole and about 25 pages from each of the others. A program scored each page against its scan and its source text. The median page:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Median page</th>
+<th>Pages at 95% or more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ink: printed text on the scan that lies inside an encoded line</td>
+<td>98.2%</td>
+<td>63%</td>
+</tr>
+<tr>
+<td>Text: source text the corpus reproduces, by character</td>
+<td>95.8%</td>
+<td>53%</td>
+</tr>
+<tr>
+<td>Order: lines kept in reading order</td>
+<td>92.9%</td>
+<td>44%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prose pages do best (median text 98.2%). Title and picture pages with little text score lowest, mostly because of the line-detector fault described below, followed by tables. By period, pages printed before 1875 score lowest. Every page's score is on the <a href="../results/">Results</a> page.</p>
+<p>The site shows 108 books (3,236 pages) in the <a href="../library/">Library</a>, each with a reader that puts the scan beside its text. All of them can be downloaded as one 44.6 MB ZIP file. The <a href="../showcase/">Showcase</a> shows one page of each layout type.</p>
+<p><strong>Cost.</strong> With Gpura's text, the only cost is computer time. The encoding run for the 100 books took under two hours on one laptop with five workers. For pages Gpura has no text for, Sarvam Vision costs about 0.50 credits (about ₹0.50) a page.</p>
+<p><strong>Limits.</strong> No page has been checked by a person yet; all text is machine-made, and the files say so. Contents pages and tables come out as lines, not as tables. On many-column newspaper and magazine pages only 43–76% of the text was placed in our tests. On 96 pages of the run the line detector found no lines at all. Some of the AI model's chat output is still left in Gpura's text.</p>
+<p><strong>Scale.</strong> Our survey of the 9,260 items in Gpura's catalogue on 28 November 2026 counted about 954,000 pages. About 259,000 of them have Gpura text the pipeline can use without new OCR. About 180,000 more could come from whole-book text files, which leaves roughly 560,000 pages that need OCR first. Corpus files take about 100 KB a page, so the whole archive needs about 100 GB, far more than GitHub can host. The archive has grown since the survey, so these figures will grow too.</p>
+<p>The full account of every test, including what failed, is on the <a href="../experiments/">What we tried</a> page.</p>
+<h2 id="questions-for-reviewers">Questions for reviewers</h2>
+<ol>
+<li><strong>Formats.</strong> Is PAGE-XML as the master, with ALTO and TEI made from it, the right set for the people who will use this corpus?</li>
+<li><strong>Provenance.</strong> Each line carries one source label and one similarity score. Is that enough, or do you need a confidence score for each word?</li>
+<li><strong>Publication threshold.</strong> What score should a page reach before it is published without a person checking it?</li>
+<li><strong>Invented text.</strong> Gpura's text is AI-made and sometimes invented. How should such pages be reported, and should the corpus correct them or only flag them?</li>
+<li><strong>Hosting.</strong> Where should the corpus live: on Gpura's own servers, on object storage behind a content delivery network, on a dataset host, or with a library partner?</li>
+<li><strong>OCR budget.</strong> Roughly 560,000 pages have no usable Gpura text. At about ₹0.50 a page with Sarvam Vision, that is about ₹2.8 lakh. Is that worth funding, and is there a better route?</li>
+<li><strong>Licence.</strong> Gpura has not stated a licence for individual items (see below). What licence would you need to reuse the text, for example in a Hugging Face dataset, on Wikisource, or beside Olam's ODbL data?</li>
+<li><strong>Priorities.</strong> What should come first: tables and contents pages, newspapers, dictionaries, or dated citations for Olam?</li>
+</ol>
+<h2 id="how-to-give-feedback">How to give feedback</h2>
+<p>Open an issue on <a href="https://github.com/beniza/gpura-corpus/issues">GitHub</a>, or use the feedback link on any page of this site. Each page in the reader also has a link to report a problem with that page.</p>
+<h2 id="licence-and-publication">Licence and publication</h2>
+<p>The corpus files carry the licence Gpura states for each item. Gpura does not state one for individual items, so each file says: "Licence not stated by Gpura for this item; published with Gpura's agreement."</p>
+<p>Gpura's <a href="https://gpura.org/gpura-copyright-notice/">copyright notice</a> says that the Indic Digital Archive Foundation grants no republication rights, and that a work's presence on Gpura does not mean it is in the public domain. Check each work's copyright status before you reuse it. The page images are Gpura's and stay on Gpura's servers. The pipeline's code is under the MIT licence.</p>
+  </div>
+  <aside class="related" aria-labelledby="h-related"><h2 id="h-related">Related pages</h2><ul><li><a href="../how-it-works/">How it’s made</a>: the pipeline, its standards and tools, and why we chose them</li><li><a href="../experiments/">What we tried</a>: every experiment so far, with its numbers</li><li><a href="../results/">Results</a>: the scores of every page of the 100-book run</li></ul></aside>
+</main>
 </body>
 </html>
