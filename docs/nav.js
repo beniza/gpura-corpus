@@ -23,6 +23,24 @@
   var lipi = store.get('gpura-lipi') === 'new' ? 'new' : 'old';
   if (theme === 'dark') de.setAttribute('data-theme', 'dark'); else de.removeAttribute('data-theme');
   de.setAttribute('data-lipi', lipi);
+  if (!document.querySelector('link[rel~=icon]')) {          // pages without their own <link rel="icon">
+    var ic = document.createElement('link'); ic.rel = 'icon'; ic.type = 'image/svg+xml'; ic.href = u('favicon.svg');
+    document.head.appendChild(ic);
+  }
+
+  // Gpura's IIIF image server refuses to upscale: /full/1200,/ is HTTP 400 on a scan narrower than 1200 px. Pages
+  // ask for min(wanted width, scan width) when they know the width (GpuraSite.scan); any IIIF image that still
+  // fails is retried once at the scan's own size (/full/max/) before the page's own error handler sees it.
+  var IIIF_SIZED = /^(https:\/\/iiif\.gpura\.org\/.+\/full\/)\d+,(\/\d+\/default\.jpg)$/;
+  document.addEventListener('error', function (e) {
+    var el = e.target, attr = el && el.tagName && el.tagName.toLowerCase() === 'image' ? 'href' : 'src';
+    var src = el && el.getAttribute && el.getAttribute(attr), m = src && IIIF_SIZED.exec(src);
+    if (!m || el.getAttribute('data-iiif-retry') === src) return;
+    var max = m[1] + 'max' + m[2];
+    el.setAttribute('data-iiif-retry', max);
+    e.stopImmediatePropagation();
+    el.setAttribute(attr, max);
+  }, true);
 
   var Site = window.GpuraSite = {
     root: root.href,
@@ -41,6 +59,12 @@
       store.set('gpura-lipi', lipi);
       sync();
       document.dispatchEvent(new CustomEvent('gpura-lipi', { detail: lipi }));
+    },
+    // A scan on Gpura's IIIF server: `want` px wide (1200 by default), or the scan's own width when narrower.
+    scan: function (imageBase, canvas, width, want) {
+      want = want || 1200;
+      var w = width ? Math.min(want, Math.round(width)) : want;
+      return imageBase + String(canvas).padStart(4, '0') + '.jpg/full/' + w + ',/0/default.jpg';
     },
     // Segmented "Old script | New script" switch for toolbars; kept in step with the header by data-lipi-btn.
     lipiSeg: function () {

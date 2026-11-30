@@ -104,9 +104,11 @@ main{padding-bottom:24px}
   fill('period', books.map(b => b.period));
   fill('lang', books.map(b => b.language_group));
   const f = Object.fromEntries(['q', 'kind', 'period', 'lang', 'whole'].map(k => [k, document.getElementById(k)]));
-  try { const saved = JSON.parse(sessionStorage.getItem('gpura-lib') || '{}'); Object.keys(saved).forEach(k => { if (f[k]) f[k][k === 'whole' ? 'checked' : 'value'] = saved[k]; }); } catch (e) {}
   const urlQ = new URLSearchParams(location.search).get('q');   // from the search field in the site header
-  if (urlQ !== null) f.q.value = urlQ;
+  if (urlQ !== null) {   // a new search: the filters chosen earlier in this tab are not restored
+    f.q.value = urlQ;
+    history.replaceState(null, '', location.pathname + location.hash);   // so Back later restores the reader's own filters
+  } else try { const saved = JSON.parse(sessionStorage.getItem('gpura-lib') || '{}'); Object.keys(saved).forEach(k => { if (f[k]) f[k][k === 'whole' ? 'checked' : 'value'] = saved[k]; }); } catch (e) {}
   function render() {
     const q = f.q.value.trim().toLowerCase();
     const shown = books.filter(b => (!q || [b.title, b.title_en, b.author, b.item].join(' ').toLowerCase().includes(q)) &&
@@ -134,7 +136,7 @@ main{padding-bottom:24px}
     </article>`;
   }
   render();
-})().catch(e => { document.getElementById('grid').innerHTML = '<p>Could not load the library: ' + e.message + '</p>'; });
+})().catch(e => { document.getElementById('grid').innerHTML = '<p>Could not load the library: ' + String(e.message).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</p>'; });
 </script>
 </body>
 </html>

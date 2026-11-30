@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Gpura Corpus PDF View</title>
 <meta name="description" content="A4 'mock PDF' view of the paper, or of a book's encoding: a layout facsimile re-typeset from PAGE-XML beside each scan, and a reading edition from TEI. Print or save as PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,7 +100,7 @@ html[data-desk=dark] .bar .status{color:#a1a1aa}
 @media print{.bar{display:none}.pagedjs_pages{padding:0!important;zoom:1}.pagedjs_page{margin:0!important;box-shadow:none!important}html,body{background:#fff!important}}
 `;
   const q = new URLSearchParams(location.search);
-  const item = q.get('item'), doc = q.get('doc');
+  const doc = q.get('doc'), item = /^[\w.-]+$/.test(q.get('item') || '') ? q.get('item') : null;   // a folder name, nothing else
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const getText = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.text(); });
   const NS = 'http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15';
@@ -135,9 +136,10 @@ html[data-desk=dark] .bar .status{color:#a1a1aa}
     html += `<section class="cover"><h1 lang="ml" class="ml">${esc(meta.title)}</h1>
       <p>${esc([meta.title_en, meta.author, meta.date].filter(Boolean).join(' · '))}</p>
       <p>Generated from the corpus files of this item: part 1 re-typesets every encoded line at its PAGE-XML position, beside the scan it was read from; part 2 is the reading text, rendered from the TEI file. Nothing here is drawn from the scan except the scan itself.</p>
-      <p>${esc(meta.status || '')}</p>
-      <p>Source: <a href="${esc(meta.gpura_item)}">${esc(meta.gpura_item)}</a> · Gpura Corpus · ${new Date().toISOString().slice(0,10)}</p></section>`;
-    html += `<h2 class="part runhead">Part 1. Layout facsimile</h2><p>Left: Gpura's scan. Right: the same page drawn only from the encoding — each line's text placed at its recorded coordinates. Purple lines are machine readings marked uncertain. Dashed boxes are regions.</p>`;
+      <p>${esc(meta.summary && meta.summary.reviewed ? 'Checked line by line by an AI model (Claude); not verified by a person.' : 'Automatic: not reviewed by a person. Line boxes, regions and reading order were found by the pipeline; the text is machine-made.')}</p>
+      <p>Licence not stated by Gpura for this item; published with Gpura's agreement. Check the work's copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura's copyright notice</a>).</p>
+      <p>Source: <a href="${esc(meta.gpura_item)}">${esc(meta.gpura_item)}</a> · Gpura Corpus (an independent project, not gpura.org) · ${new Date().toISOString().slice(0,10)}</p></section>`;
+    html += `<h2 class="part runhead">Part 1. Layout facsimile</h2><p>Left: Gpura's scan. Right: the same page drawn only from the encoding — each line's text placed at its recorded coordinates. Brown lines are machine readings marked uncertain. Dashed boxes are regions.</p>`;
     const W_MM = 80, H_MM = 200;
     for (const p of pages) {
       const xml = new DOMParser().parseFromString(await getText(meta.corpus_base ? meta.corpus_base + 'page/' + p.id + '.page.xml' : base + p.id + '.page.xml'), 'application/xml');
@@ -161,14 +163,16 @@ html[data-desk=dark] .bar .status{color:#a1a1aa}
           rt += `<div class="rt-line${head ? ' head' : ''}${unclear ? ' unclear' : ''}" data-w="${lw*s}" style="left:${x*s}mm;top:${(y + lh*0.1)*s}mm;font-size:${lh*s*0.62}mm">${esc(t)}</div>`;
         }
       }
-      const label = `Viewer page ${p.canvas}${p.printed ? ' · printed p. ' + p.printed : ''}`;
+      const label = `Scan page ${p.canvas || +p.id.slice(1)}${p.printed ? ' · printed p. ' + p.printed : ''}`;
+      // Gpura's image server does not upscale: never ask for more than the scan's own width
+      const scanSrc = meta.image_base ? meta.image_base + String(p.canvas || +p.id.slice(1)).padStart(4, '0') + `.jpg/full/${Math.min(1600, W || 1600)},/0/default.jpg` : base + p.id + '.jpg';
       html += `<section class="sheet">
-        <figure><img class="scan" src="${meta.image_base ? meta.image_base + String(p.canvas || +p.id.slice(1)).padStart(4, '0') + '.jpg/full/1600,/0/default.jpg' : base + p.id + '.jpg'}" style="width:${w}mm;height:${h}mm" alt="Scan of ${esc(label)}"><figcaption>Scan · ${esc(label)}</figcaption></figure>
+        <figure><img class="scan" src="${esc(scanSrc)}" style="width:${w}mm;height:${h}mm" alt="Scan of ${esc(label)}"><figcaption>Scan · ${esc(label)}</figcaption></figure>
         <figure><div class="rt" lang="ml" style="width:${w}mm;height:${h}mm">${rt}</div><figcaption>Re-typeset from ${p.id}.page.xml</figcaption></figure>
       </section>`;
     }
     if (want) {
-      html += `<p style="font-size:9pt;color:#7a8591;margin-top:6mm">Reading edition omitted: a page selection (pages=${esc(want)}) was given. Open the PDF view without it for the whole text.</p>`;
+      html += `<p style="font-size:9pt;color:#4a4a52;margin-top:6mm">Reading edition omitted: a page selection (pages=${esc(want)}) was given. Open the PDF view without it for the whole text.</p>`;
     } else {
     const rd = new DOMParser().parseFromString(await getText(base + 'reading.html'), 'text/html');
     rd.querySelectorAll('style').forEach(st => { const e = document.createElement('style'); e.textContent = st.textContent; document.head.appendChild(e); st.remove(); });
@@ -218,7 +222,11 @@ html[data-desk=dark] .bar .status{color:#a1a1aa}
   // paginate the body's content into A4 pages; finish() runs from Paged.js's own after-render hook
   class Done extends window.Paged.Handler { afterRendered() { finish(); } }
   window.Paged.registerHandlers(Done);
-  window.PagedPolyfill.preview().then(finish, e => console.error(e));
+  window.PagedPolyfill.preview().then(finish, e => {   // layout failed: say so instead of "Laying out…" for ever
+    console.error(e); clearInterval(poll);
+    const w = document.getElementById('wait');
+    if (w) w.innerHTML = `<p style="max-width:40em;padding:20px">Could not lay out the A4 pages: ${esc(e && e.message || e)}. <a href="${esc(back)}">Back</a></p>`;
+  });
   let last = -1;                                    // fallback: finish once the page count stops changing
   const poll = setInterval(() => {
     const n = document.querySelectorAll('.pagedjs_page').length;
@@ -229,6 +237,7 @@ html[data-desk=dark] .bar .status{color:#a1a1aa}
   async function finish() {
   if (document.querySelector('.bar')) return;
   document.getElementById('wait')?.remove();
+  document.querySelector('.pagedjs_pages')?.setAttribute('role', 'main');   // the pages are the main content
   const late = document.createElement('style');     // added after pagination so Paged.js leaves it alone
   late.textContent = SCREEN_CSS;
   document.head.appendChild(late);
@@ -238,7 +247,7 @@ html[data-desk=dark] .bar .status{color:#a1a1aa}
   bar.innerHTML = `<a class="brand" href="./" aria-label="Gpura Corpus, home">Gpura <span>Corpus</span></a><span class="title">${esc(title)}</span>
     <span class="status"></span>
     ${item ? '<span class="seg" role="group" aria-label="Malayalam script"><button type="button" data-l="old">Old script</button><button type="button" data-l="new">New script</button></span>' : ''}
-    <a href="${back}">Back</a><button type="button" class="primary" id="pr">Print or save as PDF</button>`;
+    <a href="${esc(back)}">Back</a><button type="button" class="primary" id="pr">Print or save as PDF</button>`;
   document.body.prepend(bar);
   bar.querySelector('#pr').onclick = () => window.print();
   fitSheets(); addEventListener('resize', fitSheets);
@@ -254,7 +263,7 @@ html[data-desk=dark] .bar .status{color:#a1a1aa}
     };
   });
   }
-})().catch(e => { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:80px 20px">Could not build the PDF view: ' + e.message + '</p>'); });
+})().catch(e => { document.body.insertAdjacentHTML('afterbegin', '<main><p style="padding:80px 20px">Could not build the PDF view: ' + String(e.message).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</p></main>'); });
 </script>
 </body>
 </html>

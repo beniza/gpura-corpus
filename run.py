@@ -87,7 +87,14 @@ def validate(item):
         sys.exit("validation failed")
 
 
-IMAGE_SUFFIX = ".jpg/full/1200,/0/default.jpg"     # IIIF size the site shows for light books
+IMAGE_SUFFIX = ".jpg/full/1200,/0/default.jpg"     # IIIF size the site shows for light books (at most; see scan_suffix)
+
+
+def scan_suffix(width, want=1200):
+    """IIIF size for a light book's scan on the site: `want` pixels wide, or the scan's own width when it is
+    narrower. Gpura's image server refuses to upscale (HTTP 400 for /full/1200,/ on a 971 px scan)."""
+    w = min(want, int(width)) if width else want
+    return f".jpg/full/{w},/0/default.jpg"
 
 
 def raw_base():
@@ -146,10 +153,11 @@ def build_site(item):
         lj = json.loads((item / "ocr" / f"{p}.lines.json").read_text(encoding="utf-8"))
         plist.append({"id": p, "canvas": lj.get("canvas"), "printed": lj.get("printed_page")})
     summary = book_summary(item, pages, out)
-    (out / "pages.json").write_text(json.dumps({**meta, "item": name, "tei": tei_file(item).name, "pages": plist,
-                                                "summary": summary, **sources_of(item, meta)},
-                                               ensure_ascii=False, indent=1), encoding="utf-8")
     findings = item / "site" / "findings.html"
+    (out / "pages.json").write_text(json.dumps({**meta, "item": name, "tei": tei_file(item).name, "pages": plist,
+                                                "summary": summary, **sources_of(item, meta),
+                                                **({"findings": True} if findings.exists() else {})},
+                                               ensure_ascii=False, indent=1), encoding="utf-8")
     if findings.exists():
         shutil.copy(findings, out / "findings.html")
     tmpl = REPO / "docs" / "specimen" / "explorer.html"
@@ -161,7 +169,7 @@ def build_site(item):
     book_index()
 
 
-SOURCE_NAMES = {"reviewed": "checked line by line against the scan (model-made, not yet verified by a person)", "gpura": "Gpura's existing OCR",
+SOURCE_NAMES = {"reviewed": "checked line by line by an AI model (Claude); not verified by a person", "gpura": "Gpura's text (machine-made)",
                 "sarvam": "Sarvam Vision (where Gpura has no text)", "ai": "an AI reading of the line image",
                 "tesseract": "Tesseract OCR only (uncertain)"}
 CHAPTER = re.compile(r"^\s*(അദ്ധ്യായം|അധ്യായം|ഭാഗം|പ്രകരണം|chapter|part)(?![^\W\d_])", re.I)
@@ -230,7 +238,7 @@ def book_summary(item, pages, out):
             regions.append({"id": r["id"], "type": r["type"], "production": r.get("production", "printed"),
                             "bbox": r.get("bbox"), "lines": ls})
         canvas = lj.get("canvas") or int(p[1:])
-        img = (meta["iiif_image_base"] + f"{int(canvas):04d}" + IMAGE_SUFFIX) if light(meta) else f"{p}.jpg"
+        img = (meta["iiif_image_base"] + f"{int(canvas):04d}" + scan_suffix(lj["width"])) if light(meta) else f"{p}.jpg"
         rec = {"id": p, "canvas": lj.get("canvas"), "printed": lj.get("printed_page"), "width": lj["width"],
                "height": lj["height"], "image": img, "regions": regions, "unplaced": len(lj.get("unplaced", [])),
                **({"non_text": lj["non_text"]} if lj.get("non_text") else {})}
@@ -239,11 +247,11 @@ def book_summary(item, pages, out):
     checks = json.loads((item / "checks.json").read_text(encoding="utf-8")) if (item / "checks.json").exists() else {}
     total = sum(sources.values())
     if reviewed:
-        status = meta.get("status") or "Reviewed by a person."
+        status = meta.get("status") or "Checked line by line by an AI model (Claude); not verified by a person."
     else:
-        parts = [f"{SOURCE_NAMES.get(k, k)} ({v:,} lines)" for k, v in sorted(sources.items(), key=lambda kv: -kv[1])]
-        status = ("Automatic encoding, not reviewed by a person: line boxes, regions and reading order detected by the "
-                  "pipeline; text from " + "; ".join(parts) + ".")
+        parts = [f"{SOURCE_NAMES.get(k, k)}: {v:,} lines" for k, v in sorted(sources.items(), key=lambda kv: -kv[1])]
+        status = ("Automatic: not reviewed by a person. Line boxes, regions and reading order were found by the "
+                  "pipeline. Text: " + "; ".join(parts) + ".")
     cover = next((x["id"] for x in plist if x["lines"] >= 3), plist[0]["id"] if plist else None)
     summary = {"reviewed": reviewed, "sources": sources, "lines": total, "pages_encoded": len(pages),
                "non_text_pages": non_text, "status": status, "checks": checks, "cover": cover}
@@ -278,6 +286,9 @@ def ensure_images(item):
 
 def book_index():
     """docs/specimen/index.json: every book on the site, read by docs/nav.js for the Books menu."""
+    def facet(m, k):     # library filters: the item's own record first (curated books have them only there)
+        f = REPO / "items" / m["item"] / "item.json"
+        return (json.loads(f.read_text(encoding="utf-8")).get(k) if f.exists() else None) or m.get(k)
     books = []
     for pj in sorted((REPO / "docs" / "specimen").glob("*/pages.json")):
         m = json.loads(pj.read_text(encoding="utf-8"))
@@ -287,12 +298,14 @@ def book_index():
         cover_url = None
         if m.get("image_base") and sm.get("cover"):
             cv = next((p.get("canvas") for p in m.get("pages", []) if p["id"] == sm["cover"]), None) or int(sm["cover"][1:])
-            cover_url = m["image_base"] + f"{int(cv):04d}.jpg/full/400,/0/default.jpg"
+            cd = pj.parent / "data" / f"{sm['cover']}.json"
+            cw = json.loads(cd.read_text(encoding="utf-8")).get("width") if cd.exists() else None
+            cover_url = m["image_base"] + f"{int(cv):04d}" + scan_suffix(cw, 400)
         books.append({"item": m["item"], "title": m.get("title"), "title_en": m.get("title_en"), "date": m.get("date"),
                       "author": m.get("author"), "pages": len(m.get("pages", [])), "pages_total": m.get("pages_total"),
                       "automatic": auto, "cover": sm.get("cover"), "lines": sm.get("lines"), "sources": sm.get("sources"),
                       **({"cover_url": cover_url, "image_base": m["image_base"]} if cover_url else {}),
-                      **{k: m[k] for k in ("kind", "period", "language_group", "languages") if m.get(k)}})
+                      **{k: v for k in ("kind", "period", "language_group", "languages") if (v := facet(m, k))}})
     books.sort(key=lambda b: (b["automatic"], b["item"]))
     (REPO / "docs" / "specimen" / "index.json").write_text(json.dumps(books, ensure_ascii=False, indent=1) + "\n",
                                                           encoding="utf-8", newline="\n")

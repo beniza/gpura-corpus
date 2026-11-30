@@ -54,6 +54,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .rd-scan.show-boxes svg rect.flag{stroke:var(--unsure)}
 .rd-scan svg rect:hover,.rd-scan svg rect.hover{fill:var(--hl)}
 .rd-scan svg rect.sel{fill:color-mix(in srgb,var(--primary) 22%,transparent);stroke:var(--primary);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.rd-scan.failed svg{display:none}
 .rd-scan .no-scan{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:var(--text-7);color:var(--muted-foreground)}
 .rd-text{overflow:auto;background:var(--card);border-left:1px solid var(--border);padding:24px clamp(16px,3vw,40px) 64px}
 .rd-body[data-view=text] .rd-text{border-left:0}
@@ -133,8 +134,13 @@ body{display:flex;flex-direction:column;min-height:100vh}
   const b = await fetch(base + 'book.json').then(r => { if (!r.ok) throw new Error('not found'); return r.json(); });
   const ids = b.pages.map(p => p.id);
   const byId = Object.fromEntries(b.pages.map(p => [p.id, p]));
-  // light books: scans from Gpura's IIIF image server (book.json image_base), others: copies next to the data
-  const scan = (m, p, canvas, base) => m.image_base ? m.image_base + String(canvas || +p.slice(1)).padStart(4, '0') + (m.image_suffix || '.jpg/full/1200,/0/default.jpg') : base + p + '.jpg';
+  // The scan of a page, from its data file: light books' scans come from Gpura's IIIF image server at most 1200 px
+  // wide (never wider than the scan: the server refuses to upscale), other books' are copies next to the data.
+  const scanOf = (p, dd) => {
+    if (dd && dd.image) return /^https?:/.test(dd.image) ? dd.image : base + dd.image;
+    const canvas = byId[p].canvas || +p.slice(1);
+    return b.image_base ? (window.GpuraSite ? GpuraSite.scan(b.image_base, canvas, dd && dd.width) : b.image_base + String(canvas).padStart(4, '0') + '.jpg/full/max/0/default.jpg') : base + p + '.jpg';
+  };
   const cache = {};
   const load = p => cache[p] || (cache[p] = fetch(`${base}data/${p}.json`).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }));
   const svg = $('svg'), img = $('img'), text = $('text'), scanBox = $('scanbox'), body = $('body');
@@ -233,6 +239,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
   async function show(p, line) {
     if (!byId[p]) p = ids[0];
     cur = p; selId = null;
+    img.onload = null;
     const i = ids.indexOf(p);
     sel.value = p; chap.value = chapterOf(p);
     $('prev').disabled = $('first').disabled = i <= 0;
@@ -243,22 +250,26 @@ body{display:flex;flex-direction:column;min-height:100vh}
     const want = line && line.startsWith(p + '_') ? line : null;
     if (!want && location.hash !== '#' + p) history.replaceState(null, '', '#' + p);
     text.innerHTML = '<p class="no-text ui">Loading…</p>';
-    const src = scan(b, p, byId[p].canvas, base);
-    scanBox.querySelector('.no-scan')?.remove();
-    img.alt = `Scan of ${label(byId[p]).toLowerCase()}`;
-    img.src = src;
     try { d = await load(p); } catch (e) { d = {regions: [], width: 1, height: 1, image: ''}; }
     if (cur !== p) return;
-    if (d.image) { const u = /^https?:/.test(d.image) ? d.image : base + d.image; if (img.getAttribute('src') !== u) img.src = u; }
+    scanBox.querySelector('.no-scan')?.remove();
+    scanBox.classList.remove('failed');
+    img.alt = `Scan of ${label(byId[p]).toLowerCase()}`;
+    const src = scanOf(p, d);
+    if (img.getAttribute('src') !== src) { img.removeAttribute('data-iiif-retry'); img.src = src; }
     const n = renderText(p); renderBoxes(); foot(p, n);
     text.scrollTop = 0;
-    if (want) { if (img.complete) select(want, 'load'); else img.onload = () => { img.onload = null; select(want, 'load'); }; }
-    else scanBox.scrollTop = 0;
+    if (want) {   // the line is selected at once in Text view; with the scan shown, once the scan has its size
+      if (view === 'text' || (img.complete && img.naturalWidth)) select(want, 'load');
+      else img.onload = () => { img.onload = null; if (cur === p) select(want, 'load'); };
+    } else scanBox.scrollTop = 0;
     // preload the neighbours
-    [ids[i - 1], ids[i + 1]].filter(Boolean).forEach(q => { load(q).catch(() => {}); new Image().src = scan(b, q, byId[q].canvas, base); });
+    [ids[i - 1], ids[i + 1]].filter(Boolean).forEach(q => { load(q).then(dd => { new Image().src = scanOf(q, dd); }, () => {}); });
   }
-  img.addEventListener('error', () => {
+  img.addEventListener('error', () => {      // no scan: hide the line boxes, keep the text, still select a linked line
+    scanBox.classList.add('failed');
     if (!scanBox.querySelector('.no-scan')) scanBox.insertAdjacentHTML('beforeend', '<p class="no-scan">The scan could not be loaded. The text is still here: choose Text.</p>');
+    if (img.onload) { const f = img.onload; img.onload = null; f(); }
   });
 
   text.addEventListener('click', e => { const t = e.target.closest('.rd-line'); if (t) select(t.dataset.id, 'text'); });
@@ -284,13 +295,18 @@ body{display:flex;flex-direction:column;min-height:100vh}
   $('copy').addEventListener('click', e => {
     e.preventDefault();
     const a = e.currentTarget;
-    navigator.clipboard?.writeText(location.href).then(() => { a.textContent = 'Link copied'; setTimeout(() => { a.textContent = 'Copy link to this line'; }, 1500); }, () => {});
+    const link = location.origin + location.pathname + location.search + '#' + (selId && selId.startsWith(cur + '_') ? selId : cur);
+    navigator.clipboard?.writeText(link).then(() => { a.textContent = 'Link copied'; setTimeout(() => { a.textContent = 'Copy link to this line'; }, 1500); }, () => {});
   });
   document.addEventListener('keydown', e => {
-    if (e.target.closest('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === '[' || e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-    else if (e.key === ']' || e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target.closest('.reader')) {
+    const t = e.target;
+    if (t.closest('input,select,textarea,[contenteditable]') || e.ctrlKey || e.metaKey || e.altKey) return;
+    // [ and ] page from anywhere; arrow keys only with focus in the scan or text, or on the page itself
+    // (not in the contents list, the toolbar or the site header, where they keep their usual job)
+    const arrows = t === document.body || t === document.documentElement || !!t.closest('.rd-body');
+    if (e.key === '[' || (e.key === 'ArrowLeft' && arrows)) { e.preventDefault(); go(-1); }
+    else if (e.key === ']' || (e.key === 'ArrowRight' && arrows)) { e.preventDefault(); go(1); }
+    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && arrows) {
       const all = [...text.querySelectorAll('.rd-line')].map(x => x.dataset.id);
       if (!all.length) return;
       const at = all.indexOf(selId);
@@ -300,14 +316,15 @@ body{display:flex;flex-direction:column;min-height:100vh}
   });
   window.addEventListener('hashchange', () => {
     const h = location.hash.slice(1), p = h.split('_')[0];
+    if (!/^p\d+(_|$)/.test(h)) return;
     if (p && p !== cur) show(p, h);
     else if (h.includes('_') && h !== selId) select(h, 'link');
   });
   window.addEventListener('resize', () => { if (selId && view === 'text') select(selId, 'text'); });
   setView(view);
-  const h = location.hash.slice(1);
+  const h = /^p\d+(_|$)/.test(location.hash.slice(1)) ? location.hash.slice(1) : '';
   show(h.split('_')[0] || (b.toc[0] && b.toc[0].page) || ids[0], h);
-})().catch(e => { document.getElementById('text').innerHTML = '<p class="no-text ui">Could not load this book: ' + e.message + '</p>'; });
+})().catch(e => { document.getElementById('text').innerHTML = '<p class="no-text ui">Could not load this book: ' + String(e.message).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</p>'; });
 </script>
 </body>
 </html>

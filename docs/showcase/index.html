@@ -136,7 +136,7 @@ a{color:var(--accent)}
       <span class="n">${b.pages} ${b.pages === 1 ? 'page' : 'pages'} · ${b.automatic ? 'automatic' : 'reviewed'}</span>
       ${dl[b.item] ? `<a class="dlink" href="${zipHref(dl[b.item], '../')}" download>ZIP · ${mb(dl[b.item].bytes)}</a>` : '<span></span>'}
     </div>`).join('');
-})().catch(e => { document.getElementById('grid').innerHTML = '<p>Could not load the showcase: ' + e.message + '</p>'; });
+})().catch(e => { document.getElementById('grid').innerHTML = '<p>Could not load the showcase: ' + String(e.message).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</p>'; });
 </script>
 </body>
 </html>

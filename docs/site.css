@@ -28,7 +28,7 @@
   --font-ml: 'Manjari', 'Noto Sans Malayalam', sans-serif;
   --font-reading: 'RIT Rachana', 'Manjari', serif;
   --font-sans: 'Open Sans', var(--font-ml);
-  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, var(--font-ml), monospace;   /* Malayalam in code follows the script switch */
 
   /* gpura.org's light tokens; muted text a little darker than Gpura's #71717a so it passes 4.5:1 on grey fills */
   --background: #fff;
@@ -108,7 +108,7 @@
 
 /* ---- base ---- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }   /* anchors land below the sticky header */
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -139,7 +139,7 @@ input[type=checkbox] { accent-color: var(--primary-fill); }
 
 /* ---- Malayalam: the old/new script switch reaches every element with Malayalam ---- */
 html :is(.ml, [lang=ml]):not(html) { font-family: var(--font-ml), 'Open Sans', sans-serif !important; }
-html:root body :is(.reading, .tei-reading, .tei-text, .rt-line, .rd-line, .reading-text) { font-family: var(--font-reading) !important; }
+html:root body :is(.reading, .tei-reading, .tei-text, .rt-line, .rd-line, .reading-text, .tei-reading .fw-header) { font-family: var(--font-reading) !important; }
 html body :is(.tei-reading, .reading, .reading-text) :is(.ml, [lang=ml]) { font-family: inherit !important; }
 html body :is([lang=ml], .tei-reading, .reading, .reading-text) :is([lang=en], .controls, .who, .tei-meta, .pb-label, .ui) { font-family: var(--font-sans) !important; }
 html body .tei-reading .tei-meta :is(.ml, [lang=ml]) { font-family: var(--font-ml), 'Open Sans', sans-serif !important; }

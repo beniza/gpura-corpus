@@ -88,8 +88,6 @@ aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
   const s = b.summary || {}, ck = s.checks || {};
   document.title = (b.title_en || b.title || 'Book') + ' · Gpura Corpus';
   const read = (p) => `../read/?b=${encodeURIComponent(item)}#${p}`;
-  // light books: scans from Gpura's IIIF image server (book.json image_base), others: copies next to the data
-  const scan = (m, p, canvas, base) => m.image_base ? m.image_base + String(canvas || +p.slice(1)).padStart(4, '0') + (m.image_suffix || '.jpg/full/1200,/0/default.jpg') : base + p + '.jpg';
   const first = (b.toc[0] && b.toc[0].page) || s.cover || (b.pages[0] && b.pages[0].id);
   const NAMES = {reviewed: 'checked line by line (not yet verified by a person)', gpura: "Gpura's existing OCR", sarvam: 'Sarvam Vision',
                  ai: 'AI reading of the line image', tesseract: 'Tesseract only (uncertain)'};
@@ -107,7 +105,10 @@ aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
     `Digital edition from the Gpura Corpus, ${s.pages_encoded} page${s.pages_encoded === 1 ? '' : 's'} encoded in TEI P5, PAGE-XML and ALTO` +
     `${s.reviewed ? '' : ', automatic, not reviewed'}. ${location.origin}${location.pathname}?b=${item}. Source: ${b.gpura_item}.`;
   const coverId = s.cover || first;
-  const coverSrc = scan(b, coverId, (b.pages.find(x => x.id === coverId) || {}).canvas, base);
+  // the cover's scan, from its page data (light books: Gpura's IIIF server, at most the scan's own width)
+  const coverData = await fetch(`${base}data/${coverId}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const coverSrc = coverData && coverData.image ? (/^https?:/.test(coverData.image) ? coverData.image : base + coverData.image)
+    : b.image_base ? GpuraSite.scan(b.image_base, (b.pages.find(x => x.id === coverId) || {}).canvas || +coverId.slice(1), null, 600) : base + coverId + '.jpg';
   const badge = s.reviewed
     ? `<a class="badge outline" href="#text-of-book" title="How this text was made"><span class="dot"></span>Checked line by line, not yet verified by a person</a>`
     : `<a class="badge automatic" href="#text-of-book" title="How this text was made"><span class="dot"></span>Automatic, not reviewed</a>`;
@@ -211,11 +212,13 @@ aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
       <div><a class="btn" href="https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md">Give feedback</a></div>
     </section>
   </div>`;
+  // a link to a section (book/?b=…#downloads) lands there once the page has been built
+  if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   const cb = document.getElementById('copy-cite');
   cb.addEventListener('click', () => {
     navigator.clipboard?.writeText(cite).then(() => { cb.textContent = 'Copied'; setTimeout(() => { cb.textContent = 'Copy'; }, 1500); }, () => {});
   });
-})().catch(e => { document.getElementById('main').innerHTML = '<div class="container" style="padding-block:40px"><p>Could not load this book: ' + e.message + '. <a href="../library/">Go to the library</a>.</p></div>'; });
+})().catch(e => { document.getElementById('main').innerHTML = '<div class="container" style="padding-block:40px"><p>Could not load this book: ' + String(e.message).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '. <a href="../library/">Go to the library</a>.</p></div>'; });
 </script>
 </body>
 </html>
