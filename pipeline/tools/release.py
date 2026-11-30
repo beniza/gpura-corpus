@@ -27,7 +27,7 @@ def notes():
     pages = sum(r.get("pages", 0) for r in books)
     return (f"Corpus files (TEI P5, PAGE-XML 2019, ALTO 4.4, plain text, metadata) for the books on the Gpura Corpus "
             f"site: {len(books)} books, {pages:,} encoded pages. One ZIP per book, and `gpura-corpus-sample.zip` with "
-            f"all of them. Automatic encoding, not reviewed by a person; text from Gpura's existing OCR. "
+            f"all of them. Automatic encoding, not reviewed by a person; the text is Gpura's text (machine-made). "
             f"Licence of the books: not stated by Gpura unless a book's item.json and TEI header say otherwise; "
             f"published with Gpura's agreement. Check each work's copyright status before reuse: see NOTICE.txt "
             f"in each ZIP and Gpura's copyright notice ({NOTICE_URL}). "
