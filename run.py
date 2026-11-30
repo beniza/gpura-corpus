@@ -285,7 +285,7 @@ def ensure_images(item):
 
 
 def book_index():
-    """docs/specimen/index.json: every book on the site, read by docs/nav.js for the Books menu."""
+    """docs/specimen/index.json: every book on the site (the library reads it), then the search index."""
     def facet(m, k):     # library filters: the item's own record first (curated books have them only there)
         f = REPO / "items" / m["item"] / "item.json"
         return (json.loads(f.read_text(encoding="utf-8")).get(k) if f.exists() else None) or m.get(k)
@@ -309,6 +309,11 @@ def book_index():
     books.sort(key=lambda b: (b["automatic"], b["item"]))
     (REPO / "docs" / "specimen" / "index.json").write_text(json.dumps(books, ensure_ascii=False, indent=1) + "\n",
                                                           encoding="utf-8", newline="\n")
+    # the site's full-text search index (docs/search/data/), from the books just listed
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("search_index", PIPE / "tools" / "search_index.py")
+    si = importlib.util.module_from_spec(spec); spec.loader.exec_module(si)
+    si.build(REPO)
 
 
 def main():
