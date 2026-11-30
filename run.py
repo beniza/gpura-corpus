@@ -302,7 +302,8 @@ def book_index():
             cw = json.loads(cd.read_text(encoding="utf-8")).get("width") if cd.exists() else None
             cover_url = m["image_base"] + f"{int(cv):04d}" + scan_suffix(cw, 400)
         books.append({"item": m["item"], "title": m.get("title"), "title_en": m.get("title_en"), "date": m.get("date"),
-                      "author": m.get("author"), "pages": len(m.get("pages", [])), "pages_total": m.get("pages_total"),
+                      "author": m.get("author"), **({"author_ml": m["author_ml"]} if m.get("author_ml") else {}),
+                      "pages": len(m.get("pages", [])), "pages_total": m.get("pages_total"),
                       "automatic": auto, "cover": sm.get("cover"), "lines": sm.get("lines"), "sources": sm.get("sources"),
                       **({"cover_url": cover_url, "image_base": m["image_base"]} if cover_url else {}),
                       **{k: v for k in ("kind", "period", "language_group", "languages") if (v := facet(m, k))}})

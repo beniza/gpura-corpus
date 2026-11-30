@@ -99,8 +99,11 @@ main{padding-bottom:24px}
   if (dl['*']) document.getElementById('all').textContent += ` · ${(dl['*'].bytes / 1e6).toFixed(1)} MB`;
   const KIND = {periodical: 'Periodical', dictionary: 'Dictionary', verse: 'Verse and songs', drama: 'Drama', textbook: 'Textbook',
                 report: 'Report, manual, reference', religious: 'Religious', fiction: 'Fiction', biography: 'Biography and history', general: 'Other prose'};
-  // the search page's matching rules (old and new spellings equal, case ignored), so both find the same books
-  const norm = window.GpuraFind ? GpuraFind.norm : s => s.toLowerCase();
+  // The search page's matching rules (old and new spellings equal, case ignored, all words, "quoted words" together)
+  // on the same fields as its catalogue matches, so "Show these in the library" shows the same books.
+  const F = window.GpuraFind;
+  const hay = b => [b.title, b.title_en, b.author, b.author_ml, b.item].filter(Boolean).join(' | ');
+  const matchQ = F ? (b, q) => F.matches(F.norm(hay(b)), F.terms(q)) : (b, q) => hay(b).toLowerCase().includes(q.toLowerCase());
   const isWhole = b => b.pages_total && String(b.pages) === String(b.pages_total);
   books.sort((a, b) => (isWhole(b) - isWhole(a)) || String(a.date).localeCompare(String(b.date)));
   // periods in date order (undated last), not alphabetically
@@ -118,8 +121,8 @@ main{padding-bottom:24px}
     history.replaceState(null, '', location.pathname + location.hash);   // so Back later restores the reader's own filters
   } else try { const saved = JSON.parse(sessionStorage.getItem('gpura-lib') || '{}'); Object.keys(saved).forEach(k => { if (f[k]) f[k][k === 'whole' ? 'checked' : 'value'] = saved[k]; }); } catch (e) {}
   function render() {
-    const q = norm(f.q.value.trim());
-    const shown = books.filter(b => (!q || norm([b.title, b.title_en, b.author, b.item].join(' ')).includes(q)) &&
+    const q = f.q.value.trim();
+    const shown = books.filter(b => (!q || matchQ(b, q)) &&
       (!f.kind.value || b.kind === f.kind.value) && (!f.period.value || b.period === f.period.value) &&
       (!f.lang.value || b.language_group === f.lang.value) && (!f.whole.checked || isWhole(b)));
     try { sessionStorage.setItem('gpura-lib', JSON.stringify({q: f.q.value, kind: f.kind.value, period: f.period.value, lang: f.lang.value, whole: f.whole.checked})); } catch (e) {}
