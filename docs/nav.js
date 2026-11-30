@@ -44,6 +44,14 @@
 
   var Site = window.GpuraSite = {
     root: root.href,
+    // the one wording for how far a book's text has been checked (badges on every page)
+    STATUS: { automatic: 'Automatic: not reviewed by a person',
+              reviewed: 'Checked line by line by an AI model (Claude); not verified by a person' },
+    // the one wording for where a line's text comes from
+    SOURCES: { gpura: 'Gpura’s text (machine-made)', sarvam: 'Sarvam Vision', ai: 'AI reading of the line image',
+               tesseract: 'Tesseract only (uncertain)', reviewed: 'checked line by line by an AI model' },
+    // the one page label: "Scan page 17 · printed p. 1"
+    pageLabel: function (n, printed) { return 'Scan page ' + n + (printed ? ' · printed p. ' + printed : ''); },
     theme: function () { return theme; },
     lipi: function () { return lipi; },
     setTheme: function (t) {
@@ -97,8 +105,10 @@
     var h = u(href).replace(/index\.html$/, '');
     return h === here || (also && also.test(here)) ? ' aria-current="page"' : '';
   }
-  var ABOUT = [['proposal/', 'Proposal', 'Why Gpura should build the corpus (English and Malayalam)'],
-               ['paper/', 'Paper', 'The encoding model, pipeline, experiments and costs'],
+  var ABOUT = [['proposal/', 'Proposal', 'A draft proposal prepared for Gpura, for public review: what a corpus would let people do'],
+               ['how-it-works/', 'How it’s made', 'The pipeline, its standards and tools, and why we chose them'],
+               ['experiments/', 'What we tried', 'Every experiment so far, with its numbers, including what failed'],
+               ['paper/', 'Paper', 'The first technical write-up, as of 3 November 2026'],
                ['walkthrough/', 'Walkthrough', 'Three pages of one book, from scan to corpus'],
                ['https://github.com/beniza/gpura-corpus', 'Code', 'The pipeline on GitHub (code MIT)']];
 
@@ -108,7 +118,7 @@
     return '<a class="skip-link" href="#main">Skip to content</a>' +
       '<header class="site-header"><div class="header-inner">' +
       '<a class="brand" href="' + u('') + '" aria-label="Gpura Corpus, home"><span class="word">Gpura <span>Corpus</span></span>' +
-      '<small>Text of Gpura’s scans · with Gpura’s agreement</small></a>' +
+      '<small>Independent project · not gpura.org</small></a>' +
       '<button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-panel">' + ICON.menu + '</button>' +
       '<div class="header-panel" id="site-panel">' +
       '<nav aria-label="Site"><ul>' +
@@ -126,13 +136,12 @@
       '<input id="site-q" type="search" name="q" placeholder="Search the library" value="' + esc(q) + '">' +
       '<button type="submit" class="btn" aria-label="Search">' + ICON.search + '</button></form></search>' +
       '<div class="header-tools">' +
-      '<span class="tool-label">Theme</span>' +
-      '<button type="button" data-theme-switch aria-pressed="' + (theme === 'dark') + '" aria-label="Dark mode" title="Dark mode (on/off)">' + ICON.theme + '</button>' +
+      '<button type="button" data-theme-switch aria-pressed="' + (theme === 'dark') + '" title="Dark mode (on or off)">' + ICON.theme + '<span class="tool-text">Dark mode</span></button>' +
       '<span class="sep" aria-hidden="true"></span>' +
-      '<span class="tool-label">Malayalam script</span>' +
-      '<span role="group" aria-label="Malayalam script" style="display:inline-flex;gap:2px">' +
-      '<button type="button" class="lipi-btn" data-lipi-btn="old" aria-pressed="' + (lipi === 'old') + '" aria-label="Old script (പഴയ ലിപി)" title="Old script (പഴയ ലിപി): all Malayalam on the site in the traditional orthography"><span lang="ml">രു</span></button>' +
-      '<button type="button" class="lipi-btn" data-lipi-btn="new" aria-pressed="' + (lipi === 'new') + '" aria-label="New script (പുതിയ ലിപി)" title="New script (പുതിയ ലിപി): all Malayalam on the site in the reformed orthography"><span lang="ml">രു</span></button>' +
+      '<span role="group" aria-label="Malayalam script" class="lipi-group">' +
+      '<button type="button" class="lipi-btn" data-lipi-btn="old" aria-pressed="' + (lipi === 'old') + '" title="Old script (പഴയ ലിപി): all Malayalam on the site in the traditional orthography"><span lang="ml" aria-hidden="true">രു</span><span class="tool-text">Old script</span></button>' +
+      '<span class="lipi-bar" aria-hidden="true">|</span>' +
+      '<button type="button" class="lipi-btn" data-lipi-btn="new" aria-pressed="' + (lipi === 'new') + '" title="New script (പുതിയ ലിപി): all Malayalam on the site in the reformed orthography"><span lang="ml" aria-hidden="true">രു</span><span class="tool-text">New script</span></button>' +
       '</span></div>' +
       '</div></div></header>';
   }
@@ -144,15 +153,16 @@
     };
     return '<footer class="site-footer"><div class="footer-grid">' +
       '<div class="about"><span class="word">Gpura <span>Corpus</span></span>' +
-      '<p>An independent project, made with the agreement of Gpura (<span lang="ml">ഗ്രന്ഥപ്പുര</span>, ' +
-      '<a href="https://gpura.org/">gpura.org</a>), the Keralam Digital Archive of the Indic Digital Archive Foundation. ' +
-      'This site is not gpura.org. The scans and catalogue records are Gpura’s; Gpura states no licence for the individual items: ' +
-      'check a work’s copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura’s copyright notice</a>). ' +
+      '<p>An independent project, made with the agreement of Gpura (<span lang="ml">ഗ്രന്ഥപ്പുര</span>), the Keralam Digital Archive ' +
+      '(<a href="https://gpura.org/">gpura.org</a>), run by the Indic Digital Archive Foundation. This site is not gpura.org. ' +
+      'Its <a href="' + u('proposal/') + '">proposal</a> is a draft prepared for Gpura, for public review; Gpura has not yet approved it. ' +
+      'The scans and catalogue records are Gpura’s. Gpura states no licence for the individual items: ' +
+      'check a work’s copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura’s copyright notice</a>).' +
       '</p></div>' +
       '<nav class="footer-nav" aria-label="Footer">' +
       col('Explore', [['Library', 'library/'], ['Showcase', 'showcase/'], ['Results', 'results/'], ['Working specimen', 'specimen/american-aikyanadu-1971/'],
                       ['Download all books (ZIP)', 'https://github.com/beniza/gpura-corpus/releases/download/corpus-sample/gpura-corpus-sample.zip', 'footer-zip']]) +
-      col('About', [['Proposal', 'proposal/'], ['Paper', 'paper/'], ['Walkthrough', 'walkthrough/'], ['PDF view of the paper', 'print.html?doc=paper']]) +
+      col('About', [['Proposal (draft)', 'proposal/'], ['How it’s made', 'how-it-works/'], ['What we tried', 'experiments/'], ['Paper', 'paper/'], ['Walkthrough', 'walkthrough/']]) +
       col('Project', [['Give feedback', FEEDBACK], ['Code on GitHub', 'https://github.com/beniza/gpura-corpus'], ['Gpura (gpura.org)', 'https://gpura.org/'],
                       ['Gpura’s copyright notice', 'https://gpura.org/gpura-copyright-notice/']]) +
       '</nav></div></footer>';
@@ -166,6 +176,7 @@
       var a = document.createElement('span'); a.id = 'main'; main.parentNode.insertBefore(a, main);
     }
     body.insertAdjacentHTML('afterbegin', header());
+    de.classList.add('has-header');
     if (!body.hasAttribute('data-no-footer')) body.insertAdjacentHTML('beforeend', footer());
     var h = body.querySelector('.site-header'), t = h.querySelector('.menu-toggle'), about = h.querySelector('nav details');
     t.addEventListener('click', function () {
@@ -176,6 +187,9 @@
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (about && about.open) { about.open = false; about.querySelector('summary').focus(); }
+      else if (h.classList.contains('open')) {          // the phone menu: close it, back to its button
+        h.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); t.focus();
+      }
     });
     // the all-books ZIP's link comes from downloads/index.json (written by package.py)
     fetch(u('downloads/index.json')).then(function (r) { return r.json(); }).then(function (d) {

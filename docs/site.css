@@ -206,7 +206,7 @@ a.badge:hover { text-decoration: underline; }
 .site-header .brand .word { font-size: 1.5rem; letter-spacing: -.01em; }
 .site-header .brand .word span { color: var(--primary); }
 :root[data-theme=dark] .site-header .brand .word span { color: var(--link); }
-.site-header .brand small { font-size: .625rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); margin-top: .4rem; line-height: 1.35; }
+.site-header .brand small { font-size: .75rem; letter-spacing: .02em; color: var(--muted-foreground); margin-top: .4rem; line-height: 1.35; }
 .site-header .header-panel { display: flex; align-items: center; gap: 1.5rem; flex: 1; min-width: 0; }
 .site-header nav ul { display: flex; align-items: center; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
 .site-header nav a, .site-header nav summary { color: var(--foreground); text-decoration: none; font-size: var(--text-7); padding: .35rem 0; cursor: pointer; white-space: nowrap; }
@@ -229,11 +229,16 @@ a.badge:hover { text-decoration: underline; }
 .site-header .header-tools button:hover { background: var(--hover); color: var(--foreground); }
 .site-header .header-tools button[aria-pressed=true] { background: var(--hover); color: var(--foreground); box-shadow: inset 0 -2px 0 var(--primary); }
 .site-header .header-tools .sep { width: 1px; height: 1.25rem; background: var(--border); margin-inline: .25rem; }
-.site-header .header-tools .tool-label { display: none; }
+.site-header .header-tools .tool-text { display: none; }
+.site-header .lipi-group { display: inline-flex; align-items: center; gap: 2px; }
+.site-header .lipi-bar { color: var(--border); }
 /* each script button shows the same sample in its own script, so it previews the result */
-.site-header .lipi-btn span { font-size: 1.05rem; line-height: 1; }
-.site-header .lipi-btn[data-lipi-btn=old] span { font-family: 'Manjari', sans-serif !important; }
-.site-header .lipi-btn[data-lipi-btn=new] span { font-family: 'Noto Sans Malayalam', sans-serif !important; }
+.site-header .lipi-btn span[lang] { font-size: 1.05rem; line-height: 1; }
+.site-header .lipi-btn[data-lipi-btn=old] span[lang] { font-family: 'Manjari', sans-serif !important; }
+.site-header .lipi-btn[data-lipi-btn=new] span[lang] { font-family: 'Noto Sans Malayalam', sans-serif !important; }
+/* the header is added by nav.js once the body exists: keep its height free until then, so nothing jumps */
+body:not([data-no-header])::before { content: ''; display: block; height: 69px; }
+html.has-header body::before { display: none; }
 .site-header .menu-toggle { display: none; margin-left: auto; }
 @media (max-width: 1080px) {
   .site-header .header-inner { flex-wrap: wrap; gap: 0 1rem; min-height: 60px; }
@@ -247,7 +252,11 @@ a.badge:hover { text-decoration: underline; }
   .site-header nav .menu { position: static; min-width: 0; box-shadow: none; border: 0; padding: 0 0 0 .75rem; }
   .site-header search { flex: none; margin-left: 0; }
   .site-header .header-tools { flex-wrap: wrap; }
-  .site-header .header-tools .tool-label { display: inline; font-size: var(--text-8); color: var(--muted-foreground); margin-right: .5rem; }
+  .site-header .header-tools { gap: 4px 8px; }
+  .site-header .header-tools button { gap: .5rem; padding: 0 .6rem; border: 1px solid var(--border); }
+  .site-header .header-tools .tool-text { display: inline; font-size: var(--text-7); color: var(--foreground); }
+  .site-header .lipi-bar { display: none; }
+  body:not([data-no-header])::before { height: 61px; }
 }
 
 /* ---- site footer ---- */

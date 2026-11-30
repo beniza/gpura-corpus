@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gpura Corpus Reader</title>
+<title>Reader · Gpura Corpus</title>
 <meta name="description" content="Read a book from the Gpura corpus page by page: the scan beside its encoded text, line by line.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
 <link rel="stylesheet" href="../site.css">
 <script src="../nav.js"></script>
 <style>
-/* Layout: a slim book header; contents on the left (a select on narrow screens); the reader on the right:
-   toolbar (pages, Scan | Both | Text, old/new script, line boxes), scan and text side by side with every line
-   linked both ways, and a one-line footer saying where the page's text comes from. */
+/* Layout: the site header scrolls away (not sticky here); a one-line book header; then the reader fills the rest
+   of the window: contents on the left (a chapter select on narrow screens), and on the right a compact toolbar
+   (pages, Scan | Both | Text, and behind "More" on a phone: script, line boxes, chapter), scan and text side by
+   side with every line linked both ways, and a one-line status bar (sources, copy link, inspect, report). */
+.site-header{position:static}
+html{scroll-padding-top:0}
 body{display:flex;flex-direction:column;min-height:100vh}
-.reader-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:12px var(--gutter);border-bottom:1px solid var(--border)}
-.reader-head .back{font-size:var(--text-7);white-space:nowrap}
+.reader-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding:8px var(--gutter);border-bottom:1px solid var(--border)}
 .reader-head h1{font-size:var(--text-4);margin:0;min-width:0;flex:1 1 260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reader-head h1 a{color:var(--foreground);text-decoration:none}
 .reader-head h1 a:hover{text-decoration:underline}
 .reader-head h1 small{color:var(--muted-foreground);font-size:var(--text-7);margin-left:8px}
-.layout{flex:1;display:grid;grid-template-columns:260px minmax(0,1fr);min-height:0}
-.toc{border-right:1px solid var(--border);overflow:auto;max-height:calc(100vh - 68px);position:sticky;top:68px;padding:16px 0}
+.reader-head .links{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:var(--text-7)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);height:calc(100vh - var(--layout-top,120px));height:calc(100dvh - var(--layout-top,120px));min-height:420px}
+.toc{border-right:1px solid var(--border);overflow:auto;padding:16px 0}
 .toc h2{font-size:var(--text-8);text-transform:uppercase;letter-spacing:.08em;color:var(--muted-foreground);padding:0 16px 8px;margin:0}
 .toc ol{list-style:none;padding:0;margin:0}
 .toc a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 16px;font-size:var(--text-7);color:var(--foreground);text-decoration:none}
@@ -33,15 +37,17 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .toc .about{padding:16px;margin-top:16px;border-top:1px solid var(--border);font-size:var(--text-8);color:var(--muted-foreground);display:flex;flex-direction:column;gap:8px}
 .toc .about .badge{align-self:flex-start;white-space:normal}
 .toc .empty-toc{padding:0 16px;font-size:var(--text-8);color:var(--muted-foreground)}
-.reader{display:flex;flex-direction:column;min-width:0;background:var(--card)}
-.rd-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--card)}
-.rd-toolbar .spacer{flex:1}
+.reader{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--card)}
+.rd-toolbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 12px;border-bottom:1px solid var(--border);background:var(--card)}
 .rd-pager{display:flex;align-items:center;gap:2px;min-width:0}
-.rd-pager select{min-height:2.25rem;max-width:min(260px,52vw)}
+.rd-pager select{min-height:2.25rem;max-width:min(280px,52vw)}
 .rd-pager .pos{font-size:var(--text-8);color:var(--muted-foreground);padding-inline:8px;white-space:nowrap}
+.rd-more{display:contents}
+.rd-more .spacer{flex:1}
+.more-btn{display:none;font-size:var(--text-8);gap:4px;padding:0 8px !important}
 #chap{min-height:2.25rem;max-width:100%;display:none}
-.rd-toolbar .links{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:var(--text-8)}
-.rd-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(100vh - 68px - 54px - 50px - 38px);min-height:440px}
+.reader[data-view=text] #boxes{display:none}
+.rd-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .rd-body[data-view=scan],.rd-body[data-view=text]{grid-template-columns:minmax(0,1fr)}
 .rd-body[data-view=scan] .rd-text,.rd-body[data-view=text] .rd-scan{display:none}
 .rd-scan{position:relative;overflow:auto;background:var(--scan-bg)}
@@ -66,68 +72,99 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .rd-text .rd-line{display:block;padding:1px 8px;margin-inline:-8px;border-radius:3px;line-height:1.9;cursor:pointer;overflow-wrap:anywhere}
 .rd-text .rd-line:hover,.rd-text .rd-line.hover{background:var(--hover)}
 .rd-text .rd-line.sel{background:var(--hl);box-shadow:inset 3px 0 0 var(--primary)}
+.rd-text .rd-line:focus-visible{outline-offset:0}
 .rd-text .rd-line.flag{text-decoration:underline dotted var(--unsure) 2px;text-underline-offset:.35em}
 .rd-text .rd-line .strip{display:block;margin:8px 0 4px;max-width:100%;border:1px solid var(--border);border-radius:3px;background-repeat:no-repeat}
 .rd-text .no-text{color:var(--muted-foreground);text-align:center;padding-top:40px}
-.rd-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 16px;border-top:1px solid var(--border);font-size:var(--text-8);color:var(--muted-foreground);background:var(--card)}
-.rd-foot .src{display:inline-flex;align-items:center;gap:.4em}
+.rd-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:6px 16px;border-top:1px solid var(--border);font-size:var(--text-8);color:var(--muted-foreground);background:var(--card)}
+.rd-foot .src{display:inline-flex;align-items:center;gap:.4em;white-space:nowrap}
 .rd-foot .spacer{flex:1}
+.rd-foot a,.rd-foot button{white-space:nowrap}
+.rd-foot button{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;font-size:inherit}
 .legend-flag{display:inline-block;width:1.6em;border-bottom:2px dotted var(--unsure);vertical-align:middle}
 @media (max-width:1000px){
   .layout{grid-template-columns:minmax(0,1fr)}
   .toc{display:none}
-  #chap{display:block;flex-basis:100%}
+  #chap{display:block}
 }
 @media (max-width:768px){
-  .rd-body,.rd-body[data-view=both]{grid-template-columns:minmax(0,1fr);grid-template-rows:42% 58%;height:calc(100vh - 60px - 140px);min-height:480px}
+  .reader-head{padding-block:6px}
+  .reader-head h1 small{display:none}
+  .reader-head .links{font-size:var(--text-8)}
+  .rd-toolbar{flex-wrap:wrap;gap:6px;padding:6px 8px}
+  .rd-pager{flex:1 1 0}
+  .rd-pager select{flex:1 1 0;min-width:0;max-width:none;padding:0 1.1rem 0 .4rem}
+  .rd-pager .icon-btn{min-width:2rem}
+  .rd-toolbar .seg button{padding:.25rem .5rem}
+  .rd-toolbar .hide-sm{display:none}
+  .more-btn{display:inline-flex}
+  .rd-more{display:none}
+  .rd-toolbar.more-open .rd-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;flex-basis:100%}
+  .rd-more .spacer{display:none}
+  #chap{flex:1 1 100%}
+  .rd-body,.rd-body[data-view=both]{grid-template-columns:minmax(0,1fr);grid-template-rows:42% 58%}
   .rd-body[data-view=scan],.rd-body[data-view=text]{grid-template-rows:minmax(0,1fr)}
   .rd-text{border-left:0;border-top:1px solid var(--border);padding-inline:16px}
   .rd-scan .page{width:calc(100% - 16px);margin:8px auto}
-  .rd-toolbar .hide-sm{display:none}
+  .rd-foot{flex-wrap:nowrap;overflow-x:auto;padding-inline:8px;gap:12px}
+  .rd-foot .spacer{display:none}
 }
 </style>
 </head>
 <body data-no-footer>
 <header class="reader-head">
-  <a class="back" id="back" href="../library/">← Book page</a>
   <h1 id="title"><a id="book" href="../library/">…</a></h1>
+  <span class="links"><a id="back" href="../library/">About this book</a><a id="atgpura" href="https://gpura.org/" hidden>View this item on gpura.org ↗</a></span>
 </header>
-<div class="layout">
+<div class="layout" id="layout">
   <nav class="toc" aria-labelledby="h-toc">
     <h2 id="h-toc">Contents</h2>
     <ol id="toc"></ol>
     <div class="about" id="about"></div>
   </nav>
-  <main class="reader" id="main">
-    <div class="rd-toolbar" role="toolbar" aria-label="Reader">
+  <main class="reader" id="main" data-view="both">
+    <div class="rd-toolbar" id="toolbar" role="toolbar" aria-label="Reader">
       <div class="rd-pager" role="group" aria-label="Page">
         <button type="button" class="icon-btn hide-sm" id="first" aria-label="First page"><svg viewBox="0 0 24 24"><path d="m17 6-6 6 6 6M7 6v12"/></svg></button>
         <button type="button" class="icon-btn" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-        <select id="page" aria-label="Page"></select>
+        <select id="page" aria-label="Scan page"></select>
         <button type="button" class="icon-btn" id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
         <button type="button" class="icon-btn hide-sm" id="last" aria-label="Last page"><svg viewBox="0 0 24 24"><path d="m7 6 6 6-6 6M17 6v12"/></svg></button>
-        <span class="pos" id="pos"></span>
+        <span class="pos hide-sm" id="pos"></span>
       </div>
       <span class="seg" role="group" aria-label="View">
         <button type="button" data-view="scan">Scan</button><button type="button" data-view="both">Both</button><button type="button" data-view="text">Text</button>
       </span>
-      <span id="lipi-seg"></span>
-      <button type="button" class="icon-btn" id="boxes" aria-pressed="true" aria-label="Line boxes on the scan" title="Show line boxes on the scan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><path d="M4 19h10"/></svg></button>
-      <span class="spacer"></span>
-      <span class="links hide-sm"><a href="#" id="copy">Copy link to this line</a><a href="#" id="inspect">Inspect the encoding</a></span>
-      <select id="chap" aria-label="Chapter"></select>
+      <button type="button" class="btn more-btn" id="more" aria-expanded="false" aria-controls="rd-more">More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="rd-more" id="rd-more">
+        <span id="lipi-seg"></span>
+        <button type="button" class="icon-btn" id="boxes" aria-pressed="true" aria-label="Line boxes on the scan" title="Show line boxes on the scan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="11" width="16" height="4" rx="1"/><path d="M4 19h10"/></svg></button>
+        <span class="spacer"></span>
+        <select id="chap" aria-label="Chapter"></select>
+      </div>
     </div>
     <div class="rd-body" id="body" data-view="both">
       <div class="rd-scan show-boxes" id="scanbox" tabindex="0" aria-label="Scan"><div class="page"><img id="img" alt=""><svg id="svg" aria-hidden="true"></svg></div></div>
-      <article class="rd-text" id="text" lang="ml" tabindex="0" aria-label="Text" aria-live="polite"><p class="no-text ui">Loading…</p></article>
+      <article class="rd-text" id="text" lang="ml" tabindex="-1" aria-label="Text"><p class="no-text ui">Loading…</p></article>
     </div>
     <div class="rd-foot" id="foot"></div>
+    <p class="visually-hidden" id="announce" aria-live="polite"></p>
   </main>
 </div>
 <script>
 (async function () {
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const $ = id => document.getElementById(id);
+  const S = window.GpuraSite || {};
+  const STATUS = S.STATUS || {automatic: 'Automatic: not reviewed by a person', reviewed: 'Checked line by line by an AI model (Claude); not verified by a person'};
+  const SRC = S.SOURCES || {gpura: "Gpura's text (machine-made)", sarvam: 'Sarvam Vision', ai: 'AI reading of the line image', tesseract: 'Tesseract only (uncertain)', reviewed: 'checked line by line by an AI model'};
+  const SMOOTH = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  // the reader fills the window below the headers above it
+  const layout = $('layout');
+  const fit = () => document.documentElement.style.setProperty('--layout-top', Math.round(layout.getBoundingClientRect().top + scrollY) + 'px');
+  fit(); addEventListener('resize', fit);
+  const ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
+  ro?.observe(document.querySelector('.reader-head'));
   const item = new URLSearchParams(location.search).get('b');
   if (!item) { $('text').innerHTML = '<p class="no-text ui">No book chosen. <a href="../library/">Go to the library</a>.</p>'; return; }
   const base = `../specimen/${encodeURIComponent(item)}/`;
@@ -139,65 +176,86 @@ body{display:flex;flex-direction:column;min-height:100vh}
   const scanOf = (p, dd) => {
     if (dd && dd.image) return /^https?:/.test(dd.image) ? dd.image : base + dd.image;
     const canvas = byId[p].canvas || +p.slice(1);
-    return b.image_base ? (window.GpuraSite ? GpuraSite.scan(b.image_base, canvas, dd && dd.width) : b.image_base + String(canvas).padStart(4, '0') + '.jpg/full/max/0/default.jpg') : base + p + '.jpg';
+    return b.image_base ? (S.scan ? S.scan(b.image_base, canvas, dd && dd.width) : b.image_base + String(canvas).padStart(4, '0') + '.jpg/full/max/0/default.jpg') : base + p + '.jpg';
   };
   const cache = {};
   const load = p => cache[p] || (cache[p] = fetch(`${base}data/${p}.json`).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }));
-  const svg = $('svg'), img = $('img'), text = $('text'), scanBox = $('scanbox'), body = $('body');
+  const svg = $('svg'), img = $('img'), text = $('text'), scanBox = $('scanbox'), body = $('body'), reader = $('main');
   $('book').innerHTML = `<span class="ml">${esc(b.title)}</span>${b.title_en || b.date ? `<small>${esc([b.title_en, b.date].filter(Boolean).join(' · '))}</small>` : ''}`;
   $('book').href = $('back').href = `../book/?b=${encodeURIComponent(item)}`;
-  document.title = (b.title_en || b.title) + ' · Reader';
-  $('lipi-seg').outerHTML = window.GpuraSite ? GpuraSite.lipiSeg() : '';
-  const label = p => `Page ${parseInt(p.id.slice(1), 10)}${p.printed ? ' · printed ' + p.printed : ''}`;
+  if (b.gpura_item) { $('atgpura').href = b.gpura_item; $('atgpura').hidden = false; }
+  document.title = (b.title_en || b.title) + ' · Reader · Gpura Corpus';
+  $('lipi-seg').outerHTML = S.lipiSeg ? S.lipiSeg() : '';
+  const pnum = id => parseInt(id.slice(1), 10);
+  const label = p => S.pageLabel ? S.pageLabel(pnum(p.id), p.printed) : `Scan page ${pnum(p.id)}${p.printed ? ' · printed p. ' + p.printed : ''}`;
   const sel = $('page'), chap = $('chap');
-  sel.innerHTML = b.pages.map(p => `<option value="${p.id}">${esc(label(p))}</option>`).join('');
+  // the page menu: the full label, shortened on a phone so the page number stays visible
+  const phone = matchMedia('(max-width: 768px)');
+  const fillPages = () => { const v = sel.value; sel.innerHTML = b.pages.map(p => `<option value="${p.id}">${esc(phone.matches ? pnum(p.id) + (p.printed ? ' · printed p. ' + p.printed : '') : label(p))}</option>`).join(''); if (v) sel.value = v; };
+  fillPages(); phone.addEventListener?.('change', fillPages);
   chap.innerHTML = '<option value="">Chapters…</option>' + b.toc.map(t => `<option value="${t.page}">${esc(t.title)}</option>`).join('');
   if (!b.toc.length) chap.hidden = true;
-  $('toc').innerHTML = b.toc.map(t => `<li><a href="#${t.page}" data-p="${t.page}"><span class="ml">${esc(t.title)}</span><span>${parseInt(t.page.slice(1), 10)}</span></a></li>`).join('') ||
+  $('toc').innerHTML = b.toc.map(t => `<li><a href="#${t.page}" data-p="${t.page}"><span class="ml">${esc(t.title)}</span><span>${pnum(t.page)}</span></a></li>`).join('') ||
     '<li class="empty-toc">No contents list for this book.</li>';
   const sm = b.summary || {};
-  const NAMES = {reviewed: 'checked line by line', gpura: "Gpura's OCR", sarvam: 'Sarvam Vision', ai: 'AI reading', tesseract: 'Tesseract (uncertain)'};
-  const tot = sm.lines || 1;
+  // shares of lines by source, rounded so that they add up to 100% (largest remainder)
+  const shares = obj => {
+    const e = Object.entries(obj || {}).sort((x, y) => y[1] - x[1]), tot = e.reduce((a, [, v]) => a + v, 0) || 1;
+    const raw = e.map(([k, v]) => [k, v * 100 / tot]), out = raw.map(([k, v]) => [k, Math.floor(v)]);
+    let left = 100 - out.reduce((a, [, v]) => a + v, 0);
+    raw.map(([, v], i) => [v - Math.floor(v), i]).sort((x, y) => y[0] - x[0]).forEach(([, i]) => { if (left > 0) { out[i][1]++; left--; } });
+    return out;
+  };
+  const badge = reviewed => `<span class="badge ${reviewed ? 'outline' : 'automatic'}"><span class="dot"></span>${reviewed ? STATUS.reviewed : STATUS.automatic}</span>`;
   $('about').innerHTML = `
-    <span class="badge ${sm.reviewed ? 'outline' : 'automatic'}"><span class="dot"></span>${sm.reviewed ? 'Checked line by line, not yet verified by a person' : 'Automatic, not reviewed'}</span>
-    <span>${(sm.lines || 0).toLocaleString('en-IN')} lines on ${sm.pages_encoded || ids.length} pages. Text: ${Object.entries(sm.sources || {}).sort((x, y) => y[1] - x[1]).map(([k, v]) => esc(NAMES[k] || k) + ' ' + Math.max(1, Math.round(v / tot * 100)) + '%').join(', ')}.</span>
-    <span>Keys: ←/→ or [ ] page, ↑/↓ line. Choose a line to see it on the scan; in Text view its image appears under it.</span>
+    ${badge(sm.reviewed)}
+    <span>${(sm.lines || 0).toLocaleString('en-IN')} lines on ${sm.pages_encoded || ids.length} pages. Text: ${shares(sm.sources).map(([k, v]) => esc(SRC[k] || k) + ' ' + v + '%').join(', ')}.</span>
+    <span>Keys: [ ] page, anywhere; ←/→ page and ↑/↓ line with the scan or text in focus. Choose a line to see it on the scan; in Text view its image appears under it.</span>
+    <span>Gpura Corpus is an independent project, not gpura.org.</span>
     <a href="../book/?b=${encodeURIComponent(item)}#downloads">Download the files</a>`;
   const chapterOf = p => { let c = ''; for (const t of b.toc) if (ids.indexOf(t.page) <= ids.indexOf(p)) c = t.page; return c; };
-  const SRC = {sarvam: 'Sarvam Vision', gpura: "Gpura's OCR", ai: 'AI reading', tesseract: 'Tesseract', reviewed: 'checked line by line'};
   const isFlag = l => l.unclear || l.src === 'tesseract' || l.src === 'ai';
   let cur = null, d = null, selId = null;
-  let view = matchMedia('(max-width: 768px)').matches ? 'text' : 'both';
+  let view = phone.matches ? 'text' : 'both';
 
   function setView(v) {
-    view = v; body.dataset.view = v;
-    document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.view === v)));
+    view = v; body.dataset.view = v; reader.dataset.view = v;
+    document.querySelectorAll('button[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.view === v)));
     if (selId) select(selId, 'view');
   }
   document.querySelectorAll('button[data-view]').forEach(x => x.addEventListener('click', () => setView(x.dataset.view)));
   $('boxes').addEventListener('click', e => { const on = scanBox.classList.toggle('show-boxes'); e.currentTarget.setAttribute('aria-pressed', String(on)); });
+  $('more').addEventListener('click', e => {
+    const open = $('toolbar').classList.toggle('more-open');
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  });
 
   const lineOf = id => { for (const r of (d && d.regions) || []) for (const l of r.lines) if (l.id === id) return l; return null; };
   function strip(l) {    // the chosen line's image under its text (Text view)
     const w = Math.min(text.clientWidth - 48, 640);
-    if (!d || w <= 0 || !l.bbox) return '';
+    if (!d || w <= 0 || !l.bbox || scanBox.classList.contains('failed')) return '';
     const [x, y, bw, bh] = l.bbox, pad = 6, s = w / (bw + 2 * pad);
     return `<span class="strip" role="img" aria-label="This line on the scan" style="width:${w}px;height:${Math.round((bh + 2 * pad) * s)}px;background-image:url('${esc(img.src)}');background-size:${Math.round(d.width * s)}px auto;background-position:${-Math.round((x - pad) * s)}px ${-Math.round((y - pad) * s)}px"></span>`;
   }
   function select(id, from) {
     document.querySelectorAll('.rd-line.sel, rect.sel').forEach(e => e.classList.remove('sel'));
+    text.querySelectorAll('.rd-line[aria-current]').forEach(e => { e.removeAttribute('aria-current'); e.tabIndex = -1; });
     text.querySelectorAll('.strip').forEach(e => e.remove());
     selId = id;
     if (!id) return;
     const t = text.querySelector(`.rd-line[data-id="${id}"]`), r = svg.querySelector(`rect[data-id="${id}"]`), l = lineOf(id);
-    if (t) t.classList.add('sel');
+    if (t) {          // roving tabindex: the selected line is the one Tab reaches in the text
+      text.querySelectorAll('.rd-line[tabindex="0"]').forEach(e => { e.tabIndex = -1; });
+      t.classList.add('sel'); t.setAttribute('aria-current', 'true'); t.tabIndex = 0;
+    }
     if (r) r.classList.add('sel');
     if (t && l && view === 'text') t.insertAdjacentHTML('beforeend', strip(l));
-    if (t && from !== 'text') t.scrollIntoView({block: 'nearest', behavior: from === 'load' ? 'auto' : 'smooth'});
-    if (r && l && from !== 'scan' && view !== 'text' && d) {
+    if (t && from === 'key') t.focus({preventScroll: true});
+    if (t && from !== 'text') t.scrollIntoView({block: 'nearest', behavior: from === 'load' ? 'auto' : SMOOTH});
+    if (r && l && from !== 'scan' && view !== 'text' && d && img.clientWidth) {
       const s = img.clientWidth / d.width, top = scanBox.querySelector('.page').offsetTop + l.bbox[1] * s;
       if (top < scanBox.scrollTop + 20 || top > scanBox.scrollTop + scanBox.clientHeight - 40 || from === 'load')
-        scanBox.scrollTo({top: Math.max(0, top - scanBox.clientHeight / 3), behavior: from === 'load' ? 'auto' : 'smooth'});
+        scanBox.scrollTo({top: Math.max(0, top - scanBox.clientHeight / 3), behavior: from === 'load' ? 'auto' : SMOOTH});
     }
     if (from !== 'load' && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
   }
@@ -210,9 +268,8 @@ body{display:flex;flex-direction:column;min-height:100vh}
     }
     let n = 0;
     text.innerHTML = `<div class="page-text"><p class="page-no ui">${esc(label(byId[p]))}</p>` + regs.map(r => `<div class="region ${esc(r.type)}">` + r.lines.map(l => {
-      n++;
       const f = isFlag(l);
-      return `<span class="rd-line${f ? ' flag' : ''}" data-id="${l.id}" title="${l.id} · ${esc(SRC[l.src] || l.src)}${l.unclear ? ' · uncertain' : ''}">${esc(l.text) || '&nbsp;'}</span>`;
+      return `<span class="rd-line${f ? ' flag' : ''}" data-id="${l.id}" tabindex="${n++ ? -1 : 0}" title="${l.id} · ${esc(SRC[l.src] || l.src)}${l.unclear ? ' · uncertain' : ''}">${esc(l.text) || '&nbsp;'}</span>`;
     }).join('') + '</div>').join('') + '</div>';
     return n;
   }
@@ -227,13 +284,12 @@ body{display:flex;flex-direction:column;min-height:100vh}
     const counts = {}; let flagged = 0, reviewed = 0;
     (d.regions || []).forEach(r => r.lines.forEach(l => { counts[l.src] = (counts[l.src] || 0) + 1; if (isFlag(l)) flagged++; if (l.src === 'reviewed') reviewed++; }));
     const srcs = Object.entries(counts).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${esc(SRC[k] || k)} ${v}`).join(' · ');
-    const report = `https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md&title=${encodeURIComponent(`Feedback: ${b.title_en || item}, page ${parseInt(p.slice(1), 10)}`)}`;
-    $('foot').innerHTML = (n ? `<span class="badge ${reviewed === n ? 'outline' : 'automatic'}"><span class="dot"></span>${reviewed === n ? 'Checked line by line' : 'Automatic, not reviewed'}</span>
+    const report = `https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md&title=${encodeURIComponent(`Feedback: ${b.title_en || item}, page ${pnum(p)}`)}`;
+    $('foot').innerHTML = (n ? `${badge(reviewed === n)}
       <span class="src" title="Where the text of each line comes from">${n} lines: ${srcs}</span>
       ${flagged ? `<span class="src"><span class="legend-flag"></span>${flagged} uncertain</span>` : ''}
       ${d.unplaced ? `<span class="src">${d.unplaced} source lines not placed on this page</span>` : ''}` : `<span>No lines on this page.</span>`) +
-      `<span class="spacer"></span><a href="${base}#${p}">Inspect the encoding of this page</a><a href="${report}">Report a problem on this page</a>`;
-    $('inspect').href = `${base}#${p}`;
+      `<span class="spacer"></span><button type="button" id="copy">Copy link to this line</button><a href="${base}#${p}">Inspect this page</a><a href="${report}">Report a problem</a><span>Independent project, not gpura.org</span>`;
   }
 
   async function show(p, line) {
@@ -245,8 +301,9 @@ body{display:flex;flex-direction:column;min-height:100vh}
     $('prev').disabled = $('first').disabled = i <= 0;
     $('next').disabled = $('last').disabled = i >= ids.length - 1;
     $('pos').textContent = `${i + 1} / ${ids.length}`;
+    $('announce').textContent = `${label(byId[p])}, page ${i + 1} of ${ids.length}`;
     const c = chapterOf(p);
-    document.querySelectorAll('#toc a').forEach(a => a.toggleAttribute('aria-current', a.dataset.p === c));
+    document.querySelectorAll('#toc a').forEach(a => { if (a.dataset.p === c) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     const want = line && line.startsWith(p + '_') ? line : null;
     if (!want && location.hash !== '#' + p) history.replaceState(null, '', '#' + p);
     text.innerHTML = '<p class="no-text ui">Loading…</p>';
@@ -273,6 +330,10 @@ body{display:flex;flex-direction:column;min-height:100vh}
   });
 
   text.addEventListener('click', e => { const t = e.target.closest('.rd-line'); if (t) select(t.dataset.id, 'text'); });
+  text.addEventListener('keydown', e => {
+    const t = e.target.closest('.rd-line');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(t.dataset.id, 'text'); }
+  });
   text.addEventListener('mouseover', e => {
     const t = e.target.closest('.rd-line');
     svg.querySelectorAll('rect.hover').forEach(r => r.classList.remove('hover'));
@@ -292,9 +353,9 @@ body{display:flex;flex-direction:column;min-height:100vh}
   sel.onchange = () => show(sel.value);
   chap.onchange = () => chap.value && show(chap.value);
   $('toc').addEventListener('click', e => { const a = e.target.closest('a[data-p]'); if (a) { e.preventDefault(); show(a.dataset.p); } });
-  $('copy').addEventListener('click', e => {
-    e.preventDefault();
-    const a = e.currentTarget;
+  $('foot').addEventListener('click', e => {
+    const a = e.target.closest('#copy');
+    if (!a) return;
     const link = location.origin + location.pathname + location.search + '#' + (selId && selId.startsWith(cur + '_') ? selId : cur);
     navigator.clipboard?.writeText(link).then(() => { a.textContent = 'Link copied'; setTimeout(() => { a.textContent = 'Copy link to this line'; }, 1500); }, () => {});
   });
@@ -322,6 +383,9 @@ body{display:flex;flex-direction:column;min-height:100vh}
   });
   window.addEventListener('resize', () => { if (selId && view === 'text') select(selId, 'text'); });
   setView(view);
+  const sh = document.querySelector('.site-header');
+  if (sh) ro?.observe(sh);
+  fit();
   const h = /^p\d+(_|$)/.test(location.hash.slice(1)) ? location.hash.slice(1) : '';
   show(h.split('_')[0] || (b.toc[0] && b.toc[0].page) || ids[0], h);
 })().catch(e => { document.getElementById('text').innerHTML = '<p class="no-text ui">Could not load this book: ' + String(e.message).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</p>'; });

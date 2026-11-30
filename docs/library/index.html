@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gpura Corpus Library</title>
+<title>Library · Gpura Corpus</title>
 <meta name="description" content="Every book in the Gpura sample corpus: read online, check the encoding, download the files, give feedback.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,13 +36,15 @@ main{padding-bottom:24px}
 .book-cover img{max-width:100%;max-height:100%;min-width:60%;min-height:40%;object-fit:cover;object-position:top;box-shadow:var(--cover-shadow);border-radius:4px 4px 0 0;background:var(--muted-fill);transition:transform .12s}
 .book-cover a:hover img,.book-cover a:focus-visible img{transform:translateY(-6px)}
 .book-cover a{display:contents}
-.book-cover .year{position:absolute;right:6px;bottom:6px;padding:1px 6px;font-size:.6875rem;color:#fff;background:rgb(30 22 21 / .72);border-radius:var(--radius);pointer-events:none}
+.book-cover .year{position:absolute;right:6px;bottom:6px;padding:1px 6px;font-size:.75rem;color:#fff;background:rgb(30 22 21 / .72);border-radius:var(--radius);pointer-events:none}
 .book h2{font-size:var(--text-7);line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .book h2 a{color:var(--foreground);text-decoration:none}
 .book h2 a:hover{text-decoration:underline}
 .meta{font-size:var(--text-8);color:var(--muted-foreground);margin-top:2px;overflow-wrap:anywhere}
 .book .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.book .acts{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:var(--text-8)}
+.book .badges .badge{white-space:normal}
+.book .acts{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px;font-size:var(--text-7)}
+.book .acts a{display:inline-flex;align-items:center;min-height:32px}
 @media (max-width:900px){
   .catalog{grid-template-columns:minmax(0,1fr);gap:20px}
   .filters{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
@@ -56,7 +58,7 @@ main{padding-bottom:24px}
   <header class="page-heading">
     <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../">Home</a></li><li aria-hidden="true">/</li><li>Library</li></ol></nav>
     <h1>The sample corpus</h1>
-    <p class="lede">Books from Gpura encoded by the corpus pipeline: read each one online page by page beside its scan, look inside the encoding, or download the files. Most are automatic and not yet reviewed; we are sharing them for feedback.</p>
+    <p class="lede">Books from Gpura, the Keralam Digital Archive, encoded by the corpus pipeline: read each one online page by page beside its scan, look inside the encoding, or download the files. All were made by machine; none has been checked by a person. We are sharing them for feedback.</p>
   </header>
   <section class="panel" aria-label="Download and feedback">
     <p>All books as TEI, PAGE-XML, ALTO, plain text and metadata, published with Gpura’s agreement. Gpura states no licence for the individual items: check a work’s copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura’s copyright notice</a>).</p>
@@ -98,10 +100,13 @@ main{padding-bottom:24px}
                 report: 'Report, manual, reference', religious: 'Religious', fiction: 'Fiction', biography: 'Biography and history', general: 'Other prose'};
   const isWhole = b => b.pages_total && String(b.pages) === String(b.pages_total);
   books.sort((a, b) => (isWhole(b) - isWhole(a)) || String(a.date).localeCompare(String(b.date)));
-  const fill = (id, vals, label) => { const el = document.getElementById(id);
-    [...new Set(vals.filter(Boolean))].sort().forEach(v => el.add(new Option(label ? label(v) : v, v))); };
+  // periods in date order (undated last), not alphabetically
+  const PERIODS = ['before 1875', '1875-1899', '1900-1924', '1925-1949', '1950-1974', '1975-1999', '2000 on', 'undated'];
+  const byPeriod = (a, b) => ((PERIODS.indexOf(a) + 1 || 99) - (PERIODS.indexOf(b) + 1 || 99)) || String(a).localeCompare(String(b));
+  const fill = (id, vals, label, order) => { const el = document.getElementById(id);
+    [...new Set(vals.filter(Boolean))].sort(order).forEach(v => el.add(new Option(label ? label(v) : v, v))); };
   fill('kind', books.map(b => b.kind), v => KIND[v] || v);
-  fill('period', books.map(b => b.period));
+  fill('period', books.map(b => b.period), v => v.replace('-', '–'), byPeriod);
   fill('lang', books.map(b => b.language_group));
   const f = Object.fromEntries(['q', 'kind', 'period', 'lang', 'whole'].map(k => [k, document.getElementById(k)]));
   const urlQ = new URLSearchParams(location.search).get('q');   // from the search field in the site header
@@ -128,10 +133,10 @@ main{padding-bottom:24px}
     const whole = isWhole(b);
     return `<article class="book">
       <figure class="book-cover" style="margin:0 0 14px"><a href="../book/?b=${q}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${esc(b.cover_url || `../specimen/${b.item}/${b.cover || 'p001'}.jpg`)}" alt=""></a>${b.date ? `<span class="year">${esc(b.date)}</span>` : ''}</figure>
-      <h2><a class="ml" href="../book/?b=${q}">${esc(b.title)}</a></h2>
-      <div class="meta">${esc([b.title_en, b.author].filter(Boolean).join(' · '))}</div>
+      <h2><a class="ml" href="../book/?b=${q}">${esc(b.title || b.title_en)}</a></h2>
+      <div class="meta">${esc([b.title_en && b.title_en.trim() !== String(b.title || '').trim() ? b.title_en : '', b.author].filter(Boolean).join(' · '))}</div>
       <div class="meta">${whole ? 'complete book, ' : ''}${b.pages} of ${esc(b.pages_total || '?')} pages${b.lines ? ' · ' + b.lines.toLocaleString() + ' lines' : ''}</div>
-      <div class="badges"><span class="badge ${b.automatic ? 'automatic' : 'outline'}"><span class="dot"></span>${b.automatic ? 'automatic, not reviewed' : 'checked line by line'}</span>${b.kind ? `<span class="badge outline">${esc(KIND[b.kind] || b.kind)}</span>` : ''}</div>
+      <div class="badges"><span class="badge ${b.automatic ? 'automatic' : 'outline'}"><span class="dot"></span>${b.automatic ? GpuraSite.STATUS.automatic : GpuraSite.STATUS.reviewed}</span>${b.kind ? `<span class="badge outline">${esc(KIND[b.kind] || b.kind)}</span>` : ''}</div>
       <div class="acts"><a href="../read/?b=${q}">Read</a><a href="../book/?b=${q}">About</a>${dl[b.item] ? `<a href="${zipHref(dl[b.item], '../')}" download>ZIP</a>` : ''}</div>
     </article>`;
   }

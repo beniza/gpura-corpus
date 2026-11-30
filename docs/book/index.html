@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gpura Corpus Book</title>
+<title>Book · Gpura Corpus</title>
 <meta name="description" content="A book in the Gpura corpus: what it is, its contents, where the text comes from, and ways to read, check, download and cite it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +30,7 @@ main{padding-bottom:16px}
 .document-facts dt{font-size:var(--text-8);color:var(--muted-foreground)}
 .document-facts dd{margin:0;white-space:nowrap}
 .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.at-gpura{margin:14px 0 0;font-size:var(--text-7);color:var(--muted-foreground)}
 .record{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px;align-items:start;padding-block:48px 32px}
 .record h2{font-size:var(--text-4);margin:0 0 12px}
 .record section + section{margin-top:40px}
@@ -89,8 +90,7 @@ aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
   document.title = (b.title_en || b.title || 'Book') + ' · Gpura Corpus';
   const read = (p) => `../read/?b=${encodeURIComponent(item)}#${p}`;
   const first = (b.toc[0] && b.toc[0].page) || s.cover || (b.pages[0] && b.pages[0].id);
-  const NAMES = {reviewed: 'checked line by line (not yet verified by a person)', gpura: "Gpura's existing OCR", sarvam: 'Sarvam Vision',
-                 ai: 'AI reading of the line image', tesseract: 'Tesseract only (uncertain)'};
+  const STATUS = GpuraSite.STATUS, NAMES = GpuraSite.SOURCES;
   const tot = Object.values(s.sources || {}).reduce((a, v) => a + v, 0) || 1;
   const srcs = Object.entries(s.sources || {}).sort((a, b) => b[1] - a[1]);
   const pct = v => (100 * v / tot < 1 ? (100 * v / tot).toFixed(1) : Math.round(100 * v / tot)) + '%';
@@ -103,21 +103,22 @@ aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
   const licence = /^\s*(not stated by gpura|public domain \(per gpura\))?\s*$/i.test(b.rights || '') ? '' : b.rights.trim();
   const cite = `${b.author ? b.author + ', ' : ''}${b.title_en || b.title}${b.date ? ' (' + b.date + ')' : ''}. ` +
     `Digital edition from the Gpura Corpus, ${s.pages_encoded} page${s.pages_encoded === 1 ? '' : 's'} encoded in TEI P5, PAGE-XML and ALTO` +
-    `${s.reviewed ? '' : ', automatic, not reviewed'}. ${location.origin}${location.pathname}?b=${item}. Source: ${b.gpura_item}.`;
+    `${s.reviewed ? ', checked line by line by an AI model, not verified by a person' : ', automatic, not reviewed by a person'}. ${location.origin}${location.pathname}?b=${item}. Source: ${b.gpura_item}.`;
   const coverId = s.cover || first;
   // the cover's scan, from its page data (light books: Gpura's IIIF server, at most the scan's own width)
   const coverData = await fetch(`${base}data/${coverId}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
   const coverSrc = coverData && coverData.image ? (/^https?:/.test(coverData.image) ? coverData.image : base + coverData.image)
     : b.image_base ? GpuraSite.scan(b.image_base, (b.pages.find(x => x.id === coverId) || {}).canvas || +coverId.slice(1), null, 600) : base + coverId + '.jpg';
-  const badge = s.reviewed
-    ? `<a class="badge outline" href="#text-of-book" title="How this text was made"><span class="dot"></span>Checked line by line, not yet verified by a person</a>`
-    : `<a class="badge automatic" href="#text-of-book" title="How this text was made"><span class="dot"></span>Automatic, not reviewed</a>`;
+  const badge = `<a class="badge ${s.reviewed ? 'outline' : 'automatic'}" href="#text-of-book" title="How this text was made"><span class="dot"></span>${s.reviewed ? STATUS.reviewed : STATUS.automatic}</a>`;
+  // how the text was made, from the book's own line counts (the same words on every page of the site)
+  const statusText = s.reviewed ? (s.status || STATUS.reviewed + '.') : `${STATUS.automatic}. Line boxes, regions and reading order were found by the pipeline. Text: ` +
+    srcs.map(([k, v]) => `${NAMES[k] || k}, ${v.toLocaleString('en-IN')} lines`).join('; ') + '.';
   main.innerHTML = `
   <header class="stage">
     <img class="backdrop" src="${esc(coverSrc)}" alt="">
     <div class="container poster">
-      <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../">Home</a></li><li aria-hidden="true">/</li><li><a href="../library/">Library</a></li></ol></nav>
-      <figure><a href="${read(coverId)}"><img class="cover" src="${esc(coverSrc)}" alt="First text page of the book"></a></figure>
+      <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../">Home</a></li><li aria-hidden="true">/</li><li><a href="../library/">Library</a></li><li aria-hidden="true">/</li><li aria-current="page" class="ml">${esc(b.title_en || b.title)}</li></ol></nav>
+      <figure><a href="${read(coverId)}"><img class="cover" src="${esc(coverSrc)}" alt="${esc('A page of ' + (b.title_en || b.title) + ': read the text')}"></a></figure>
       <div>
         <h1 class="ml">${esc(b.title)}</h1>
         ${b.title_en ? `<p class="en">${esc(b.title_en)}</p>` : ''}
@@ -134,6 +135,7 @@ aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
           ${zip ? `<a class="btn" href="${zipHref(zip, '../')}" download>Download files (ZIP, ${(zip.bytes / 1e6).toFixed(1)} MB)</a>` : ''}
           ${badge}
         </div>
+        ${b.gpura_item ? `<p class="at-gpura"><a href="${esc(b.gpura_item)}">View this item on gpura.org ↗</a> · Gpura Corpus is an independent project, not gpura.org.</p>` : ''}
       </div>
     </div>
   </header>
@@ -148,7 +150,7 @@ aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
 
         <section aria-labelledby="h-src" id="text-of-book">
           <h2 id="h-src">Where the text comes from</h2>
-          <p class="prose">${s.reviewed ? 'Each line of this text was checked against the scan, line by line; no person has verified it yet.' :
+          <p class="prose">${s.reviewed ? 'An AI model (Claude) checked this text against the scan, line by line; no person has verified it yet.' :
             'This text was made by machine and no person has checked it yet.'} Every line is placed on the scan, so you can compare them: choose a line in the reader to see where it is on the page.</p>
           <div class="src-bar" role="img" aria-label="Share of lines by source">${srcs.map(([k, v]) => `<span style="width:${100 * v / tot}%;background:var(--s-${k})" title="${esc(NAMES[k] || k)}: ${v} lines"></span>`).join('')}</div>
           <div class="src-legend">${srcs.map(([k, v]) => `<span><i style="background:var(--s-${k})"></i>${esc(NAMES[k] || k)} · ${v.toLocaleString()} lines (${pct(v)})</span>`).join('')}</div>
@@ -158,14 +160,14 @@ aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
             <div><dt>Lines</dt><dd>${(s.lines || 0).toLocaleString('en-IN')}</dd></div>
             ${s.non_text_pages ? `<div><dt>Covers or blank pages</dt><dd>${s.non_text_pages}</dd></div>` : ''}
           </dl>
-          <p class="status">${esc(s.status)}</p>
+          <p class="status">${esc(statusText)}</p>
           <div class="checks">
             ${ck.page_valid ? `<span class="badge outline">PAGE-XML: ${ck.page_valid} of ${s.pages_encoded} valid</span>` : ''}
             ${ck.alto_valid ? `<span class="badge outline">ALTO: ${ck.alto_valid} of ${s.pages_encoded} valid</span>` : ''}
             ${ck.tei_valid ? '<span class="badge outline">TEI P5: valid</span>' : ''}
-            <span class="badge automatic">${s.reviewed ? 'Not yet verified by a person' : 'Automatic: not reviewed by a person'}</span>
+            <span class="badge automatic">${s.reviewed ? 'Not verified by a person' : STATUS.automatic}</span>
           </div>
-          <p class="callout">In the reader, lines with a <span class="legend-flag"></span> dotted underline are uncertain: their text comes from Tesseract only or from an AI reading of the line image, or it is marked uncertain.${uncertain ? ` This book has ${uncertain.toLocaleString('en-IN')} lines from Tesseract only.` : ''} Found a mistake? Tell us with the page and line ID.</p>
+          <p class="callout">In the reader, lines with a <span class="legend-flag"></span> dotted underline are uncertain: their text comes from Tesseract only or from an AI reading of the line image, or it is marked uncertain (for example, a weak match with the source text).${uncertain ? ` This book has ${uncertain.toLocaleString('en-IN')} lines from Tesseract only.` : ''} Found a mistake? Tell us with the page and line ID.</p>
         </section>
       </div>
 

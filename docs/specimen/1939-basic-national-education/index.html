@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gpura Corpus Specimen</title>
+<title>Page inspector · Gpura Corpus</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,8 @@
 :root[data-theme="dark"]{--print:#4FC1B5;--head:#B79BE3;--hand:#8EA2FF;--graphic:#8EA2FF;--damage:#F08A7E;--img:#E3A266;--sel:#FFCC4D;--ok:#7FCB9C;--warn:#EE8C80}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
-.wrap{max-width:1360px;margin:0 auto;padding-block:28px 24px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:28px}
+.wrap{max-width:var(--container-max);margin:0 auto;padding-block:28px 24px;padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));padding-right:max(var(--gutter), env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:28px}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--text-7)}
 h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
 h1{font-family:var(--f-display);font-size:var(--text-1);font-weight:400}
 h2{font-size:var(--text-2);font-weight:400}
@@ -24,11 +25,11 @@ h3{font-size:.95rem;font-weight:400}
 p{margin:0;max-width:72ch}
 .ml{font-family:var(--f-ml)}
 .mono,code{font-family:var(--f-mono);font-size:.86em}
-.eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:400}
 .lede{color:var(--muted);font-size:1.02rem}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
 .pill{font-size:.78rem;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:3px 10px;display:inline-flex;gap:6px;align-items:center}
-.pill b{font-weight:400}
+.pill b{font-weight:400;white-space:nowrap}
 .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .pill.warn .dot{background:var(--warn)}
 
@@ -47,7 +48,8 @@ p{margin:0;max-width:72ch}
 .pager #pgPos{color:var(--muted);font-size:.8rem}
 .chk input:focus-visible+i{outline:2px solid var(--primary);outline-offset:2px}
 .layers{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.82rem}
-.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--muted)}
+.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--muted);min-height:32px;padding-right:4px}
+.chk input{width:18px;height:18px;margin:0}
 .chk i{width:12px;height:12px;border-radius:2px;border:2px solid currentColor;display:inline-block}
 
 .bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
@@ -79,11 +81,12 @@ svg.hide-damage .rg.damage{display:none}
 .insp{display:flex;flex-direction:column;gap:12px;min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);min-width:0}
 .card > .hd{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.card > .hd h2{font-size:.95rem;margin:0}
 .card > .bd{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .reading{font-family:var(--f-ml);font-size:1.25rem;line-height:1.9;overflow-wrap:anywhere}
 .kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.84rem}
 .kv dt{color:var(--muted)} .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
-.tag{display:inline-block;font-family:var(--f-mono);font-size:.72rem;border-radius:4px;padding:1px 7px;margin:0 4px 4px 0;background:var(--sunk)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.75rem;border-radius:4px;padding:1px 7px;margin:0 4px 4px 0;background:var(--sunk)}
 .tag.underlined{color:var(--hand)} .tag.unclear{color:var(--sel)} .tag.damage{color:var(--damage)} .tag.inkOver{color:var(--hand)} .tag.hyphenEnd{color:var(--muted)}
 .alt{font-family:var(--font-reading);font-size:1rem;color:var(--muted);overflow-wrap:anywhere}
 .alt .conf{font-family:var(--f-mono);font-size:.75rem}
@@ -91,7 +94,7 @@ pre{margin:0;background:var(--sunk);border-radius:var(--radius);padding:10px 12p
 pre .ml{font-family:var(--f-ml);font-size:1.08em}
 .xk{color:var(--head)} .xa{color:var(--print)} .xc{color:var(--muted);font-style:italic}
 .snip h3{display:flex;gap:8px;align-items:center}
-.chip{font-family:var(--f-mono);font-size:.7rem;border-radius:4px;padding:1px 7px;color:var(--surface)}
+.chip{font-family:var(--f-mono);font-size:.75rem;border-radius:4px;padding:1px 7px;color:var(--surface)}
 .chip.page{background:var(--img)} .chip.tei{background:var(--head)} .chip.alto{background:var(--print)}
 .raw{max-height:70vh}
 .raw .hit{background:color-mix(in srgb,var(--sel) 35%,transparent);outline:1px solid var(--sel)}
@@ -120,8 +123,9 @@ body{margin:0}
 <body>
 <div class="wrap">
   <header style="display:flex;flex-direction:column;gap:12px">
-    <span class="eyebrow"><a href="../../" style="color:inherit">Gpura corpus</a> · page view · <span id="itemTitle" class="ml"></span> · <a id="pdfLink" href="../../print.html" style="color:var(--accent,inherit)">PDF view (layout facsimile + reading edition)</a> · <a id="zipLink" href="../../downloads/" download style="color:var(--accent,inherit)">Download corpus files (ZIP)</a></span>
+    <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../../">Home</a></li><li aria-hidden="true">/</li><li><a href="../../library/">Library</a></li><li aria-hidden="true">/</li><li><a id="bookLink" class="ml" href="../../library/"><span id="itemTitle"></span></a></li><li aria-hidden="true">/</li><li aria-current="page">Page inspector</li></ol></nav>
     <h1 id="pagesHead">Three pages, encoded end to end</h1>
+    <p class="links"><a id="readLink" href="../../library/">Read the text</a><a id="pdfLink" href="../../print.html">PDF view (layout facsimile and reading edition)</a><a id="zipLink" href="../../downloads/" download>Download the files (ZIP)</a></p>
     <p class="lede" id="lede">Every line on each page is encoded in PAGE-XML (layout), exported to ALTO, and edited as TEI (text and structure), with the same ID in each format, so the image, the layout and the edition point at each other. Select any line on the scan to follow it through all three.</p>
     <p class="lede" id="status" style="font-size:.95rem"></p>
     <div class="pills" id="pills">    </div>
@@ -145,7 +149,7 @@ body{margin:0}
   <div class="bench">
     <div class="facs">
       <svg id="svg" viewBox="0 0 2374 3495" role="img" aria-label="Page scan with layout overlay"></svg>
-      <div class="cap"><span id="capL">Loading…</span><span>Overlay drawn from PAGE-XML coordinates</span></div>
+      <div class="cap"><span id="capL">Loading…</span><span id="capR">Overlay drawn from PAGE-XML coordinates</span></div>
     </div>
 
     <div class="insp">
@@ -155,35 +159,35 @@ body{margin:0}
         <button role="tab" data-v="page" aria-selected="false">PAGE-XML</button>
         <button role="tab" data-v="alto" aria-selected="false">ALTO</button>
         <button role="tab" data-v="tei" aria-selected="false">TEI</button>
-        <button role="tab" data-v="cur" aria-selected="false">Gpura's current OCR</button>
+        <button role="tab" data-v="cur" aria-selected="false">Gpura's text</button>
       </div>
 
       <section class="card" data-view="line">
-        <div class="hd"><h3 id="lnTitle">Select a line on the scan</h3><span class="mono" id="lnId" style="color:var(--muted)"></span></div>
-        <div class="bd" id="lnBody"><p class="empty">Click any outlined line. Blue outlines are reader handwriting; orange are map text.</p></div>
+        <div class="hd"><h2 id="lnTitle">Select a line on the scan</h2><span class="mono" id="lnId" style="color:var(--muted)"></span></div>
+        <div class="bd" id="lnBody"><p class="empty">Click any outlined line on the scan.</p></div>
       </section>
 
       <section class="card" data-view="read" hidden>
-        <div class="hd"><h3>Reading view, rendered from the TEI file</h3><span class="mono" style="color:var(--muted)">tei2html.py</span></div>
+        <div class="hd"><h2>Reading view, rendered from the TEI file</h2><span class="mono" style="color:var(--muted)">tei2html.py</span></div>
         <div class="bd"><div class="readwrap" id="readwrap"><p class="empty">Loading…</p></div></div>
       </section>
 
       <section class="card" data-view="page" hidden>
-        <div class="hd"><h3>PAGE-XML <span class="mono" id="pageFile" style="color:var(--muted)"></span></h3></div>
+        <div class="hd"><h2>PAGE-XML <span class="mono" id="pageFile" style="color:var(--muted)"></span></h2></div>
         <div class="bd"><pre class="raw" id="rawPage"></pre></div>
       </section>
       <section class="card" data-view="alto" hidden>
-        <div class="hd"><h3>ALTO 4.4 <span class="mono" id="altoFile" style="color:var(--muted)"></span></h3></div>
+        <div class="hd"><h2>ALTO 4.4 <span class="mono" id="altoFile" style="color:var(--muted)"></span></h2></div>
         <div class="bd"><pre class="raw" id="rawAlto"></pre></div>
       </section>
       <section class="card" data-view="tei" hidden>
-        <div class="hd"><h3>TEI P5 <span class="mono" style="color:var(--muted)" id="teiName">tei-source.txt</span></h3></div>
+        <div class="hd"><h2>TEI P5 <span class="mono" style="color:var(--muted)" id="teiName">tei-source.txt</span></h2></div>
         <div class="bd"><pre class="raw" id="rawTei"></pre></div>
       </section>
       <section class="card" data-view="cur" hidden>
-        <div class="hd"><h3>The text Gpura serves today for this page</h3><span class="mono" id="curFile" style="color:var(--muted)"></span></div>
+        <div class="hd"><h2>The text Gpura serves today for this page</h2><span class="mono" id="curFile" style="color:var(--muted)"></span></div>
         <div class="bd"><div class="cur" id="curText"></div>
-          <p class="empty">Plain text from the archive's existing AI-generated OCR, for comparison. No coordinates, no structure, no distinction between print and handwriting.</p></div>
+          <p class="empty">Gpura's text (machine-made) for this page, as Gpura serves it, for comparison: no coordinates, no structure, no distinction between print and handwriting.</p></div>
       </section>
     </div>
   </div>
@@ -196,6 +200,7 @@ body{margin:0}
   let PAGES=[];
   const NS='http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15';
   const svg=document.getElementById('svg');
+  const SMOOTH=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
   const cache={};
   let teiSrc='', readingHtml='', pg='p017', sel=null, view='line';
   const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -257,6 +262,9 @@ body{margin:0}
     });
     svg.innerHTML=h;
     document.getElementById('capL').textContent=`${regs.length} regions · ${nLines} lines`;
+    // the colour key, only for the kinds of outline this page has
+    const key=[svg.querySelector('.ln.hand')&&'blue outlines are reader handwriting', svg.querySelector('.ln.maptext')&&'orange outlines are map text'].filter(Boolean);
+    document.getElementById('capR').textContent='Overlay drawn from PAGE-XML coordinates'+(key.length?'; '+key.join(', '):'');
     svg.querySelectorAll('.ln').forEach(el=>{
       el.addEventListener('click',()=>select(el.dataset.id));
       el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();select(el.dataset.id);} });
@@ -348,7 +356,7 @@ body{margin:0}
     if(!scroll) return;                          // the reader clicked this line here: leave it where it is
     const rects=[...r.getClientRects()].filter(b=>b.width>1), box=rects[0]||br.parentNode.getBoundingClientRect(), wb=w.getBoundingClientRect();
     if(box.top>=wb.top+8 && box.bottom<=wb.bottom-8) return;   // already visible
-    w.scrollTo({top:w.scrollTop+box.top-wb.top-w.clientHeight/3, behavior:'smooth'});
+    w.scrollTo({top:w.scrollTop+box.top-wb.top-w.clientHeight/3, behavior:SMOOTH});
   }
   function lineAt(x,y){                          // the line whose text was clicked: last line break before the click
     const c=document.caretPositionFromPoint?document.caretPositionFromPoint(x,y):document.caretRangeFromPoint?document.caretRangeFromPoint(x,y):null;
@@ -364,7 +372,7 @@ body{margin:0}
     if(page!==pg && PAGES.includes(page)) await showPage(page,true);
     select(id,'reading');
     const el=svg.querySelector(`.ln[data-id="${id}"]`);
-    if(el){ const b=el.getBoundingClientRect(); if(b.bottom<0||b.top>innerHeight) el.scrollIntoView({block:'center',behavior:'smooth'}); }
+    if(el){ const b=el.getBoundingClientRect(); if(b.bottom<0||b.top>innerHeight) el.scrollIntoView({block:'center',behavior:SMOOTH}); }
   });
   async function showPage(p,quiet){
     pg=p;
@@ -401,6 +409,9 @@ body{margin:0}
     if(meta.corpus_base) SRC.corpus=meta.corpus_base;
     meta.pages.forEach(x=>{ if(x.canvas) SRC.canvas[x.id]=x.canvas; });
     document.getElementById('itemTitle').textContent=meta.title||meta.item;
+    document.title=(meta.title_en||meta.title||meta.item)+' · Page inspector · Gpura Corpus';
+    document.getElementById('bookLink').href='../../book/?b='+encodeURIComponent(meta.item);
+    document.getElementById('readLink').href='../../read/?b='+encodeURIComponent(meta.item);
     document.getElementById('pdfLink').href='../../print.html?item='+encodeURIComponent(meta.item);
     document.getElementById('zipLink').href='../../downloads/'+encodeURIComponent(meta.item)+'.zip';
     fetch('../../downloads/index.json').then(r=>r.json()).then(ds=>{const d=ds.find(x=>x.item===meta.item); if(d&&d.url) document.getElementById('zipLink').href=/^https?:/.test(d.url)?d.url:'../../'+d.url;}).catch(()=>{});
@@ -415,13 +426,12 @@ body{margin:0}
     if(ck.page_valid) pills+=pill(`<b>PAGE 2019</b> ${ck.page_valid} of ${meta.pages.length} pages valid against the official XSD`);
     if(ck.alto_valid) pills+=pill(`<b>ALTO 4.4</b> ${ck.alto_valid} of ${meta.pages.length} valid against the official XSD`);
     if(ck.tei_valid) pills+=pill('<b>TEI P5</b> valid against tei_all');
-    pills+=pill(sm.reviewed?'Checked line by line against the scan; not yet verified by a person':'Automatic: not reviewed by a person',true);
+    const ST=(window.GpuraSite&&GpuraSite.STATUS)||{automatic:'Automatic: not reviewed by a person',reviewed:'Checked line by line by an AI model (Claude); not verified by a person'};
+    pills+=pill(sm.reviewed?ST.reviewed:ST.automatic,true);
     document.getElementById('pills').innerHTML=pills;
-    const bk=document.createElement('a'); bk.href='../../book/?b='+encodeURIComponent(meta.item); bk.textContent='About this book';
-    bk.style.color='var(--accent,inherit)'; document.getElementById('pdfLink').before(bk,document.createTextNode(' · '));
     const sel=document.getElementById('pgSel');
     meta.pages.forEach(p=>{const o=document.createElement('option'); o.value=p.id;
-      o.textContent='Viewer '+(p.canvas||p.id)+(p.printed?' · printed p. '+p.printed:''); sel.append(o);});
+      o.textContent='Scan page '+(p.canvas||+p.id.slice(1))+(p.printed?' · printed p. '+p.printed:''); sel.append(o);});
     const go=d=>{const i=PAGES.indexOf(pg)+d; if(i>=0&&i<PAGES.length) showPage(PAGES[i]);};
     sel.addEventListener('change',()=>showPage(sel.value));
     document.getElementById('pgPrev').addEventListener('click',()=>go(-1));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gpura Corpus</title>
-<meta name="description" content="A proposal and working specimen for a structured, standards-based text corpus of the Granthappura digital archive.">
+<meta name="description" content="Read books from Gpura, the Keralam Digital Archive, as text beside their scans, and download them as TEI, PAGE-XML and ALTO. An independent project, not gpura.org.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
@@ -37,7 +37,7 @@ p{margin:0;max-width:66ch}
 .book-cover::after{content:"";position:absolute;left:-12px;right:-12px;bottom:-6px;height:6px;background:var(--ledge)}
 .book-cover img{max-width:100%;max-height:100%;box-shadow:var(--cover-shadow);border-radius:4px 4px 0 0;background:var(--muted-fill);transition:transform .12s}
 .book-card:hover .book-cover img{transform:translateY(-6px)}
-.book-cover .year{position:absolute;right:6px;bottom:6px;padding:1px 6px;font-size:.6875rem;color:#fff;background:rgb(30 22 21 / .72);border-radius:var(--radius)}
+.book-cover .year{position:absolute;right:6px;bottom:6px;padding:1px 6px;font-size:.75rem;color:#fff;background:rgb(30 22 21 / .72);border-radius:var(--radius)}
 .book-card h3{font-size:var(--text-7);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .book-card .by{font-size:var(--text-8);color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -50,7 +50,6 @@ p{margin:0;max-width:66ch}
 .layers div{padding:16px 0 0;border-top:2px solid var(--foreground);display:flex;flex-direction:column;gap:4px}
 .layers b{font-family:var(--font-mono);font-size:.85rem}
 .layers p{font-size:var(--text-7);color:var(--muted-foreground)}
-pre{margin:0;background:var(--muted-fill);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:.82rem;line-height:1.6}
 section{display:flex;flex-direction:column;gap:16px;min-width:0}
 .foot{font-size:var(--text-7);color:var(--muted-foreground);border-top:1px solid var(--border);padding-top:16px}
 </style>
@@ -58,9 +57,9 @@ section{display:flex;flex-direction:column;gap:16px;min-width:0}
 <body>
 <main class="container" id="main">
   <header class="hero">
-    <span class="eyebrow">Proposal · <span class="ml">ഗ്രന്ഥപ്പുര</span> (Granthappura)</span>
-    <h1>Gpura Corpus</h1>
-    <p class="lede">A structured, machine-readable companion to Gpura’s scans: for every item, a standards-based edition that records not only the words but where and how they appear on the page, linked to the page images Gpura already serves through IIIF.</p>
+    <h1>Read books from Gpura as text, beside their scans</h1>
+    <p class="ml-line" lang="ml">ഗ്രന്ഥപ്പുരയിലെ പുസ്തകങ്ങൾ അവയുടെ സ്കാനിനൊപ്പം വരിവരിയായി വായിക്കാം.</p>
+    <p class="lede">Gpura Corpus takes books scanned by Gpura, the Keralam Digital Archive, and places each line of their text on its scan, with a record of where the text came from. Read a book page by page, look inside the encoding, or download the files. All the text is machine-made and none of it has been checked by a person yet. This is an independent project, not gpura.org.</p>
     <search><form class="group" role="search" action="library/" method="get">
       <label class="visually-hidden" for="home-q">Search the library</label>
       <input id="home-q" type="search" name="q" placeholder="Search the books by title or author">
@@ -85,33 +84,28 @@ section{display:flex;flex-direction:column;gap:16px;min-width:0}
   </section>
 
   <section aria-labelledby="why">
-    <h2 id="why">The proposal</h2>
-    <nav class="entries" aria-label="Proposal">
-      <a class="entry" href="proposal/"><span class="eyebrow">Why</span><h3>The proposal</h3><p>Two paragraphs, in English and Malayalam: what the corpus is and why Gpura should build it.</p><span class="go">Read the proposal →</span></a>
-      <a class="entry" href="paper/"><span class="eyebrow">In full</span><h3>The paper</h3><p>Goal, encoding model and standards, the pipeline, what the experiments found, costs and open challenges.</p><span class="go">Read the paper →</span></a>
-      <a class="entry" href="walkthrough/"><span class="eyebrow">How</span><h3>Walkthrough</h3><p>Three pages of a 1971 book: what the current transcription misses, and how the corpus records it.</p><span class="go">Explore the findings →</span></a>
-      <a class="entry" href="specimen/american-aikyanadu-1971/"><span class="eyebrow">Evidence</span><h3>Working specimen</h3><p>The same three pages, checked line by line: scan with layout overlay, reading view, and the raw PAGE-XML, ALTO and TEI.</p><span class="go">Open the specimen →</span></a>
+    <h2 id="why">About the project</h2>
+    <nav class="entries" aria-label="About the project">
+      <a class="entry feature" href="proposal/"><span class="eyebrow">Draft for public review</span><h3>The proposal</h3><p>A draft proposal prepared for Gpura: what a text corpus of the whole archive would let people do, what the pilot showed, and the questions we need answered.</p><span class="go">Read the proposal →</span></a>
+      <a class="entry" href="how-it-works/"><span class="eyebrow">How</span><h3>How it’s made</h3><p>The pipeline from a Gpura item to corpus files, the standards and tools it uses, and why we chose them.</p><span class="go">See how it works →</span></a>
+      <a class="entry" href="experiments/"><span class="eyebrow">Evidence</span><h3>What we tried</h3><p>Every experiment so far, in order, with its numbers and what we decided, including what failed.</p><span class="go">Read the experiments →</span></a>
+      <a class="entry" href="walkthrough/"><span class="eyebrow">Example</span><h3>Walkthrough</h3><p>Three pages of a 1971 book: what Gpura’s text misses, and how the corpus records it.</p><span class="go">Explore the findings →</span></a>
     </nav>
+    <p>Also: the <a href="paper/">paper</a>, the first technical write-up (3 November 2026), and the <a href="specimen/american-aikyanadu-1971/">working specimen</a>, the same three pages with their PAGE-XML, ALTO and TEI.</p>
   </section>
 
   <section aria-labelledby="ly">
-    <h2 id="ly">Three layers, one set of IDs</h2>
+    <h2 id="ly">The formats, in one sentence each</h2>
     <div class="layers">
-      <div><b style="color:var(--iiif)">IIIF</b><p>Page images and manifests. Already in place at Gpura.</p></div>
-      <div><b style="color:var(--page)">PAGE-XML</b><p>Where every region and line sits on the scan, printed or handwritten, in reading order. ALTO exported from it.</p></div>
-      <div><b style="color:var(--tei)">TEI P5</b><p>The edition: structure, metadata, reader annotations, damage, uncertainty, each line pointing back to its place on the image.</p></div>
+      <div><b style="color:var(--iiif)">IIIF</b><p>The standard way digital libraries serve page images; Gpura already serves its scans this way, and every coordinate in the corpus points into those images.</p></div>
+      <div><b style="color:var(--page)">PAGE-XML</b><p>An XML file for each page that records where every region and line sits on the scan, in reading order, with its text and where that text came from.</p></div>
+      <div><b style="color:var(--page)">ALTO</b><p>Another XML format for OCR text and layout, widely read by library systems; we make it from the PAGE-XML.</p></div>
+      <div><b style="color:var(--tei)">TEI P5</b><p>The usual standard for scholarly text editions: one file for the whole book, with its catalogue record, headings and paragraphs, and each line linked to its place on the scan.</p></div>
     </div>
+    <p>More on each, and on the tools that make them, in <a href="how-it-works/">How it’s made</a>.</p>
   </section>
 
-  <section aria-labelledby="hn">
-    <h2 id="hn">The harness</h2>
-    <p>The <a href="https://github.com/beniza/gpura-corpus">repository</a> holds the pipeline that produced the specimen. Each item is a folder of images and reviewed line data; one command rebuilds every encoding, validates it against the official PAGE, ALTO and TEI schemas, and regenerates the specimen page.</p>
-    <pre>python3 run.py items/american-aikyanadu-1971</pre>
-    <p>Given a Gpura link instead, it fetches the metadata, scans and Gpura’s own text, finds the printed lines, aligns the text to them, and builds the same outputs:</p>
-    <pre>python3 run.py https://gpura.org/items/1957-sir-isaac-newton/ --pages 15-17</pre>
-  </section>
-
-  <p class="foot">Source material: Gpura (gpura.org), Indic Digital Archive Foundation; the corpus is published with Gpura’s agreement. Gpura states no licence for the individual items: check a work’s copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura’s copyright notice</a>). Transcriptions in the specimen are model-made and await human verification. This is an independent proposal, not a Gpura publication.</p>
+  <p class="foot">Source material: Gpura, the Keralam Digital Archive (gpura.org), run by the Indic Digital Archive Foundation; the corpus is published with Gpura’s agreement. Gpura states no licence for the individual items: check a work’s copyright status before reuse (<a href="https://gpura.org/gpura-copyright-notice/">Gpura’s copyright notice</a>). Gpura Corpus is an independent project, not a Gpura publication; its proposal is a draft prepared for Gpura, for public review.</p>
 </main>
 <script>
 // The all-books ZIP's link, size and book count come from downloads/index.json (written by package.py);
