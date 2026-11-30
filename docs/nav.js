@@ -114,7 +114,7 @@
 
   function header() {
     var aboutCur = ABOUT.some(function (x) { return !/^https?:/.test(x[0]) && cur(x[0]); });
-    var q = /\/library\/$/.test(here) ? (new URLSearchParams(location.search).get('q') || '') : '';
+    var q = /\/search\/$/.test(here) ? (new URLSearchParams(location.search).get('q') || '') : '';
     return '<a class="skip-link" href="#main">Skip to content</a>' +
       '<header class="site-header"><div class="header-inner">' +
       '<a class="brand" href="' + u('') + '" aria-label="Gpura Corpus, home"><span class="word">Gpura <span>Corpus</span></span>' +
@@ -131,9 +131,9 @@
       }).join('') + '</div></details></li>' +
       '<li><a href="' + FEEDBACK + '">Feedback</a></li>' +
       '</ul></nav>' +
-      '<search><form class="group" role="search" action="' + u('library/') + '" method="get">' +
-      '<label class="visually-hidden" for="site-q">Search the library</label>' +
-      '<input id="site-q" type="search" name="q" placeholder="Search the library" value="' + esc(q) + '">' +
+      '<search><form class="group" role="search" action="' + u('search/') + '" method="get">' +
+      '<label class="visually-hidden" for="site-q">Search the text and titles of the books</label>' +
+      '<input id="site-q" type="search" name="q" placeholder="Search the books" autocomplete="off" value="' + esc(q) + '">' +
       '<button type="submit" class="btn" aria-label="Search">' + ICON.search + '</button></form></search>' +
       '<div class="header-tools">' +
       '<button type="button" data-theme-switch aria-pressed="' + (theme === 'dark') + '" title="Dark mode (on or off)">' + ICON.theme + '<span class="tool-text">Dark mode</span></button>' +
