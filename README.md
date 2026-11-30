@@ -75,7 +75,7 @@ pipeline/
   tei/tei2html.py          TEI → reading view
   tei/check_tei.py         link, text and flag checks on the TEI
   ocr/                     specimen research stages: Tesseract runs, CER comparison, review helpers
-  tools/                   fetch_models.sh, build_tei_all.py, score_auto.py
+  tools/                   fetch_models.sh, build_tei_all.py, score_auto.py, search_index.py (site search)
 schemas/                   PAGE 2019 XSD, ALTO 4.4 XSD, tei_all.rng (see schemas/SOURCES.md)
 items/<item>/
   item.json                metadata, IIIF URLs, provenance wording; nothing item-specific lives in pipeline/
@@ -232,4 +232,19 @@ Feedback: GitHub issue form `.github/ISSUE_TEMPLATE/corpus-feedback.md`.
 - `read/?b=<item>#pNNN`: the reader: the scan with its line boxes beside the page's text, line by line;
   hover either side to find the other; chapter and page menus, `[` `]` or arrow keys; a link to the page
   view (the encoding inspector) and to report a problem on the page. Loads one small file per page
-  (`docs/specimen/<item>/data/pNNN.json`, written by the site stage with `book.json`).
+  (`docs/specimen/<item>/data/pNNN.json`, written by the site stage with `book.json`). `read/?b=<item>&q=<words>`
+  opens it with "Search in this book" (the toolbar's search button, or `/`): the lines found, with page and snippet;
+  Enter or ↓ for the next, Shift+Enter or ↑ for the previous; matches marked in the text and on the scan.
+- `search/?q=<words>`: full-text search of every book (the header's search field leads here), results by book with
+  each line linked to its place in the reader, and matches in titles and authors.
+
+### How search works
+
+There is no server: `pipeline/tools/search_index.py` (run by `run.py`'s `book_index()`, so every site build
+refreshes it) writes a static index to `docs/search/data/`: `index.json` lists the books, and one shard per book
+holds every line's text and id (format in the script's docstring). The browser fetches a shard only when that book
+is searched; matching runs in the page, with one set of rules in `docs/search/find.js` (shared by the search page,
+the reader and the library filter): NFC, joiners ignored, old and new spellings equal (`ൻറ` = `ന്റ`, atomic chillu
+= consonant + virama, dot reph, `ൌ` = `ൗ`, `ു്` = `്`), Latin case ignored, substring matching, several words = all
+in one line. For 108 books the index is 8.3 MB, about 2.2 MB gzip-compressed as GitHub Pages sends it. That
+scales to a few thousand books; the whole archive would need a search server.
