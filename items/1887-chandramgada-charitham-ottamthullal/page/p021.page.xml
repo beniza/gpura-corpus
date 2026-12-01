@@ -4,9 +4,8 @@
     <Creator>Gpura digitisation pipeline demo - layout-encoding stage (page/json2page.py, lxml)</Creator>
     <Created>2026-11-29T12:38:25+00:00</Created>
     <LastChange>2026-11-29T12:38:25+00:00</LastChange>
-    <Comments>Source: 'Chandramgada Charitham - Ottamthullal' (Malayalam, 1887), Gpura archive, IIIF canvas 21, printed page (20). Layout and readings come from ocr/p021.lines.json: line boxes detected automatically (projection profiles); TextEquiv index=1 is Gpura's existing OCR text for the line, aligned automatically and NOT reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word confidence; index=3 (where present) is Gpura's string before the corpus encoding rules were applied. Coordinates are pixels of the full-resolution scan (1683 x 2429) assumed identical to the IIIF full/max image. Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom (Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments.</Comments>
+    <Comments>Source: 'Chandramgada Charitham - Ottamthullal' (Malayalam, 1887), Gpura archive, IIIF canvas 21, printed page None. Layout and readings come from ocr/p021.lines.json: line boxes detected automatically (projection profiles); TextEquiv index=1 is Gpura's existing OCR text for the line, aligned automatically and NOT reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word confidence; index=3 (where present) is Gpura's string before the corpus encoding rules were applied. Coordinates are pixels of the full-resolution scan (1683 x 2429) assumed identical to the IIIF full/max image. Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom (Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments.</Comments>
     <MetadataItem type="other" name="iiif-canvas" value="https://artifacts.gpura.org/public/1887-chandramgada-charitham-ottamthullal/canvas/21"/>
-    <MetadataItem type="other" name="printed-page-number" value="(20)"/>
   </Metadata>
   <Page imageFilename="https://iiif.gpura.org/iiif/3/1887-chandramgada-charitham-ottamthullal__0021.jpg/full/max/0/default.jpg" imageWidth="1683" imageHeight="2429" type="content" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" textLineOrder="top-to-bottom">
     <!-- IIIF canvas: https://artifacts.gpura.org/public/1887-chandramgada-charitham-ottamthullal/canvas/21 -->
@@ -16,116 +15,156 @@
         <RegionRefIndexed index="1" regionRef="p021_r02"/>
       </OrderedGroup>
     </ReadingOrder>
-    <TextRegion id="p021_r01" custom="readingOrder {index:0;}" type="page-number" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
+    <TextRegion id="p021_r01" custom="readingOrder {index:0;}" type="header" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
       <Coords points="862,69 1036,69 1036,132 862,132"/>
-      <TextLine id="p021_r01_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} unclear {offset:0; length:4; cert:low;}" comments="[unclear 0-4] No line in Gpura's text matches this printed line; the reading is raw Tesseract output." index="0">
+      <TextLine id="p021_r01_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} unclear {offset:0; length:4; cert:medium;}" comments="[unclear 0-4] Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)." index="0">
         <Coords points="862,69 1036,69 1036,132 862,132"/>
         <Baseline points="862,100 1036,100"/>
-        <TextEquiv index="1" comments="Tesseract reading (mal+eng); Gpura has no matching text for this line (not reviewed)">
-          <Unicode>(20)</Unicode>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>)مم(</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.683" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>(20)</Unicode>
+        <TextEquiv index="2" conf="0.553" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ക്രു</Unicode>
         </TextEquiv>
       </TextLine>
       <TextEquiv index="1" comments="lines joined with newline">
-        <Unicode>(20)</Unicode>
+        <Unicode>)مم(</Unicode>
       </TextEquiv>
     </TextRegion>
     <TextRegion id="p021_r02" custom="readingOrder {index:1;}" continuation="true" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
       <!-- continues paragraph p020_r02 (p020.page.xml); first word completes p020_r02_l023 'വികൃതി-' -->
       <Coords points="304,207 1562,207 1562,2174 304,2174"/>
-      <TextLine id="p021_r02_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} unclear {offset:0; length:40; cert:medium;} hyphenEnd {offset:40; length:0; printed:false;}" comments="[unclear 0-40] Weak match between Gpura's line and the Tesseract reading of this line (similarity 56.7). | [hyphen_end] last word continues on the next line without a printed hyphen" index="0">
-        <Coords points="308,207 1562,207 1562,360 308,360"/>
-        <Baseline points="308,331 1562,331"/>
+      <TextLine id="p021_r02_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
+        <Coords points="313,207 1556,207 1556,275 313,275"/>
+        <Baseline points="313,256 1556,256"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
-          <Unicode>തെല്ലും വിനയമതില്ലതുമല്ലാ പല്ലുകൾതാലഞ്ചി</Unicode>
+          <Unicode>യൊരുത്തൻ നല്ലൊരുവിലാനുണ്ടവനപ്പൊൾ</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.233" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>തെല്ലംവിനയഭരില്ലതുമല്ലര്‍ ഒയൊരുത്തന്‍ നല്ലൊരുവിട്ചാനുടടവനപ്പെടും ചല്ലകംനാലഞ്ചി</Unicode>
+        <TextEquiv index="2" conf="0.355" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>യൊരുത്തന്‍ നല്ലൊരുവിട്വാനുടടവനപ്പെടും</Unicode>
         </TextEquiv>
       </TextLine>
       <TextLine id="p021_r02_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;} hyphenEnd {offset:40; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="1">
-        <Coords points="314,360 1556,360 1556,435 314,435"/>
+        <Coords points="308,275 1562,275 1562,365 308,365"/>
+        <Baseline points="308,332 1562,332"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>തെല്ലും വിനയമതില്ലതുമല്ലാ പല്ലുകൾതാലഞ്ചി</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.304" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>തെല്ലംവിനയഭരില്ലതുമല്ലര്‍ ലല ചല്ലകംനാലഞ്ചി od</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p021_r02_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;} hyphenEnd {offset:40; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="2">
+        <Coords points="314,365 1556,365 1556,446 314,446"/>
         <Baseline points="314,408 1556,408"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>ല്ലാശേഷി പ്പുള്ളവനല്ലൊരുഭാഷയുമല്ലാ മന്നവ</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.460" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>ല്ലാശെഷി പ്പൂങ്ളവനപ്പൊരുഭാഷായുമ്ല മന്നവ</Unicode>
+        <TextEquiv index="2" conf="0.416" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>പ്ലാശെഷി റു PG, IS പ്പൂള്ളവനപ്പൊരുഭാഷ്യുമ്ല? -~ കം ഇ വ മന്നവ ക 1</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;} hyphenEnd {offset:38; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="2">
-        <Coords points="306,435 1558,435 1558,578 306,578"/>
+      <TextLine id="p021_r02_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;} unclear {offset:0; length:38; cert:medium;} hyphenEnd {offset:38; length:0; printed:false;}" comments="[unclear 0-38] Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.8). | [hyphen_end] last word continues on the next line without a printed hyphen" index="3">
+        <Coords points="306,446 1558,446 1558,572 306,572"/>
         <Baseline points="306,559 1558,559"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>ന്നുമടുത്തു പിന്നയുമാലൊചിച്ചു വിചാരം ച</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.245" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>നിങ്ങിനെചിലരെകട്ടു ന്നുമ$ടുത്തു പിന്നയുമ3 ലാചിച്ചു തന്നുടെബുദധ്യുമെൊ വിചാരം ചഃ</Unicode>
+        <TextEquiv index="2" conf="0.284" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>നങ്ങിനെചിചരെകറ്ടു om es om പിന്നയുമീര്‍ലൊചിച്ച BRASH .വിചാരം IRL QO) ൧</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;} unclear {offset:0; length:39; cert:medium;}" comments="[unclear 0-39] Weak match between Gpura's line and the Tesseract reading of this line (similarity 44.8)." index="3">
-        <Coords points="308,578 1562,578 1562,725 308,725"/>
-        <Baseline points="308,709 1562,709"/>
+      <TextLine id="p021_r02_l005" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:4;}" index="4">
+        <Coords points="310,572 1562,572 1562,655 310,655"/>
+        <Baseline points="310,634 1562,634"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>ബ്രാംഗലനിൽ ചെന്നുപതിച്ചു ഇന്ദുകലൊത്ഭവനാ</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.391" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>DVN err emia EL @ സുന്ദര ചെന്നു ഗാത്ര൯നളനുടെപൌത്ര൯ പതിച്ചു ഈഇന്ടുകലൊത്ദവനാ</Unicode>
+        <TextEquiv index="2" conf="0.296" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>്രാഴശ മനി റ ചെന്നുപതിച്ചു ന ഇന്ടകുലൊത്ദവനാ</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l005" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:4;} unclear {offset:0; length:19; cert:medium;}" comments="[unclear 0-19] Weak match between Gpura's line and the Tesseract reading of this line (similarity 57.9)." index="4">
+      <TextLine id="p021_r02_l006" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:5;}" index="5">
+        <Coords points="308,662 1558,662 1558,725 308,725"/>
+        <Baseline points="308,709 1558,709"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>മിവനത്ഭുത സുന്ദരഗാത്രൻനളനുടെപൌത്തൻ</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.546" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>മിവനങ്ദൃത സുന്ദര ഗാത്൯നഉളനുടെപൌത്രതന൯</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p021_r02_l007" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:6;}" index="6">
         <Coords points="310,739 1554,739 1554,801 310,801"/>
         <Baseline points="310,784 1554,784"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>ഇന്ദുകലാധരസൈവകനവനിയ</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.385" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>ഇന്യകലായരസെദ്ധകനവനിയ തിന്നുപുരന്ദളര</Unicode>
+        <TextEquiv index="2" conf="0.387" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ഇന്ടകലാധരസെവകനവനിയ തിന്നുപുരന്ദര</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l006" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:5;} hyphenEnd {offset:36; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="5">
-        <Coords points="307,806 1560,806 1560,952 307,952"/>
-        <Baseline points="307,933 1560,933"/>
+      <TextLine id="p021_r02_l008" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:7;}" index="7">
+        <Coords points="308,806 1560,806 1560,874 308,874"/>
+        <Baseline points="308,859 1560,859"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>നുന്നതധീമാൻ ഒമ്പതുനിധിയുടെ യവനുള്ളതി</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.513" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>ലും നുന്നതധി സമ്പത്തുള്ളവനതിഗുണതശില൯ മ4൯ ഒപഷതുനിധിയുട യവനുളളതി @dm ed)</Unicode>
+        <TextEquiv index="2" conf="0.446" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>നുന്നതധിീമ$൯ ഒഷതുനിധിയുട യവന്ുള്ളതി</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l007" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:6;} hyphenEnd {offset:43; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="6">
-        <Coords points="310,960 1562,960 1562,1041 310,1041"/>
+      <TextLine id="p021_r02_l009" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:8;} hyphenEnd {offset:35; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="8">
+        <Coords points="307,887 1559,887 1559,975 307,975"/>
+        <Baseline points="307,933 1559,933"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>ലും സമ്പത്തുള്ളവനതിഗുണശീലൻ അമ്പുംവി</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.387" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ലും . Ca സമ്പത്തുള്ളവനതിഗുണശീല൯ന o_o USES TE BI 1 aN അമ്പുംവി ~ — fmm</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p021_r02_l010" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:9;} hyphenEnd {offset:43; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="9">
+        <Coords points="310,975 1562,975 1562,1050 310,1050"/>
         <Baseline points="310,1010 1562,1010"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>ല്ലുമെടുത്തൊരു വില്ലയിൽ മുമ്പൻ വിക്രമിഗുഹനെ</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.210" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>ല്ലമെടുത്തൊരുവില്ലയില്‍ pm വിക്രകഗുഫനെ</Unicode>
+        <TextEquiv index="2" conf="0.408" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ല്ൂടമടുത്തൊരുപ്ല്ലയില്‍ ont വിക്രമഗുഹനെ</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l008" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:7;} unclear {offset:0; length:38; cert:medium;} hyphenEnd {offset:38; length:0; printed:false;}" comments="[unclear 0-38] Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.0). | [hyphen_end] last word continues on the next line without a printed hyphen" index="7">
-        <Coords points="308,1043 1560,1043 1560,1196 308,1196"/>
+      <TextLine id="p021_r02_l011" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:10;} unclear {offset:0; length:38; cert:medium;} hyphenEnd {offset:38; length:0; printed:false;}" comments="[unclear 0-38] Weak match between Gpura's line and the Tesseract reading of this line (similarity 51.6). | [hyphen_end] last word continues on the next line without a printed hyphen" index="10">
+        <Coords points="308,1050 1560,1050 1560,1168 308,1168"/>
         <Baseline points="308,1163 1560,1163"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>ക്കാളും ശാസ്ത്രങ്ങളിലതിനിപുണൻരിപുജന ഗൊ</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.332" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>ക്കാളും തുതമഹ്ത്തിനുവങ്കിയൊതമിത്തുര൯ ശാസ്രടളിലതിനിപുനെ൯രിപുജന ഭതൃത്തത്താ 60)</Unicode>
+        <TextEquiv index="2" conf="0.436" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ക്കാം തതമസ്ിനുവപ്കിയൊതുമിത്തരൻ ശഃന്രജടളില്കതിനിപുണന്‍ ഭിപുജന ത്തത്തത്താ €ഗഃ</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l009" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:8;}" index="8">
-        <Coords points="308,1196 1558,1196 1558,1331 308,1331"/>
-        <Baseline points="308,1314 1558,1314"/>
+      <TextLine id="p021_r02_l012" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:11;} hyphenEnd {offset:39; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="11">
+        <Coords points="308,1168 1548,1168 1548,1244 308,1244"/>
+        <Baseline points="308,1239 1548,1239"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>ണനമെന്നതിനെപ്പൊഴു മാത്താകാത്തുവസിയ്ക്കു</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.262" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>ണനമെന്നതിനെപ്പൊഴു ന്ൌറൊരുവ൯ ചലപലള്‍ഗുണമിതിനഴകുലതില് മദത്ര്യാകിത്തുവസിയ്ക്കും</Unicode>
+        <TextEquiv index="2" conf="0.263" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>നേനമെന്നതിനെപ്പൊഴു സ്‌ ആ മദത്ത്യാകത്തവസിയ്ക്കു ee കതത</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l010" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:9;}" index="9">
+      <TextLine id="p021_r02_l013" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:12;} hyphenEnd {offset:29; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="12">
+        <Coords points="309,1244 1558,1244 1558,1331 309,1331"/>
+        <Baseline points="309,1314 1558,1314"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>ന്നൊരുവൻ പലപലഗുണമിതിനഃ കുലതില</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.274" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ന്ൌറൊരുവ൯ ആ വ ചലപലള്‍ഗുണമിതിനഴകുലതില് മയ ന 270 ര. _ 4</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p021_r02_l014" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:13;}" index="13">
         <Coords points="310,1337 1558,1337 1558,1406 310,1406"/>
         <Baseline points="310,1390 1558,1390"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
@@ -135,71 +174,119 @@
           <Unicode>കനില്‍ വില സിടുന്നതുകണ്ടുനരെ്ര൯ കളര്‍മതി</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l011" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:10;} unclear {offset:0; length:38; cert:medium;} hyphenEnd {offset:38; length:0; printed:false;}" comments="[unclear 0-38] Weak match between Gpura's line and the Tesseract reading of this line (similarity 48.4). | [hyphen_end] last word continues on the next line without a printed hyphen" index="10">
-        <Coords points="307,1419 1557,1419 1557,1561 307,1561"/>
-        <Baseline points="307,1541 1557,1541"/>
+      <TextLine id="p021_r02_l015" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:14;} unclear {offset:0; length:20; cert:medium;} hyphenEnd {offset:20; length:0; printed:false;}" comments="[unclear 0-20] Weak match between Gpura's line and the Tesseract reading of this line (similarity 42.9). | [hyphen_end] last word continues on the next line without a printed hyphen" index="14">
+        <Coords points="307,1419 1555,1419 1555,1484 307,1484"/>
+        <Baseline points="307,1465 1555,1465"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>മുഖിയെ വിവാഹം ചെയ്യാ</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.453" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>മുഖിയെ Alana ചെയ്യ നലമിവനെന്നുമ</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p021_r02_l016" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:15;} unclear {offset:0; length:38; cert:medium;} hyphenEnd {offset:38; length:0; printed:false;}" comments="[unclear 0-38] Weak match between Gpura's line and the Tesseract reading of this line (similarity 36.7). | [hyphen_end] last word continues on the next line without a printed hyphen" index="15">
+        <Coords points="308,1502 1557,1502 1557,1576 308,1576"/>
+        <Baseline points="308,1541 1557,1541"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>തസ്സിലുറച്ചു ചന്ദ്രാംഗംനെകണ്ടുമനൊരഥ മൊ</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.364" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>മുഖിയെ നസ്്ക്‌ലൂറച്ചു Alana കാര്്രാംശമനൈകണ്ടുമനൊരഥ ചെയ്യ നലമിവനെന്നുമ മമാ</Unicode>
+        <TextEquiv index="2" conf="0.259" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>M302 -~ 210g Yo ഭനൈകണ്ടുമനൊരഥ ഞു Lal [a മൊ PTS</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l012" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:11;} unclear {offset:0; length:41; cert:medium;}" comments="[unclear 0-41] Weak match between Gpura's line and the Tesseract reading of this line (similarity 53.7)." index="11">
-        <Coords points="304,1561 1559,1561 1559,1710 304,1710"/>
-        <Baseline points="304,1694 1559,1694"/>
+      <TextLine id="p021_r02_l017" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:16;}" index="16">
+        <Coords points="304,1576 1559,1576 1559,1650 304,1650"/>
+        <Baseline points="304,1617 1559,1617"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>ന്നൊഴിയാതെരിവിച്ചുമറിഞ്ഞും വന്നിടുന്നതിനാ</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.524" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>ജ്ഞമഹിപതി ന്ൌൊഴിയാതറിലിച്ചുമറിഞ്ഞും ന ന്‌ ആ | മന്നിടലെവ TT സ്മാക്കുകൊടു ' വന്നിടുന്നതിനാ - തരു പി</Unicode>
+        <TextEquiv index="2" conf="0.353" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ന്ൌൊഴിയാതറവിച്ചുമറിഞ്ഞും LEN ~ -~ - 1 വന്നിടുന്നത്നാ - ക്ക</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l013" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:12;}" index="12">
-        <Coords points="308,1715 1557,1715 1557,1794 308,1794"/>
-        <Baseline points="308,1771 1557,1771"/>
+      <TextLine id="p021_r02_l018" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:17;} hyphenEnd {offset:35; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="17">
+        <Coords points="307,1650 1556,1650 1556,1734 307,1734"/>
+        <Baseline points="307,1694 1556,1694"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>ജമഹിപതി മന്നിടമെവൻമാക്കുകൊടുത്തു വി</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.264" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ജ്തമഹിപതി 1 വ മന്നിടടെവ - MN ൯മാക്കു Cm അയയ: കൊടുത്തു Wl</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p021_r02_l019" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:18;}" index="18">
+        <Coords points="306,1734 1557,1734 1557,1855 306,1855"/>
+        <Baseline points="306,1845 1557,1845"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>പ്രന്മാരും കല്പനകെട്ടു വികല്പംകൂടാതങ്ങുഗമിച്ചു</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.021" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>പ്രന്മാരുകള്പനകെട്ട വികല്പംകൂടാതങ്ങുഗരമിച്ചു</Unicode>
+        <TextEquiv index="2" conf="0.257" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ഭരല്ുംകാലം പ്രന്മാരുംകള്വനകെട്ട കൊണ്ടവര്‍ വികല്പംകൂടാതങ്ങുഗമല്ു നൈഷധ നലരിതന്നി</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l014" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:13;}" index="13">
-        <Coords points="306,1794 1556,1794 1556,1931 306,1931"/>
-        <Baseline points="306,1922 1556,1922"/>
+      <TextLine id="p021_r02_l020" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:19;}" index="19">
+        <Coords points="307,1855 1555,1855 1555,1931 307,1931"/>
+        <Baseline points="307,1922 1555,1922"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
-          <Unicode>അല്പം കാലം കൊണ്ടുവർനൈഷധ നല്ലരിതന്നി</Unicode>
+          <Unicode>ൽചെന്നുകരെറി വൃത്ഥ്വിപാലകസുതനെക്കുന്നു.</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.297" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>അലുംകാലംകൊണ്ടവര്‍ ആഴചന്നുകരെറി പൃത്ഥാിപാലകസുതംനംങ് നൈഷ ധ നല്ൂരിതന്ന) OF</Unicode>
+        <TextEquiv index="2" conf="0.274" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ആഴചന്നുകരെറി സ CL പുത്ഥവിപാലകസുതംനക്കണ്ടു —</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p021_r02_l015" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:14;}" index="14">
-        <Coords points="305,2025 1557,2025 1557,2174 305,2174"/>
-        <Baseline points="305,2149 1557,2149"/>
+      <TextLine id="p021_r02_l021" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:20;} unclear {offset:0; length:36; cert:medium;}" comments="[unclear 0-36] Weak match between Gpura's line and the Tesseract reading of this line (similarity 25.5)." index="20">
+        <Coords points="309,1931 1554,1931 1554,2024 309,2024"/>
+        <Baseline points="309,1997 1554,1997"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>വസ്തുത സകലവുമങ്ങറിവിച്ചു നൽത്തെൻമൊഴി</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.328" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>QL TY ORTON EE hE me ees വു Olly നല്‍ ത്തെ൯മൊഴി he ൦</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p021_r02_l022" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:21;}" index="21">
+        <Coords points="305,2025 1557,2025 1557,2099 305,2099"/>
+        <Baseline points="305,2074 1557,2074"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>യുടെസൌന്ദയാമി സമസൂവിശേഷമശേഷംവാ</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.399" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>യൂടെട സനന്ദയ്കാഭി സമ സ്കവിശെക്മമയെ sad)</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p021_r02_l023" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:22;}" index="22">
+        <Coords points="310,2099 1556,2099 1556,2174 310,2174"/>
+        <Baseline points="310,2149 1556,2149"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>ജി കീത്തനമഖിലം ശ്രുത്വാമദനശരാത്തിമഹിപ</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.456" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>Osa കൂ കീത്തനമഭഖിലം UNE al സമസ്കവിശെക്ഷമമശെഷംവാ ശ്രത ചാമദനശേരഃത്തിമഹിപ</Unicode>
+        <TextEquiv index="2" conf="0.130" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>കി കിത്തനമഖിലംശ്രത ചാള ഭനയശേരഃത്തിമഥിപ</Unicode>
         </TextEquiv>
       </TextLine>
       <TextEquiv index="1" comments="lines joined with newline">
-        <Unicode>തെല്ലും വിനയമതില്ലതുമല്ലാ പല്ലുകൾതാലഞ്ചി
+        <Unicode>യൊരുത്തൻ നല്ലൊരുവിലാനുണ്ടവനപ്പൊൾ
+തെല്ലും വിനയമതില്ലതുമല്ലാ പല്ലുകൾതാലഞ്ചി
 ല്ലാശേഷി പ്പുള്ളവനല്ലൊരുഭാഷയുമല്ലാ മന്നവ
 ന്നുമടുത്തു പിന്നയുമാലൊചിച്ചു വിചാരം ച
 ബ്രാംഗലനിൽ ചെന്നുപതിച്ചു ഇന്ദുകലൊത്ഭവനാ
+മിവനത്ഭുത സുന്ദരഗാത്രൻനളനുടെപൌത്തൻ
 ഇന്ദുകലാധരസൈവകനവനിയ
 നുന്നതധീമാൻ ഒമ്പതുനിധിയുടെ യവനുള്ളതി
+ലും സമ്പത്തുള്ളവനതിഗുണശീലൻ അമ്പുംവി
 ല്ലുമെടുത്തൊരു വില്ലയിൽ മുമ്പൻ വിക്രമിഗുഹനെ
 ക്കാളും ശാസ്ത്രങ്ങളിലതിനിപുണൻരിപുജന ഗൊ
 ണനമെന്നതിനെപ്പൊഴു മാത്താകാത്തുവസിയ്ക്കു
+ന്നൊരുവൻ പലപലഗുണമിതിനഃ കുലതില
 കനിൽ വിലസിടുന്നതുകണ്ടുനരെന്ദ്രൻ കുളുർമതി
+മുഖിയെ വിവാഹം ചെയ്യാ
 തസ്സിലുറച്ചു ചന്ദ്രാംഗംനെകണ്ടുമനൊരഥ മൊ
 ന്നൊഴിയാതെരിവിച്ചുമറിഞ്ഞും വന്നിടുന്നതിനാ
+ജമഹിപതി മന്നിടമെവൻമാക്കുകൊടുത്തു വി
 പ്രന്മാരും കല്പനകെട്ടു വികല്പംകൂടാതങ്ങുഗമിച്ചു
-അല്പം കാലം കൊണ്ടുവർനൈഷധ നല്ലരിതന്നി
+ൽചെന്നുകരെറി വൃത്ഥ്വിപാലകസുതനെക്കുന്നു.
+വസ്തുത സകലവുമങ്ങറിവിച്ചു നൽത്തെൻമൊഴി
+യുടെസൌന്ദയാമി സമസൂവിശേഷമശേഷംവാ
 ജി കീത്തനമഖിലം ശ്രുത്വാമദനശരാത്തിമഹിപ</Unicode>
       </TextEquiv>
     </TextRegion>
