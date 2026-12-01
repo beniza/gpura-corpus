@@ -29,21 +29,23 @@
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
     <OtherTag ID="p005_r01_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-9 (end-exclusive) of TextLine p005_r01_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
-    <OtherTag ID="p005_r07_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-3 (end-exclusive) of TextLine p005_r07_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
-    <OtherTag ID="p005_r08_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-20 (end-exclusive) of TextLine p005_r08_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 37.5)."/>
+    <OtherTag ID="p005_r07_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-5 (end-exclusive) of TextLine p005_r07_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p005_r10_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-2 (end-exclusive) of TextLine p005_r10_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
   </Tags>
   <Layout>
     <Page ID="p005" PAGECLASS="content" PHYSICAL_IMG_NR="5" WIDTH="827" HEIGHT="1212" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p005_ps" HPOS="0" VPOS="0" WIDTH="827" HEIGHT="1212">
-        <TextBlock ID="p005_r01" HPOS="167" VPOS="201" WIDTH="598" HEIGHT="53" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r02">
+        <TextBlock ID="p005_r01" HPOS="210" VPOS="219" WIDTH="555" HEIGHT="35" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r02">
           <Shape>
-            <Polygon POINTS="167,201 765,201 765,254 167,254"/>
+            <Polygon POINTS="210,219 765,219 765,254 210,254"/>
           </Shape>
-          <TextLine ID="p005_r01_l001" HPOS="167" VPOS="201" WIDTH="598" HEIGHT="53" BASELINE="167,251 765,251" LANG="ml" TAGREFS="geom_est">
+          <TextLine ID="p005_r01_l001" HPOS="210" VPOS="219" WIDTH="555" HEIGHT="35" BASELINE="210,251 765,251" LANG="ml" TAGREFS="geom_est">
             <Shape>
-              <Polygon POINTS="167,201 765,201 765,254 167,254"/>
+              <Polygon POINTS="210,219 765,219 765,254 210,254"/>
             </Shape>
-            <String ID="p005_r01_l001_w001" CONTENT="DIALOGUES" HPOS="167" VPOS="201" WIDTH="598" HEIGHT="53" TAGREFS="p005_r01_l001_t01"/>
+            <String ID="p005_r01_l001_w001" CONTENT="DIALOGUES" HPOS="210" VPOS="219" WIDTH="555" HEIGHT="35" TAGREFS="p005_r01_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">സ</ALTERNATIVE>
+            </String>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p005_r02" HPOS="152" VPOS="314" WIDTH="662" HEIGHT="35" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r03">
@@ -73,7 +75,9 @@
             <Shape>
               <Polygon POINTS="275,405 694,405 694,430 275,430"/>
             </Shape>
-            <String ID="p005_r03_l001_w001" CONTENT="FOR" HPOS="275" VPOS="405" WIDTH="55" HEIGHT="25"/>
+            <String ID="p005_r03_l001_w001" CONTENT="FOR" HPOS="275" VPOS="405" WIDTH="55" HEIGHT="25">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">FOR:</ALTERNATIVE>
+            </String>
             <SP HPOS="330" VPOS="405" WIDTH="18" HEIGHT="25"/>
             <String ID="p005_r03_l001_w002" CONTENT="THE" HPOS="348" VPOS="405" WIDTH="55" HEIGHT="25"/>
             <SP HPOS="403" VPOS="405" WIDTH="18" HEIGHT="25"/>
@@ -84,9 +88,9 @@
             <String ID="p005_r03_l001_w005" CONTENT="SCHOOLS," HPOS="548" VPOS="405" WIDTH="146" HEIGHT="25"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p005_r04" HPOS="101" VPOS="492" WIDTH="622" HEIGHT="158" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r05">
+        <TextBlock ID="p005_r04" HPOS="252" VPOS="492" WIDTH="471" HEIGHT="24" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r05">
           <Shape>
-            <Polygon POINTS="101,492 723,492 723,650 101,650"/>
+            <Polygon POINTS="252,492 723,492 723,516 252,516"/>
           </Shape>
           <TextLine ID="p005_r04_l001" HPOS="252" VPOS="492" WIDTH="471" HEIGHT="24" BASELINE="252,512 723,512" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -104,78 +108,112 @@
             <SP HPOS="631" VPOS="492" WIDTH="13" HEIGHT="24"/>
             <String ID="p005_r04_l001_w005" CONTENT="Method" HPOS="644" VPOS="492" WIDTH="78" HEIGHT="24"/>
           </TextLine>
-          <TextLine ID="p005_r04_l002" HPOS="377" VPOS="550" WIDTH="209" HEIGHT="23" BASELINE="377,570 586,570" LANG="ml" TAGREFS="geom_est">
+        </TextBlock>
+        <TextBlock ID="p005_r05" HPOS="377" VPOS="550" WIDTH="209" HEIGHT="23" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r06">
+          <Shape>
+            <Polygon POINTS="377,550 586,550 586,573 377,573"/>
+          </Shape>
+          <TextLine ID="p005_r05_l001" HPOS="377" VPOS="550" WIDTH="209" HEIGHT="23" BASELINE="377,570 586,570" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="377,550 586,550 586,573 377,573"/>
             </Shape>
-            <String ID="p005_r04_l002_w001" CONTENT="and" HPOS="377" VPOS="550" WIDTH="39" HEIGHT="23"/>
+            <String ID="p005_r05_l001_w001" CONTENT="and" HPOS="377" VPOS="550" WIDTH="39" HEIGHT="23"/>
             <SP HPOS="416" VPOS="550" WIDTH="13" HEIGHT="23"/>
-            <String ID="p005_r04_l002_w002" CONTENT="other" HPOS="429" VPOS="550" WIDTH="65" HEIGHT="23"/>
+            <String ID="p005_r05_l001_w002" CONTENT="other" HPOS="429" VPOS="550" WIDTH="65" HEIGHT="23"/>
             <SP HPOS="495" VPOS="550" WIDTH="13" HEIGHT="23"/>
-            <String ID="p005_r04_l002_w003" CONTENT="books," HPOS="508" VPOS="550" WIDTH="78" HEIGHT="23"/>
-          </TextLine>
-          <TextLine ID="p005_r04_l003" HPOS="101" VPOS="608" WIDTH="574" HEIGHT="42" BASELINE="101,627 675,627" LANG="ml" TAGREFS="geom_est">
-            <Shape>
-              <Polygon POINTS="101,608 675,608 675,650 101,650"/>
-            </Shape>
-            <String ID="p005_r04_l003_w001" CONTENT="BY" HPOS="101" VPOS="608" WIDTH="44" HEIGHT="42"/>
-            <SP HPOS="145" VPOS="608" WIDTH="22" HEIGHT="42"/>
-            <String ID="p005_r04_l003_w002" CONTENT="A" HPOS="167" VPOS="608" WIDTH="22" HEIGHT="42"/>
-            <SP HPOS="189" VPOS="608" WIDTH="22" HEIGHT="42"/>
-            <String ID="p005_r04_l003_w003" CONTENT="CARMELITE" HPOS="211" VPOS="608" WIDTH="199" HEIGHT="42"/>
-            <SP HPOS="410" VPOS="608" WIDTH="22" HEIGHT="42"/>
-            <String ID="p005_r04_l003_w004" CONTENT="MISSIONARY." HPOS="432" VPOS="608" WIDTH="243" HEIGHT="42"/>
+            <String ID="p005_r05_l001_w003" CONTENT="books," HPOS="508" VPOS="550" WIDTH="78" HEIGHT="23"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p005_r05" HPOS="100" VPOS="703" WIDTH="534" HEIGHT="53" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r06">
+        <TextBlock ID="p005_r06" HPOS="299" VPOS="608" WIDTH="376" HEIGHT="21" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r07">
           <Shape>
-            <Polygon POINTS="100,703 634,703 634,756 100,756"/>
+            <Polygon POINTS="299,608 675,608 675,629 299,629"/>
           </Shape>
-          <TextLine ID="p005_r05_l001" HPOS="100" VPOS="703" WIDTH="534" HEIGHT="53" BASELINE="100,755 634,755" LANG="ml" TAGREFS="geom_est">
+          <TextLine ID="p005_r06_l001" HPOS="299" VPOS="608" WIDTH="376" HEIGHT="21" BASELINE="299,627 675,627" LANG="ml" TAGREFS="geom_est">
             <Shape>
-              <Polygon POINTS="100,703 634,703 634,756 100,756"/>
+              <Polygon POINTS="299,608 675,608 675,629 299,629"/>
             </Shape>
-            <String ID="p005_r05_l001_w001" CONTENT="VERAPOLY." HPOS="100" VPOS="703" WIDTH="534" HEIGHT="53"/>
+            <String ID="p005_r06_l001_w001" CONTENT="BY" HPOS="299" VPOS="608" WIDTH="29" HEIGHT="21"/>
+            <SP HPOS="328" VPOS="608" WIDTH="14" HEIGHT="21"/>
+            <String ID="p005_r06_l001_w002" CONTENT="A" HPOS="342" VPOS="608" WIDTH="14" HEIGHT="21"/>
+            <SP HPOS="357" VPOS="608" WIDTH="14" HEIGHT="21"/>
+            <String ID="p005_r06_l001_w003" CONTENT="CARMELITE" HPOS="371" VPOS="608" WIDTH="130" HEIGHT="21"/>
+            <SP HPOS="501" VPOS="608" WIDTH="14" HEIGHT="21"/>
+            <String ID="p005_r06_l001_w004" CONTENT="MISSIONARY." HPOS="516" VPOS="608" WIDTH="159" HEIGHT="21"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p005_r06" HPOS="433" VPOS="830" WIDTH="104" HEIGHT="20" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r07">
+        <TextBlock ID="p005_r07" HPOS="163" VPOS="703" WIDTH="117" HEIGHT="25" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p005_r08">
+          <Shape>
+            <Polygon POINTS="163,703 280,703 280,728 163,728"/>
+          </Shape>
+          <TextLine ID="p005_r07_l001" HPOS="163" VPOS="703" WIDTH="117" HEIGHT="25" BASELINE="163,727 280,727" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="163,703 280,703 280,728 163,728"/>
+            </Shape>
+            <String ID="p005_r07_l001_w001" CONTENT="A" HPOS="163" VPOS="703" WIDTH="23" HEIGHT="25" TAGREFS="p005_r07_l001_t01"/>
+            <SP HPOS="186" VPOS="703" WIDTH="23" HEIGHT="25"/>
+            <String ID="p005_r07_l001_w002" CONTENT="VEY" HPOS="210" VPOS="703" WIDTH="70" HEIGHT="25" TAGREFS="p005_r07_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p005_r08" HPOS="100" VPOS="728" WIDTH="543" HEIGHT="40" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r09">
+          <Shape>
+            <Polygon POINTS="100,728 643,728 643,768 100,768"/>
+          </Shape>
+          <TextLine ID="p005_r08_l001" HPOS="100" VPOS="728" WIDTH="543" HEIGHT="40" BASELINE="100,764 643,764" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="100,728 643,728 643,768 100,768"/>
+            </Shape>
+            <String ID="p005_r08_l001_w001" CONTENT="VERAPOLY." HPOS="100" VPOS="728" WIDTH="543" HEIGHT="40"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p005_r09" HPOS="433" VPOS="830" WIDTH="104" HEIGHT="20" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r10">
           <Shape>
             <Polygon POINTS="433,830 537,830 537,850 433,850"/>
           </Shape>
-          <TextLine ID="p005_r06_l001" HPOS="433" VPOS="830" WIDTH="104" HEIGHT="20" BASELINE="433,848 537,848" LANG="ml" TAGREFS="geom_est">
+          <TextLine ID="p005_r09_l001" HPOS="433" VPOS="830" WIDTH="104" HEIGHT="20" BASELINE="433,848 537,848" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="433,830 537,830 537,850 433,850"/>
             </Shape>
-            <String ID="p005_r06_l001_w001" CONTENT="1890." HPOS="433" VPOS="830" WIDTH="104" HEIGHT="20"/>
+            <String ID="p005_r09_l001_w001" CONTENT="1890." HPOS="433" VPOS="830" WIDTH="104" HEIGHT="20"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p005_r07" HPOS="100" VPOS="937" WIDTH="63" HEIGHT="42" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p005_r08">
+        <TextBlock ID="p005_r10" HPOS="190" VPOS="875" WIDTH="76" HEIGHT="37" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p005_r11">
           <Shape>
-            <Polygon POINTS="100,937 163,937 163,979 100,979"/>
+            <Polygon POINTS="190,875 266,875 266,912 190,912"/>
           </Shape>
-          <TextLine ID="p005_r07_l001" HPOS="100" VPOS="937" WIDTH="63" HEIGHT="42" BASELINE="100,969 163,969" LANG="ml" TAGREFS="geom_est">
+          <TextLine ID="p005_r10_l001" HPOS="190" VPOS="875" WIDTH="76" HEIGHT="37" BASELINE="190,910 266,910" LANG="ml" TAGREFS="geom_est">
             <Shape>
-              <Polygon POINTS="100,937 163,937 163,979 100,979"/>
+              <Polygon POINTS="190,875 266,875 266,912 190,912"/>
             </Shape>
-            <String ID="p005_r07_l001_w001" CONTENT="-0-" HPOS="100" VPOS="937" WIDTH="63" HEIGHT="42" TAGREFS="p005_r07_l001_t01">
-              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ക്സ്‌</ALTERNATIVE>
+            <String ID="p005_r10_l001_w001" CONTENT="AY" HPOS="190" VPOS="875" WIDTH="76" HEIGHT="37" TAGREFS="p005_r10_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p005_r11" HPOS="337" VPOS="886" WIDTH="292" HEIGHT="20" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p005_r12">
+          <Shape>
+            <Polygon POINTS="337,886 629,886 629,906 337,906"/>
+          </Shape>
+          <TextLine ID="p005_r11_l001" HPOS="337" VPOS="886" WIDTH="292" HEIGHT="20" BASELINE="337,901 629,901" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="337,886 629,886 629,906 337,906"/>
+            </Shape>
+            <String ID="p005_r11_l001_w001" CONTENT="-0-" HPOS="337" VPOS="886" WIDTH="292" HEIGHT="20">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">0</ALTERNATIVE>
             </String>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p005_r08" HPOS="288" VPOS="937" WIDTH="394" HEIGHT="53" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+        <TextBlock ID="p005_r12" HPOS="288" VPOS="943" WIDTH="394" HEIGHT="36" LANG="ml" TAGREFS="lt_paragraph prod_printed">
           <Shape>
-            <Polygon POINTS="288,937 682,937 682,990 288,990"/>
+            <Polygon POINTS="288,943 682,943 682,979 288,979"/>
           </Shape>
-          <TextLine ID="p005_r08_l001" HPOS="288" VPOS="937" WIDTH="394" HEIGHT="53" BASELINE="288,965 682,965" LANG="ml" TAGREFS="geom_est">
+          <TextLine ID="p005_r12_l001" HPOS="288" VPOS="943" WIDTH="394" HEIGHT="36" BASELINE="288,965 682,965" LANG="ml" TAGREFS="geom_est">
             <Shape>
-              <Polygon POINTS="288,937 682,937 682,990 288,990"/>
+              <Polygon POINTS="288,943 682,943 682,979 288,979"/>
             </Shape>
-            <String ID="p005_r08_l001_w001" CONTENT="PERMISSU" HPOS="288" VPOS="937" WIDTH="158" HEIGHT="53" TAGREFS="p005_r08_l001_t01">
-              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">PERMIS,</ALTERNATIVE>
+            <String ID="p005_r12_l001_w001" CONTENT="PERMISSU" HPOS="288" VPOS="943" WIDTH="158" HEIGHT="36">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">PERMISSUSGPERIOR</ALTERNATIVE>
             </String>
-            <SP HPOS="446" VPOS="937" WIDTH="20" HEIGHT="53"/>
-            <String ID="p005_r08_l001_w002" CONTENT="SUPERIORUM." HPOS="465" VPOS="937" WIDTH="217" HEIGHT="53" TAGREFS="p005_r08_l001_t01">
-              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">77870217.</ALTERNATIVE>
+            <SP HPOS="446" VPOS="943" WIDTH="20" HEIGHT="36"/>
+            <String ID="p005_r12_l001_w002" CONTENT="SUPERIORUM." HPOS="465" VPOS="943" WIDTH="217" HEIGHT="36">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">UM.</ALTERNATIVE>
             </String>
           </TextLine>
         </TextBlock>

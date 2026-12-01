@@ -4,8 +4,9 @@
     <Creator>Gpura digitisation pipeline demo - layout-encoding stage (page/json2page.py, lxml)</Creator>
     <Created>2026-11-29T12:38:25+00:00</Created>
     <LastChange>2026-11-29T12:38:25+00:00</LastChange>
-    <Comments>Source: 'Two Brothers And Other Stories' (Malayalam, 1963), Gpura archive, IIIF canvas 53, printed page None. Layout and readings come from ocr/p053.lines.json: line boxes detected automatically (projection profiles); TextEquiv index=1 is Gpura's existing OCR text for the line, aligned automatically and NOT reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word confidence; index=3 (where present) is Gpura's string before the corpus encoding rules were applied. Coordinates are pixels of the full-resolution scan (1904 x 2710) assumed identical to the IIIF full/max image. Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom (Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments.</Comments>
+    <Comments>Source: 'Two Brothers And Other Stories' (Malayalam, 1963), Gpura archive, IIIF canvas 53, printed page 49. Layout and readings come from ocr/p053.lines.json: line boxes detected automatically (projection profiles); TextEquiv index=1 is Gpura's existing OCR text for the line, aligned automatically and NOT reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word confidence; index=3 (where present) is Gpura's string before the corpus encoding rules were applied. Coordinates are pixels of the full-resolution scan (1904 x 2710) assumed identical to the IIIF full/max image. Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom (Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments.</Comments>
     <MetadataItem type="other" name="iiif-canvas" value="https://artifacts.gpura.org/public/1963-two-brothers-and-other-stories/canvas/53"/>
+    <MetadataItem type="other" name="printed-page-number" value="49"/>
   </Metadata>
   <Page imageFilename="https://iiif.gpura.org/iiif/3/1963-two-brothers-and-other-stories__0053.jpg/full/max/0/default.jpg" imageWidth="1904" imageHeight="2710" type="content" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" textLineOrder="top-to-bottom">
     <!-- IIIF canvas: https://artifacts.gpura.org/public/1963-two-brothers-and-other-stories/canvas/53 -->
@@ -14,194 +15,335 @@
         <RegionRefIndexed index="0" regionRef="p053_r01"/>
         <RegionRefIndexed index="1" regionRef="p053_r02"/>
         <RegionRefIndexed index="2" regionRef="p053_r03"/>
+        <RegionRefIndexed index="3" regionRef="p053_r04"/>
+        <RegionRefIndexed index="4" regionRef="p053_r05"/>
       </OrderedGroup>
     </ReadingOrder>
-    <TextRegion id="p053_r01" custom="readingOrder {index:0;}" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
-      <Coords points="114,0 1904,0 1904,1214 114,1214"/>
-      <TextLine id="p053_r01_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} unclear {offset:0; length:49; cert:medium;}" comments="[unclear 0-49] Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)." index="0">
-        <Coords points="1682,0 1904,0 1904,130 1682,130"/>
-        <Baseline points="1682,52 1904,52"/>
+    <TextRegion id="p053_r01" custom="readingOrder {index:0;}" type="page-number" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
+      <Coords points="864,99 919,99 919,136 864,136"/>
+      <TextLine id="p053_r01_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} unclear {offset:0; length:2; cert:low;}" comments="[unclear 0-2] No line in Gpura's text matches this printed line; the reading is raw Tesseract output." index="0">
+        <Coords points="864,99 919,99 919,136 864,136"/>
+        <Baseline points="864,135 919,135"/>
+        <TextEquiv index="1" comments="Tesseract reading (mal+eng); Gpura has no matching text for this line (not reviewed)">
+          <Unicode>49</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.913" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>49</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextEquiv index="1" comments="lines joined with newline">
+        <Unicode>49</Unicode>
+      </TextEquiv>
+    </TextRegion>
+    <TextRegion id="p053_r02" custom="readingOrder {index:1;}" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
+      <Coords points="114,219 1675,219 1675,484 114,484"/>
+      <TextLine id="p053_r02_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
+        <Coords points="114,219 1674,219 1674,274 114,274"/>
+        <Baseline points="114,266 1674,266"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>“Napoleon, ‘tell me what it is.’ ‘I have run into</Unicode>
         </TextEquiv>
+        <TextEquiv index="2" conf="0.845" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>Napoleon, ‘tell me what it is.” ‘I have rum into</Unicode>
+        </TextEquiv>
       </TextLine>
-      <TextLine id="p053_r01_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;}" index="1">
-        <Coords points="114,219 1675,219 1675,350 114,350"/>
-        <Baseline points="114,333 1675,333"/>
+      <TextLine id="p053_r02_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;} unclear {offset:0; length:47; cert:medium;}" comments="[unclear 0-47] Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)." index="1">
+        <Coords points="115,274 1675,274 1675,350 115,350"/>
+        <Baseline points="115,333 1675,333"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>debt, Sir,’ replied the young man, ‘and the men</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.914" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>debt, Napoleon, Sir,” ‘tell replied me the സാല! young 1 is.” man, ‘I have ‘and run the men into</Unicode>
-        </TextEquiv>
       </TextLine>
-      <TextLine id="p053_r01_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;}" index="2">
-        <Coords points="115,352 1675,352 1675,484 115,484"/>
-        <Baseline points="115,467 1675,467"/>
+      <TextLine id="p053_r02_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;}" index="2">
+        <Coords points="115,352 1675,352 1675,417 115,417"/>
+        <Baseline points="115,400 1675,400"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>whom I owe are pressing me for the money.’ ‘What</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.953" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>is whom the amount I owe are of pressing the debt?’ me asked for the Napoleon. money.” ‘What</Unicode>
+        <TextEquiv index="2" conf="0.961" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>whom I owe are pressing me for the money.” ‘What</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p053_r01_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;}" index="3">
-        <Coords points="118,551 1675,551 1675,682 118,682"/>
-        <Baseline points="118,665 1675,665"/>
+      <TextLine id="p053_r02_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;}" index="3">
+        <Coords points="115,417 1431,417 1431,484 115,484"/>
+        <Baseline points="115,467 1431,467"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
-          <Unicode>‘Ten thousand francs, Sir,’ replied the young</Unicode>
+          <Unicode>is the amount of the debt?’ asked Napoleon.</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.879" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>man. ‘Ten ‘Wonderful,’ thousand francs, said Sir,” Napoleon, replied ‘you the young get a</Unicode>
-        </TextEquiv>
-      </TextLine>
-      <TextLine id="p053_r01_l005" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:4;}" index="4">
-        <Coords points="118,685 1677,685 1677,816 118,816"/>
-        <Baseline points="118,798 1677,798"/>
-        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
-          <Unicode>thousand francs a month and still you have debts</Unicode>
-        </TextEquiv>
-        <TextEquiv index="2" conf="0.937" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>thousand to pay. You francs must a month be leading and still a bad you have life.’ debts The</Unicode>
-        </TextEquiv>
-      </TextLine>
-      <TextLine id="p053_r01_l006" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:5;}" index="5">
-        <Coords points="118,818 1676,818 1676,948 118,948"/>
-        <Baseline points="118,931 1676,931"/>
-        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
-          <Unicode>secretary’s face was pale with fear. Napoleon was</Unicode>
-        </TextEquiv>
-        <TextEquiv index="2" conf="0.914" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>secretary’s angry. He face said, was ‘I do pale not with want'you fear. to Napoleon work under was</Unicode>
-        </TextEquiv>
-      </TextLine>
-      <TextLine id="p053_r01_l007" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:6;}" index="6">
-        <Coords points="119,951 1677,951 1677,1081 119,1081"/>
-        <Baseline points="119,1064 1677,1064"/>
-        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
-          <Unicode>me any more. It is shameful that my secretary</Unicode>
-        </TextEquiv>
-        <TextEquiv index="2" conf="0.953" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>me should any owe more. money It is to shameful people. that It is my shameful secretary to</Unicode>
-        </TextEquiv>
-      </TextLine>
-      <TextLine id="p053_r01_l008" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:7;}" index="7">
-        <Coords points="119,1084 1677,1084 1677,1214 119,1214"/>
-        <Baseline points="119,1197 1677,1197"/>
-        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
-          <Unicode>know that the debts are your own making. I do not</Unicode>
-        </TextEquiv>
-        <TextEquiv index="2" conf="0.955" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>like know your that way the of debts living. are your You own may making. go home.’ I do not</Unicode>
+        <TextEquiv index="2" conf="0.960" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>is the amount of the debt?’ asked Napoleon.</Unicode>
         </TextEquiv>
       </TextLine>
       <TextEquiv index="1" comments="lines joined with newline">
         <Unicode>“Napoleon, ‘tell me what it is.’ ‘I have run into
 debt, Sir,’ replied the young man, ‘and the men
 whom I owe are pressing me for the money.’ ‘What
-‘Ten thousand francs, Sir,’ replied the young
-thousand francs a month and still you have debts
-secretary’s face was pale with fear. Napoleon was
-me any more. It is shameful that my secretary
-know that the debts are your own making. I do not</Unicode>
+is the amount of the debt?’ asked Napoleon.</Unicode>
       </TextEquiv>
     </TextRegion>
-    <TextRegion id="p053_r02" custom="readingOrder {index:1;}" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
+    <TextRegion id="p053_r03" custom="readingOrder {index:2;}" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
+      <Coords points="118,551 1677,551 1677,1214 118,1214"/>
+      <TextLine id="p053_r03_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
+        <Coords points="183,551 1675,551 1675,628 183,628"/>
+        <Baseline points="183,599 1675,599"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>‘Ten thousand francs, Sir,’ replied the young</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.642" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>“T'en thousand francs, Sir,” replied the young</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r03_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;}" index="1">
+        <Coords points="118,628 1676,628 1676,736 118,736"/>
+        <Baseline points="118,732 1676,732"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>thousand francs a month and still you have debts</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.928" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>man. thousand ‘Wonderf francs ul,” a month said Napoleon, and still you ‘you have get debts a</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r03_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;}" index="2">
+        <Coords points="119,751 1677,751 1677,816 119,816"/>
+        <Baseline points="119,798 1677,798"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>to pay. You must be leading a bad life.’ The</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.949" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>to pay. You must be leading a bad life’ The</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r03_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;}" index="3">
+        <Coords points="118,818 1676,818 1676,893 118,893"/>
+        <Baseline points="118,865 1676,865"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>secretary’s face was pale with fear. Napoleon was</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.951" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>secretary’s face was pale with fear. Napoleon was</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r03_l005" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:4;}" index="4">
+        <Coords points="119,893 1676,893 1676,963 119,963"/>
+        <Baseline points="119,931 1676,931"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>angry. He said, ‘I do not want you to work under</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.847" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>angry. He said, 1 do not want'you to work under</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r03_l006" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:5;}" index="5">
+        <Coords points="119,963 1677,963 1677,1070 119,1070"/>
+        <Baseline points="119,1064 1677,1064"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>me any more. It is shameful that my secretary</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.949" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>me should any owe more. money It is to shameful people. It that is my shameful secretary to</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r03_l007" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:6;}" index="6">
+        <Coords points="119,1070 1677,1070 1677,1147 119,1147"/>
+        <Baseline points="119,1131 1677,1131"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>know that the debts are your own making. I do not</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.954" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>know that the debts are your own making. I do not</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r03_l008" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:7;}" index="7">
+        <Coords points="119,1151 1451,1151 1451,1214 119,1214"/>
+        <Baseline points="119,1197 1451,1197"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>like your way of living. You may go home.’</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.940" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>like your way of living. You may go home.’</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextEquiv index="1" comments="lines joined with newline">
+        <Unicode>‘Ten thousand francs, Sir,’ replied the young
+thousand francs a month and still you have debts
+to pay. You must be leading a bad life.’ The
+secretary’s face was pale with fear. Napoleon was
+angry. He said, ‘I do not want you to work under
+me any more. It is shameful that my secretary
+know that the debts are your own making. I do not
+like your way of living. You may go home.’</Unicode>
+      </TextEquiv>
+    </TextRegion>
+    <TextRegion id="p053_r04" custom="readingOrder {index:3;}" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
       <Coords points="118,1293 1685,1293 1685,2156 118,2156"/>
-      <TextLine id="p053_r02_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
-        <Coords points="122,1293 1678,1293 1678,1410 122,1410"/>
+      <TextLine id="p053_r04_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
+        <Coords points="186,1293 1674,1293 1674,1345 186,1345"/>
+        <Baseline points="186,1341 1674,1341"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>The young man was sent away. He was very sad.</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.963" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>The young man was sent away. He was very sad.</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r04_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;}" index="1">
+        <Coords points="122,1345 1678,1345 1678,1410 122,1410"/>
         <Baseline points="122,1407 1678,1407"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>He went home. He had an old father and mother</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.963" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>He The went young home. man He was had sent an away. old father He was and very mother sad.</Unicode>
+          <Unicode>He went home. He had an old father and mother</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p053_r02_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;} unclear {offset:0; length:51; cert:medium;}" comments="[unclear 0-51] Weak match between Gpura's line and the Tesseract reading of this line (similarity 52.6)." index="1">
-        <Coords points="118,1425 1678,1425 1678,1611 118,1611"/>
-        <Baseline points="118,1606 1678,1606"/>
+      <TextLine id="p053_r04_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;}" index="2">
+        <Coords points="121,1425 1678,1425 1678,1491 121,1491"/>
+        <Baseline points="121,1473 1678,1473"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>whom he had to support. He had a wife and a child</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.963" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>whom he had to support. He had a wife and a child</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r04_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;}" index="3">
+        <Coords points="121,1492 1678,1492 1678,1569 121,1569"/>
+        <Baseline points="121,1540 1678,1540"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>who depended upon him. Early in the morning an</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.965" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>who depended upon him. Early in the morning an</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r04_l005" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:4;}" index="4">
+        <Coords points="118,1569 1680,1569 1680,1678 118,1678"/>
+        <Baseline points="118,1673 1680,1673"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>officer came to him with a packet and a letter from</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.958" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>officer who whom depended he came had to to upon him support. with him. He a Early packet had a in and wife the a morning and letter a child from an</Unicode>
+        <TextEquiv index="2" conf="0.950" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>officer Napoleon. came The to him young with man a packet opened and the a packet letter from and</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p053_r02_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;}" index="2">
-        <Coords points="125,1611 1680,1611 1680,1742 125,1742"/>
-        <Baseline points="125,1739 1680,1739"/>
+      <TextLine id="p053_r04_l006" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:5;}" index="5">
+        <Coords points="126,1678 1678,1678 1678,1742 126,1742"/>
+        <Baseline points="126,1739 1678,1739"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>found ten thousand francs in it. He read the letter.</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.958" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>Napoleon. found ten thousand The young francs man in opened it. He the read packet the letter. and</Unicode>
+        <TextEquiv index="2" conf="0.960" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>found ten thousand francs in it. He read the letter.</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p053_r02_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;}" index="3">
-        <Coords points="123,1755 1682,1755 1682,1888 123,1888"/>
-        <Baseline points="123,1872 1682,1872"/>
+      <TextLine id="p053_r04_l007" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:6;}" index="6">
+        <Coords points="123,1755 1681,1755 1681,1835 123,1835"/>
+        <Baseline points="123,1805 1681,1805"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
-          <Unicode>over the matter well. He felt that by removing him</Unicode>
+          <Unicode>Napoleon had written to him that he had thought</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.956" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>over Napoleon the matter had written well. He to him felt that that by he removing had thought him</Unicode>
+        <TextEquiv index="2" conf="0.963" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>Napoleon had written to him that he had thought</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p053_r02_l005" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:4;}" index="4">
-        <Coords points="125,1888 1683,1888 1683,2021 125,2021"/>
-        <Baseline points="125,2005 1683,2005"/>
+      <TextLine id="p053_r04_l008" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:7;}" index="7">
+        <Coords points="124,1835 1682,1835 1682,1942 124,1942"/>
+        <Baseline points="124,1938 1682,1938"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>from office his family would suffer a lot. He asked</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.956" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>him from to office pay the his family debts with would the suffer money a lot. sent. He He asked also</Unicode>
+        <TextEquiv index="2" conf="0.950" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>over from the office matter his family well. would He felt suffer that by a lot. removing He asked him</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p053_r02_l006" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:5;}" index="5">
-        <Coords points="125,2023 1685,2023 1685,2156 125,2156"/>
-        <Baseline points="125,2138 1685,2138"/>
+      <TextLine id="p053_r04_l009" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:8;}" index="8">
+        <Coords points="125,1954 1683,1954 1683,2021 125,2021"/>
+        <Baseline points="125,2005 1683,2005"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>him to pay the debts with the money sent. He also</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.957" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>him to pay the debts with the money sent. He also</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r04_l010" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:9;}" index="9">
+        <Coords points="125,2023 1685,2023 1685,2087 125,2087"/>
+        <Baseline points="125,2071 1685,2071"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>said that the money was his own. He asked him</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.963" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>said that the money was his own. He asked him</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r04_l011" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:10;}" index="10">
+        <Coords points="126,2090 1544,2090 1544,2156 126,2156"/>
+        <Baseline points="126,2138 1544,2138"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>to lead a good life and be happy from that day.</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.961" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>said to lead that a good the money life and was be happy his own. from He that asked day. him</Unicode>
+        <TextEquiv index="2" conf="0.966" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>to lead a good life and be happy from that day.</Unicode>
         </TextEquiv>
       </TextLine>
       <TextEquiv index="1" comments="lines joined with newline">
-        <Unicode>He went home. He had an old father and mother
+        <Unicode>The young man was sent away. He was very sad.
+He went home. He had an old father and mother
+whom he had to support. He had a wife and a child
+who depended upon him. Early in the morning an
 officer came to him with a packet and a letter from
 found ten thousand francs in it. He read the letter.
-over the matter well. He felt that by removing him
+Napoleon had written to him that he had thought
 from office his family would suffer a lot. He asked
+him to pay the debts with the money sent. He also
+said that the money was his own. He asked him
 to lead a good life and be happy from that day.</Unicode>
       </TextEquiv>
     </TextRegion>
-    <TextRegion id="p053_r03" custom="readingOrder {index:2;}" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
+    <TextRegion id="p053_r05" custom="readingOrder {index:4;}" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
       <Coords points="127,2227 1689,2227 1689,2492 127,2492"/>
-      <TextLine id="p053_r03_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
-        <Coords points="127,2227 1689,2227 1689,2360 127,2360"/>
-        <Baseline points="127,2343 1689,2343"/>
+      <TextLine id="p053_r05_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
+        <Coords points="192,2227 1688,2227 1688,2283 192,2283"/>
+        <Baseline points="192,2276 1688,2276"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>Napoleon took the young man again into his</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.953" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>office. Napoleon The young took the man young was full man of again joy. into He was his</Unicode>
+        <TextEquiv index="2" conf="0.960" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>Napoleon took the young man again into his</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p053_r03_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;}" index="1">
-        <Coords points="128,2361 1689,2361 1689,2492 128,2492"/>
-        <Baseline points="128,2476 1689,2476"/>
+      <TextLine id="p053_r05_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;} unclear {offset:0; length:45; cert:medium;}" comments="[unclear 0-45] Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)." index="1">
+        <Coords points="127,2283 1689,2283 1689,2360 127,2360"/>
+        <Baseline points="127,2343 1689,2343"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>office. The young man was full of joy. He was</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r05_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;}" index="2">
+        <Coords points="128,2361 1689,2361 1689,2427 128,2427"/>
+        <Baseline points="128,2410 1689,2410"/>
         <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
           <Unicode>very grateful to his master. He became a good</Unicode>
         </TextEquiv>
-        <TextEquiv index="2" conf="0.955" comments="Tesseract reading used for alignment (own encoding)">
-          <Unicode>very man and grateful never to spent his more master. than He he earned. became a good</Unicode>
+        <TextEquiv index="2" conf="0.950" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>very grateful to his master. He became a good</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="p053_r05_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;}" index="3">
+        <Coords points="128,2427 1406,2427 1406,2492 128,2492"/>
+        <Baseline points="128,2476 1406,2476"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>man and never spent more than he earned.”</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.964" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>man and never spent more than he earned.</Unicode>
         </TextEquiv>
       </TextLine>
       <TextEquiv index="1" comments="lines joined with newline">
         <Unicode>Napoleon took the young man again into his
-very grateful to his master. He became a good</Unicode>
+office. The young man was full of joy. He was
+very grateful to his master. He became a good
+man and never spent more than he earned.”</Unicode>
       </TextEquiv>
     </TextRegion>
   </Page>
