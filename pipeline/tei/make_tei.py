@@ -235,6 +235,8 @@ def body(tei, notes):
             for k, f in enumerate(l.get("flags", []), 1):
                 if f.get("note"):
                     notes.append((f"f-{l['id']}-{k}", f["type"], f["note"]))
+            if l.get("reread"):
+                notes.append((l["id"], "reread", l["reread"]))
         for u in d.get("unplaced", []):
             notes.append((p, "unplaced", f"Line {u['archive_line']} of {'Sarvam' if u.get('source') == 'sarvam' else 'Gpura'}'s text for this page matches no printed "
                                          f"line found on the page: «{u['text']}»"))
