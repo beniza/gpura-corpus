@@ -795,7 +795,7 @@ def recover_weak(img, lines, arch, pairs, pid, surya):
         out, taken = {}, set()
         for g in sorted(g for g in groups if g is not None):
             ii = [i for i in groups[g] if any(long_enough(t) for t, _, _ in readings[i])]
-            jj = [j for j in free if g[0] < j < g[1]]
+            jj = [j for j in free if g[0] < j < g[1] and j not in taken]   # Surya gaps can overlap
             if not ii or not jj:
                 continue
             S = [[best(i, j)[0] for j in jj] for i in ii]
@@ -867,6 +867,54 @@ def word_split(a_line, b_line):
 
 
 # --------------------------------------------------------------------------- page -> lines.json
+def insert_recovered(out_regions, extra, order, line_record, pid, W):
+    """Add the lines paired by recover_weak without changing any other line or its ID (IDs are public
+    addresses: reader links, search, citations).  A recovered line joins the text region (paragraph or
+    heading) of the line placed before it in reading order, right after that line, as <that line's id>a, b, ...
+    If that line is running matter (page number, running head) or there is none, the line opens the text region
+    of the next placed line, as <that region's id>_l000a, b, ...  If neither is a text region, the line goes into
+    a new region after the region before it, <that region's id>a (<page>_r00a before the first region), whose
+    lines are numbered _l001, _l002 ...  Existing region types are kept; a region's box grows to hold its new
+    lines; reading_order is renumbered in document order.
+    extra: the recovered lines (detection index in "index"); order: line id -> detection index of each placed line;
+    line_record(line, id): its lines.json record; W: the page width (for the heading rule)."""
+    placed =[(order[l["id"]], r, l) for r in out_regions for l in r["lines"]]     # lines placed before
+    text_region = lambda r: r["type"] in ("paragraph", "heading")
+    body_w = max((l["bbox"][2] for r in out_regions for l in r["lines"]), default=W)
+    added = {}                                     # id of the region before -> the new region after it
+    for l in sorted(extra, key=lambda l: l["index"]):
+        prev = next(((r, o) for i, r, o in reversed(placed) if i < l["index"]), None)
+        nxt = next(((r, o) for i, r, o in placed if i > l["index"]), None)
+        if (prev and text_region(prev[0])) or (nxt and text_region(nxt[0])):
+            r, o, base = prev + (prev[1]["id"],) if prev and text_region(prev[0]) else \
+                (nxt[0], None, f"{nxt[0]['id']}_l000")
+            ids = {m["id"] for m in r["lines"]}
+            k = 0
+            while base + suffix(k) in ids:     # recovered lines after the same line, in reading order
+                k += 1
+            line = line_record(l, base + suffix(k))
+            r["lines"].insert((r["lines"].index(o) + 1 if o else 0) + k, line)
+        else:                                  # only running matter around: a region of its own
+            after = prev[0]["id"] if prev else f"{pid}_r00"
+            if after not in added:
+                added[after] = {"id": after + "a", "type": None, "production": "printed", "orientation": 0,
+                                "bbox": list(l["bbox"]), "polygon": None, "reading_order": None, "lines": []}
+                out_regions.insert(out_regions.index(prev[0]) + 1 if prev else 0, added[after])
+            r = added[after]
+            line = line_record(l, f"{r['id']}_l{len(r['lines']) + 1:03d}")
+            r["lines"].append(line)
+            txt = " ".join(m["text"] for m in r["lines"])
+            r["type"] = "heading" if len(r["lines"]) == 1 and line["bbox"][2] < 0.7 * body_w and \
+                not txt.rstrip().endswith((".", ",")) else "paragraph"       # make_regions' rule
+        x0, y0 = min(r["bbox"][0], line["bbox"][0]), min(r["bbox"][1], line["bbox"][1])
+        x1 = max(r["bbox"][0] + r["bbox"][2], line["bbox"][0] + line["bbox"][2])
+        y1 = max(r["bbox"][1] + r["bbox"][3], line["bbox"][1] + line["bbox"][3])
+        r["bbox"] = [x0, y0, x1 - x0, y1 - y0]
+        r["polygon"] = box_polygon(r["bbox"])
+    for ri, r in enumerate(out_regions, 1):
+        r["reading_order"] = ri
+
+
 def build_page(pid, prev_tail, det):
     n = canvas_no(pid)
     img = Image.open(page_image(pid))
@@ -993,39 +1041,10 @@ def build_page(pid, prev_tail, det):
                 out_regions.append(rec)
         return out_regions
 
-    def insert_recovered(out_regions, extra):
-        """Add the lines paired by recover_weak without changing any other line or its ID (IDs are public
-        addresses: reader links, search, citations).  A recovered line joins the region of the line placed before
-        it in reading order, right after that line, as <that line's id>a, b, ...  If that region is a page number
-        or running head (or there is no line before), it opens the region of the next placed line instead, as
-        <that region's id>_l000a, b, ...  Region types are kept; the region's box grows to hold the line."""
-        placed = [(order[l["id"]], r, l) for r in out_regions for l in r["lines"]]     # lines placed before
-        text_region = lambda r: r["type"] in ("paragraph", "heading")
-        for l in sorted(extra, key=lambda l: l["index"]):
-            prev = next(((r, o) for i, r, o in reversed(placed) if i < l["index"]), None)
-            nxt = next(((r, o) for i, r, o in placed if i > l["index"]), None)
-            if prev and (text_region(prev[0]) or not nxt or not text_region(nxt[0])):
-                r, o = prev
-                base = o["id"]
-            else:
-                r, o = nxt if nxt else (out_regions[0], None)
-                base, o = f"{r['id']}_l000", None
-            ids = {m["id"] for m in r["lines"]}
-            k = 0
-            while base + suffix(k) in ids:     # recovered lines after the same line, in reading order
-                k += 1
-            line = line_record(l, base + suffix(k))
-            r["lines"].insert((r["lines"].index(o) + 1 if o else 0) + k, line)
-            x0, y0 = min(r["bbox"][0], line["bbox"][0]), min(r["bbox"][1], line["bbox"][1])
-            x1 = max(r["bbox"][0] + r["bbox"][2], line["bbox"][0] + line["bbox"][2])
-            y1 = max(r["bbox"][1] + r["bbox"][3], line["bbox"][1] + line["bbox"][3])
-            r["bbox"] = [x0, y0, x1 - x0, y1 - y0]
-            r["polygon"] = box_polygon(r["bbox"])
-
     order = {}                                         # line id -> index of its detected line
     out_regions = make_regions(kept)
     if extra and any(r["lines"] for r in out_regions):
-        insert_recovered(out_regions, extra)
+        insert_recovered(out_regions, extra, order, line_record, pid, W)
     elif extra:                                        # nothing placed before: no ID to keep, number them as usual
         out_regions = make_regions(sorted(kept + extra, key=lambda l: l["index"]))
 
