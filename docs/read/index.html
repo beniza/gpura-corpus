@@ -16,7 +16,9 @@
 /* Layout: the site header scrolls away (not sticky here); a one-line book header; then the reader fills the rest
    of the window: contents on the left (a chapter select on narrow screens), and on the right a compact toolbar
    (pages, Scan | Both | Text, and behind "More" on a phone: script, line boxes, chapter), scan and text side by
-   side with every line linked both ways, and a one-line status bar (sources, copy link, inspect, report). */
+   side with every line linked both ways, and a one-line status bar (sources, copy link, inspect, report).
+   On a dictionary page (one with data/pNNN.entries.json) the text pane shows the page's dictionary entries instead
+   of its lines (Scan | Both | Entries): an entry is linked both ways to all of its lines on the scan. */
 .site-header{position:static}
 html{scroll-padding-top:0}
 body{display:flex;flex-direction:column;min-height:100vh}
@@ -75,8 +77,25 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .rd-text .rd-line.sel{background:var(--hl);box-shadow:inset 3px 0 0 var(--primary)}
 .rd-text .rd-line:focus-visible{outline-offset:0}
 .rd-text .rd-line.flag{text-decoration:underline dotted var(--unsure) 2px;text-underline-offset:.35em}
-.rd-text .rd-line .strip{display:block;margin:8px 0 4px;max-width:100%;border:1px solid var(--border);border-radius:3px;background-repeat:no-repeat}
+.rd-text .strip{display:block;margin:8px 0 4px;max-width:100%;border:1px solid var(--border);border-radius:3px;background-repeat:no-repeat}
 .rd-text .no-text{color:var(--muted-foreground);text-align:center;padding-top:40px}
+/* dictionary pages: the page's entries (data/pNNN.entries.json, from the TEI dictionary encoding) instead of its
+   lines; an entry is linked to all of its lines on the scan. Entry colours come from site.css (.dict-entries). */
+.rd-text .page-entries{max-width:44em;margin-inline:auto;display:flex;flex-direction:column;gap:10px}
+.rd-text .page-entries .page-no{margin-bottom:0}
+.rd-text .entries-note{margin:0 0 4px;text-align:center;color:var(--muted-foreground);font-size:var(--text-8)}
+.rd-text .entries-note a{white-space:nowrap}
+.rd-text .page-head{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px}
+.rd-text .page-entries .entry{position:relative;cursor:pointer;line-height:1.75;padding-right:2.75rem}
+.rd-text .page-entries .entry.fw-item{border:0;background:none;padding:1px 8px;color:var(--muted-foreground);font-size:.85em;line-height:1.6}
+.rd-text .page-entries .entry:hover,.rd-text .page-entries .entry.hover{background:var(--hover)}
+.rd-text .page-entries .entry.hit{background:color-mix(in srgb,var(--mark) 55%,var(--card))}
+.rd-text .page-entries .entry.sel{border-color:var(--primary);box-shadow:inset 3px 0 0 var(--primary);background:color-mix(in srgb,var(--primary) 7%,var(--card))}
+.rd-text .page-entries .entry.fw-item.sel{box-shadow:inset 0 -2px 0 var(--primary)}
+.rd-text .page-entries .entry:focus-visible{outline-offset:1px}
+.rd-text .page-entries .sub.sub-sel{border-left-color:var(--primary)}
+.rd-text .page-entries .loc{position:absolute;right:8px;top:6px;font-size:var(--text-8);color:var(--muted-foreground);line-height:1.4}
+.rd-text .page-entries .strips{display:block;margin-top:6px}
 .rd-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:6px 16px;border-top:1px solid var(--border);font-size:var(--text-8);color:var(--muted-foreground);background:var(--card)}
 .rd-foot .src{display:inline-flex;align-items:center;gap:.4em;white-space:nowrap}
 .rd-foot .spacer{flex:1}
@@ -102,6 +121,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .find-list mark,.rd-text mark{background:var(--mark);color:inherit;border-radius:2px}
 .rd-scan svg rect.hit{fill:var(--mark)}
 .rd-scan svg rect.hit.sel{fill:color-mix(in srgb,var(--primary) 22%,transparent)}
+.has-entries .rd-scan svg rect.hit.sel{fill:var(--mark)}   /* an entry's lines are all selected: its found lines stay marked */
 #find-btn[aria-expanded=true]{background:var(--hover);box-shadow:inset 0 -2px 0 var(--primary)}
 @media (max-width:1000px){
   .layout{grid-template-columns:minmax(0,1fr)}
@@ -221,6 +241,13 @@ body{display:flex;flex-direction:column;min-height:100vh}
   };
   const cache = {};
   const load = p => cache[p] || (cache[p] = fetch(`${base}data/${p}.json`).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }));
+  // dictionary pages: their entries, each with its HTML and the ids of its lines (book.json pages[].entries says which)
+  const ecache = {};
+  const loadEntries = p => ecache[p] || (ecache[p] = fetch(`${base}data/${p}.entries.json`).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }).then(j => {
+    const byKey = {}, ofLine = {};
+    j.entries.forEach(e => { e.key = e.id || e.lines[0]; byKey[e.key] = e; e.lines.forEach(l => { ofLine[l] = e.key; }); });
+    return {entries: j.entries, byKey, ofLine};
+  }));
   const svg = $('svg'), img = $('img'), text = $('text'), scanBox = $('scanbox'), body = $('body'), reader = $('main');
   $('book').innerHTML = `<span class="ml">${esc(b.title)}</span>${b.title_en || b.date ? `<small>${esc([b.title_en, b.date].filter(Boolean).join(' · '))}</small>` : ''}`;
   $('book').href = $('back').href = `../book/?b=${encodeURIComponent(item)}`;
@@ -251,12 +278,16 @@ body{display:flex;flex-direction:column;min-height:100vh}
   $('about').innerHTML = `
     ${badge(sm.reviewed)}
     <span>${(sm.lines || 0).toLocaleString('en-IN')} lines on ${sm.pages_encoded || ids.length} pages. Text: ${shares(sm.sources).map(([k, v]) => esc(SRC[k] || k) + ' ' + v + '%').join(', ')}.</span>
-    <span>Keys: [ ] page, anywhere; ←/→ page and ↑/↓ line with the scan or text in focus. Choose a line to see it on the scan; in Text view its image appears under it.</span>
+    <span>Keys: [ ] page, anywhere; ←/→ page and ↑/↓ line with the scan or text in focus. Choose a line to see it on the scan; in Text view its image appears under it.${b.pages.some(p => p.entries) ? ' On dictionary pages the text is shown as entries: ↑/↓ move between entries, and an entry shows all of its lines.' : ''}</span>
     <span>Gpura Corpus is an independent project, not gpura.org.</span>
     <a href="../book/?b=${encodeURIComponent(item)}#downloads">Download the files</a>`;
   const chapterOf = p => { let c = ''; for (const t of b.toc) if (ids.indexOf(t.page) <= ids.indexOf(p)) c = t.page; return c; };
   const isFlag = l => l.unclear || l.src === 'tesseract' || l.src === 'ai';
   let cur = null, d = null, selId = null;
+  // E: the entries of the dictionary page on screen, or null on any other page. There selId is the chosen entry's
+  // key, selReq what was asked for (an entry, a nested entry's id or a line, which reselecting repeats), selAnchor
+  // the id for links (the entry, or the nested entry asked for) and selLine the line the reader is at (search).
+  let E = null, selReq = null, selAnchor = null, selLine = null;
   // search in this book (its state; the code follows show())
   const F = window.GpuraFind;
   let fq = '', fts = [], hits = [], hitAt = -1, found = new Set(), frun = 0;
@@ -266,7 +297,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
   function setView(v) {
     view = v; body.dataset.view = v; reader.dataset.view = v;
     document.querySelectorAll('button[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.view === v)));
-    if (selId) select(selId, 'view');
+    if (selReq) select(selReq, 'view');
   }
   document.querySelectorAll('button[data-view]').forEach(x => x.addEventListener('click', () => setView(x.dataset.view)));
   $('boxes').addEventListener('click', e => { const on = scanBox.classList.toggle('show-boxes'); e.currentTarget.setAttribute('aria-pressed', String(on)); });
@@ -276,17 +307,67 @@ body{display:flex;flex-direction:column;min-height:100vh}
   });
 
   const lineOf = id => { for (const r of (d && d.regions) || []) for (const l of r.lines) if (l.id === id) return l; return null; };
-  function strip(l) {    // the chosen line's image under its text (Text view)
-    const w = Math.min(text.clientWidth - 48, 640);
-    if (!d || w <= 0 || !l.bbox || scanBox.classList.contains('failed')) return '';
-    const [x, y, bw, bh] = l.bbox, pad = 6, s = w / (bw + 2 * pad);
-    return `<span class="strip" role="img" aria-label="This line on the scan" style="width:${w}px;height:${Math.round((bh + 2 * pad) * s)}px;background-image:url('${esc(img.src)}');background-size:${Math.round(d.width * s)}px auto;background-position:${-Math.round((x - pad) * s)}px ${-Math.round((y - pad) * s)}px"></span>`;
+  function strip(bbox, what = 'This line on the scan', w = Math.min(text.clientWidth - 48, 640)) {   // a part of the scan, as an image (Text and Entries views)
+    if (!d || w <= 0 || !bbox || scanBox.classList.contains('failed')) return '';
+    const [x, y, bw, bh] = bbox, pad = 6, s = w / (bw + 2 * pad);
+    return `<span class="strip" role="img" aria-label="${what}" style="width:${w}px;height:${Math.round((bh + 2 * pad) * s)}px;background-image:url('${esc(img.src)}');background-size:${Math.round(d.width * s)}px auto;background-position:${-Math.round((x - pad) * s)}px ${-Math.round((y - pad) * s)}px"></span>`;
+  }
+  // an entry's lines on the scan, one image for each column it runs through (an entry can go on at the top of the
+  // next column): lines that overlap the previous ones across and follow them down are joined into one block
+  function entryStrips(ent) {
+    const groups = [];
+    for (const l of ent.lines.map(lineOf).filter(l => l && l.bbox)) {
+      const [x, y, w, h] = l.bbox, g = groups[groups.length - 1];
+      if (g && x < g[2] && x + w > g[0] && y >= g[1] && y - g[3] < 3 * h) { g[0] = Math.min(g[0], x); g[2] = Math.max(g[2], x + w); g[3] = Math.max(g[3], y + h); }
+      else groups.push([x, y, x + w, y + h]);
+    }
+    const card = text.querySelector(`.entry[data-key="${ent.key}"]`), cs = card && getComputedStyle(card);
+    const w = cs ? Math.floor(Math.min(card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), 640)) : 0;
+    const html = groups.map((g, i) => strip([g[0], g[1], g[2] - g[0], g[3] - g[1]], groups.length > 1 ? `This entry on the scan, part ${i + 1} of ${groups.length}` : 'This entry on the scan', w)).join('');
+    return html ? `<span class="strips">${html}</span>` : '';
+  }
+  // the entry an id belongs to: an entry's key, a line of it, or a derived word nested in it (data-eid)
+  const entryKey = id => !E || !id ? null : E.byKey[id] ? id : E.ofLine[id] || text.querySelector(`[data-eid="${id}"]`)?.closest('.entry')?.dataset.key || null;
+  function selectEntry(id, from) {
+    text.querySelectorAll('.entry.sel').forEach(e => { e.classList.remove('sel'); e.removeAttribute('aria-current'); });
+    svg.querySelectorAll('rect.sel').forEach(e => e.classList.remove('sel'));
+    text.querySelectorAll('.strips').forEach(e => e.remove());
+    const key = entryKey(id), ent = key && E.byKey[key];
+    selId = ent ? key : null; selReq = ent ? id : null;
+    selAnchor = ent ? (E.byKey[id] || E.ofLine[id] ? key : id) : null;
+    selLine = ent ? (ent.lines.includes(id) ? id : ent.lines.find(l => found.has(l)) || ent.lines[0]) : null;
+    syncHit(selLine);
+    if (!ent) return;
+    const card = text.querySelector(`.entry[data-key="${key}"]`);
+    if (card) {       // roving tabindex: the chosen entry is the one Tab reaches
+      text.querySelectorAll('.entry[tabindex="0"]').forEach(e => { e.tabIndex = -1; });
+      card.classList.add('sel'); card.setAttribute('aria-current', 'true'); card.tabIndex = 0;
+      if (view === 'text') card.insertAdjacentHTML('beforeend', entryStrips(ent));
+      if (from === 'key') card.focus({preventScroll: true});
+      const sub = selAnchor !== key && text.querySelector(`[data-eid="${selAnchor}"]`);    // a derived word asked for by its id
+      text.querySelectorAll('.sub.sub-sel').forEach(e => e.classList.remove('sub-sel'));
+      if (sub) sub.classList.add('sub-sel');
+      if (from !== 'text') {
+        const target = sub || card;
+        const tall = target.offsetHeight > text.clientHeight * .8;
+        target.scrollIntoView({block: tall || from === 'load' ? 'start' : 'nearest', behavior: from === 'load' ? 'auto' : SMOOTH});
+      }
+    }
+    ent.lines.forEach(l => svg.querySelector(`rect[data-id="${l}"]`)?.classList.add('sel'));
+    const l = lineOf(selLine);
+    if (l && from !== 'scan' && view !== 'text' && d && img.clientWidth) {
+      const s = img.clientWidth / d.width, top = scanBox.querySelector('.page').offsetTop + l.bbox[1] * s;
+      if (top < scanBox.scrollTop + 20 || top > scanBox.scrollTop + scanBox.clientHeight - 80 || from === 'load')
+        scanBox.scrollTo({top: Math.max(0, top - Math.min(scanBox.clientHeight / 4, 80)), behavior: from === 'load' ? 'auto' : SMOOTH});
+    }
+    if (from !== 'load' && location.hash !== '#' + selAnchor) history.replaceState(null, '', '#' + selAnchor);
   }
   function select(id, from) {
+    if (E) return selectEntry(id, from);
     document.querySelectorAll('.rd-line.sel, rect.sel').forEach(e => e.classList.remove('sel'));
     text.querySelectorAll('.rd-line[aria-current]').forEach(e => { e.removeAttribute('aria-current'); e.tabIndex = -1; });
     text.querySelectorAll('.strip').forEach(e => e.remove());
-    selId = id;
+    selId = selReq = selAnchor = selLine = id;
     syncHit(id);
     if (!id) return;
     const t = text.querySelector(`.rd-line[data-id="${id}"]`), r = svg.querySelector(`rect[data-id="${id}"]`), l = lineOf(id);
@@ -295,7 +376,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
       t.classList.add('sel'); t.setAttribute('aria-current', 'true'); t.tabIndex = 0;
     }
     if (r) r.classList.add('sel');
-    if (t && l && view === 'text') t.insertAdjacentHTML('beforeend', strip(l));
+    if (t && l && view === 'text') t.insertAdjacentHTML('beforeend', strip(l.bbox));
     if (t && from === 'key') t.focus({preventScroll: true});
     if (t && from !== 'text') t.scrollIntoView({block: 'nearest', behavior: from === 'load' ? 'auto' : SMOOTH});
     if (r && l && from !== 'scan' && view !== 'text' && d && img.clientWidth) {
@@ -319,6 +400,34 @@ body{display:flex;flex-direction:column;min-height:100vh}
     }).join('') + '</div>').join('') + '</div>';
     return n;
   }
+  function renderEntries(p) {    // a dictionary page: its entries in reading order; returns the number of lines
+    const at = {};
+    (d.regions || []).forEach(r => r.lines.forEach(l => { at[l.id] = l.bbox || [0, 0, 0, 0]; }));
+    const lead = [];             // the page head (running head, page number) on one row, left to right
+    for (const e of E.entries) { if (e.kind !== 'fw') break; lead.push(e); }
+    lead.sort((x, y) => (at[x.lines[0]] || [0])[0] - (at[y.lines[0]] || [0])[0]);
+    let n = 0;
+    const card = e => {
+      const tag = e.kind === 'fw' ? 'span' : 'article', hit = e.lines.some(l => found.has(l));
+      const title = e.kind === 'fw' ? 'Page head' : `${e.head ? e.head + ' · ' : ''}${e.id || e.key}, ${e.lines.length} ${e.lines.length === 1 ? 'line' : 'lines'} on the scan`;
+      return `<${tag} class="entry ${e.kind === 'fw' ? 'fw-item' : esc(e.kind)}${hit ? ' hit' : ''}" data-key="${esc(e.key)}" tabindex="${n++ ? -1 : 0}" title="${esc(title)}">` +
+        (e.kind === 'fw' ? '' : `<span class="loc ui" aria-hidden="true">${esc((e.id || '').replace(p + '_', ''))}</span>`) + e.html + `</${tag}>`;
+    };
+    const rest = E.entries.slice(lead.length), count = E.entries.filter(e => e.kind !== 'fw').length;
+    text.innerHTML = `<div class="page-entries dict-entries reading"><p class="page-no ui">${esc(label(byId[p]))}</p>` +
+      `<p class="entries-note ui">${count} dictionary ${count === 1 ? 'entry' : 'entries'}, their parts labelled by an AI model; not reviewed by a person. ` +
+      `<a href="${base}dictionary.html">Colour key and TEI</a></p>` +
+      (lead.length ? `<div class="page-head">${lead.map(card).join('')}</div>` : '') + rest.map(card).join('') + '</div>';
+    if (fts.length) text.querySelectorAll('.entry.hit').forEach(el => {    // the words found, marked inside each part
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walk.nextNode()) nodes.push(walk.currentNode);
+      nodes.forEach(t => {
+        const m = F.mark(t.data, fts);
+        if (m.includes('<mark')) { const s = document.createElement('span'); s.innerHTML = m; t.replaceWith(...s.childNodes); }
+      });
+    });
+    return E.entries.reduce((a, e) => a + e.lines.length, 0);
+  }
   function renderBoxes() {
     svg.setAttribute('viewBox', `0 0 ${d.width} ${d.height}`);
     svg.innerHTML = (d.regions || []).flatMap(r => r.lines.map(l => {
@@ -327,21 +436,24 @@ body{display:flex;flex-direction:column;min-height:100vh}
       return `<rect data-id="${l.id}" x="${x}" y="${y}" width="${w}" height="${h}"${cls ? ` class="${cls}"` : ''}><title>${esc(l.text)}</title></rect>`;
     })).join('');
   }
+  const copyLabel = () => E ? 'Copy link to this entry' : 'Copy link to this line';
   function foot(p, n) {
     const counts = {}; let flagged = 0, reviewed = 0;
     (d.regions || []).forEach(r => r.lines.forEach(l => { counts[l.src] = (counts[l.src] || 0) + 1; if (isFlag(l)) flagged++; if (l.src === 'reviewed') reviewed++; }));
     const srcs = Object.entries(counts).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${esc(SRC[k] || k)} ${v}`).join(' · ');
     const report = `https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md&title=${encodeURIComponent(`Feedback: ${b.title_en || item}, page ${pnum(p)}`)}`;
+    const ne = E ? E.entries.filter(e => e.kind !== 'fw').length : 0;
     $('foot').innerHTML = (n ? `${badge(reviewed === n)}
+      ${E ? `<span class="src">${ne} ${ne === 1 ? 'entry' : 'entries'}</span>` : ''}
       <span class="src" title="Where the text of each line comes from">${n} lines: ${srcs}</span>
       ${flagged ? `<span class="src"><span class="legend-flag"></span>${flagged} uncertain</span>` : ''}
       ${d.unplaced ? `<span class="src">${d.unplaced} source lines not placed on this page</span>` : ''}` : `<span>No lines on this page.</span>`) +
-      `<span class="spacer"></span><button type="button" id="copy">Copy link to this line</button><a href="${base}#${p}">Inspect this page</a><a href="${report}">Report a problem</a><span>Independent project, not gpura.org</span>`;
+      `<span class="spacer"></span><button type="button" id="copy">${copyLabel()}</button><a href="${base}#${p}">Inspect this page</a><a href="${report}">Report a problem</a><span>Independent project, not gpura.org</span>`;
   }
 
   async function show(p, line) {
     if (!byId[p]) p = ids[0];
-    cur = p; selId = null; syncHit(null);
+    cur = p; selId = selReq = selAnchor = selLine = E = null; syncHit(null);
     img.onload = null;
     const i = ids.indexOf(p);
     sel.value = p; chap.value = chapterOf(p);
@@ -354,14 +466,20 @@ body{display:flex;flex-direction:column;min-height:100vh}
     const want = line && line.startsWith(p + '_') ? line : null;
     if (!want && location.hash !== '#' + p) history.replaceState(null, '', '#' + p);
     text.innerHTML = '<p class="no-text ui">Loading…</p>';
-    try { d = await load(p); } catch (e) { d = {regions: [], width: 1, height: 1, image: ''}; }
+    const [dd, ee] = await Promise.all([load(p).catch(() => ({regions: [], width: 1, height: 1, image: ''})),
+      byId[p].entries ? loadEntries(p).catch(() => null) : null]);    // no entries file: the page's lines, as elsewhere
     if (cur !== p) return;
+    d = dd; E = ee;
+    reader.classList.toggle('has-entries', !!E);
+    const tv = document.querySelector('button[data-view=text]');
+    tv.textContent = E ? 'Entries' : 'Text';
+    text.setAttribute('aria-label', E ? 'Dictionary entries' : 'Text');
     scanBox.querySelector('.no-scan')?.remove();
     scanBox.classList.remove('failed');
     img.alt = `Scan of ${label(byId[p]).toLowerCase()}`;
     const src = scanOf(p, d);
     if (img.getAttribute('src') !== src) { img.removeAttribute('data-iiif-retry'); img.src = src; }
-    const n = renderText(p); renderBoxes(); foot(p, n);
+    const n = E ? renderEntries(p) : renderText(p); renderBoxes(); foot(p, n);
     text.scrollTop = 0;
     if (want) {   // the line is selected at once in Text view; with the scan shown, once the scan has its size
       if (view === 'text' || (img.complete && img.naturalWidth)) select(want, 'load');
@@ -376,22 +494,35 @@ body{display:flex;flex-direction:column;min-height:100vh}
     if (img.onload) { const f = img.onload; img.onload = null; f(); }
   });
 
-  text.addEventListener('click', e => { const t = e.target.closest('.rd-line'); if (t) select(t.dataset.id, 'text'); });
+  // a line in the text, or on a dictionary page an entry: its id, and the lines it stands for on the scan
+  const unitOf = el => { const t = el.closest && el.closest('.rd-line, .entry[data-key]'); return t ? (t.dataset.id || t.dataset.key) : null; };
+  const linesOf = id => E ? ((E.byKey[id] || {}).lines || []) : [id];
+  text.addEventListener('click', e => {
+    if (E && (e.target.closest('a') || String(getSelection()))) return;     // a link, or an entry's text being selected to copy
+    const u = unitOf(e.target); if (u) select(u, 'text');
+  });
   text.addEventListener('keydown', e => {
-    const t = e.target.closest('.rd-line');
-    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(t.dataset.id, 'text'); }
+    const u = unitOf(e.target);
+    if (u && e.target.matches('.rd-line, .entry') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(u, 'text'); }
   });
   text.addEventListener('mouseover', e => {
-    const t = e.target.closest('.rd-line');
+    const u = unitOf(e.target);
     svg.querySelectorAll('rect.hover').forEach(r => r.classList.remove('hover'));
-    if (t) svg.querySelector(`rect[data-id="${t.dataset.id}"]`)?.classList.add('hover');
+    if (u) linesOf(u).forEach(l => svg.querySelector(`rect[data-id="${l}"]`)?.classList.add('hover'));
   });
   svg.addEventListener('click', e => { const r = e.target.closest('rect'); if (r) select(r.dataset.id, 'scan'); });
   svg.addEventListener('mouseover', e => {
     const r = e.target.closest('rect');
-    text.querySelectorAll('.rd-line.hover').forEach(x => x.classList.remove('hover'));
-    if (r) text.querySelector(`.rd-line[data-id="${r.dataset.id}"]`)?.classList.add('hover');
+    text.querySelectorAll('.rd-line.hover, .entry.hover').forEach(x => x.classList.remove('hover'));
+    if (E) {          // an entry's line: the whole entry, in the text and on the scan
+      svg.querySelectorAll('rect.hover').forEach(x => x.classList.remove('hover'));
+      const k = r && E.ofLine[r.dataset.id];
+      if (!k) return;
+      text.querySelector(`.entry[data-key="${k}"]`)?.classList.add('hover');
+      linesOf(k).forEach(l => svg.querySelector(`rect[data-id="${l}"]`)?.classList.add('hover'));
+    } else if (r) text.querySelector(`.rd-line[data-id="${r.dataset.id}"]`)?.classList.add('hover');
   });
+  svg.addEventListener('mouseleave', () => { if (E) svg.querySelectorAll('rect.hover').forEach(x => x.classList.remove('hover')); });
   const go = delta => { const i = ids.indexOf(cur) + delta; if (i >= 0 && i < ids.length) show(ids[i]); };
   $('prev').onclick = () => go(-1);
   $('next').onclick = () => go(1);
@@ -403,8 +534,8 @@ body{display:flex;flex-direction:column;min-height:100vh}
   $('foot').addEventListener('click', e => {
     const a = e.target.closest('#copy');
     if (!a) return;
-    const link = location.origin + location.pathname + location.search + '#' + (selId && selId.startsWith(cur + '_') ? selId : cur);
-    navigator.clipboard?.writeText(link).then(() => { a.textContent = 'Link copied'; setTimeout(() => { a.textContent = 'Copy link to this line'; }, 1500); }, () => {});
+    const link = location.origin + location.pathname + location.search + '#' + (selAnchor && selAnchor.startsWith(cur + '_') ? selAnchor : cur);
+    navigator.clipboard?.writeText(link).then(() => { a.textContent = 'Link copied'; setTimeout(() => { a.textContent = copyLabel(); }, 1500); }, () => {});
   });
   document.addEventListener('keydown', e => {
     const t = e.target;
@@ -416,7 +547,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
     if (e.key === '[' || (e.key === 'ArrowLeft' && arrows)) { e.preventDefault(); go(-1); }
     else if (e.key === ']' || (e.key === 'ArrowRight' && arrows)) { e.preventDefault(); go(1); }
     else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && arrows) {
-      const all = [...text.querySelectorAll('.rd-line')].map(x => x.dataset.id);
+      const all = E ? [...text.querySelectorAll('.entry[data-key]')].map(x => x.dataset.key) : [...text.querySelectorAll('.rd-line')].map(x => x.dataset.id);
       if (!all.length) return;
       const at = all.indexOf(selId);
       select(all[Math.max(0, Math.min(all.length - 1, at < 0 ? 0 : at + (e.key === 'ArrowDown' ? 1 : -1)))], 'key');
@@ -427,9 +558,9 @@ body{display:flex;flex-direction:column;min-height:100vh}
     const h = location.hash.slice(1), p = h.split('_')[0];
     if (!/^p\d+(_|$)/.test(h)) return;
     if (p && p !== cur) show(p, h);
-    else if (h.includes('_') && h !== selId) select(h, 'link');
+    else if (h.includes('_') && h !== selAnchor) select(h, 'link');
   });
-  window.addEventListener('resize', () => { if (selId && view === 'text') select(selId, 'text'); });
+  window.addEventListener('resize', () => { if (selReq && view === 'text') select(selReq, 'text'); });
 
   // ---- search in this book: the book's shard of the search index, with the site's matching rules (search/find.js) ----
   const findBox = $('rd-find'), fin = $('find-q'), fcount = $('find-count'), flist = $('find-list'), fbtn = $('find-btn');
@@ -442,8 +573,9 @@ body{display:flex;flex-direction:column;min-height:100vh}
   }
   function repaint() {             // the page on screen again, with or without marks, keeping its selected line
     if (!d || !cur) return;
-    const keep = selId;
-    renderText(cur); renderBoxes();
+    const keep = selReq;
+    if (E) renderEntries(cur); else renderText(cur);
+    renderBoxes();
     if (keep) select(keep, 'text');
   }
   async function runFind(q, jump) {
@@ -467,17 +599,17 @@ body{display:flex;flex-direction:column;min-height:100vh}
       (hits.length > MAX_LIST ? `<li class="more">The first ${MAX_LIST} of ${fmtN(hits.length)} lines are listed; Enter goes on through all of them.</li>` : '');
     fcount.textContent = hits.length ? `${fmtN(hits.length)} ${hits.length === 1 ? 'line' : 'lines'}` : 'Not found';
     repaint();
-    const at = hits.findIndex(h => h.id === (selId || location.hash.slice(1)));
+    const at = hits.findIndex(h => h.id === (selLine || location.hash.slice(1)));
     if (at >= 0) markHit(at);
     else if (jump && hits.length) goHit(nextFrom(1));
   }
   // The next line found after (dir 1) or before (dir -1) where the reader is now: the selected line, or else the top
   // of the page on screen. Works from the reader's position, so paging or choosing a line by hand moves it too.
   function nextFrom(dir) {
-    const n = hits.length, at = hits.findIndex(h => h.id === selId);
+    const n = hits.length, at = hits.findIndex(h => h.id === selLine);
     if (at >= 0) return (at + dir + n) % n;
-    const pi = ids.indexOf(cur), order = [...text.querySelectorAll('.rd-line')].map(x => x.dataset.id);
-    const li = selId ? order.indexOf(selId) : -1;
+    const pi = ids.indexOf(cur), order = E ? E.entries.flatMap(e => e.lines) : [...text.querySelectorAll('.rd-line')].map(x => x.dataset.id);
+    const li = selLine ? order.indexOf(selLine) : -1;
     const rel = h => { const p = ids.indexOf(h.page); return p !== pi ? (p - pi) * 1e6 : order.indexOf(h.id) - li; };
     if (dir > 0) { const i = hits.findIndex(h => rel(h) > 0); return i >= 0 ? i : 0; }
     for (let i = n - 1; i >= 0; i--) if (rel(hits[i]) < 0) return i;

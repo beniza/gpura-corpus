@@ -321,6 +321,32 @@ html.has-header body::before { display: none; }
   .article-body .diagram { padding: 8px; }
 }
 
+/* ---- dictionary entries (TEI dictionaries module, rendered by pipeline/dict/dict_html.py): the standalone
+   dictionary page and the reader's Entries view; one colour per part of an entry ---- */
+.dict-entries {
+  --orth: var(--foreground); --pron: #6b3fa0; --etym: #6f5f3f; --pos: #2f7a4f; --gloss: #1f4f8f; --ex: #8a3a2a;
+  --src: #8a5a00; --usg: #ab4500; --xr: #a1372c;
+}
+:root[data-theme=dark] .dict-entries {
+  --pron: #c7a6f0; --etym: #cdbb8e; --pos: #7cc79a; --gloss: #8fb8f0; --ex: #f0a090; --src: #e0b060; --usg: #ff9a52; --xr: #f08a7e;
+}
+.dict-entries .entry { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; overflow-wrap: anywhere; }
+.dict-entries .entry.free { border-style: dashed; color: var(--muted-foreground); }
+.dict-entries .sub { margin: 6px 0 0 14px; padding-left: 10px; border-left: 2px solid var(--border); }
+.dict-entries .sense { display: inline; }
+.dict-entries .orth { font-weight: 700; font-size: 1.08rem; color: var(--orth); }
+.dict-entries .pron { font-style: italic; color: var(--pron); }
+.dict-entries .etym { color: var(--etym); font-size: .88rem; }
+.dict-entries .pos { color: var(--pos); font-variant: small-caps; }
+.dict-entries .num { font-weight: 700; }
+.dict-entries .gloss { color: var(--gloss); }
+.dict-entries .ex { color: var(--ex); }
+.dict-entries .src { color: var(--src); font-size: .82rem; }
+.dict-entries .usg { color: var(--usg); font-size: .82rem; border: 1px solid currentColor; border-radius: var(--radius); padding: 0 4px; }
+.dict-entries .xr { color: var(--xr); }
+.dict-entries .note { color: var(--muted-foreground); font-size: .85rem; }
+.dict-entries .fw { color: var(--muted-foreground); }
+
 @media print {
   .site-header, .site-footer, .skip-link { display: none !important; }
 }
