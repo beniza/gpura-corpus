@@ -214,6 +214,11 @@ Every labelled part must be an exact, in-order piece of the printed text or the 
 part of speech, sense number, gloss, example with its source, usage label, cross-reference (see / =),
 derived words as nested entries. Example: Gundert's dictionary (1872), p. 264, in the Showcase.
 
+The `site` stage does the last step itself for any item with `tei/<item>.dict.tei.xml`: it writes
+`dictionary.html` and, for each dictionary page, `data/pNNN.entries.json` (each entry's HTML, rendered by
+`dict_html.py`, and the ids of the lines it covers, from the entry's `<lb facs>`). On those pages the reader
+shows the entries instead of the lines (Scan | Both | Entries), each entry linked to all of its lines on the scan.
+
 ## Sample corpus downloads
 
 `python3 pipeline/tools/package.py` (also run by the `site` stage) writes `docs/downloads/<item>.zip` for

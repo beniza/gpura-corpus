@@ -152,6 +152,8 @@ def build_site(item):
     for p in pages:
         lj = json.loads((item / "ocr" / f"{p}.lines.json").read_text(encoding="utf-8"))
         plist.append({"id": p, "canvas": lj.get("canvas"), "printed": lj.get("printed_page")})
+    if dict_tei(item):     # the dictionary pages' entries, standalone (dictionary.html); the reader's come from book_summary
+        dict_html().write_page(item, out, meta)
     summary = book_summary(item, pages, out)
     findings = item / "site" / "findings.html"
     (out / "pages.json").write_text(json.dumps({**meta, "item": name, "tei": tei_file(item).name, "pages": plist,
@@ -215,11 +217,26 @@ def sources_of(item, meta):
             "corpus_base": raw_base() + "items/" + item.name + "/"}
 
 
+def dict_tei(item):
+    """The item's dictionary encoding (pipeline/dict/), if it has one."""
+    return next(iter(sorted((item / "tei").glob("*.dict.tei.xml"))), None)
+
+
+def dict_html():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("dict_html", PIPE / "dict" / "dict_html.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
 def book_summary(item, pages, out):
-    """Per-page data files for the reader (data/pNNN.json) and the book's summary (book.json)."""
+    """Per-page data files for the reader (data/pNNN.json; data/pNNN.entries.json on dictionary pages, which the
+    reader shows as entries instead of lines) and the book's summary (book.json)."""
     meta = item_json(item)
     data = out / "data"
     data.mkdir(exist_ok=True)
+    dt = dict_tei(item)
+    entries = dict_html().page_entries(dt) if dt else {}
     sources, reviewed, non_text, plist = {}, True, 0, []
     for p in pages:
         lj = json.loads((item / "ocr" / f"{p}.lines.json").read_text(encoding="utf-8"))
@@ -239,11 +256,24 @@ def book_summary(item, pages, out):
                             "bbox": r.get("bbox"), "lines": ls})
         canvas = lj.get("canvas") or int(p[1:])
         img = (meta["iiif_image_base"] + f"{int(canvas):04d}" + scan_suffix(lj["width"])) if light(meta) else f"{p}.jpg"
+        ents = entries.get(p)
+        n_ent = sum(e["kind"] != "fw" for e in ents or [])
         rec = {"id": p, "canvas": lj.get("canvas"), "printed": lj.get("printed_page"), "width": lj["width"],
                "height": lj["height"], "image": img, "regions": regions, "unplaced": len(lj.get("unplaced", [])),
-               **({"non_text": lj["non_text"]} if lj.get("non_text") else {})}
+               **({"non_text": lj["non_text"]} if lj.get("non_text") else {}), **({"entries": n_ent} if ents else {})}
         (data / f"{p}.json").write_text(json.dumps(rec, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
-        plist.append({"id": p, "canvas": lj.get("canvas"), "printed": lj.get("printed_page"), "lines": n})
+        ef = data / f"{p}.entries.json"
+        if ents:
+            known = {l["id"] for r in regions for l in r["lines"]}
+            lost = [i for e in ents for i in e["lines"] if i not in known]
+            if lost:
+                print(f"  warning: {p}: dictionary entries point to lines not on the page: {lost[:5]}", flush=True)
+            ef.write_text(json.dumps({"page": p, "tei": dt.name, "entries": ents}, ensure_ascii=False, separators=(",", ":")),
+                          encoding="utf-8", newline="\n")
+        else:
+            ef.unlink(missing_ok=True)
+        plist.append({"id": p, "canvas": lj.get("canvas"), "printed": lj.get("printed_page"), "lines": n,
+                      **({"entries": n_ent} if ents else {})})
     checks = json.loads((item / "checks.json").read_text(encoding="utf-8")) if (item / "checks.json").exists() else {}
     total = sum(sources.values())
     if reviewed:

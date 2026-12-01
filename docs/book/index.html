@@ -39,6 +39,7 @@ main{padding-bottom:16px}
 .toc a{text-decoration:none;color:var(--foreground);min-width:0;overflow-wrap:anywhere} .toc a:hover{color:var(--link);text-decoration:underline}
 .toc .pg{font-size:var(--text-8);color:var(--muted-foreground);white-space:nowrap}
 .prose{max-width:42em;line-height:1.8;margin:0}
+.prose + .prose{margin-top:.75em}
 .src-bar{display:flex;height:10px;border-radius:2px;overflow:hidden;background:var(--muted-fill);margin:14px 0 8px}
 .src-bar span{display:block;height:100%}
 .src-legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--text-8);color:var(--muted-foreground)}
@@ -96,6 +97,7 @@ aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
   const pct = v => (100 * v / tot < 1 ? (100 * v / tot).toFixed(1) : Math.round(100 * v / tot)) + '%';
   const pnum = p => parseInt(p.slice(1), 10);
   const printed = Object.fromEntries(b.pages.map(p => [p.id, p.printed]));
+  const dictPages = b.pages.filter(p => p.entries);       // pages the reader shows as dictionary entries
   const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
   const withText = b.pages.filter(p => p.lines).length;
   const uncertain = (s.sources || {}).tesseract || 0;
@@ -152,6 +154,7 @@ aside.card dd{margin:0;font-size:var(--text-7);overflow-wrap:anywhere}
           <h2 id="h-src">Where the text comes from</h2>
           <p class="prose">${s.reviewed ? 'An AI model (Claude) checked this text against the scan, line by line; no person has verified it yet.' :
             'This text was made by machine and no person has checked it yet.'} Every line is placed on the scan, so you can compare them: choose a line in the reader to see where it is on the page.</p>
+          ${dictPages.length ? `<p class="prose" id="dictionary-entries"><strong>Dictionary entries.</strong> On ${dictPages.length === 1 ? 'scan page ' + pnum(dictPages[0].id) : dictPages.length + ' pages'} the reader shows the dictionary's entries instead of the lines: headword, transliteration, senses, English glosses, examples with their sources and cross-references, each entry linked to its lines on the scan. <a href="${read(dictPages[0].id)}">Read the dictionary entries</a> · <a href="${base}dictionary.html">all entries of the page, with a colour key</a>.</p>` : ''}
           <div class="src-bar" role="img" aria-label="Share of lines by source">${srcs.map(([k, v]) => `<span style="width:${100 * v / tot}%;background:var(--s-${k})" title="${esc(NAMES[k] || k)}: ${v} lines"></span>`).join('')}</div>
           <div class="src-legend">${srcs.map(([k, v]) => `<span><i style="background:var(--s-${k})"></i>${esc(NAMES[k] || k)} · ${v.toLocaleString()} lines (${pct(v)})</span>`).join('')}</div>
           <dl class="text-facts">
