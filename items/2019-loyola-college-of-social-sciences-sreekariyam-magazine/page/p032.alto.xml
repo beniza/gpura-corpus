@@ -30,6 +30,7 @@
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
     <OtherTag ID="p032_r01_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-4 (end-exclusive) of TextLine p032_r01_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p032_r01_l001a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-35 (end-exclusive) of TextLine p032_r01_l001a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 45.2)."/>
     <OtherTag ID="p032_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-43 (end-exclusive) of TextLine p032_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 51.4)."/>
     <OtherTag ID="p032_r02_l002_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-38 (end-exclusive) of TextLine p032_r02_l002; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 43.8)."/>
     <OtherTag ID="p032_r04_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-41 (end-exclusive) of TextLine p032_r04_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
@@ -52,9 +53,9 @@
   <Layout>
     <Page ID="p032" PAGECLASS="content" PHYSICAL_IMG_NR="32" PRINTED_IMG_NR="30" WIDTH="2772" HEIGHT="3607" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p032_ps" HPOS="0" VPOS="0" WIDTH="2772" HEIGHT="3607">
-        <TextBlock ID="p032_r01" HPOS="2453" VPOS="1049" WIDTH="152" HEIGHT="34" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p032_r02">
+        <TextBlock ID="p032_r01" HPOS="275" VPOS="1049" WIDTH="2339" HEIGHT="121" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p032_r02">
           <Shape>
-            <Polygon POINTS="2453,1049 2605,1049 2605,1083 2453,1083"/>
+            <Polygon POINTS="275,1049 2614,1049 2614,1170 275,1170"/>
           </Shape>
           <TextLine ID="p032_r01_l001" HPOS="2453" VPOS="1049" WIDTH="152" HEIGHT="34" BASELINE="2453,1081 2605,1081" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -63,6 +64,18 @@
             <String ID="p032_r01_l001_w001" CONTENT="സജിൻ" HPOS="2453" VPOS="1049" WIDTH="152" HEIGHT="34" TAGREFS="p032_r01_l001_t01">
               <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">സജിന്‍</ALTERNATIVE>
             </String>
+          </TextLine>
+          <TextLine ID="p032_r01_l001a" HPOS="275" VPOS="1101" WIDTH="2339" HEIGHT="69" BASELINE="275,1168 2614,1168" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="275,1101 2614,1101 2614,1170 275,1170"/>
+            </Shape>
+            <String ID="p032_r01_l001a_w001" CONTENT="സമൂഹം" HPOS="275" VPOS="1101" WIDTH="334" HEIGHT="69" TAGREFS="p032_r01_l001a_t01"/>
+            <SP HPOS="609" VPOS="1101" WIDTH="67" HEIGHT="69"/>
+            <String ID="p032_r01_l001a_w002" CONTENT="എന്ന" HPOS="676" VPOS="1101" WIDTH="267" HEIGHT="69" TAGREFS="p032_r01_l001a_t01"/>
+            <SP HPOS="943" VPOS="1101" WIDTH="67" HEIGHT="69"/>
+            <String ID="p032_r01_l001a_w003" CONTENT="വ്യവസ്ഥയുടെ" HPOS="1010" VPOS="1101" WIDTH="735" HEIGHT="69" TAGREFS="p032_r01_l001a_t01"/>
+            <SP HPOS="1745" VPOS="1101" WIDTH="67" HEIGHT="69"/>
+            <String ID="p032_r01_l001a_w004" CONTENT="നിലനിൽപ്പിന്" HPOS="1812" VPOS="1101" WIDTH="802" HEIGHT="69" TAGREFS="p032_r01_l001a_t01"/>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p032_r02" HPOS="240" VPOS="1170" WIDTH="2375" HEIGHT="164" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p032_r03">

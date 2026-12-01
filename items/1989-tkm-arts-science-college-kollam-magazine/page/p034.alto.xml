@@ -28,6 +28,7 @@
     <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p034_r01_l000a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-17 (end-exclusive) of TextLine p034_r01_l000a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 58.8)."/>
     <OtherTag ID="p034_r01_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-46 (end-exclusive) of TextLine p034_r01_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
     <OtherTag ID="p034_r03_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-19 (end-exclusive) of TextLine p034_r03_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 54.5)."/>
     <OtherTag ID="p034_r04_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-8 (end-exclusive) of TextLine p034_r04_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.0)."/>
@@ -57,10 +58,22 @@
   <Layout>
     <Page ID="p034" PAGECLASS="content" PHYSICAL_IMG_NR="34" WIDTH="2821" HEIGHT="3543" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p034_ps" HPOS="0" VPOS="0" WIDTH="2821" HEIGHT="3543">
-        <TextBlock ID="p034_r01" HPOS="639" VPOS="653" WIDTH="1618" HEIGHT="104" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p034_r02">
+        <TextBlock ID="p034_r01" HPOS="639" VPOS="411" WIDTH="1618" HEIGHT="346" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p034_r02">
           <Shape>
-            <Polygon POINTS="639,653 2257,653 2257,757 639,757"/>
+            <Polygon POINTS="639,411 2257,411 2257,757 639,757"/>
           </Shape>
+          <TextLine ID="p034_r01_l000a" HPOS="661" VPOS="411" WIDTH="1591" HEIGHT="194" BASELINE="661,566 2252,566" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="661,411 2252,411 2252,605 661,605"/>
+            </Shape>
+            <String ID="p034_r01_l000a_w001" CONTENT="എന്റെ" HPOS="661" VPOS="411" WIDTH="468" HEIGHT="194" TAGREFS="p034_r01_l000a_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">എല?</ALTERNATIVE>
+            </String>
+            <SP HPOS="1129" VPOS="411" WIDTH="94" HEIGHT="194"/>
+            <String ID="p034_r01_l000a_w002" CONTENT="സർവ്വകലാശാല" HPOS="1223" VPOS="411" WIDTH="1029" HEIGHT="194" TAGREFS="p034_r01_l000a_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">[കലാശാല</ALTERNATIVE>
+            </String>
+          </TextLine>
           <TextLine ID="p034_r01_l001" HPOS="639" VPOS="653" WIDTH="1618" HEIGHT="104" BASELINE="639,736 2257,736" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="639,653 2257,653 2257,757 639,757"/>

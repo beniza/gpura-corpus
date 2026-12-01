@@ -84,7 +84,7 @@
     287,
     695,
     2050,
-    59
+    290
    ],
    "polygon": [
     [
@@ -97,11 +97,11 @@
     ],
     [
      2337,
-     754
+     985
     ],
     [
      287,
-     754
+     985
     ]
    ],
    "reading_order": 2,
@@ -130,6 +130,58 @@
      "hyphen_end": false,
      "flags": [],
      "match": 60.0
+    },
+    {
+     "id": "p005_r02_l001a",
+     "bbox": [
+      1164,
+      868,
+      289,
+      52
+     ],
+     "baseline": [
+      [
+       1164,
+       912
+      ],
+      [
+       1453,
+       912
+      ]
+     ],
+     "text_tesseract": "(PRINTED)",
+     "conf": 0.961,
+     "text": "(PRINTED)",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 100.0,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
+    },
+    {
+     "id": "p005_r02_l001b",
+     "bbox": [
+      289,
+      940,
+      281,
+      45
+     ],
+     "baseline": [
+      [
+       289,
+       983
+      ],
+      [
+       570,
+       983
+      ]
+     ],
+     "text_tesseract": "MARCH",
+     "conf": 0.956,
+     "text": "MARCH 1950",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 71.4,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -720,16 +772,6 @@
  ],
  "unplaced": [
   {
-   "text": "(PRINTED)",
-   "archive_line": 3,
-   "source": "gpura"
-  },
-  {
-   "text": "MARCH 1950",
-   "archive_line": 4,
-   "source": "gpura"
-  },
-  {
    "text": "P. K. DEVASIA, III B. A.,",
    "archive_line": 6,
    "source": "gpura"
@@ -781,6 +823,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

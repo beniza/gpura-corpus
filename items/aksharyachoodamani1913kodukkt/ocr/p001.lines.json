@@ -15,31 +15,83 @@
    "production": "printed",
    "orientation": 0,
    "bbox": [
-    444,
-    567,
-    112,
-    18
+    290,
+    280,
+    637,
+    305
    ],
    "polygon": [
     [
-     444,
-     567
+     290,
+     280
     ],
     [
-     556,
-     567
+     927,
+     280
     ],
     [
-     556,
+     927,
      585
     ],
     [
-     444,
+     290,
      585
     ]
    ],
    "reading_order": 1,
    "lines": [
+    {
+     "id": "p001_r01_l000a",
+     "bbox": [
+      290,
+      280,
+      422,
+      53
+     ],
+     "baseline": [
+      [
+       290,
+       319
+      ],
+      [
+       712,
+       319
+      ]
+     ],
+     "text_tesseract": "ചഛുൃഡാമണി്‌ം",
+     "conf": 0.074,
+     "text": "ചൂഡാമണി.",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 88.9,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading «a) awd aeml.» matched no line; the Tesseract reading kept with this line is the second one."
+    },
+    {
+     "id": "p001_r01_l000b",
+     "bbox": [
+      348,
+      375,
+      579,
+      34
+     ],
+     "baseline": [
+      [
+       348,
+       408
+      ],
+      [
+       927,
+       408
+      ]
+     ],
+     "text_tesseract": "ഷോാനുടകള്‍,",
+     "conf": 0.015,
+     "text": "ഭാഷാനാടകം.",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 80.0,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 6): the page reading was empty; the Tesseract reading kept with this line is the second one."
+    },
     {
      "id": "p001_r01_l001",
      "bbox": [
@@ -450,16 +502,6 @@
    "source": "gpura"
   },
   {
-   "text": "ചൂഡാമണി.",
-   "archive_line": 4,
-   "source": "gpura"
-  },
-  {
-   "text": "ഭാഷാനാടകം.",
-   "archive_line": 5,
-   "source": "gpura"
-  },
-  {
    "text": "115.79",
    "archive_line": 6,
    "source": "gpura"
@@ -476,6 +518,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

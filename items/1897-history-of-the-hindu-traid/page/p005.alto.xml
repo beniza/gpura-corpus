@@ -23,10 +23,125 @@
     </Processing>
   </Description>
   <Styles/>
-  <Tags/>
+  <Tags>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p005_r05_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-28 (end-exclusive) of TextLine p005_r05_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 54.1)."/>
+  </Tags>
   <Layout>
     <Page ID="p005" PAGECLASS="content" PHYSICAL_IMG_NR="5" WIDTH="2103" HEIGHT="3166" PROCESSINGREFS="proc_ocr proc_conv">
-      <PrintSpace ID="p005_ps" HPOS="0" VPOS="0" WIDTH="2103" HEIGHT="3166"/>
+      <PrintSpace ID="p005_ps" HPOS="0" VPOS="0" WIDTH="2103" HEIGHT="3166">
+        <TextBlock ID="p005_r01" HPOS="820" VPOS="477" WIDTH="506" HEIGHT="57" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p005_r02">
+          <Shape>
+            <Polygon POINTS="820,477 1326,477 1326,534 820,534"/>
+          </Shape>
+          <TextLine ID="p005_r01_l001" HPOS="820" VPOS="477" WIDTH="506" HEIGHT="57" BASELINE="820,531 1326,531" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="820,477 1326,477 1326,534 820,534"/>
+            </Shape>
+            <String ID="p005_r01_l001_w001" CONTENT="HISTORY" HPOS="820" VPOS="477" WIDTH="506" HEIGHT="57"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p005_r02" HPOS="565" VPOS="1038" WIDTH="1020" HEIGHT="54" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r03">
+          <Shape>
+            <Polygon POINTS="565,1038 1585,1038 1585,1092 565,1092"/>
+          </Shape>
+          <TextLine ID="p005_r02_l001" HPOS="565" VPOS="1038" WIDTH="1020" HEIGHT="54" BASELINE="565,1079 1585,1079" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="565,1038 1585,1038 1585,1092 565,1092"/>
+            </Shape>
+            <String ID="p005_r02_l001_w001" CONTENT="(BRAHMA," HPOS="565" VPOS="1038" WIDTH="314" HEIGHT="54"/>
+            <SP HPOS="879" VPOS="1038" WIDTH="39" HEIGHT="54"/>
+            <String ID="p005_r02_l001_w002" CONTENT="VISHNU," HPOS="918" VPOS="1038" WIDTH="275" HEIGHT="54">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">VISHNU;</ALTERNATIVE>
+            </String>
+            <SP HPOS="1193" VPOS="1038" WIDTH="39" HEIGHT="54"/>
+            <String ID="p005_r02_l001_w003" CONTENT="AND" HPOS="1232" VPOS="1038" WIDTH="118" HEIGHT="54"/>
+            <SP HPOS="1350" VPOS="1038" WIDTH="39" HEIGHT="54"/>
+            <String ID="p005_r02_l001_w004" CONTENT="SIVA)" HPOS="1389" VPOS="1038" WIDTH="196" HEIGHT="54">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">സമ</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p005_r03" HPOS="843" VPOS="1255" WIDTH="476" HEIGHT="32" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p005_r04">
+          <Shape>
+            <Polygon POINTS="843,1255 1319,1255 1319,1287 843,1287"/>
+          </Shape>
+          <TextLine ID="p005_r03_l001" HPOS="843" VPOS="1255" WIDTH="476" HEIGHT="32" BASELINE="843,1285 1319,1285" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="843,1255 1319,1255 1319,1287 843,1287"/>
+            </Shape>
+            <String ID="p005_r03_l001_w001" CONTENT="AS" HPOS="843" VPOS="1255" WIDTH="79" HEIGHT="32">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">കട</ALTERNATIVE>
+            </String>
+            <SP HPOS="922" VPOS="1255" WIDTH="40" HEIGHT="32"/>
+            <String ID="p005_r03_l001_w002" CONTENT="DESCRIBED" HPOS="962" VPOS="1255" WIDTH="357" HEIGHT="32"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p005_r04" HPOS="442" VPOS="1607" WIDTH="1273" HEIGHT="54" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r05">
+          <Shape>
+            <Polygon POINTS="442,1607 1715,1607 1715,1661 442,1661"/>
+          </Shape>
+          <TextLine ID="p005_r04_l001" HPOS="442" VPOS="1607" WIDTH="1273" HEIGHT="54" BASELINE="442,1658 1715,1658" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="442,1607 1715,1607 1715,1661 442,1661"/>
+            </Shape>
+            <String ID="p005_r04_l001_w001" CONTENT="THE" HPOS="442" VPOS="1607" WIDTH="123" HEIGHT="54"/>
+            <SP HPOS="565" VPOS="1607" WIDTH="41" HEIGHT="54"/>
+            <String ID="p005_r04_l001_w002" CONTENT="SACRED" HPOS="606" VPOS="1607" WIDTH="246" HEIGHT="54"/>
+            <SP HPOS="853" VPOS="1607" WIDTH="41" HEIGHT="54"/>
+            <String ID="p005_r04_l001_w003" CONTENT="BOOKS" HPOS="894" VPOS="1607" WIDTH="205" HEIGHT="54"/>
+            <SP HPOS="1099" VPOS="1607" WIDTH="41" HEIGHT="54"/>
+            <String ID="p005_r04_l001_w004" CONTENT="OF" HPOS="1140" VPOS="1607" WIDTH="82" HEIGHT="54"/>
+            <SP HPOS="1222" VPOS="1607" WIDTH="41" HEIGHT="54"/>
+            <String ID="p005_r04_l001_w005" CONTENT="THE" HPOS="1263" VPOS="1607" WIDTH="123" HEIGHT="54"/>
+            <SP HPOS="1386" VPOS="1607" WIDTH="41" HEIGHT="54"/>
+            <String ID="p005_r04_l001_w006" CONTENT="HINDUS." HPOS="1428" VPOS="1607" WIDTH="287" HEIGHT="54"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p005_r05" HPOS="738" VPOS="2200" WIDTH="694" HEIGHT="48" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p005_r06">
+          <Shape>
+            <Polygon POINTS="738,2200 1432,2200 1432,2248 738,2248"/>
+          </Shape>
+          <TextLine ID="p005_r05_l001" HPOS="738" VPOS="2200" WIDTH="694" HEIGHT="48" BASELINE="738,2240 1432,2240" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="738,2200 1432,2200 1432,2248 738,2248"/>
+            </Shape>
+            <String ID="p005_r05_l001_w001" CONTENT="FIRST" HPOS="738" VPOS="2200" WIDTH="124" HEIGHT="48" TAGREFS="p005_r05_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">അണ</ALTERNATIVE>
+            </String>
+            <SP HPOS="862" VPOS="2200" WIDTH="25" HEIGHT="48"/>
+            <String ID="p005_r05_l001_w002" CONTENT="EDITION," HPOS="887" VPOS="2200" WIDTH="198" HEIGHT="48" TAGREFS="p005_r05_l001_t01"/>
+            <SP HPOS="1085" VPOS="2200" WIDTH="25" HEIGHT="48"/>
+            <String ID="p005_r05_l001_w003" CONTENT="3,000" HPOS="1110" VPOS="2200" WIDTH="124" HEIGHT="48" TAGREFS="p005_r05_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">8,000</ALTERNATIVE>
+            </String>
+            <SP HPOS="1234" VPOS="2200" WIDTH="25" HEIGHT="48"/>
+            <String ID="p005_r05_l001_w004" CONTENT="COPIES." HPOS="1258" VPOS="2200" WIDTH="174" HEIGHT="48" TAGREFS="p005_r05_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഞ്ഞ</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p005_r06" HPOS="821" VPOS="2953" WIDTH="521" HEIGHT="32" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="821,2953 1342,2953 1342,2985 821,2985"/>
+          </Shape>
+          <TextLine ID="p005_r06_l001" HPOS="821" VPOS="2953" WIDTH="521" HEIGHT="32" BASELINE="821,2980 1342,2980" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="821,2953 1342,2953 1342,2985 821,2985"/>
+            </Shape>
+            <String ID="p005_r06_l001_w001" CONTENT="LONDON" HPOS="821" VPOS="2953" WIDTH="174" HEIGHT="32"/>
+            <SP HPOS="995" VPOS="2953" WIDTH="29" HEIGHT="32"/>
+            <String ID="p005_r06_l001_w002" CONTENT="AND" HPOS="1024" VPOS="2953" WIDTH="87" HEIGHT="32">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">മത</ALTERNATIVE>
+            </String>
+            <SP HPOS="1110" VPOS="2953" WIDTH="29" HEIGHT="32"/>
+            <String ID="p005_r06_l001_w003" CONTENT="MADRAS," HPOS="1139" VPOS="2953" WIDTH="203" HEIGHT="32"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
     </Page>
   </Layout>
 </alto>

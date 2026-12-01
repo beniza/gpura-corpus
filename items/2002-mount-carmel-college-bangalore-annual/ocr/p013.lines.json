@@ -570,21 +570,21 @@
    "orientation": 0,
    "bbox": [
     717,
-    661,
-    74,
-    32
+    601,
+    1731,
+    92
    ],
    "polygon": [
     [
      717,
-     661
+     601
     ],
     [
-     791,
-     661
+     2448,
+     601
     ],
     [
-     791,
+     2448,
      693
     ],
     [
@@ -625,6 +625,32 @@
        "note": "No line in Gpura's text matches this printed line; the reading is raw Tesseract output."
       }
      ]
+    },
+    {
+     "id": "p013_r09_l001a",
+     "bbox": [
+      1938,
+      601,
+      510,
+      73
+     ],
+     "baseline": [
+      [
+       1938,
+       659
+      ],
+      [
+       2448,
+       659
+      ]
+     ],
+     "text_tesseract": "പ EVER FORD HE",
+     "conf": 0.557,
+     "text": "WHAT EVER FOR? HE",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 75.0,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -1080,27 +1106,27 @@
    "production": "printed",
    "orientation": 0,
    "bbox": [
-    530,
+    207,
     1601,
-    88,
-    33
+    2275,
+    290
    ],
    "polygon": [
     [
-     530,
+     207,
      1601
     ],
     [
-     618,
+     2482,
      1601
     ],
     [
-     618,
-     1634
+     2482,
+     1891
     ],
     [
-     530,
-     1634
+     207,
+     1891
     ]
    ],
    "reading_order": 15,
@@ -1136,6 +1162,40 @@
        "note": "No line in Gpura's text matches this printed line; the reading is raw Tesseract output."
       }
      ]
+    },
+    {
+     "id": "p013_r15_l001a",
+     "bbox": [
+      207,
+      1827,
+      2275,
+      64
+     ],
+     "baseline": [
+      [
+       207,
+       1878
+      ],
+      [
+       2482,
+       1878
+      ]
+     ],
+     "text_tesseract": "“554 WERE CARMELTES | |] ] ജു ടയ ASKED | | 11%",
+     "conf": 0.418,
+     "text": "THEY WERE CARMELITES",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 20,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 59.1)."
+      }
+     ],
+     "match": 59.1,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -2077,11 +2137,6 @@
    "source": "gpura"
   },
   {
-   "text": "WHAT EVER FOR? HE",
-   "archive_line": 13,
-   "source": "gpura"
-  },
-  {
    "text": "NO DUMMY, THERE WERE",
    "archive_line": 15,
    "source": "gpura"
@@ -2147,11 +2202,6 @@
    "source": "gpura"
   },
   {
-   "text": "THEY WERE CARMELITES",
-   "archive_line": 28,
-   "source": "gpura"
-  },
-  {
    "text": "VERY FUNNY",
    "archive_line": 30,
    "source": "gpura"
@@ -2198,6 +2248,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

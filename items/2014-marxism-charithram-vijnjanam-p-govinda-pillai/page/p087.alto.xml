@@ -28,6 +28,7 @@
     <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p087_r02_l000a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-17 (end-exclusive) of TextLine p087_r02_l000a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 42.1)."/>
   </Tags>
   <Layout>
     <Page ID="p087" PAGECLASS="content" PHYSICAL_IMG_NR="87" WIDTH="2005" HEIGHT="3292" PROCESSINGREFS="proc_ocr proc_conv">
@@ -47,10 +48,18 @@
             <String ID="p087_r01_l001_w003" CONTENT="വിജ്ഞാനം" HPOS="1522" VPOS="228" WIDTH="278" HEIGHT="47"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p087_r02" HPOS="284" VPOS="442" WIDTH="1521" HEIGHT="887" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p087_r03">
+        <TextBlock ID="p087_r02" HPOS="284" VPOS="275" WIDTH="1521" HEIGHT="1054" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p087_r03">
           <Shape>
-            <Polygon POINTS="284,442 1805,442 1805,1329 284,1329"/>
+            <Polygon POINTS="284,275 1805,275 1805,1329 284,1329"/>
           </Shape>
+          <TextLine ID="p087_r02_l000a" HPOS="891" VPOS="275" WIDTH="908" HEIGHT="81" BASELINE="891,289 1799,289" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="891,275 1799,275 1799,356 891,356"/>
+            </Shape>
+            <String ID="p087_r02_l000a_w001" CONTENT="പി" HPOS="891" VPOS="275" WIDTH="107" HEIGHT="81" TAGREFS="p087_r02_l000a_t01"/>
+            <SP HPOS="998" VPOS="275" WIDTH="53" HEIGHT="81"/>
+            <String ID="p087_r02_l000a_w002" CONTENT="ഗോവിന്ദപ്പിള്ള" HPOS="1051" VPOS="275" WIDTH="748" HEIGHT="81" TAGREFS="p087_r02_l000a_t01"/>
+          </TextLine>
           <TextLine ID="p087_r02_l001" HPOS="284" VPOS="442" WIDTH="1521" HEIGHT="57" BASELINE="284,480 1805,480" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="284,442 1805,442 1805,499 284,499"/>

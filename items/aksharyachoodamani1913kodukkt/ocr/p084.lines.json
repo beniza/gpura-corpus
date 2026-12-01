@@ -650,8 +650,8 @@
    "bbox": [
     105,
     768,
-    825,
-    24
+    829,
+    153
    ],
    "polygon": [
     [
@@ -659,16 +659,16 @@
      768
     ],
     [
-     930,
+     934,
      768
     ],
     [
-     930,
-     792
+     934,
+     921
     ],
     [
      105,
-     792
+     921
     ]
    ],
    "reading_order": 10,
@@ -705,6 +705,66 @@
       }
      ],
      "match": 35.3
+    },
+    {
+     "id": "p084_r10_l001a",
+     "bbox": [
+      125,
+      855,
+      808,
+      22
+     ],
+     "baseline": [
+      [
+       125,
+       875
+      ],
+      [
+       933,
+       875
+      ]
+     ],
+     "text_tesseract": "ധുമല്യാകരഞ്ഞ൦ 5. കു 0 ]&ങ് ' 7.",
+     "conf": 0.318,
+     "text": "മധ്യമവ്യാകരണം",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 13,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 43.5)."
+      }
+     ],
+     "match": 43.5,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 6): the page reading «ശുഭഖ്യാരണം 28. 9 ൮ 0,» matched no line; the Tesseract reading kept with this line is the second one."
+    },
+    {
+     "id": "p084_r10_l001b",
+     "bbox": [
+      116,
+      896,
+      818,
+      25
+     ],
+     "baseline": [
+      [
+       116,
+       916
+      ],
+      [
+       934,
+       916
+      ]
+     ],
+     "text_tesseract": "വത്തമഞുരി ഛു ൭ അ ഈ",
+     "conf": 0.463,
+     "text": "വൃത്തമഞ്ജരി",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 70.6,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading «ODES) ല്ല ഷം യു ന an» matched no line; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -1091,16 +1151,6 @@
    "source": "gpura"
   },
   {
-   "text": "മധ്യമവ്യാകരണം",
-   "archive_line": 23,
-   "source": "gpura"
-  },
-  {
-   "text": "വൃത്തമഞ്ജരി",
-   "archive_line": 24,
-   "source": "gpura"
-  },
-  {
    "text": "ശാകുന്തളം",
    "archive_line": 31,
    "source": "gpura"
@@ -1272,6 +1322,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

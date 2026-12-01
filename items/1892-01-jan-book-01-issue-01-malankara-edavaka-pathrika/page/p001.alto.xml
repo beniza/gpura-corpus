@@ -23,10 +23,50 @@
     </Processing>
   </Description>
   <Styles/>
-  <Tags/>
+  <Tags>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p001_r01_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-11 (end-exclusive) of TextLine p001_r01_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 46.2)."/>
+  </Tags>
   <Layout>
     <Page ID="p001" PAGECLASS="content" PHYSICAL_IMG_NR="1" WIDTH="954" HEIGHT="1455" PROCESSINGREFS="proc_ocr proc_conv">
-      <PrintSpace ID="p001_ps" HPOS="0" VPOS="0" WIDTH="954" HEIGHT="1455"/>
+      <PrintSpace ID="p001_ps" HPOS="0" VPOS="0" WIDTH="954" HEIGHT="1455">
+        <TextBlock ID="p001_r01" HPOS="260" VPOS="307" WIDTH="422" HEIGHT="51" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r02">
+          <Shape>
+            <Polygon POINTS="260,307 682,307 682,358 260,358"/>
+          </Shape>
+          <TextLine ID="p001_r01_l001" HPOS="260" VPOS="307" WIDTH="422" HEIGHT="51" BASELINE="260,347 682,347" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="260,307 682,307 682,358 260,358"/>
+            </Shape>
+            <String ID="p001_r01_l001_w001" CONTENT="ഇടവക" HPOS="260" VPOS="307" WIDTH="153" HEIGHT="51" TAGREFS="p001_r01_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ജടര്ത്</ALTERNATIVE>
+            </String>
+            <SP HPOS="413" VPOS="307" WIDTH="38" HEIGHT="51"/>
+            <String ID="p001_r01_l001_w002" CONTENT="പത്രിക" HPOS="452" VPOS="307" WIDTH="230" HEIGHT="51" TAGREFS="p001_r01_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">രി</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r02" HPOS="262" VPOS="649" WIDTH="426" HEIGHT="39" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="262,649 688,649 688,688 262,688"/>
+          </Shape>
+          <TextLine ID="p001_r02_l001" HPOS="262" VPOS="649" WIDTH="426" HEIGHT="39" BASELINE="262,680 688,680" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="262,649 688,649 688,688 262,688"/>
+            </Shape>
+            <String ID="p001_r02_l001_w001" CONTENT="EDAVAKA" HPOS="262" VPOS="649" WIDTH="199" HEIGHT="39">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">EDAVARK</ALTERNATIVE>
+            </String>
+            <SP HPOS="461" VPOS="649" WIDTH="28" HEIGHT="39"/>
+            <String ID="p001_r02_l001_w002" CONTENT="PATRIKA" HPOS="489" VPOS="649" WIDTH="199" HEIGHT="39">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">BATRIEA</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
     </Page>
   </Layout>
 </alto>

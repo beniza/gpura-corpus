@@ -27,16 +27,25 @@
     <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p037_r01_l000a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-9 (end-exclusive) of TextLine p037_r01_l000a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 46.2)."/>
     <OtherTag ID="p037_r01_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-32 (end-exclusive) of TextLine p037_r01_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
     <OtherTag ID="p037_r02_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-37 (end-exclusive) of TextLine p037_r02_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
   </Tags>
   <Layout>
     <Page ID="p037" PAGECLASS="content" PHYSICAL_IMG_NR="37" WIDTH="2954" HEIGHT="3385" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p037_ps" HPOS="0" VPOS="0" WIDTH="2954" HEIGHT="3385">
-        <TextBlock ID="p037_r01" HPOS="138" VPOS="2927" WIDTH="2160" HEIGHT="44" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p037_r02">
+        <TextBlock ID="p037_r01" HPOS="138" VPOS="2849" WIDTH="2160" HEIGHT="122" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p037_r02">
           <Shape>
-            <Polygon POINTS="138,2927 2298,2927 2298,2971 138,2971"/>
+            <Polygon POINTS="138,2849 2298,2849 2298,2971 138,2971"/>
           </Shape>
+          <TextLine ID="p037_r01_l000a" HPOS="138" VPOS="2849" WIDTH="2153" HEIGHT="41" BASELINE="138,2881 2291,2881" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="138,2849 2291,2849 2291,2890 138,2890"/>
+            </Shape>
+            <String ID="p037_r01_l000a_w001" CONTENT="EDITED" HPOS="138" VPOS="2849" WIDTH="1435" HEIGHT="41" TAGREFS="p037_r01_l000a_t01"/>
+            <SP HPOS="1573" VPOS="2849" WIDTH="239" HEIGHT="41"/>
+            <String ID="p037_r01_l000a_w002" CONTENT="BY" HPOS="1813" VPOS="2849" WIDTH="478" HEIGHT="41" TAGREFS="p037_r01_l000a_t01"/>
+          </TextLine>
           <TextLine ID="p037_r01_l001" HPOS="138" VPOS="2927" WIDTH="2160" HEIGHT="44" BASELINE="138,2970 2298,2970" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="138,2927 2298,2927 2298,2971 138,2971"/>

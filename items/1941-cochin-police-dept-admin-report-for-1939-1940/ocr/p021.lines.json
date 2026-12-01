@@ -670,14 +670,14 @@
    "production": "printed",
    "orientation": 0,
    "bbox": [
-    726,
+    126,
     1949,
-    1281,
-    52
+    1881,
+    126
    ],
    "polygon": [
     [
-     726,
+     126,
      1949
     ],
     [
@@ -686,11 +686,11 @@
     ],
     [
      2007,
-     2001
+     2075
     ],
     [
-     726,
-     2001
+     126,
+     2075
     ]
    ],
    "reading_order": 5,
@@ -727,6 +727,32 @@
       }
      ],
      "match": 48.0
+    },
+    {
+     "id": "p021_r05_l001a",
+     "bbox": [
+      126,
+      2005,
+      351,
+      70
+     ],
+     "baseline": [
+      [
+       126,
+       2049
+      ],
+      [
+       477,
+       2049
+      ]
+     ],
+     "text_tesseract": "Driving licenses ry ts",
+     "conf": 0.687,
+     "text": "Driving licenses",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 88.2,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 6): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -1428,11 +1454,6 @@
    "source": "gpura"
   },
   {
-   "text": "Driving licenses",
-   "archive_line": 29,
-   "source": "gpura"
-  },
-  {
    "text": "4,387-8-0",
    "archive_line": 30,
    "source": "gpura"
@@ -1514,6 +1535,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

@@ -23,10 +23,69 @@
     </Processing>
   </Description>
   <Styles/>
-  <Tags/>
+  <Tags>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p007_r03_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-24 (end-exclusive) of TextLine p007_r03_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 40.0)."/>
+  </Tags>
   <Layout>
     <Page ID="p007" PAGECLASS="content" PHYSICAL_IMG_NR="7" WIDTH="847" HEIGHT="1332" PROCESSINGREFS="proc_ocr proc_conv">
-      <PrintSpace ID="p007_ps" HPOS="0" VPOS="0" WIDTH="847" HEIGHT="1332"/>
+      <PrintSpace ID="p007_ps" HPOS="0" VPOS="0" WIDTH="847" HEIGHT="1332">
+        <TextBlock ID="p007_r01" HPOS="335" VPOS="147" WIDTH="159" HEIGHT="20" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p007_r02">
+          <Shape>
+            <Polygon POINTS="335,147 494,147 494,167 335,167"/>
+          </Shape>
+          <TextLine ID="p007_r01_l001" HPOS="335" VPOS="147" WIDTH="159" HEIGHT="20" BASELINE="335,163 494,163" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="335,147 494,147 494,167 335,167"/>
+            </Shape>
+            <String ID="p007_r01_l001_w001" CONTENT="രണ്ടാംഭാഗം" HPOS="335" VPOS="147" WIDTH="159" HEIGHT="20"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r02" HPOS="265" VPOS="190" WIDTH="312" HEIGHT="46" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p007_r03">
+          <Shape>
+            <Polygon POINTS="265,190 577,190 577,236 265,236"/>
+          </Shape>
+          <TextLine ID="p007_r02_l001" HPOS="265" VPOS="190" WIDTH="312" HEIGHT="46" BASELINE="265,226 577,226" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="265,190 577,190 577,236 265,236"/>
+            </Shape>
+            <String ID="p007_r02_l001_w001" CONTENT="അനുക്രമണിക." HPOS="265" VPOS="190" WIDTH="312" HEIGHT="46">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">അനക്രമണ്ികം</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r03" HPOS="128" VPOS="315" WIDTH="330" HEIGHT="33" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p007_r04">
+          <Shape>
+            <Polygon POINTS="128,315 458,315 458,348 128,348"/>
+          </Shape>
+          <TextLine ID="p007_r03_l001" HPOS="128" VPOS="315" WIDTH="330" HEIGHT="33" BASELINE="128,341 458,341" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="128,315 458,315 458,348 128,348"/>
+            </Shape>
+            <String ID="p007_r03_l001_w001" CONTENT="മലയാളത്തിന്റെ" HPOS="128" VPOS="315" WIDTH="179" HEIGHT="33" TAGREFS="p007_r03_l001_t01"/>
+            <SP HPOS="307" VPOS="315" WIDTH="14" HEIGHT="33"/>
+            <String ID="p007_r03_l001_w002" CONTENT="സ്ഥിതി" HPOS="320" VPOS="315" WIDTH="82" HEIGHT="33" TAGREFS="p007_r03_l001_t01"/>
+            <SP HPOS="403" VPOS="315" WIDTH="14" HEIGHT="33"/>
+            <String ID="p007_r03_l001_w003" CONTENT="1-4" HPOS="417" VPOS="315" WIDTH="41" HEIGHT="33" TAGREFS="p007_r03_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p007_r04" HPOS="283" VPOS="1099" WIDTH="76" HEIGHT="16" LANG="ml" TAGREFS="lt_heading prod_printed">
+          <Shape>
+            <Polygon POINTS="283,1099 359,1099 359,1115 283,1115"/>
+          </Shape>
+          <TextLine ID="p007_r04_l001" HPOS="283" VPOS="1099" WIDTH="76" HEIGHT="16" BASELINE="283,1111 359,1111" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="283,1099 359,1099 359,1115 283,1115"/>
+            </Shape>
+            <String ID="p007_r04_l001_w001" CONTENT="കലക്കും" HPOS="283" VPOS="1099" WIDTH="76" HEIGHT="16">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">മലക്കം</ALTERNATIVE>
+            </String>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
     </Page>
   </Layout>
 </alto>

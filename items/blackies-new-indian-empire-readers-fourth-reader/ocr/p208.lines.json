@@ -518,14 +518,14 @@
    "production": "printed",
    "orientation": 0,
    "bbox": [
-    265,
+    2,
     1465,
-    1410,
-    20
+    1673,
+    138
    ],
    "polygon": [
     [
-     265,
+     2,
      1465
     ],
     [
@@ -534,11 +534,11 @@
     ],
     [
      1675,
-     1485
+     1603
     ],
     [
-     265,
-     1485
+     2,
+     1603
     ]
    ],
    "reading_order": 9,
@@ -567,6 +567,40 @@
      "hyphen_end": false,
      "flags": [],
      "match": 87.5
+    },
+    {
+     "id": "p208_r09_l001a",
+     "bbox": [
+      2,
+      1589,
+      1672,
+      14
+     ],
+     "baseline": [
+      [
+       2,
+       1602
+      ],
+      [
+       1674,
+       1602
+      ]
+     ],
+     "text_tesseract": "i ൦ പും മവ ളെ INnGian KImDIre Keaaers 1]",
+     "conf": 0.321,
+     "text": "Blackie's Indian Empire Readers",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 31,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.9)."
+      }
+     ],
+     "match": 50.9,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -636,8 +670,8 @@
    "bbox": [
     2,
     1879,
-    1674,
-    24
+    1675,
+    140
    ],
    "polygon": [
     [
@@ -645,16 +679,16 @@
      1879
     ],
     [
-     1676,
+     1677,
      1879
     ],
     [
-     1676,
-     1903
+     1677,
+     2019
     ],
     [
      2,
-     1903
+     2019
     ]
    ],
    "reading_order": 11,
@@ -683,6 +717,32 @@
      "hyphen_end": false,
      "flags": [],
      "match": 81.4
+    },
+    {
+     "id": "p208_r11_l001a",
+     "bbox": [
+      5,
+      1999,
+      1672,
+      20
+     ],
+     "baseline": [
+      [
+       5,
+       2018
+      ],
+      [
+       1677,
+       2018
+      ]
+     ],
+     "text_tesseract": "Ems bE CA Course of Literarv Reading |",
+     "conf": 0.502,
+     "text": "A Course of Literary Reading",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 85.2,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -752,8 +812,8 @@
    "bbox": [
     5,
     2144,
-    1672,
-    17
+    1673,
+    102
    ],
    "polygon": [
     [
@@ -761,16 +821,16 @@
      2144
     ],
     [
-     1677,
+     1678,
      2144
     ],
     [
-     1677,
-     2161
+     1678,
+     2246
     ],
     [
      5,
-     2161
+     2246
     ]
    ],
    "reading_order": 13,
@@ -799,6 +859,32 @@
      "hyphen_end": false,
      "flags": [],
      "match": 77.4
+    },
+    {
+     "id": "p208_r13_l001a",
+     "bbox": [
+      5,
+      2223,
+      1673,
+      23
+     ],
+     "baseline": [
+      [
+       5,
+       2245
+      ],
+      [
+       1678,
+       2245
+      ]
+     ],
+     "text_tesseract": "[൦ Ml Full sarticulars of above series on abblication 1",
+     "conf": 0.652,
+     "text": "Full particulars of above series on application",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 88.4,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -959,23 +1045,8 @@
    "source": "gpura"
   },
   {
-   "text": "Blackie's Indian Empire Readers",
-   "archive_line": 15,
-   "source": "gpura"
-  },
-  {
    "text": "Blackie's",
    "archive_line": 17,
-   "source": "gpura"
-  },
-  {
-   "text": "A Course of Literary Reading",
-   "archive_line": 19,
-   "source": "gpura"
-  },
-  {
-   "text": "Full particulars of above series on application",
-   "archive_line": 22,
    "source": "gpura"
   }
  ],
@@ -985,6 +1056,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

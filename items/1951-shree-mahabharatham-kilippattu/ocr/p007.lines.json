@@ -263,14 +263,14 @@
    "production": "printed",
    "orientation": 0,
    "bbox": [
-    588,
+    574,
     918,
-    1328,
-    101
+    1342,
+    206
    ],
    "polygon": [
     [
-     588,
+     574,
      918
     ],
     [
@@ -279,11 +279,11 @@
     ],
     [
      1916,
-     1019
+     1124
     ],
     [
-     588,
-     1019
+     574,
+     1124
     ]
    ],
    "reading_order": 5,
@@ -320,6 +320,40 @@
       }
      ],
      "match": 47.6
+    },
+    {
+     "id": "p007_r05_l001a",
+     "bbox": [
+      574,
+      1019,
+      1342,
+      105
+     ],
+     "baseline": [
+      [
+       574,
+       1123
+      ],
+      [
+       1916,
+       1123
+      ]
+     ],
+     "text_tesseract": "0 | ഒ ] ര ശു. [| |",
+     "conf": 0.534,
+     "text": "പരിശോധകൻ",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 8,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 40.0)."
+      }
+     ],
+     "match": 40.0,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading «ടി ഒട [|» matched no line; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -854,11 +888,6 @@
   {
    "text": "ഈ ചിത്രത്തിൽ ഒരു പുഷ്പചിത്രം കാണാം. ഇതിൽ രണ്ട് രൂപങ്ങൾ പൂക്കൾ കൊണ്ട് അലങ്കരിച്ചിരിക്കുന്നു. ചിത്രത്തിന്റെ വലതുവശത്ത് \"BANDHASALA\" എന്ന് എഴുതിയിട്ടുണ്ട്.",
    "archive_line": 7,
-   "source": "gpura"
-  },
-  {
-   "text": "പരിശോധകൻ",
-   "archive_line": 8,
    "source": "gpura"
   },
   {
@@ -7973,6 +8002,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

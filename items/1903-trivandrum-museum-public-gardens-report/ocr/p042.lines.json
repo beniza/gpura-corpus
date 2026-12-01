@@ -2361,8 +2361,8 @@
    "bbox": [
     798,
     1355,
-    1209,
-    34
+    1211,
+    77
    ],
    "polygon": [
     [
@@ -2370,16 +2370,16 @@
      1355
     ],
     [
-     2007,
+     2009,
      1355
     ],
     [
-     2007,
-     1389
+     2009,
+     1432
     ],
     [
      798,
-     1389
+     1432
     ]
    ],
    "reading_order": 28,
@@ -2408,6 +2408,32 @@
      "hyphen_end": false,
      "flags": [],
      "match": 64.0
+    },
+    {
+     "id": "p042_r28_l001a",
+     "bbox": [
+      798,
+      1388,
+      1211,
+      44
+     ],
+     "baseline": [
+      [
+       798,
+       1423
+      ],
+      [
+       2009,
+       1423
+      ]
+     ],
+     "text_tesseract": "“re . .... Tragulus meminna vee ve 1",
+     "conf": 0.472,
+     "text": "Tragulus meminna",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 78.9,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 6): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -2774,8 +2800,8 @@
    "bbox": [
     354,
     1640,
-    312,
-    78
+    1653,
+    127
    ],
    "polygon": [
     [
@@ -2783,16 +2809,16 @@
      1640
     ],
     [
-     666,
+     2007,
      1640
     ],
     [
-     666,
-     1718
+     2007,
+     1767
     ],
     [
      354,
-     1718
+     1767
     ]
    ],
    "reading_order": 35,
@@ -2846,6 +2872,40 @@
      "hyphen_end": false,
      "flags": [],
      "match": 100.0
+    },
+    {
+     "id": "p042_r35_l002a",
+     "bbox": [
+      354,
+      1721,
+      1653,
+      46
+     ],
+     "baseline": [
+      [
+       354,
+       1757
+      ],
+      [
+       2007,
+       1757
+      ]
+     ],
+     "text_tesseract": "Red Kanearoo ... . dh സെ ലല ha ഒ hed Kangaroo ee കം കം rufus ... ee കം 3",
+     "conf": 0.509,
+     "text": "Red Kangaroo ...",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 16,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 40.7)."
+      }
+     ],
+     "match": 40.7,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 6): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -5567,11 +5627,6 @@
    "source": "gpura"
   },
   {
-   "text": "Tragulus meminna",
-   "archive_line": 92,
-   "source": "gpura"
-  },
-  {
    "text": "Anoa Sp.",
    "archive_line": 94,
    "source": "gpura"
@@ -5614,11 +5669,6 @@
   {
    "text": "...",
    "archive_line": 107,
-   "source": "gpura"
-  },
-  {
-   "text": "Red Kangaroo ...",
-   "archive_line": 110,
    "source": "gpura"
   },
   {
@@ -5813,6 +5863,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

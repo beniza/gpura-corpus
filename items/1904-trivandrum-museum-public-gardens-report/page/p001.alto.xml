@@ -23,10 +23,54 @@
     </Processing>
   </Description>
   <Styles/>
-  <Tags/>
+  <Tags>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p001_r01_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-17 (end-exclusive) of TextLine p001_r01_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 45.7)."/>
+  </Tags>
   <Layout>
     <Page ID="p001" PAGECLASS="content" PHYSICAL_IMG_NR="1" WIDTH="2245" HEIGHT="3320" PROCESSINGREFS="proc_ocr proc_conv">
-      <PrintSpace ID="p001_ps" HPOS="0" VPOS="0" WIDTH="2245" HEIGHT="3320"/>
+      <PrintSpace ID="p001_ps" HPOS="0" VPOS="0" WIDTH="2245" HEIGHT="3320">
+        <TextBlock ID="p001_r01" HPOS="4" VPOS="941" WIDTH="2241" HEIGHT="63" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r02">
+          <Shape>
+            <Polygon POINTS="4,941 2245,941 2245,1004 4,1004"/>
+          </Shape>
+          <TextLine ID="p001_r01_l001" HPOS="4" VPOS="941" WIDTH="2241" HEIGHT="63" BASELINE="4,1003 2245,1003" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="4,941 2245,941 2245,1004 4,1004"/>
+            </Shape>
+            <String ID="p001_r01_l001_w001" CONTENT="TRIVANDRUM" HPOS="4" VPOS="941" WIDTH="1318" HEIGHT="63" TAGREFS="p001_r01_l001_t01"/>
+            <SP HPOS="1322" VPOS="941" WIDTH="132" HEIGHT="63"/>
+            <String ID="p001_r01_l001_w002" CONTENT="MUSEUM" HPOS="1454" VPOS="941" WIDTH="791" HEIGHT="63" TAGREFS="p001_r01_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r02" HPOS="0" VPOS="1587" WIDTH="2244" HEIGHT="57" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r03">
+          <Shape>
+            <Polygon POINTS="0,1587 2244,1587 2244,1644 0,1644"/>
+          </Shape>
+          <TextLine ID="p001_r02_l001" HPOS="0" VPOS="1587" WIDTH="2244" HEIGHT="57" BASELINE="0,1643 2244,1643" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="0,1587 2244,1587 2244,1644 0,1644"/>
+            </Shape>
+            <String ID="p001_r02_l001_w001" CONTENT="PUBLIC" HPOS="0" VPOS="1587" WIDTH="962" HEIGHT="57"/>
+            <SP HPOS="962" VPOS="1587" WIDTH="160" HEIGHT="57"/>
+            <String ID="p001_r02_l001_w002" CONTENT="GARDENS" HPOS="1122" VPOS="1587" WIDTH="1122" HEIGHT="57"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r03" HPOS="1" VPOS="2640" WIDTH="1433" HEIGHT="75" LANG="ml" TAGREFS="lt_heading prod_printed">
+          <Shape>
+            <Polygon POINTS="1,2640 1434,2640 1434,2715 1,2715"/>
+          </Shape>
+          <TextLine ID="p001_r03_l001" HPOS="1" VPOS="2640" WIDTH="1433" HEIGHT="75" BASELINE="1,2675 1434,2675" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1,2640 1434,2640 1434,2715 1,2715"/>
+            </Shape>
+            <String ID="p001_r03_l001_w001" CONTENT="TRIVANDRUM:" HPOS="1" VPOS="2640" WIDTH="1433" HEIGHT="75"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
     </Page>
   </Layout>
 </alto>

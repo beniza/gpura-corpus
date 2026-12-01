@@ -3329,14 +3329,14 @@
    "production": "printed",
    "orientation": 0,
    "bbox": [
-    1052,
+    484,
     2467,
-    169,
-    36
+    737,
+    80
    ],
    "polygon": [
     [
-     1052,
+     484,
      2467
     ],
     [
@@ -3345,11 +3345,11 @@
     ],
     [
      1221,
-     2503
+     2547
     ],
     [
-     1052,
-     2503
+     484,
+     2547
     ]
    ],
    "reading_order": 48,
@@ -3385,6 +3385,33 @@
        "note": "No line in Gpura's text matches this printed line; the reading is raw Tesseract output."
       }
      ]
+    },
+    {
+     "id": "p009_r48_l001a",
+     "bbox": [
+      484,
+      2503,
+      300,
+      44
+     ],
+     "baseline": [
+      [
+       484,
+       2544
+      ],
+      [
+       784,
+       2544
+      ]
+     ],
+     "text_tesseract": "| J | Midalam",
+     "conf": 0.733,
+     "text": "| | | Midalam | 6.17 | | | | |",
+     "hyphen_end": false,
+     "flags": [],
+     "text_archive": "|          |                  | Midalam         | 6.17            |          |                   | | |",
+     "match": 77.8,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 6): the page reading «കയ്യെ» matched no line; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -4514,27 +4541,27 @@
    "production": "printed",
    "orientation": 0,
    "bbox": [
-    498,
+    0,
     3381,
-    1756,
-    75
+    2256,
+    252
    ],
    "polygon": [
     [
-     498,
+     0,
      3381
     ],
     [
-     2254,
+     2256,
      3381
     ],
     [
-     2254,
-     3456
+     2256,
+     3633
     ],
     [
-     498,
-     3456
+     0,
+     3633
     ]
    ],
    "reading_order": 65,
@@ -4598,6 +4625,41 @@
      ],
      "text_archive": "|          |                  | Vamanapuram | 29.71            |          |                   |",
      "match": 48.6
+    },
+    {
+     "id": "p009_r65_l002a",
+     "bbox": [
+      0,
+      3596,
+      2256,
+      37
+     ],
+     "baseline": [
+      [
+       0,
+       3628
+      ],
+      [
+       2256,
+       3628
+      ]
+     ],
+     "text_tesseract": ". ആ ar Rnd Pe ക h Reb unkilam am Sn പ 48 20 | Co ട്‌ = Er ON |",
+     "conf": 0.235,
+     "text": "| | | Perumkulam | 8.20 | | |",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 29,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 40.8)."
+      }
+     ],
+     "text_archive": "|          |                  | Perumkulam  | 8.20            |          |                   |",
+     "match": 40.8,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading «Bic അത്തള മാറു വര വു ചി» matched no line; the Tesseract reading kept with this line is the second one."
     }
    ]
   }
@@ -4674,11 +4736,6 @@
    "source": "gpura"
   },
   {
-   "text": "| | | Midalam | 6.17 | | | | |",
-   "archive_line": 53,
-   "source": "gpura"
-  },
-  {
    "text": "| | | Kilukulam | 4.03 | | | | |",
    "archive_line": 54,
    "source": "gpura"
@@ -4744,11 +4801,6 @@
    "source": "gpura"
   },
   {
-   "text": "| | | Perumkulam | 8.20 | | |",
-   "archive_line": 81,
-   "source": "gpura"
-  },
-  {
    "text": "| | | Kulathummel | 8.62 | | |",
    "archive_line": 82,
    "source": "gpura"
@@ -4780,6 +4832,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

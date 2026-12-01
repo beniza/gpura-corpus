@@ -29,6 +29,7 @@
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
     <OtherTag ID="p062_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-13 (end-exclusive) of TextLine p062_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
+    <OtherTag ID="p062_r04_l005a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-14 (end-exclusive) of TextLine p062_r04_l005a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 53.3)."/>
     <OtherTag ID="p062_r06_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-18 (end-exclusive) of TextLine p062_r06_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
     <OtherTag ID="p062_r08_l016_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-35 (end-exclusive) of TextLine p062_r08_l016; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
   </Tags>
@@ -100,9 +101,9 @@
             <String ID="p062_r03_l001_w007" CONTENT="QUILON-1" HPOS="2233" VPOS="540" WIDTH="296" HEIGHT="66"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p062_r04" HPOS="221" VPOS="691" WIDTH="2309" HEIGHT="342" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p062_r05">
+        <TextBlock ID="p062_r04" HPOS="221" VPOS="691" WIDTH="2309" HEIGHT="654" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p062_r05">
           <Shape>
-            <Polygon POINTS="221,691 2530,691 2530,1033 221,1033"/>
+            <Polygon POINTS="221,691 2530,691 2530,1345 221,1345"/>
           </Shape>
           <TextLine ID="p062_r04_l001" HPOS="994" VPOS="691" WIDTH="1536" HEIGHT="70" BASELINE="994,749 2530,749" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -183,6 +184,14 @@
             <String ID="p062_r04_l005_w001" CONTENT="Filters" HPOS="221" VPOS="965" WIDTH="1346" HEIGHT="68"/>
             <SP HPOS="1567" VPOS="965" WIDTH="192" HEIGHT="68"/>
             <String ID="p062_r04_l005_w002" CONTENT="Etc." HPOS="1759" VPOS="965" WIDTH="769" HEIGHT="68"/>
+          </TextLine>
+          <TextLine ID="p062_r04_l005a" HPOS="1301" VPOS="1295" WIDTH="1227" HEIGHT="50" BASELINE="1301,1344 2528,1344" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1301,1295 2528,1295 2528,1345 1301,1345"/>
+            </Shape>
+            <String ID="p062_r04_l005a_w001" CONTENT="THE" HPOS="1301" VPOS="1295" WIDTH="263" HEIGHT="50" TAGREFS="p062_r04_l005a_t01"/>
+            <SP HPOS="1564" VPOS="1295" WIDTH="88" HEIGHT="50"/>
+            <String ID="p062_r04_l005a_w002" CONTENT="NGUVILAYIL" HPOS="1652" VPOS="1295" WIDTH="876" HEIGHT="50" TAGREFS="p062_r04_l005a_t01"/>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p062_r05" HPOS="214" VPOS="1588" WIDTH="2312" HEIGHT="208" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p062_r06">

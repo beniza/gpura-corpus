@@ -2506,7 +2506,7 @@
     324,
     3234,
     2172,
-    253
+    533
    ],
    "polygon": [
     [
@@ -2519,11 +2519,11 @@
     ],
     [
      2496,
-     3487
+     3767
     ],
     [
      324,
-     3487
+     3767
     ]
    ],
    "reading_order": 29,
@@ -2676,6 +2676,66 @@
      "hyphen_end": false,
      "flags": [],
      "match": 65.0
+    },
+    {
+     "id": "p138_r29_l005a",
+     "bbox": [
+      336,
+      3580,
+      2160,
+      52
+     ],
+     "baseline": [
+      [
+       336,
+       3624
+      ],
+      [
+       2496,
+       3624
+      ]
+     ],
+     "text_tesseract": "Christlad | | 563,343 | 28,528 | 27825) 757,657 70,240 | 56,457 | 184096 | 221.558 ശൈ |13.521 | 54]",
+     "conf": 0.674,
+     "text": "Christian 563,343 285,328 278,015 157,687 101,230 56,457 184,098 221,558 18,998 13,521 5,4",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 80.6,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
+    },
+    {
+     "id": "p138_r29_l005b",
+     "bbox": [
+      407,
+      3729,
+      2089,
+      38
+     ],
+     "baseline": [
+      [
+       407,
+       3761
+      ],
+      [
+       2496,
+       3761
+      ]
+     ],
+     "text_tesseract": "വ | യ NER bl G | 20 മ 7589 2252 a ഇ i | 868 ലല 12,520: Hie O20 oe 5.500. 82.232 RRB P45 jaa SY RA: CC rR A Fey",
+     "conf": 0.319,
+     "text": "5-10 77,120 39,252 37,868 12,520 7,020 5.500 32,232 32,368 624 363 26",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 69,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 42.0)."
+      }
+     ],
+     "match": 42.0,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 6): the page reading «ടര]. ആമാ ജാ | 288) വമാ എമി | മ |i Sas kia]» matched no line; the Tesseract reading kept with this line is the second one."
     }
    ]
   }
@@ -2717,18 +2777,8 @@
    "source": "gpura"
   },
   {
-   "text": "Christian 563,343 285,328 278,015 157,687 101,230 56,457 184,098 221,558 18,998 13,521 5,4",
-   "archive_line": 65,
-   "source": "gpura"
-  },
-  {
    "text": "0-5 95,901 48,539 47,362 48,539 47,362",
    "archive_line": 66,
-   "source": "gpura"
-  },
-  {
-   "text": "5-10 77,120 39,252 37,868 12,520 7,020 5.500 32,232 32,368 624 363 26",
-   "archive_line": 67,
    "source": "gpura"
   },
   {
@@ -2753,6 +2803,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

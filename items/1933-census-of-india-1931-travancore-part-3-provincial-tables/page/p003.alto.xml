@@ -30,14 +30,25 @@
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
     <OtherTag ID="p003_r01_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-11 (end-exclusive) of TextLine p003_r01_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 35.7)."/>
     <OtherTag ID="p003_r02_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-7 (end-exclusive) of TextLine p003_r02_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p003_r02_l001a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-7 (end-exclusive) of TextLine p003_r02_l001a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 44.4)."/>
   </Tags>
   <Layout>
     <Page ID="p003" PAGECLASS="content" PHYSICAL_IMG_NR="3" WIDTH="2479" HEIGHT="4031" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p003_ps" HPOS="0" VPOS="0" WIDTH="2479" HEIGHT="4031">
-        <TextBlock ID="p003_r01" HPOS="0" VPOS="1893" WIDTH="1523" HEIGHT="50" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p003_r02">
+        <TextBlock ID="p003_r01" HPOS="0" VPOS="1098" WIDTH="2363" HEIGHT="845" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p003_r02">
           <Shape>
-            <Polygon POINTS="0,1893 1523,1893 1523,1943 0,1943"/>
+            <Polygon POINTS="0,1098 2363,1098 2363,1943 0,1943"/>
           </Shape>
+          <TextLine ID="p003_r01_l000a" HPOS="112" VPOS="1098" WIDTH="2251" HEIGHT="42" BASELINE="112,1137 2363,1137" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="112,1098 2363,1098 2363,1140 112,1140"/>
+            </Shape>
+            <String ID="p003_r01_l000a_w001" CONTENT="Madras" HPOS="112" VPOS="1098" WIDTH="519" HEIGHT="42"/>
+            <SP HPOS="631" VPOS="1098" WIDTH="87" HEIGHT="42"/>
+            <String ID="p003_r01_l000a_w002" CONTENT="University" HPOS="718" VPOS="1098" WIDTH="866" HEIGHT="42"/>
+            <SP HPOS="1584" VPOS="1098" WIDTH="87" HEIGHT="42"/>
+            <String ID="p003_r01_l000a_w003" CONTENT="Library." HPOS="1670" VPOS="1098" WIDTH="693" HEIGHT="42"/>
+          </TextLine>
           <TextLine ID="p003_r01_l001" HPOS="0" VPOS="1893" WIDTH="1523" HEIGHT="50" BASELINE="0,1936 1523,1936" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="0,1893 1523,1893 1523,1943 0,1943"/>
@@ -47,9 +58,9 @@
             <String ID="p003_r01_l001_w002" CONTENT="Number" HPOS="692" VPOS="1893" WIDTH="831" HEIGHT="50" TAGREFS="p003_r01_l001_t01"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p003_r02" HPOS="1150" VPOS="2239" WIDTH="45" HEIGHT="41" LANG="ml" TAGREFS="lt_heading prod_printed">
+        <TextBlock ID="p003_r02" HPOS="840" VPOS="2239" WIDTH="716" HEIGHT="467" LANG="ml" TAGREFS="lt_heading prod_printed">
           <Shape>
-            <Polygon POINTS="1150,2239 1195,2239 1195,2280 1150,2280"/>
+            <Polygon POINTS="840,2239 1556,2239 1556,2706 840,2706"/>
           </Shape>
           <TextLine ID="p003_r02_l001" HPOS="1150" VPOS="2239" WIDTH="45" HEIGHT="41" BASELINE="1150,2279 1195,2279" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -58,6 +69,18 @@
             <String ID="p003_r02_l001_w001" CONTENT="ട്ട്‌" HPOS="1150" VPOS="2239" WIDTH="32" HEIGHT="41" TAGREFS="p003_r02_l001_t01"/>
             <SP HPOS="1182" VPOS="2239" WIDTH="6" HEIGHT="41"/>
             <String ID="p003_r02_l001_w002" CONTENT="5" HPOS="1189" VPOS="2239" WIDTH="6" HEIGHT="41" TAGREFS="p003_r02_l001_t01"/>
+          </TextLine>
+          <TextLine ID="p003_r02_l001a" HPOS="840" VPOS="2668" WIDTH="716" HEIGHT="38" BASELINE="840,2705 1556,2705" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="840,2668 1556,2668 1556,2706 840,2706"/>
+            </Shape>
+            <String ID="p003_r02_l001a_w001" CONTENT="23" HPOS="840" VPOS="2668" WIDTH="205" HEIGHT="38" TAGREFS="p003_r02_l001a_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">“¥</ALTERNATIVE>
+            </String>
+            <SP HPOS="1045" VPOS="2668" WIDTH="102" HEIGHT="38"/>
+            <String ID="p003_r02_l001a_w002" CONTENT="DEC." HPOS="1147" VPOS="2668" WIDTH="409" HEIGHT="38" TAGREFS="p003_r02_l001a_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">RGEC</ALTERNATIVE>
+            </String>
           </TextLine>
         </TextBlock>
       </PrintSpace>

@@ -27,6 +27,7 @@
     <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p173_r01_l002a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-44 (end-exclusive) of TextLine p173_r01_l002a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 42.9)."/>
     <OtherTag ID="p173_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-71 (end-exclusive) of TextLine p173_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 41.2)."/>
     <OtherTag ID="p173_r02_l002_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-58 (end-exclusive) of TextLine p173_r02_l002; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
     <OtherTag ID="p173_r02_l003_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-62 (end-exclusive) of TextLine p173_r02_l003; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 35.5)."/>
@@ -56,9 +57,9 @@
   <Layout>
     <Page ID="p173" PAGECLASS="content" PHYSICAL_IMG_NR="173" WIDTH="2710" HEIGHT="3687" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p173_ps" HPOS="0" VPOS="0" WIDTH="2710" HEIGHT="3687">
-        <TextBlock ID="p173_r01" HPOS="1355" VPOS="119" WIDTH="1351" HEIGHT="149" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p173_r02">
+        <TextBlock ID="p173_r01" HPOS="440" VPOS="119" WIDTH="2266" HEIGHT="568" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p173_r02">
           <Shape>
-            <Polygon POINTS="1355,119 2706,119 2706,268 1355,268"/>
+            <Polygon POINTS="440,119 2706,119 2706,687 440,687"/>
           </Shape>
           <TextLine ID="p173_r01_l001" HPOS="2003" VPOS="119" WIDTH="703" HEIGHT="63" BASELINE="2003,180 2706,180" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -71,6 +72,20 @@
               <Polygon POINTS="1355,212 2706,212 2706,268 1355,268"/>
             </Shape>
             <String ID="p173_r01_l002_w001" CONTENT="73" HPOS="1355" VPOS="212" WIDTH="1351" HEIGHT="56"/>
+          </TextLine>
+          <TextLine ID="p173_r01_l002a" HPOS="440" VPOS="611" WIDTH="2266" HEIGHT="76" BASELINE="440,673 2706,673" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="440,611 2706,611 2706,687 440,687"/>
+            </Shape>
+            <String ID="p173_r01_l002a_w001" CONTENT="രാലും" HPOS="440" VPOS="611" WIDTH="258" HEIGHT="76" TAGREFS="p173_r01_l002a_t01"/>
+            <SP HPOS="698" VPOS="611" WIDTH="52" HEIGHT="76"/>
+            <String ID="p173_r01_l002a_w002" CONTENT="പിടിചു" HPOS="749" VPOS="611" WIDTH="309" HEIGHT="76" TAGREFS="p173_r01_l002a_t01"/>
+            <SP HPOS="1058" VPOS="611" WIDTH="52" HEIGHT="76"/>
+            <String ID="p173_r01_l002a_w003" CONTENT="പങ്കുനതു" HPOS="1110" VPOS="611" WIDTH="412" HEIGHT="76" TAGREFS="p173_r01_l002a_t01"/>
+            <SP HPOS="1522" VPOS="611" WIDTH="52" HEIGHT="76"/>
+            <String ID="p173_r01_l002a_w004" CONTENT="ഇടമ്ചേരിമാരൻ" HPOS="1573" VPOS="611" WIDTH="618" HEIGHT="76" TAGREFS="p173_r01_l002a_t01"/>
+            <SP HPOS="2191" VPOS="611" WIDTH="52" HEIGHT="76"/>
+            <String ID="p173_r01_l002a_w005" CONTENT="തന്നെയാൻ." HPOS="2242" VPOS="611" WIDTH="464" HEIGHT="76" TAGREFS="p173_r01_l002a_t01"/>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p173_r02" HPOS="436" VPOS="722" WIDTH="2270" HEIGHT="2743" LANG="ml" TAGREFS="lt_paragraph prod_printed">
