@@ -23,10 +23,46 @@
     </Processing>
   </Description>
   <Styles/>
-  <Tags/>
+  <Tags>
+    <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p051_r01_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-2 (end-exclusive) of TextLine p051_r01_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p051_r02_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-8 (end-exclusive) of TextLine p051_r02_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
+  </Tags>
   <Layout>
     <Page ID="p051" PAGECLASS="content" PHYSICAL_IMG_NR="51" WIDTH="1901" HEIGHT="2818" PROCESSINGREFS="proc_ocr proc_conv">
-      <PrintSpace ID="p051_ps" HPOS="0" VPOS="0" WIDTH="1901" HEIGHT="2818"/>
+      <PrintSpace ID="p051_ps" HPOS="0" VPOS="0" WIDTH="1901" HEIGHT="2818">
+        <TextBlock ID="p051_r01" HPOS="311" VPOS="1201" WIDTH="48" HEIGHT="39" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p051_r02">
+          <Shape>
+            <Polygon POINTS="311,1201 359,1201 359,1240 311,1240"/>
+          </Shape>
+          <TextLine ID="p051_r01_l001" HPOS="311" VPOS="1201" WIDTH="48" HEIGHT="39" BASELINE="311,1239 359,1239" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="311,1201 359,1201 359,1240 311,1240"/>
+            </Shape>
+            <String ID="p051_r01_l001_w001" CONTENT="it" HPOS="311" VPOS="1201" WIDTH="48" HEIGHT="39" TAGREFS="p051_r01_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p051_r02" HPOS="312" VPOS="2058" WIDTH="1281" HEIGHT="87" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="312,2058 1593,2058 1593,2145 312,2145"/>
+          </Shape>
+          <TextLine ID="p051_r02_l001" HPOS="312" VPOS="2058" WIDTH="1281" HEIGHT="87" BASELINE="312,2144 1593,2144" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="312,2058 1593,2058 1593,2145 312,2145"/>
+            </Shape>
+            <String ID="p051_r02_l001_w001" CONTENT="|" HPOS="312" VPOS="2058" WIDTH="160" HEIGHT="87" TAGREFS="p051_r02_l001_t01"/>
+            <SP HPOS="472" VPOS="2058" WIDTH="160" HEIGHT="87"/>
+            <String ID="p051_r02_l001_w002" CONTENT="/" HPOS="632" VPOS="2058" WIDTH="160" HEIGHT="87" TAGREFS="p051_r02_l001_t01"/>
+            <SP HPOS="792" VPOS="2058" WIDTH="160" HEIGHT="87"/>
+            <String ID="p051_r02_l001_w003" CONTENT="അക" HPOS="952" VPOS="2058" WIDTH="320" HEIGHT="87" TAGREFS="p051_r02_l001_t01"/>
+            <SP HPOS="1273" VPOS="2058" WIDTH="160" HEIGHT="87"/>
+            <String ID="p051_r02_l001_w004" CONTENT="എ" HPOS="1433" VPOS="2058" WIDTH="160" HEIGHT="87" TAGREFS="p051_r02_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
     </Page>
   </Layout>
 </alto>
