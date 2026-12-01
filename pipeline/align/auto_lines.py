@@ -117,6 +117,8 @@ def dense_page_pitch(med, tall, hs, ink):
     if len(single) < 3:
         return med
     m1 = float(np.median(single))
+    if m1 >= 0.9 * med:
+        return med                                     # no smaller estimate: skip the labelling below
     from scipy import ndimage
     H, W = ink.shape
     sl = ndimage.find_objects(ndimage.label(ink)[0])
@@ -125,7 +127,7 @@ def dense_page_pitch(med, tall, hs, ink):
     if ok.sum() < 300:
         return med
     ch = float(np.median(gh[ok]))
-    if med > 3.0 * ch and m1 >= 2.0 * ch and m1 < 0.9 * med:
+    if med > 3.0 * ch and m1 >= 2.0 * ch:
         return m1
     return med
 
