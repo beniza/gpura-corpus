@@ -9,8 +9,10 @@ For each page:
   3. align Gpura's own text lines to the detected lines (dynamic programming on fuzzy similarity);
   4. write lines.json in the same contract the reviewed specimen uses.
 
-Lines that match nothing are reported, not hidden:
-  - a detected line with no archive line keeps the Tesseract reading, flagged unclear (cert low);
+Lines that match nothing:
+  - a detected line with no archive line keeps the Tesseract reading, flagged unclear (cert low), when Surya
+    found it, when Tesseract's confidence is at least 0.6, or when the page has no archive text, and the reading
+    has at least 2 word characters; otherwise it is dropped (not written to lines.json);
   - an archive line with no detected line goes to "unplaced" (the text may not be on the page).
 
     python3 pipeline/align/auto_lines.py [p017 p018 ...]   (GPURA_ITEM_DIR set; run.py does this)
@@ -101,6 +103,35 @@ def smooth(v, k):
     return np.convolve(v, np.ones(k) / k, mode="same") if k > 1 else v
 
 
+def dense_page_pitch(med, tall, hs, ink):
+    """The line height `med`, corrected where printed lines touch.
+
+    On dense pages (skewed scans, long descenders) many bands hold 2-3 printed lines, so the median of the
+    taller bands overestimates the line height and the 1.6 x med split rule leaves those bands whole.  Of the
+    taller bands, those under 1.45 x the median band are single lines: their median is used instead, but only
+    when the page has enough glyphs to measure the character height (300), the old estimate is above 3 character
+    heights (simple pages: 2.1-2.8), and the new one is at least 2 character heights and under 0.9 x the old.
+    Without these guards it breaks title and noise pages.
+    """
+    single = tall[tall < 1.45 * np.percentile(hs, 50)]
+    if len(single) < 3:
+        return med
+    m1 = float(np.median(single))
+    if m1 >= 0.9 * med:
+        return med                                     # no smaller estimate: skip the labelling below
+    from scipy import ndimage
+    H, W = ink.shape
+    sl = ndimage.find_objects(ndimage.label(ink)[0])
+    gh = np.array([s[0].stop - s[0].start for s in sl]); gw = np.array([s[1].stop - s[1].start for s in sl])
+    ok = (gh >= 0.004 * H) & (gh < 0.05 * H) & (gw < 0.1 * W)     # glyph-sized components (as page_complexity)
+    if ok.sum() < 300:
+        return med
+    ch = float(np.median(gh[ok]))
+    if med > 3.0 * ch and m1 >= 2.0 * ch:
+        return m1
+    return med
+
+
 def detect_lines(img):
     a = np.asarray(img.convert("RGB")).astype(np.int16)
     mx, mn = a.max(axis=2), a.min(axis=2)
@@ -125,8 +156,9 @@ def detect_lines(img):
     if len(hs) > 3:
         tall = hs[hs > np.percentile(hs, 30)]
         med = float(np.median(tall)) if len(tall) else float(hs.max())   # equal heights: nothing above the 30th pct
+        med_raw, med = med, dense_page_pitch(med, tall, hs, ink)
     else:
-        med = float(hs.max())
+        med = med_raw = float(hs.max())
     # merge diacritic slivers into the nearest neighbour band
     merged = []
     for s, e in bands:
@@ -199,6 +231,7 @@ def detect_lines(img):
                           "table_row": bi in rows_})
     for l in lines:
         l["pitch"] = med
+        l["pitch_raw"] = med_raw                       # before dense_page_pitch: page_complexity uses it
     return lines, ink
 
 
@@ -226,7 +259,9 @@ def page_complexity(lines, ink):
     if ok.sum() < 50:
         return []                                      # too little text to judge
     ch = float(np.median(hs[ok]))
-    pitch = lines[0]["pitch"]
+    # the line height before dense_page_pitch's correction: the correction was tested only on pages this check
+    # leaves to our detector; with the corrected height about 90 pages that now go to Surya would not (untested)
+    pitch = lines[0]["pitch_raw"]
     reasons = []
     if pitch > 4 * ch:                                 # simple pages: 2.1-2.8 character heights per line
         reasons.append(f"detected lines are {pitch / ch:.0f} character heights tall (lines glued together "
