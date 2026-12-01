@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
 <link rel="stylesheet" href="../site.css">
 <script src="../nav.js"></script>
+<script src="../search/find.js"></script>
 <style>
 /* Layout: as gpura.org's catalog: heading, a filter column beside a grid of covers on a shelf; the download and
    feedback panel above */
@@ -98,6 +99,11 @@ main{padding-bottom:24px}
   if (dl['*']) document.getElementById('all').textContent += ` · ${(dl['*'].bytes / 1e6).toFixed(1)} MB`;
   const KIND = {periodical: 'Periodical', dictionary: 'Dictionary', verse: 'Verse and songs', drama: 'Drama', textbook: 'Textbook',
                 report: 'Report, manual, reference', religious: 'Religious', fiction: 'Fiction', biography: 'Biography and history', general: 'Other prose'};
+  // The search page's matching rules (old and new spellings equal, case ignored, all words, "quoted words" together)
+  // on the same fields as its catalogue matches, so "Show these in the library" shows the same books.
+  const F = window.GpuraFind;
+  const hay = b => [b.title, b.title_en, b.author, b.author_ml, b.item].filter(Boolean).join(' | ');
+  const matchQ = F ? (b, q) => F.matches(F.norm(hay(b)), F.terms(q)) : (b, q) => hay(b).toLowerCase().includes(q.toLowerCase());
   const isWhole = b => b.pages_total && String(b.pages) === String(b.pages_total);
   books.sort((a, b) => (isWhole(b) - isWhole(a)) || String(a.date).localeCompare(String(b.date)));
   // periods in date order (undated last), not alphabetically
@@ -109,14 +115,14 @@ main{padding-bottom:24px}
   fill('period', books.map(b => b.period), v => v.replace('-', '–'), byPeriod);
   fill('lang', books.map(b => b.language_group));
   const f = Object.fromEntries(['q', 'kind', 'period', 'lang', 'whole'].map(k => [k, document.getElementById(k)]));
-  const urlQ = new URLSearchParams(location.search).get('q');   // from the search field in the site header
+  const urlQ = new URLSearchParams(location.search).get('q');   // from the search page ("Show these in the library")
   if (urlQ !== null) {   // a new search: the filters chosen earlier in this tab are not restored
     f.q.value = urlQ;
     history.replaceState(null, '', location.pathname + location.hash);   // so Back later restores the reader's own filters
   } else try { const saved = JSON.parse(sessionStorage.getItem('gpura-lib') || '{}'); Object.keys(saved).forEach(k => { if (f[k]) f[k][k === 'whole' ? 'checked' : 'value'] = saved[k]; }); } catch (e) {}
   function render() {
-    const q = f.q.value.trim().toLowerCase();
-    const shown = books.filter(b => (!q || [b.title, b.title_en, b.author, b.item].join(' ').toLowerCase().includes(q)) &&
+    const q = f.q.value.trim();
+    const shown = books.filter(b => (!q || matchQ(b, q)) &&
       (!f.kind.value || b.kind === f.kind.value) && (!f.period.value || b.period === f.period.value) &&
       (!f.lang.value || b.language_group === f.lang.value) && (!f.whole.checked || isWhole(b)));
     try { sessionStorage.setItem('gpura-lib', JSON.stringify({q: f.q.value, kind: f.kind.value, period: f.period.value, lang: f.lang.value, whole: f.whole.checked})); } catch (e) {}

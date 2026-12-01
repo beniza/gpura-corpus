@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Search · Gpura Corpus</title>
+<meta name="description" content="Search the text of every book in the Gpura sample corpus, and its catalogue: results by book, each line linked to its place on the scan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script src="../nav.js"></script>
+<script src="find.js"></script>
+<style>
+/* Layout: heading and one search field; a status line; matches in the catalogue (titles and authors) as a short
+   list; then matches in the text, one block per book (cover, title, year, number of lines) with its matching lines,
+   each linked to that line in the reader. */
+main{padding-bottom:24px}
+.page-heading{padding-block:40px 20px;display:flex;flex-direction:column;gap:12px}
+.page-heading h1{font-size:var(--text-1);margin:0}
+.page-heading p{margin:0;max-width:72ch}
+.search-form{display:flex;flex-direction:column;gap:6px;max-width:44rem}
+.search-form label{font-size:var(--text-7);color:var(--muted-foreground)}
+.search-form .group{display:flex;min-width:0}
+.search-form input{flex:1;min-width:0;min-height:2.75rem;font-size:1rem;border-top-right-radius:0;border-bottom-right-radius:0}
+.search-form .btn{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-1px;min-height:2.75rem}
+.hint{font-size:var(--text-8);color:var(--muted-foreground);margin:2px 0 0;max-width:72ch}
+.how summary{cursor:pointer;color:var(--link);width:max-content;max-width:100%}
+.how ul{margin:6px 0 0;padding-left:1.1rem}
+.how li{margin-bottom:4px}
+.results-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:20px 0 14px;margin-top:20px;border-bottom:1px solid var(--border)}
+.results-heading #status{font-size:var(--text-7);margin:0;flex:1 1 260px}
+.results-heading label{display:flex;align-items:center;gap:8px;font-size:var(--text-8);color:var(--muted-foreground)}
+.results-heading select{min-height:2.25rem}
+.progress{font-size:var(--text-8);color:var(--muted-foreground)}
+section.block{margin-top:28px}
+section.block > h2{font-size:var(--text-4);margin:0 0 4px}
+section.block > h2 .n{color:var(--muted-foreground);font-size:var(--text-7);margin-left:6px}
+section.block > .note{font-size:var(--text-8);color:var(--muted-foreground);margin:0 0 8px}
+.cat-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 24px}
+.cat-list li{padding:8px 0;border-bottom:1px solid var(--border);min-width:0}
+.cat-list a{overflow-wrap:anywhere}
+.cat-list .meta{display:block;font-size:var(--text-8);color:var(--muted-foreground);overflow-wrap:anywhere}
+.cat-list mark,.kwic mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.hit-book{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding-block:22px;border-bottom:1px solid var(--border)}
+.hit-book .thumb{display:block;width:64px;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:2px;box-shadow:var(--cover-shadow);background:var(--muted-fill)}
+.hit-book h3{font-size:1.0625rem;margin:0;line-height:1.45;overflow-wrap:anywhere}
+.hit-book h3 a{color:var(--foreground);text-decoration:none}
+.hit-book h3 a:hover{text-decoration:underline}
+.hit-book .meta{font-size:var(--text-8);color:var(--muted-foreground);margin-top:2px;overflow-wrap:anywhere}
+.kwic{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:2px}
+.kwic a{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:12px;padding:4px 8px;margin-inline:-8px;border-radius:3px;text-decoration:none;color:var(--foreground)}
+.kwic a:hover{background:var(--hover)}
+.kwic .pg{color:var(--muted-foreground);font-size:var(--text-8);padding-top:.35em;line-height:1.35}
+.kwic .pg small{display:block;font-size:inherit}
+.kwic .snip{line-height:1.75;overflow-wrap:anywhere;font-size:1.0625rem}
+.hit-book .acts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:var(--text-7);align-items:center}
+.linkish{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;font-size:inherit;min-height:32px}
+.more-books{margin-top:20px}
+.empty{padding-block:24px 8px}
+.empty p{margin:0 0 10px;max-width:72ch;font-size:var(--text-7)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips a{display:inline-flex;align-items:center;min-height:2rem;padding:.2rem .75rem;border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;color:var(--foreground);font-size:var(--text-7)}
+.chips a:hover{background:var(--hover)}
+@media (max-width:560px){
+  .page-heading{padding-block:24px 16px}
+  .hit-book{grid-template-columns:44px minmax(0,1fr);gap:12px}
+  .hit-book .thumb{width:44px}
+  .kwic a{grid-template-columns:3.6rem minmax(0,1fr);gap:8px}
+  .search-form .btn{padding-inline:.85rem}
+}
+</style>
+</head>
+<body>
+<main class="container" id="main">
+  <header class="page-heading">
+    <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="../">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">Search</li></ol></nav>
+    <h1>Search the books</h1>
+    <p class="lede">Find a word in the text of every book in the corpus, or in their titles and authors. Each line found opens in the reader, on its page, beside the scan.</p>
+  </header>
+  <form class="search-form" id="form" role="search" action="./" method="get">
+    <label for="q">Words to find, in Malayalam or English</label>
+    <div class="group"><input id="q" type="search" name="q" autocomplete="off" spellcheck="false" aria-describedby="hint"><button type="submit" class="btn primary">Search</button></div>
+    <p class="hint" id="hint">Finds a word inside longer words, and old and new spellings alike (<span lang="ml">ൻറെ</span> = <span lang="ml">ന്റെ</span>). The text was made by machine and has reading errors.</p>
+    <details class="hint how"><summary>How matching works</summary><ul>
+      <li>A word is found inside longer words: <span lang="ml">ന്യൂട്ടൻ</span> finds <span lang="ml">ന്യൂട്ടന്റെ</span>. For a word whose ending changes, search its first part: <span lang="ml">കോട്ടയ</span> finds <span lang="ml">കോട്ടയം</span> and <span lang="ml">കോട്ടയത്ത്</span>.</li>
+      <li>Old and new spellings are the same: <span lang="ml">ൻറ</span> and <span lang="ml">ന്റ</span>; a chillu such as <span lang="ml">ൻ</span> and <span lang="ml">ന്‍</span>; <span lang="ml">ൌ</span> and <span lang="ml">ൗ</span>; <span lang="ml">ആണു്</span> and <span lang="ml">ആണ്</span>. Joiners (ZWJ, ZWNJ) are ignored; English ignores capitals.</li>
+      <li>Several words find the lines that have all of them; "words in quotes" must stand together.</li>
+      <li>Each line is searched on its own: a word broken across two lines is not found.</li>
+    </ul></details>
+  </form>
+  <div class="results-heading" id="head" hidden>
+    <p id="status" role="status" aria-live="polite"></p>
+    <span class="progress" id="progress" aria-hidden="true"></span>
+    <label id="sort-wrap" hidden>Order<select id="sort"><option value="hits">Most lines found</option><option value="old">Oldest first</option><option value="new">Newest first</option><option value="title">Title</option></select></label>
+  </div>
+  <section class="block" id="cat" aria-labelledby="h-cat" hidden>
+    <h2 id="h-cat">In the catalogue<span class="n" id="cat-n"></span></h2>
+    <p class="note">Titles and authors. <a id="cat-lib" href="../library/">Show these in the library</a></p>
+    <ul class="cat-list" id="cat-list"></ul>
+  </section>
+  <section class="block" id="txt" aria-labelledby="h-txt" hidden>
+    <h2 id="h-txt">In the text<span class="n" id="txt-n"></span></h2>
+    <div id="groups"></div>
+    <button type="button" class="btn more-books" id="more-books" hidden></button>
+  </section>
+  <section class="empty" id="empty" hidden></section>
+</main>
+<script>
+(function () {
+  const F = window.GpuraFind, esc = F.esc, $ = id => document.getElementById(id);
+  const S = window.GpuraSite || {};
+  const BOOKS_SHOWN = 20, LINES_SHOWN = 3, LINES_KEPT = 50;
+  const ML = /[ഀ-ൿ]/;
+  const lang = s => ML.test(s || '') ? ' lang="ml"' : '';
+  const year = y => { const m = /\d{4}/.exec(y || ''); return m ? +m[0] : null; };
+  const pnum = id => parseInt(String(id).slice(1), 10);
+  const fmt = n => n.toLocaleString('en-IN');
+  const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+  let run = 0, state = null;
+
+  const EXAMPLES = ['കോട്ടയം', 'ന്യൂട്ടൻ', 'വൂൾസ്തോർപ്പ്', 'തിരുവിതാംകൂർ', 'Newton', 'Travancore'];
+  function showEmpty(html) {
+    $('empty').innerHTML = html + `<p>Try:</p><div class="chips">${EXAMPLES.map(x => `<a href="?q=${encodeURIComponent(x)}"${lang(x)}>${esc(x)}</a>`).join('')}</div>`;
+    $('empty').hidden = false;
+  }
+
+  function cover(b) { return b.c ? (/^https?:/.test(b.c) ? b.c : '../' + b.c) : ''; }
+  function catalogue(books, ts) {
+    return books.filter(b => F.matches(F.norm([b.t, b.te, b.a, b.am, b.b].filter(Boolean).join(' | ')), ts));
+  }
+
+  async function search(q, push) {
+    const me = ++run;
+    $('q').value = q;
+    const hq = document.getElementById('site-q'); if (hq) hq.value = q;
+    if (push !== false) {
+      const u = new URL(location.href); if (q) u.searchParams.set('q', q); else u.searchParams.delete('q');
+      if (u.href !== location.href) history[push === 'replace' ? 'replaceState' : 'pushState'](null, '', u);
+    }
+    document.title = (q ? `${q} · ` : '') + 'Search · Gpura Corpus';
+    ['cat', 'txt', 'empty'].forEach(id => { $(id).hidden = true; });
+    $('more-books').hidden = true;
+    const ts = F.terms(q);
+    if (!q.trim()) { $('head').hidden = true; showEmpty('<p>Type a word and press Enter.</p>'); return; }
+    $('head').hidden = false; $('sort-wrap').hidden = true;
+    if (F.tooShort(ts)) { $('status').textContent = `Type at least ${F.MIN} letters.`; $('progress').textContent = ''; return; }
+    $('status').textContent = 'Searching…';
+    const t0 = performance.now();
+    let res;
+    try {
+      res = await F.searchAll(ts, { limit: LINES_KEPT, onProgress: (d, n) => { if (me === run) $('progress').textContent = `${d} of ${n} books`; } });
+    } catch (e) {
+      if (me !== run) return;
+      $('status').textContent = 'The search index could not be loaded: ' + e.message + '.';
+      $('progress').textContent = '';
+      return;
+    }
+    if (me !== run) return;
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    const cat = catalogue(res.books, ts);
+    const lines = res.results.reduce((a, r) => a + r.count, 0);
+    state = { q, ts, results: res.results, shown: BOOKS_SHOWN };
+    $('progress').textContent = `${res.books.length} books searched in ${secs} s`;
+    const failed = res.failed.length ? ` ${plural(res.failed.length, 'book', 'books')} could not be searched (${res.failed.map(b => esc(b.te || b.b)).join(', ')}).` : '';
+    if (!lines && !cat.length) {
+      $('status').innerHTML = `Nothing found for “<span${lang(q)}>${esc(q)}</span>”.${failed}`;
+      showEmpty('<p>Check the spelling, or try a shorter part of the word: the text was made by machine and has reading errors, and a word broken across two lines is not found.</p>');
+      return;
+    }
+    $('status').innerHTML = `<strong>${plural(lines, 'line', 'lines')}</strong> in ${plural(res.results.length, 'book', 'books')}` +
+      (cat.length ? ` and ${plural(cat.length, 'book', 'books')} by title or author` : '') + ` for “<span${lang(q)}>${esc(q)}</span>”.${failed}`;
+    if (cat.length) {
+      $('cat-n').textContent = cat.length;
+      $('cat-lib').href = '../library/?q=' + encodeURIComponent(q);
+      $('cat-list').innerHTML = cat.map(b => `<li><a href="../book/?b=${encodeURIComponent(b.b)}"${lang(b.t)}>${F.mark(b.t || b.te || b.b, ts)}</a>` +
+        `<span class="meta">${[b.te && b.te !== b.t ? F.mark(b.te, ts) : '', b.am ? `<span lang="ml">${F.mark(b.am, ts)}</span>` : '', b.a ? F.mark(b.a, ts) : '', b.y ? esc(b.y) : ''].filter(Boolean).join(' · ')}</span></li>`).join('');
+      $('cat').hidden = false;
+    }
+    if (res.results.length) {
+      $('txt-n').textContent = plural(lines, 'line', 'lines');
+      $('sort-wrap').hidden = res.results.length < 2;
+      renderGroups();
+      $('txt').hidden = false;
+    }
+  }
+
+  function sorted() {
+    const by = $('sort').value, r = state.results.slice();
+    const yr = x => year(x.book.y);
+    if (by === 'old') r.sort((a, b) => (yr(a) ?? 9999) - (yr(b) ?? 9999) || b.count - a.count);
+    else if (by === 'new') r.sort((a, b) => (yr(b) ?? 0) - (yr(a) ?? 0) || b.count - a.count);
+    else if (by === 'title') r.sort((a, b) => String(a.book.te || a.book.t).localeCompare(String(b.book.te || b.book.t)));
+    else r.sort((a, b) => b.count - a.count || String(a.book.b).localeCompare(b.book.b));
+    return r;
+  }
+  function hitLink(r, h) {
+    const href = `../read/?b=${encodeURIComponent(r.book.b)}&q=${encodeURIComponent(state.q)}#${encodeURIComponent(h.id)}`;
+    return `<li><a href="${href}"><span class="pg">p. ${pnum(h.page)}${h.printed ? `<small>printed ${esc(h.printed)}</small>` : ''}</span>` +
+      `<span class="snip reading"${lang(h.text)}>${F.mark(h.text, state.ts)}</span></a></li>`;
+  }
+  function group(r, all) {
+    const b = r.book, item = encodeURIComponent(b.b), hits = all ? r.hits : r.hits.slice(0, LINES_SHOWN);
+    const title = b.t || b.te || b.b;
+    const sub = [b.te && b.te !== b.t ? b.te : '', b.a, b.y].filter(Boolean).map(esc).join(' · ');
+    const readAll = `../read/?b=${item}&q=${encodeURIComponent(state.q)}#${encodeURIComponent(r.hits[0].id)}`;
+    let acts = '';
+    if (!all && r.count > LINES_SHOWN) acts += `<button type="button" class="linkish" data-expand="${esc(b.b)}" aria-label="Show ${Math.min(r.count, LINES_KEPT)} lines found in ${esc(b.te || title)}">Show ${r.count > LINES_KEPT ? `the first ${LINES_KEPT} of ` : 'all '}${fmt(r.count)} lines</button>`;
+    if (r.count > (all ? LINES_KEPT : LINES_SHOWN)) acts += `<a href="${readAll}">All ${fmt(r.count)} in the reader</a>`;
+    return `<article class="hit-book" data-b="${esc(b.b)}">
+      <a href="../book/?b=${item}" tabindex="-1" aria-hidden="true">${cover(b) ? `<img class="thumb" src="${esc(cover(b))}" alt="" loading="lazy">` : '<span class="thumb"></span>'}</a>
+      <div><h3><a href="../book/?b=${item}"${lang(title)}>${esc(title)}</a></h3>
+        <p class="meta">${sub ? sub + ' · ' : ''}<strong>${plural(r.count, 'line', 'lines')}</strong> on ${plural(r.pages, 'page', 'pages')}</p>
+        <ol class="kwic">${hits.map(h => hitLink(r, h)).join('')}</ol>
+        ${acts ? `<div class="acts">${acts}</div>` : ''}</div></article>`;
+  }
+  function renderGroups() {
+    const list = sorted(), shown = list.slice(0, state.shown);
+    $('groups').innerHTML = shown.map(r => group(r, false)).join('');
+    const left = list.length - shown.length;
+    $('more-books').hidden = left <= 0;
+    $('more-books').textContent = left <= BOOKS_SHOWN ? `Show the other ${plural(left, 'book', 'books')}` : `Show ${BOOKS_SHOWN} more books (${left} not shown)`;
+  }
+  $('groups').addEventListener('click', e => {
+    const btn = e.target.closest('[data-expand]');
+    if (!btn) return;
+    const r = state.results.find(x => x.book.b === btn.dataset.expand);
+    const art = btn.closest('.hit-book');
+    art.outerHTML = group(r, true);
+    const again = $('groups').querySelector(`.hit-book[data-b="${CSS.escape(r.book.b)}"] .kwic li:nth-child(${LINES_SHOWN + 1}) a`);
+    again?.focus();
+  });
+  $('more-books').addEventListener('click', () => {
+    const first = state.shown;
+    state.shown += BOOKS_SHOWN; renderGroups();
+    $('groups').children[first]?.querySelector('h3 a')?.focus();
+  });
+  $('sort').addEventListener('change', () => { if (state) renderGroups(); });
+  $('form').addEventListener('submit', e => { e.preventDefault(); search($('q').value.trim()); });
+  // the header's search field, on this page: search here without reloading
+  document.addEventListener('submit', e => {
+    if (e.target.closest('.site-header form')) { e.preventDefault(); search((e.target.querySelector('input[name=q]') || {}).value?.trim() || ''); }
+  });
+  addEventListener('popstate', () => search(new URLSearchParams(location.search).get('q') || '', false));
+  search((new URLSearchParams(location.search).get('q') || '').trim(), false);
+  if (!$('q').value) $('q').focus();
+})();
+</script>
+</body>
+</html>

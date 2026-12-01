@@ -285,7 +285,7 @@ def ensure_images(item):
 
 
 def book_index():
-    """docs/specimen/index.json: every book on the site, read by docs/nav.js for the Books menu."""
+    """docs/specimen/index.json: every book on the site (the library reads it), then the search index."""
     def facet(m, k):     # library filters: the item's own record first (curated books have them only there)
         f = REPO / "items" / m["item"] / "item.json"
         return (json.loads(f.read_text(encoding="utf-8")).get(k) if f.exists() else None) or m.get(k)
@@ -302,13 +302,19 @@ def book_index():
             cw = json.loads(cd.read_text(encoding="utf-8")).get("width") if cd.exists() else None
             cover_url = m["image_base"] + f"{int(cv):04d}" + scan_suffix(cw, 400)
         books.append({"item": m["item"], "title": m.get("title"), "title_en": m.get("title_en"), "date": m.get("date"),
-                      "author": m.get("author"), "pages": len(m.get("pages", [])), "pages_total": m.get("pages_total"),
+                      "author": m.get("author"), **({"author_ml": m["author_ml"]} if m.get("author_ml") else {}),
+                      "pages": len(m.get("pages", [])), "pages_total": m.get("pages_total"),
                       "automatic": auto, "cover": sm.get("cover"), "lines": sm.get("lines"), "sources": sm.get("sources"),
                       **({"cover_url": cover_url, "image_base": m["image_base"]} if cover_url else {}),
                       **{k: v for k in ("kind", "period", "language_group", "languages") if (v := facet(m, k))}})
     books.sort(key=lambda b: (b["automatic"], b["item"]))
     (REPO / "docs" / "specimen" / "index.json").write_text(json.dumps(books, ensure_ascii=False, indent=1) + "\n",
                                                           encoding="utf-8", newline="\n")
+    # the site's full-text search index (docs/search/data/), from the books just listed
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("search_index", PIPE / "tools" / "search_index.py")
+    si = importlib.util.module_from_spec(spec); spec.loader.exec_module(si)
+    si.build(REPO)
 
 
 def main():

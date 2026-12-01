@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Serif+Malayalam:wght@400;700&display=swap">
 <link rel="stylesheet" href="../site.css">
 <script src="../nav.js"></script>
+<script src="../search/find.js"></script>
 <style>
 /* Layout: the site header scrolls away (not sticky here); a one-line book header; then the reader fills the rest
    of the window: contents on the left (a chapter select on narrow screens), and on the right a compact toolbar
@@ -82,6 +83,26 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .rd-foot a,.rd-foot button{white-space:nowrap}
 .rd-foot button{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;font-size:inherit}
 .legend-flag{display:inline-block;width:1.6em;border-bottom:2px dotted var(--unsure);vertical-align:middle}
+/* search in this book: a bar under the toolbar (field, "3 of 17", previous, next, list, close) and the list of lines
+   found; matches are marked in the text and their lines filled on the scan */
+.rd-find{border-bottom:1px solid var(--border);background:var(--card)}
+.find-bar{display:flex;align-items:center;gap:4px;padding:6px 12px}
+.find-bar input{flex:1 1 auto;min-width:0;max-width:26rem;min-height:2.25rem}
+.find-count{font-size:var(--text-8);color:var(--muted-foreground);white-space:nowrap;padding-inline:6px;min-width:5.5em}
+.find-bar .btn.small{min-height:2.25rem}
+.find-list{list-style:none;margin:0;padding:0 0 6px;max-height:min(30vh,260px);overflow:auto;border-top:1px solid var(--border)}
+.find-list:empty{display:none}
+.find-list a{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:10px;padding:3px 12px;text-decoration:none;color:var(--foreground)}
+.find-list a:hover{background:var(--hover)}
+.find-list a[aria-current]{background:var(--hl);box-shadow:inset 3px 0 0 var(--primary)}
+.find-list .pg{font-size:var(--text-8);color:var(--muted-foreground);padding-top:.3em;line-height:1.35}
+.find-list .pg small{display:block;font-size:inherit}
+.find-list .snip{overflow-wrap:anywhere;line-height:1.7}
+.find-list .more{padding:6px 12px;font-size:var(--text-8);color:var(--muted-foreground)}
+.find-list mark,.rd-text mark{background:var(--mark);color:inherit;border-radius:2px}
+.rd-scan svg rect.hit{fill:var(--mark)}
+.rd-scan svg rect.hit.sel{fill:color-mix(in srgb,var(--primary) 22%,transparent)}
+#find-btn[aria-expanded=true]{background:var(--hover);box-shadow:inset 0 -2px 0 var(--primary)}
 @media (max-width:1000px){
   .layout{grid-template-columns:minmax(0,1fr)}
   .toc{display:none}
@@ -91,13 +112,15 @@ body{display:flex;flex-direction:column;min-height:100vh}
   .reader-head{padding-block:6px}
   .reader-head h1 small{display:none}
   .reader-head .links{font-size:var(--text-8)}
-  .rd-toolbar{flex-wrap:wrap;gap:6px;padding:6px 8px}
+  .rd-toolbar{flex-wrap:wrap;gap:4px;padding:6px 8px}
   .rd-pager{flex:1 1 0}
   .rd-pager select{flex:1 1 0;min-width:0;max-width:none;padding:0 1.1rem 0 .4rem}
   .rd-pager .icon-btn{min-width:2rem}
-  .rd-toolbar .seg button{padding:.25rem .5rem}
+  .rd-toolbar .seg button{padding:.25rem .4rem}
   .rd-toolbar .hide-sm{display:none}
   .more-btn{display:inline-flex}
+  .more-btn svg{display:none}
+  #find-btn{min-width:2rem}
   .rd-more{display:none}
   .rd-toolbar.more-open .rd-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;flex-basis:100%}
   .rd-more .spacer{display:none}
@@ -108,6 +131,10 @@ body{display:flex;flex-direction:column;min-height:100vh}
   .rd-scan .page{width:calc(100% - 16px);margin:8px auto}
   .rd-foot{flex-wrap:nowrap;overflow-x:auto;padding-inline:8px;gap:12px}
   .rd-foot .spacer{display:none}
+  .find-bar{padding:6px 8px;gap:2px}
+  .find-count{min-width:0;padding-inline:4px}
+  .find-list{max-height:24vh}
+  .find-list a{grid-template-columns:3.6rem minmax(0,1fr);gap:8px;padding-inline:8px}
 }
 </style>
 </head>
@@ -135,6 +162,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
       <span class="seg" role="group" aria-label="View">
         <button type="button" data-view="scan">Scan</button><button type="button" data-view="both">Both</button><button type="button" data-view="text">Text</button>
       </span>
+      <button type="button" class="icon-btn" id="find-btn" aria-expanded="false" aria-controls="rd-find" aria-label="Search in this book" title="Search in this book (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button>
       <button type="button" class="btn more-btn" id="more" aria-expanded="false" aria-controls="rd-more">More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="rd-more" id="rd-more">
         <span id="lipi-seg"></span>
@@ -142,6 +170,19 @@ body{display:flex;flex-direction:column;min-height:100vh}
         <span class="spacer"></span>
         <select id="chap" aria-label="Chapter"></select>
       </div>
+    </div>
+    <div class="rd-find" id="rd-find" hidden>
+      <form class="find-bar" id="find-form" role="search" aria-label="Search in this book">
+        <label class="visually-hidden" for="find-q">Search in this book</label>
+        <input type="search" id="find-q" placeholder="Search in this book" autocomplete="off" spellcheck="false" aria-describedby="find-help">
+        <span class="find-count" id="find-count" aria-live="polite"></span>
+        <button type="button" class="icon-btn" id="find-prev" aria-label="Previous line found" title="Previous line found (Shift+Enter or ↑)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+        <button type="button" class="icon-btn" id="find-next" aria-label="Next line found" title="Next line found (Enter or ↓)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="btn small" id="find-list-btn" aria-expanded="true" aria-controls="find-list">List</button>
+        <button type="button" class="icon-btn" id="find-close" aria-label="Close search in this book" title="Close (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <span class="visually-hidden" id="find-help">Matches old and new spellings and words inside longer words. Enter or Down arrow: next line found; Shift+Enter or Up arrow: previous; Escape: close.</span>
+      </form>
+      <ol class="find-list" id="find-list" aria-label="Lines found in this book"></ol>
     </div>
     <div class="rd-body" id="body" data-view="both">
       <div class="rd-scan show-boxes" id="scanbox" tabindex="0" aria-label="Scan"><div class="page"><img id="img" alt=""><svg id="svg" aria-hidden="true"></svg></div></div>
@@ -216,6 +257,10 @@ body{display:flex;flex-direction:column;min-height:100vh}
   const chapterOf = p => { let c = ''; for (const t of b.toc) if (ids.indexOf(t.page) <= ids.indexOf(p)) c = t.page; return c; };
   const isFlag = l => l.unclear || l.src === 'tesseract' || l.src === 'ai';
   let cur = null, d = null, selId = null;
+  // search in this book (its state; the code follows show())
+  const F = window.GpuraFind;
+  let fq = '', fts = [], hits = [], hitAt = -1, found = new Set(), frun = 0;
+  const hl = l => found.has(l.id) ? F.mark(l.text, fts) : esc(l.text);     // a line found: its matches marked
   let view = phone.matches ? 'text' : 'both';
 
   function setView(v) {
@@ -242,6 +287,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
     text.querySelectorAll('.rd-line[aria-current]').forEach(e => { e.removeAttribute('aria-current'); e.tabIndex = -1; });
     text.querySelectorAll('.strip').forEach(e => e.remove());
     selId = id;
+    syncHit(id);
     if (!id) return;
     const t = text.querySelector(`.rd-line[data-id="${id}"]`), r = svg.querySelector(`rect[data-id="${id}"]`), l = lineOf(id);
     if (t) {          // roving tabindex: the selected line is the one Tab reaches in the text
@@ -269,7 +315,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
     let n = 0;
     text.innerHTML = `<div class="page-text"><p class="page-no ui">${esc(label(byId[p]))}</p>` + regs.map(r => `<div class="region ${esc(r.type)}">` + r.lines.map(l => {
       const f = isFlag(l);
-      return `<span class="rd-line${f ? ' flag' : ''}" data-id="${l.id}" tabindex="${n++ ? -1 : 0}" title="${l.id} · ${esc(SRC[l.src] || l.src)}${l.unclear ? ' · uncertain' : ''}">${esc(l.text) || '&nbsp;'}</span>`;
+      return `<span class="rd-line${f ? ' flag' : ''}" data-id="${l.id}" tabindex="${n++ ? -1 : 0}" title="${l.id} · ${esc(SRC[l.src] || l.src)}${l.unclear ? ' · uncertain' : ''}">${hl(l) || '&nbsp;'}</span>`;
     }).join('') + '</div>').join('') + '</div>';
     return n;
   }
@@ -277,7 +323,8 @@ body{display:flex;flex-direction:column;min-height:100vh}
     svg.setAttribute('viewBox', `0 0 ${d.width} ${d.height}`);
     svg.innerHTML = (d.regions || []).flatMap(r => r.lines.map(l => {
       const [x, y, w, h] = l.bbox;
-      return `<rect data-id="${l.id}" x="${x}" y="${y}" width="${w}" height="${h}"${isFlag(l) ? ' class="flag"' : ''}><title>${esc(l.text)}</title></rect>`;
+      const cls = [isFlag(l) ? 'flag' : '', found.has(l.id) ? 'hit' : ''].filter(Boolean).join(' ');
+      return `<rect data-id="${l.id}" x="${x}" y="${y}" width="${w}" height="${h}"${cls ? ` class="${cls}"` : ''}><title>${esc(l.text)}</title></rect>`;
     })).join('');
   }
   function foot(p, n) {
@@ -294,7 +341,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 
   async function show(p, line) {
     if (!byId[p]) p = ids[0];
-    cur = p; selId = null;
+    cur = p; selId = null; syncHit(null);
     img.onload = null;
     const i = ids.indexOf(p);
     sel.value = p; chap.value = chapterOf(p);
@@ -365,6 +412,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
     // [ and ] page from anywhere; arrow keys only with focus in the scan or text, or on the page itself
     // (not in the contents list, the toolbar or the site header, where they keep their usual job)
     const arrows = t === document.body || t === document.documentElement || !!t.closest('.rd-body');
+    if (e.key === '/' && F) { e.preventDefault(); openFind(); return; }
     if (e.key === '[' || (e.key === 'ArrowLeft' && arrows)) { e.preventDefault(); go(-1); }
     else if (e.key === ']' || (e.key === 'ArrowRight' && arrows)) { e.preventDefault(); go(1); }
     else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && arrows) {
@@ -382,11 +430,133 @@ body{display:flex;flex-direction:column;min-height:100vh}
     else if (h.includes('_') && h !== selId) select(h, 'link');
   });
   window.addEventListener('resize', () => { if (selId && view === 'text') select(selId, 'text'); });
+
+  // ---- search in this book: the book's shard of the search index, with the site's matching rules (search/find.js) ----
+  const findBox = $('rd-find'), fin = $('find-q'), fcount = $('find-count'), flist = $('find-list'), fbtn = $('find-btn');
+  const MAX_LIST = 500;
+  const fmtN = n => n.toLocaleString('en-IN');
+  function setQueryParam(q) {      // ?q= keeps the search with the page's link (and the marks after a reload)
+    const u = new URL(location.href);
+    if (q) u.searchParams.set('q', q); else u.searchParams.delete('q');
+    if (u.href !== location.href) history.replaceState(null, '', u);
+  }
+  function repaint() {             // the page on screen again, with or without marks, keeping its selected line
+    if (!d || !cur) return;
+    const keep = selId;
+    renderText(cur); renderBoxes();
+    if (keep) select(keep, 'text');
+  }
+  async function runFind(q, jump) {
+    const me = ++frun;
+    fq = q; fts = F ? F.terms(q) : [];
+    hits = []; hitAt = -1; found = new Set();
+    setQueryParam(q.trim());
+    if (!q.trim() || !F || F.tooShort(fts)) {
+      fts = []; flist.innerHTML = ''; repaint();
+      fcount.textContent = !q.trim() ? '' : !F ? 'Search is not available' : `Type at least ${F.MIN} letters`;
+      return;
+    }
+    fcount.textContent = 'Searching…';
+    let s;
+    try { s = await F.shard(item); }
+    catch (e) { if (me === frun) { fts = []; fcount.textContent = 'Search is not available for this book'; repaint(); } return; }
+    if (me !== frun) return;
+    hits = F.searchShard(s, fts).hits;
+    found = new Set(hits.map(h => h.id));
+    flist.innerHTML = hits.slice(0, MAX_LIST).map((h, i) => `<li><a href="#${esc(h.id)}" data-i="${i}"><span class="pg">p. ${pnum(h.page)}${h.printed ? `<small>printed ${esc(h.printed)}</small>` : ''}</span><span class="snip reading"${/[ഀ-ൿ]/.test(h.text) ? ' lang="ml"' : ''}>${F.mark(h.text, fts)}</span></a></li>`).join('') +
+      (hits.length > MAX_LIST ? `<li class="more">The first ${MAX_LIST} of ${fmtN(hits.length)} lines are listed; Enter goes on through all of them.</li>` : '');
+    fcount.textContent = hits.length ? `${fmtN(hits.length)} ${hits.length === 1 ? 'line' : 'lines'}` : 'Not found';
+    repaint();
+    const at = hits.findIndex(h => h.id === (selId || location.hash.slice(1)));
+    if (at >= 0) markHit(at);
+    else if (jump && hits.length) goHit(nextFrom(1));
+  }
+  // The next line found after (dir 1) or before (dir -1) where the reader is now: the selected line, or else the top
+  // of the page on screen. Works from the reader's position, so paging or choosing a line by hand moves it too.
+  function nextFrom(dir) {
+    const n = hits.length, at = hits.findIndex(h => h.id === selId);
+    if (at >= 0) return (at + dir + n) % n;
+    const pi = ids.indexOf(cur), order = [...text.querySelectorAll('.rd-line')].map(x => x.dataset.id);
+    const li = selId ? order.indexOf(selId) : -1;
+    const rel = h => { const p = ids.indexOf(h.page); return p !== pi ? (p - pi) * 1e6 : order.indexOf(h.id) - li; };
+    if (dir > 0) { const i = hits.findIndex(h => rel(h) > 0); return i >= 0 ? i : 0; }
+    for (let i = n - 1; i >= 0; i--) if (rel(hits[i]) < 0) return i;
+    return n - 1;
+  }
+  // keep "3 of 17" and the list in step with the selected line, however it was chosen
+  function syncHit(id) {
+    if (!hits.length) return;
+    const i = id ? hits.findIndex(h => h.id === id) : -1;
+    if (i >= 0) { if (i !== hitAt) markHit(i); return; }
+    hitAt = -1;
+    flist.querySelectorAll('a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
+    fcount.textContent = `${fmtN(hits.length)} ${hits.length === 1 ? 'line' : 'lines'}`;
+  }
+  function markHit(i) {
+    hitAt = i;
+    fcount.textContent = `${fmtN(i + 1)} of ${fmtN(hits.length)}`;
+    flist.querySelectorAll('a[aria-current]').forEach(a => a.removeAttribute('aria-current'));
+    const a = flist.querySelector(`a[data-i="${i}"]`);
+    if (a) {
+      a.setAttribute('aria-current', 'true');
+      const top = a.offsetTop - flist.offsetTop;      // keep it in view inside the list only, never scroll the page
+      if (top < flist.scrollTop || top + a.offsetHeight > flist.scrollTop + flist.clientHeight) flist.scrollTop = top - flist.clientHeight / 3;
+    }
+  }
+  function goHit(i) {
+    if (!hits.length) return;
+    const h = hits[i];
+    markHit(i);
+    if (location.hash !== '#' + h.id) history.replaceState(null, '', '#' + h.id);
+    if (h.page !== cur) show(h.page, h.id); else select(h.id, 'link');
+  }
+  function step(dir) {
+    if (fin.value.trim() !== fq.trim()) { runFind(fin.value, true); return; }
+    if (hits.length) goHit(nextFrom(dir));
+  }
+  function openFind() {
+    findBox.hidden = false; fbtn.setAttribute('aria-expanded', 'true'); fit();
+    fin.focus(); fin.select();
+    if (fin.value.trim() && fin.value !== fq) runFind(fin.value, false);
+  }
+  let timer = null;                // the field's search-as-you-type, 250 ms after the last key
+  function closeFind() {
+    findBox.hidden = true; fbtn.setAttribute('aria-expanded', 'false');
+    clearTimeout(timer); frun++; fq = ''; fts = []; hits = []; hitAt = -1; found = new Set(); flist.innerHTML = ''; fcount.textContent = '';
+    setQueryParam(''); repaint(); fbtn.focus();
+  }
+  if (F) {
+    fbtn.addEventListener('click', () => { if (findBox.hidden) openFind(); else closeFind(); });
+    fin.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => runFind(fin.value, false), 250); });
+    $('find-form').addEventListener('submit', e => { e.preventDefault(); clearTimeout(timer); step(1); });
+    fin.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); clearTimeout(timer); step(-1); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); clearTimeout(timer); step(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); clearTimeout(timer); step(-1); }
+    });
+    $('find-next').addEventListener('click', () => step(1));
+    $('find-prev').addEventListener('click', () => step(-1));
+    $('find-close').addEventListener('click', closeFind);
+    $('find-list-btn').addEventListener('click', e => {
+      const open = flist.hidden; flist.hidden = !open; e.currentTarget.setAttribute('aria-expanded', String(open));
+    });
+    findBox.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeFind(); } });
+    flist.addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if (a) { e.preventDefault(); goHit(+a.dataset.i); } });
+    flist.addEventListener('keydown', e => {
+      const a = e.target.closest('a[data-i]');
+      if (!a || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+      e.preventDefault();
+      const all = [...flist.querySelectorAll('a[data-i]')], k = all.indexOf(a) + (e.key === 'ArrowDown' ? 1 : -1);
+      if (all[k]) all[k].focus();
+    });
+  } else fbtn.hidden = true;
   setView(view);
   const sh = document.querySelector('.site-header');
   if (sh) ro?.observe(sh);
   fit();
   const h = /^p\d+(_|$)/.test(location.hash.slice(1)) ? location.hash.slice(1) : '';
+  const q0 = (new URLSearchParams(location.search).get('q') || '').trim();
+  if (q0 && F) { fin.value = q0; findBox.hidden = false; fbtn.setAttribute('aria-expanded', 'true'); fit(); runFind(q0, !h.includes('_')); }
   show(h.split('_')[0] || (b.toc[0] && b.toc[0].page) || ids[0], h);
 })().catch(e => { document.getElementById('text').innerHTML = '<p class="no-text ui">Could not load this book: ' + String(e.message).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</p>'; });
 </script>
