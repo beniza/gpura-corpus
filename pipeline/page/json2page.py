@@ -88,6 +88,8 @@ def line_comments(line):
             out.append(f"[{f['type']} {f['start']}-{f['end']}] {f['note']}")
     if line.get("hyphen_end"):
         out.append("[hyphen_end] last word continues on the next line without a printed hyphen")
+    if line.get("reread"):
+        out.append(f"[reread] {line['reread']}")
     return " | ".join(out) or None
 
 
