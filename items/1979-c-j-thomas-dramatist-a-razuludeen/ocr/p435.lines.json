@@ -74,21 +74,21 @@
    "orientation": 0,
    "bbox": [
     482,
-    813,
-    2055,
-    288
+    696,
+    2218,
+    405
    ],
    "polygon": [
     [
      482,
-     813
+     696
     ],
     [
-     2537,
-     813
+     2700,
+     696
     ],
     [
-     2537,
+     2700,
      1101
     ],
     [
@@ -98,6 +98,40 @@
    ],
    "reading_order": 2,
    "lines": [
+    {
+     "id": "p435_r02_l000a",
+     "bbox": [
+      488,
+      696,
+      2212,
+      74
+     ],
+     "baseline": [
+      [
+       488,
+       753
+      ],
+      [
+       2700,
+       753
+      ]
+     ],
+     "text_tesseract": "പേടങ്ുമജലും ‘ead’ അടകര്‍്ടരിലെ മമമലും ഭാകകൊടട ഭിയരെർകിലും ൭",
+     "conf": 0.381,
+     "text": "പെ‌ങ്ങളും 'അവർ' സടകരീതിലെ അമ്മയും ഭാഷകൊടിട ഭിനരാണെകിലും,",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 56,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 56.7)."
+      }
+     ],
+     "match": 56.7,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading «പെടങ്ുമജലും ‘and’ തടകര്‍ടീലെ മമ്മലും cece <dnmendaly ൦» matched no line; the Tesseract reading kept with this line is the second one."
+    },
     {
      "id": "p435_r02_l001",
      "bbox": [
@@ -679,11 +713,6 @@
    "source": "gpura"
   },
   {
-   "text": "പെ‌ങ്ങളും 'അവർ' സടകരീതിലെ അമ്മയും ഭാഷകൊടിട ഭിനരാണെകിലും,",
-   "archive_line": 4,
-   "source": "gpura"
-  },
-  {
    "text": "3.",
    "archive_line": 8,
    "source": "gpura"
@@ -730,6 +759,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

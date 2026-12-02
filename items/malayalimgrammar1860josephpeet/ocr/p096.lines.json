@@ -145,27 +145,27 @@
    "production": "printed",
    "orientation": 0,
    "bbox": [
-    311,
+    142,
     112,
-    289,
-    23
+    782,
+    81
    ],
    "polygon": [
     [
-     311,
+     142,
      112
     ],
     [
-     600,
+     924,
      112
     ],
     [
-     600,
-     135
+     924,
+     193
     ],
     [
-     311,
-     135
+     142,
+     193
     ]
    ],
    "reading_order": 3,
@@ -201,6 +201,40 @@
        "note": "No line in Gpura's text matches this printed line; the reading is raw Tesseract output."
       }
      ]
+    },
+    {
+     "id": "p096_r03_l001a",
+     "bbox": [
+      142,
+      156,
+      782,
+      37
+     ],
+     "baseline": [
+      [
+       142,
+       181
+      ],
+      [
+       924,
+       181
+      ]
+     ],
+     "text_tesseract": "ഞാന്‍, &e സഹായിച്ചിരിക്കുന്, '. I bo. have assisted,",
+     "conf": 0.499,
+     "text": "ഞാൻ, &c. സഹായിച്ചിരിക്കുന്നു,",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 29,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 55.0)."
+      }
+     ],
+     "match": 55.0,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading «ഞാ൯, &൦ Muang desc, '. ' 7൦7256 assisted,» matched no line; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -1160,11 +1194,6 @@
  ],
  "unplaced": [
   {
-   "text": "ഞാൻ, &c. സഹായിച്ചിരിക്കുന്നു,",
-   "archive_line": 1,
-   "source": "gpura"
-  },
-  {
    "text": "സഹായിപ്പിൻ,",
    "archive_line": 8,
    "source": "gpura"
@@ -1301,6 +1330,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

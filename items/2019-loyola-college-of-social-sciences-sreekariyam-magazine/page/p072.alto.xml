@@ -29,15 +29,40 @@
     <LayoutTag ID="lt_page-number" TYPE="structure" LABEL="page-number" DESCRIPTION="PAGE TextRegion/@type=page-number"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p072_r01_l000a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-13 (end-exclusive) of TextLine p072_r01_l000a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 58.8)."/>
     <OtherTag ID="p072_r12_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-6 (end-exclusive) of TextLine p072_r12_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 53.3)."/>
   </Tags>
   <Layout>
     <Page ID="p072" PAGECLASS="content" PHYSICAL_IMG_NR="72" PRINTED_IMG_NR="70" WIDTH="2772" HEIGHT="3607" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p072_ps" HPOS="0" VPOS="0" WIDTH="2772" HEIGHT="3607">
-        <TextBlock ID="p072_r01" HPOS="708" VPOS="621" WIDTH="944" HEIGHT="68" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p072_r02">
+        <TextBlock ID="p072_r01" HPOS="364" VPOS="383" WIDTH="1288" HEIGHT="306" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p072_r02">
           <Shape>
-            <Polygon POINTS="708,621 1652,621 1652,689 708,689"/>
+            <Polygon POINTS="364,383 1652,383 1652,689 364,689"/>
           </Shape>
+          <TextLine ID="p072_r01_l000a" HPOS="711" VPOS="383" WIDTH="941" HEIGHT="156" BASELINE="711,507 1652,507" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="711,383 1652,383 1652,539 711,539"/>
+            </Shape>
+            <String ID="p072_r01_l000a_w001" CONTENT="SHINE" HPOS="711" VPOS="383" WIDTH="362" HEIGHT="156" TAGREFS="p072_r01_l000a_t01"/>
+            <SP HPOS="1073" VPOS="383" WIDTH="72" HEIGHT="156"/>
+            <String ID="p072_r01_l000a_w002" CONTENT="COLLEGE" HPOS="1145" VPOS="383" WIDTH="507" HEIGHT="156" TAGREFS="p072_r01_l000a_t01"/>
+          </TextLine>
+          <TextLine ID="p072_r01_l000b" HPOS="364" VPOS="629" WIDTH="245" HEIGHT="25" BASELINE="364,649 609,649" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="364,629 609,629 609,654 364,654"/>
+            </Shape>
+            <String ID="p072_r01_l000b_w001" CONTENT="ISO" HPOS="364" VPOS="629" WIDTH="57" HEIGHT="25"/>
+            <SP HPOS="421" VPOS="629" WIDTH="19" HEIGHT="25"/>
+            <String ID="p072_r01_l000b_w002" CONTENT="9001:2015" HPOS="439" VPOS="629" WIDTH="170" HEIGHT="25">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">5001:2015</ALTERNATIVE>
+            </String>
+          </TextLine>
+          <TextLine ID="p072_r01_l000c" HPOS="364" VPOS="651" WIDTH="248" HEIGHT="25" BASELINE="364,671 612,671" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="364,651 612,651 612,676 364,676"/>
+            </Shape>
+            <String ID="p072_r01_l000c_w001" CONTENT="CERTIFIED" HPOS="364" VPOS="651" WIDTH="248" HEIGHT="25"/>
+          </TextLine>
           <TextLine ID="p072_r01_l001" HPOS="708" VPOS="621" WIDTH="944" HEIGHT="68" BASELINE="708,675 1652,675" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="708,621 1652,621 1652,689 708,689"/>
@@ -53,9 +78,9 @@
             </String>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p072_r02" HPOS="325" VPOS="763" WIDTH="1324" HEIGHT="116" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p072_r03">
+        <TextBlock ID="p072_r02" HPOS="325" VPOS="763" WIDTH="1324" HEIGHT="284" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p072_r03">
           <Shape>
-            <Polygon POINTS="325,763 1649,763 1649,879 325,879"/>
+            <Polygon POINTS="325,763 1649,763 1649,1047 325,1047"/>
           </Shape>
           <TextLine ID="p072_r02_l001" HPOS="325" VPOS="763" WIDTH="1324" HEIGHT="50" BASELINE="325,803 1649,803" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -78,6 +103,30 @@
             <String ID="p072_r02_l002_w002" CONTENT="-" HPOS="1158" VPOS="828" WIDTH="30" HEIGHT="51"/>
             <SP HPOS="1188" VPOS="828" WIDTH="30" HEIGHT="51"/>
             <String ID="p072_r02_l002_w003" CONTENT="695571" HPOS="1217" VPOS="828" WIDTH="180" HEIGHT="51"/>
+          </TextLine>
+          <TextLine ID="p072_r02_l002a" HPOS="346" VPOS="956" WIDTH="906" HEIGHT="39" BASELINE="346,987 1252,987" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="346,956 1252,956 1252,995 346,995"/>
+            </Shape>
+            <String ID="p072_r02_l002a_w001" CONTENT="We" HPOS="346" VPOS="956" WIDTH="46" HEIGHT="39"/>
+            <SP HPOS="392" VPOS="956" WIDTH="23" HEIGHT="39"/>
+            <String ID="p072_r02_l002a_w002" CONTENT="offer" HPOS="416" VPOS="956" WIDTH="116" HEIGHT="39"/>
+            <SP HPOS="532" VPOS="956" WIDTH="23" HEIGHT="39"/>
+            <String ID="p072_r02_l002a_w003" CONTENT="regular" HPOS="555" VPOS="956" WIDTH="163" HEIGHT="39"/>
+            <SP HPOS="718" VPOS="956" WIDTH="23" HEIGHT="39"/>
+            <String ID="p072_r02_l002a_w004" CONTENT="full-time" HPOS="741" VPOS="956" WIDTH="209" HEIGHT="39"/>
+            <SP HPOS="950" VPOS="956" WIDTH="23" HEIGHT="39"/>
+            <String ID="p072_r02_l002a_w005" CONTENT="coaching" HPOS="973" VPOS="956" WIDTH="186" HEIGHT="39"/>
+            <SP HPOS="1159" VPOS="956" WIDTH="23" HEIGHT="39"/>
+            <String ID="p072_r02_l002a_w006" CONTENT="for" HPOS="1182" VPOS="956" WIDTH="70" HEIGHT="39"/>
+          </TextLine>
+          <TextLine ID="p072_r02_l002b" HPOS="549" VPOS="1008" WIDTH="492" HEIGHT="39" BASELINE="549,1039 1041,1039" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="549,1008 1041,1008 1041,1047 549,1047"/>
+            </Shape>
+            <String ID="p072_r02_l002b_w001" CONTENT="Degree" HPOS="549" VPOS="1008" WIDTH="174" HEIGHT="39"/>
+            <SP HPOS="723" VPOS="1008" WIDTH="29" HEIGHT="39"/>
+            <String ID="p072_r02_l002b_w002" CONTENT="programmes" HPOS="752" VPOS="1008" WIDTH="289" HEIGHT="39"/>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p072_r03" HPOS="344" VPOS="1162" WIDTH="954" HEIGHT="149" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p072_r04">

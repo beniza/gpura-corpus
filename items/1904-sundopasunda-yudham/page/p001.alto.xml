@@ -27,15 +27,22 @@
     <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p001_r01_l001a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-12 (end-exclusive) of TextLine p001_r01_l001a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 55.6)."/>
     <OtherTag ID="p001_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-21 (end-exclusive) of TextLine p001_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 44.4)."/>
   </Tags>
   <Layout>
     <Page ID="p001" PAGECLASS="content" PHYSICAL_IMG_NR="1" WIDTH="1595" HEIGHT="2472" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p001_ps" HPOS="0" VPOS="0" WIDTH="1595" HEIGHT="2472">
-        <TextBlock ID="p001_r01" HPOS="88" VPOS="1049" WIDTH="1264" HEIGHT="68" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r02">
+        <TextBlock ID="p001_r01" HPOS="80" VPOS="469" WIDTH="1274" HEIGHT="809" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r02">
           <Shape>
-            <Polygon POINTS="88,1049 1352,1049 1352,1117 88,1117"/>
+            <Polygon POINTS="80,469 1354,469 1354,1278 80,1278"/>
           </Shape>
+          <TextLine ID="p001_r01_l000a" HPOS="80" VPOS="469" WIDTH="1258" HEIGHT="70" BASELINE="80,538 1338,538" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="80,469 1338,469 1338,539 80,539"/>
+            </Shape>
+            <String ID="p001_r01_l000a_w001" CONTENT="സുന്ദൊപസുന്ദ" HPOS="80" VPOS="469" WIDTH="1258" HEIGHT="70"/>
+          </TextLine>
           <TextLine ID="p001_r01_l001" HPOS="88" VPOS="1049" WIDTH="1264" HEIGHT="68" BASELINE="88,1079 1352,1079" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="88,1049 1352,1049 1352,1117 88,1117"/>
@@ -43,6 +50,12 @@
             <String ID="p001_r01_l001_w001" CONTENT="ശ്രീകണ്ഠേശ്വരം" HPOS="88" VPOS="1049" WIDTH="590" HEIGHT="68"/>
             <SP HPOS="678" VPOS="1049" WIDTH="42" HEIGHT="68"/>
             <String ID="p001_r01_l001_w002" CONTENT="ജി.പത്മനാഭപിള്ള" HPOS="720" VPOS="1049" WIDTH="632" HEIGHT="68"/>
+          </TextLine>
+          <TextLine ID="p001_r01_l001a" HPOS="89" VPOS="1206" WIDTH="1265" HEIGHT="72" BASELINE="89,1271 1354,1271" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="89,1206 1354,1206 1354,1278 89,1278"/>
+            </Shape>
+            <String ID="p001_r01_l001a_w001" CONTENT="(ഗ്രന൧കത്ത3)" HPOS="89" VPOS="1206" WIDTH="1265" HEIGHT="72" TAGREFS="p001_r01_l001a_t01"/>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p001_r02" HPOS="0" VPOS="1521" WIDTH="1359" HEIGHT="44" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p001_r03">

@@ -945,14 +945,14 @@
    "production": "printed",
    "orientation": 0,
    "bbox": [
-    108,
+    107,
     685,
-    605,
-    53
+    606,
+    85
    ],
    "polygon": [
     [
-     108,
+     107,
      685
     ],
     [
@@ -961,11 +961,11 @@
     ],
     [
      713,
-     738
+     770
     ],
     [
-     108,
-     738
+     107,
+     770
     ]
    ],
    "reading_order": 13,
@@ -1002,6 +1002,40 @@
       }
      ],
      "match": 56.8
+    },
+    {
+     "id": "p125_r13_l001a",
+     "bbox": [
+      107,
+      738,
+      465,
+      32
+     ],
+     "baseline": [
+      [
+       107,
+       764
+      ],
+      [
+       572,
+       764
+      ]
+     ],
+     "text_tesseract": "അയന അഡ്‌ യയ അയ അണയാ അനന ൦ അ ടട ആട മഷിയും വെള്ളവും ഒകെ വറടിപ്ോയി.",
+     "conf": 0.38,
+     "text": "മഷിയും വെള്ളവും ഒക്കെ വറ്റിപോയി.",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 32,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 52.0)."
+      }
+     ],
+     "match": 52.0,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 6): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -1822,11 +1856,6 @@
  ],
  "unplaced": [
   {
-   "text": "മഷിയും വെള്ളവും ഒക്കെ വറ്റിപോയി.",
-   "archive_line": 8,
-   "source": "gpura"
-  },
-  {
    "text": "ലായ, തുടങ്ങിയുള്ള, or ആദി",
    "archive_line": 9,
    "source": "gpura"
@@ -1838,6 +1867,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

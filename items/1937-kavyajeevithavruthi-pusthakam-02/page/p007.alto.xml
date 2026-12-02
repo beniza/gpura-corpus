@@ -30,6 +30,7 @@
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
     <OtherTag ID="p007_r03_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-16 (end-exclusive) of TextLine p007_r03_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
     <OtherTag ID="p007_r07_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-17 (end-exclusive) of TextLine p007_r07_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
+    <OtherTag ID="p007_r09_l001a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-4 (end-exclusive) of TextLine p007_r09_l001a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 46.2)."/>
   </Tags>
   <Layout>
     <Page ID="p007" PAGECLASS="content" PHYSICAL_IMG_NR="7" WIDTH="2249" HEIGHT="3690" PROCESSINGREFS="proc_ocr proc_conv">
@@ -206,9 +207,9 @@
             <String ID="p007_r08_l002_w003" CONTENT="Institute." HPOS="1267" VPOS="2047" WIDTH="252" HEIGHT="48"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p007_r09" HPOS="640" VPOS="3019" WIDTH="1020" HEIGHT="61" LANG="ml" TAGREFS="lt_heading prod_printed">
+        <TextBlock ID="p007_r09" HPOS="640" VPOS="3019" WIDTH="1020" HEIGHT="193" LANG="ml" TAGREFS="lt_heading prod_printed">
           <Shape>
-            <Polygon POINTS="640,3019 1660,3019 1660,3080 640,3080"/>
+            <Polygon POINTS="640,3019 1660,3019 1660,3212 640,3212"/>
           </Shape>
           <TextLine ID="p007_r09_l001" HPOS="640" VPOS="3019" WIDTH="1020" HEIGHT="61" BASELINE="640,3075 1660,3075" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -221,6 +222,12 @@
             <String ID="p007_r09_l001_w002" CONTENT="OF" HPOS="1201" VPOS="3019" WIDTH="102" HEIGHT="61"/>
             <SP HPOS="1303" VPOS="3019" WIDTH="51" HEIGHT="61"/>
             <String ID="p007_r09_l001_w003" CONTENT="MADRAS" HPOS="1354" VPOS="3019" WIDTH="306" HEIGHT="61"/>
+          </TextLine>
+          <TextLine ID="p007_r09_l001a" HPOS="1090" VPOS="3160" WIDTH="131" HEIGHT="52" BASELINE="1090,3208 1221,3208" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="1090,3160 1221,3160 1221,3212 1090,3212"/>
+            </Shape>
+            <String ID="p007_r09_l001a_w001" CONTENT="1937" HPOS="1090" VPOS="3160" WIDTH="131" HEIGHT="52" TAGREFS="p007_r09_l001a_t01"/>
           </TextLine>
         </TextBlock>
       </PrintSpace>

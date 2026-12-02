@@ -28,6 +28,7 @@
     <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p004_r01_l000a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-46 (end-exclusive) of TextLine p004_r01_l000a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 44.8)."/>
     <OtherTag ID="p004_r01_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-53 (end-exclusive) of TextLine p004_r01_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.0)."/>
     <OtherTag ID="p004_r03_l002_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-51 (end-exclusive) of TextLine p004_r03_l002; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 51.9)."/>
     <OtherTag ID="p004_r03_l003_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-48 (end-exclusive) of TextLine p004_r03_l003; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 53.6)."/>
@@ -42,10 +43,24 @@
   <Layout>
     <Page ID="p004" PAGECLASS="content" PHYSICAL_IMG_NR="4" WIDTH="1699" HEIGHT="2631" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p004_ps" HPOS="0" VPOS="0" WIDTH="1699" HEIGHT="2631">
-        <TextBlock ID="p004_r01" HPOS="163" VPOS="197" WIDTH="1383" HEIGHT="52" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p004_r02">
+        <TextBlock ID="p004_r01" HPOS="24" VPOS="39" WIDTH="1528" HEIGHT="210" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p004_r02">
           <Shape>
-            <Polygon POINTS="163,197 1546,197 1546,249 163,249"/>
+            <Polygon POINTS="24,39 1552,39 1552,249 24,249"/>
           </Shape>
+          <TextLine ID="p004_r01_l000a" HPOS="24" VPOS="39" WIDTH="1528" HEIGHT="85" BASELINE="24,102 1552,102" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="24,39 1552,39 1552,124 24,124"/>
+            </Shape>
+            <String ID="p004_r01_l000a_w001" CONTENT="രസിക്കം" HPOS="24" VPOS="39" WIDTH="233" HEIGHT="85" TAGREFS="p004_r01_l000a_t01"/>
+            <SP HPOS="257" VPOS="39" WIDTH="33" HEIGHT="85"/>
+            <String ID="p004_r01_l000a_w002" CONTENT="വിശ്വൻ" HPOS="290" VPOS="39" WIDTH="199" HEIGHT="85" TAGREFS="p004_r01_l000a_t01"/>
+            <SP HPOS="489" VPOS="39" WIDTH="33" HEIGHT="85"/>
+            <String ID="p004_r01_l000a_w003" CONTENT="ചേട്ടന്റെ" HPOS="522" VPOS="39" WIDTH="299" HEIGHT="85" TAGREFS="p004_r01_l000a_t01"/>
+            <SP HPOS="821" VPOS="39" WIDTH="33" HEIGHT="85"/>
+            <String ID="p004_r01_l000a_w004" CONTENT="മുഖത്തുനോക്കി" HPOS="854" VPOS="39" WIDTH="432" HEIGHT="85" TAGREFS="p004_r01_l000a_t01"/>
+            <SP HPOS="1286" VPOS="39" WIDTH="33" HEIGHT="85"/>
+            <String ID="p004_r01_l000a_w005" CONTENT="ദൃഢസ്വര" HPOS="1319" VPOS="39" WIDTH="233" HEIGHT="85" TAGREFS="p004_r01_l000a_t01"/>
+          </TextLine>
           <TextLine ID="p004_r01_l001" HPOS="163" VPOS="197" WIDTH="1383" HEIGHT="52" BASELINE="163,233 1546,233" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="163,197 1546,197 1546,249 163,249"/>

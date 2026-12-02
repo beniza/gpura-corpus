@@ -29,6 +29,7 @@
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
     <OtherTag ID="p021_r01_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-32 (end-exclusive) of TextLine p021_r01_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 36.4)."/>
+    <OtherTag ID="p021_r01_l001a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-23 (end-exclusive) of TextLine p021_r01_l001a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 45.5)."/>
     <OtherTag ID="p021_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-18 (end-exclusive) of TextLine p021_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 52.6)."/>
     <OtherTag ID="p021_r03_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-21 (end-exclusive) of TextLine p021_r03_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
     <OtherTag ID="p021_r04_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-28 (end-exclusive) of TextLine p021_r04_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 52.2)."/>
@@ -37,9 +38,9 @@
   <Layout>
     <Page ID="p021" PAGECLASS="content" PHYSICAL_IMG_NR="21" WIDTH="1200" HEIGHT="1797" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p021_ps" HPOS="0" VPOS="0" WIDTH="1200" HEIGHT="1797">
-        <TextBlock ID="p021_r01" HPOS="251" VPOS="469" WIDTH="239" HEIGHT="29" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p021_r02">
+        <TextBlock ID="p021_r01" HPOS="207" VPOS="469" WIDTH="428" HEIGHT="295" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p021_r02">
           <Shape>
-            <Polygon POINTS="251,469 490,469 490,498 251,498"/>
+            <Polygon POINTS="207,469 635,469 635,764 207,764"/>
           </Shape>
           <TextLine ID="p021_r01_l001" HPOS="251" VPOS="469" WIDTH="239" HEIGHT="29" BASELINE="251,496 490,496" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -48,6 +49,14 @@
             <String ID="p021_r01_l001_w001" CONTENT="ക്കാളുംവേഗത്തിൽ" HPOS="251" VPOS="469" WIDTH="112" HEIGHT="29" TAGREFS="p021_r01_l001_t01"/>
             <SP HPOS="363" VPOS="469" WIDTH="7" HEIGHT="29"/>
             <String ID="p021_r01_l001_w002" CONTENT="ചെന്നങ്ങടുത്തുടൻ" HPOS="370" VPOS="469" WIDTH="120" HEIGHT="29" TAGREFS="p021_r01_l001_t01"/>
+          </TextLine>
+          <TextLine ID="p021_r01_l001a" HPOS="207" VPOS="740" WIDTH="428" HEIGHT="24" BASELINE="207,759 635,759" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="207,740 635,740 635,764 207,764"/>
+            </Shape>
+            <String ID="p021_r01_l001a_w001" CONTENT="താതവാക്കിനാൽദാരുകൻതൻഗളം" HPOS="207" VPOS="740" WIDTH="428" HEIGHT="24" TAGREFS="p021_r01_l001a_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">വാക്കനുഭടാരും</ALTERNATIVE>
+            </String>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p021_r02" HPOS="362" VPOS="828" WIDTH="254" HEIGHT="21" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p021_r03">

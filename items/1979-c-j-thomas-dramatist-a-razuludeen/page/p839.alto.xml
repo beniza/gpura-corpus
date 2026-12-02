@@ -28,6 +28,8 @@
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
     <OtherTag ID="p839_r01_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-3 (end-exclusive) of TextLine p839_r01_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 0.0)."/>
+    <OtherTag ID="p839_r01_l002a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-30 (end-exclusive) of TextLine p839_r01_l002a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 54.5)."/>
+    <OtherTag ID="p839_r01_l002b_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-57 (end-exclusive) of TextLine p839_r01_l002b; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.0)."/>
     <OtherTag ID="p839_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-50 (end-exclusive) of TextLine p839_r02_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 42.3)."/>
     <OtherTag ID="p839_r03_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-47 (end-exclusive) of TextLine p839_r03_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 37.7)."/>
     <OtherTag ID="p839_r03_l002_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-54 (end-exclusive) of TextLine p839_r03_l002; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 27.1)."/>
@@ -47,9 +49,9 @@
   <Layout>
     <Page ID="p839" PAGECLASS="content" PHYSICAL_IMG_NR="839" WIDTH="2710" HEIGHT="3687" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p839_ps" HPOS="0" VPOS="0" WIDTH="2710" HEIGHT="3687">
-        <TextBlock ID="p839_r01" HPOS="1330" VPOS="174" WIDTH="782" HEIGHT="115" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p839_r02">
+        <TextBlock ID="p839_r01" HPOS="489" VPOS="174" WIDTH="2070" HEIGHT="1246" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p839_r02">
           <Shape>
-            <Polygon POINTS="1330,174 2112,174 2112,289 1330,289"/>
+            <Polygon POINTS="489,174 2559,174 2559,1420 489,1420"/>
           </Shape>
           <TextLine ID="p839_r01_l001" HPOS="1974" VPOS="174" WIDTH="138" HEIGHT="26" BASELINE="1974,199 2112,199" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -62,6 +64,34 @@
               <Polygon POINTS="1330,227 1468,227 1468,289 1330,289"/>
             </Shape>
             <String ID="p839_r01_l002_w001" CONTENT="404" HPOS="1330" VPOS="227" WIDTH="138" HEIGHT="62"/>
+          </TextLine>
+          <TextLine ID="p839_r01_l002a" HPOS="496" VPOS="1243" WIDTH="2020" HEIGHT="73" BASELINE="496,1299 2516,1299" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="496,1243 2516,1243 2516,1316 496,1316"/>
+            </Shape>
+            <String ID="p839_r01_l002a_w001" CONTENT="എന്ദാർ" HPOS="496" VPOS="1243" WIDTH="404" HEIGHT="73" TAGREFS="p839_r01_l002a_t01"/>
+            <SP HPOS="900" VPOS="1243" WIDTH="67" HEIGHT="73"/>
+            <String ID="p839_r01_l002a_w002" CONTENT="നൊവോമി" HPOS="967" VPOS="1243" WIDTH="404" HEIGHT="73" TAGREFS="p839_r01_l002a_t01"/>
+            <SP HPOS="1371" VPOS="1243" WIDTH="67" HEIGHT="73"/>
+            <String ID="p839_r01_l002a_w003" CONTENT="മരുമകൾ" HPOS="1439" VPOS="1243" WIDTH="404" HEIGHT="73" TAGREFS="p839_r01_l002a_t01"/>
+            <SP HPOS="1843" VPOS="1243" WIDTH="67" HEIGHT="73"/>
+            <String ID="p839_r01_l002a_w004" CONTENT="ഇരുവരോടും" HPOS="1910" VPOS="1243" WIDTH="606" HEIGHT="73" TAGREFS="p839_r01_l002a_t01"/>
+          </TextLine>
+          <TextLine ID="p839_r01_l002b" HPOS="489" VPOS="1326" WIDTH="2070" HEIGHT="94" BASELINE="489,1409 2559,1409" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="489,1326 2559,1326 2559,1420 489,1420"/>
+            </Shape>
+            <String ID="p839_r01_l002b_w001" CONTENT="നിർജ" HPOS="489" VPOS="1326" WIDTH="145" HEIGHT="94" TAGREFS="p839_r01_l002b_t01"/>
+            <SP HPOS="634" VPOS="1326" WIDTH="36" HEIGHT="94"/>
+            <String ID="p839_r01_l002b_w002" CONTENT="നാർമാന്റെ" HPOS="671" VPOS="1326" WIDTH="327" HEIGHT="94" TAGREFS="p839_r01_l002b_t01"/>
+            <SP HPOS="997" VPOS="1326" WIDTH="36" HEIGHT="94"/>
+            <String ID="p839_r01_l002b_w003" CONTENT="തമീമയുടെ" HPOS="1034" VPOS="1326" WIDTH="291" HEIGHT="94" TAGREFS="p839_r01_l002b_t01"/>
+            <SP HPOS="1324" VPOS="1326" WIDTH="36" HEIGHT="94"/>
+            <String ID="p839_r01_l002b_w004" CONTENT="വീടിലേകകു" HPOS="1361" VPOS="1326" WIDTH="327" HEIGHT="94" TAGREFS="p839_r01_l002b_t01"/>
+            <SP HPOS="1687" VPOS="1326" WIDTH="36" HEIGHT="94"/>
+            <String ID="p839_r01_l002b_w005" CONTENT="മടനയിപ്പോകുവിൻ," HPOS="1724" VPOS="1326" WIDTH="545" HEIGHT="94" TAGREFS="p839_r01_l002b_t01"/>
+            <SP HPOS="2268" VPOS="1326" WIDTH="36" HEIGHT="94"/>
+            <String ID="p839_r01_l002b_w006" CONTENT="മരിച്‌ച" HPOS="2305" VPOS="1326" WIDTH="254" HEIGHT="94" TAGREFS="p839_r01_l002b_t01"/>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p839_r02" HPOS="498" VPOS="1466" WIDTH="1950" HEIGHT="71" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p839_r03">

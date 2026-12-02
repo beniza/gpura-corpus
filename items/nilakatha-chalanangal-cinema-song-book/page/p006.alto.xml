@@ -28,6 +28,7 @@
     <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p006_r01_l000a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-14 (end-exclusive) of TextLine p006_r01_l000a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 47.6)."/>
     <OtherTag ID="p006_r01_l002_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-17 (end-exclusive) of TextLine p006_r01_l002; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 47.1)."/>
     <OtherTag ID="p006_r01_l004_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-11 (end-exclusive) of TextLine p006_r01_l004; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 36.8)."/>
     <OtherTag ID="p006_r01_l006_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-14 (end-exclusive) of TextLine p006_r01_l006; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 26.7)."/>
@@ -40,10 +41,18 @@
   <Layout>
     <Page ID="p006" PAGECLASS="content" PHYSICAL_IMG_NR="6" WIDTH="1893" HEIGHT="2778" PROCESSINGREFS="proc_ocr proc_conv">
       <PrintSpace ID="p006_ps" HPOS="0" VPOS="0" WIDTH="1893" HEIGHT="2778">
-        <TextBlock ID="p006_r01" HPOS="60" VPOS="528" WIDTH="1833" HEIGHT="976" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p006_r02">
+        <TextBlock ID="p006_r01" HPOS="60" VPOS="323" WIDTH="1833" HEIGHT="1181" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p006_r02">
           <Shape>
-            <Polygon POINTS="60,528 1893,528 1893,1504 60,1504"/>
+            <Polygon POINTS="60,323 1893,323 1893,1504 60,1504"/>
           </Shape>
+          <TextLine ID="p006_r01_l000a" HPOS="226" VPOS="323" WIDTH="631" HEIGHT="71" BASELINE="226,360 857,360" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="226,323 857,323 857,394 226,394"/>
+            </Shape>
+            <String ID="p006_r01_l000a_w001" CONTENT="അഴകിന്റെ" HPOS="226" VPOS="323" WIDTH="361" HEIGHT="71" TAGREFS="p006_r01_l000a_t01"/>
+            <SP HPOS="587" VPOS="323" WIDTH="45" HEIGHT="71"/>
+            <String ID="p006_r01_l000a_w002" CONTENT="പൂവനം" HPOS="632" VPOS="323" WIDTH="225" HEIGHT="71" TAGREFS="p006_r01_l000a_t01"/>
+          </TextLine>
           <TextLine ID="p006_r01_l001" HPOS="293" VPOS="528" WIDTH="712" HEIGHT="104" BASELINE="293,627 1005,627" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="293,528 1005,528 1005,632 293,632"/>

@@ -171,8 +171,8 @@
    "bbox": [
     93,
     176,
-    1006,
-    39
+    1019,
+    78
    ],
    "polygon": [
     [
@@ -180,16 +180,16 @@
      176
     ],
     [
-     1099,
+     1112,
      176
     ],
     [
-     1099,
-     215
+     1112,
+     254
     ],
     [
      93,
-     215
+     254
     ]
    ],
    "reading_order": 3,
@@ -225,6 +225,40 @@
        "note": "No line in Gpura's text matches this printed line; the reading is raw Tesseract output."
       }
      ]
+    },
+    {
+     "id": "p018_r03_l001a",
+     "bbox": [
+      94,
+      214,
+      1018,
+      40
+     ],
+     "baseline": [
+      [
+       94,
+       246
+      ],
+      [
+       1112,
+       246
+      ]
+     ],
+     "text_tesseract": "Piston കുഴല്‍ഹോമി | ന്ന പിച്ചാങ്ക",
+     "conf": 0.561,
+     "text": "Piston",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 6,
+       "cert": "medium",
+       "note": "Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.0)."
+      }
+     ],
+     "match": 50.0,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -2144,8 +2178,8 @@
    "bbox": [
     757,
     703,
-    107,
-    27
+    566,
+    74
    ],
    "polygon": [
     [
@@ -2153,16 +2187,16 @@
      703
     ],
     [
-     864,
+     1323,
      703
     ],
     [
-     864,
-     730
+     1323,
+     777
     ],
     [
      757,
-     730
+     777
     ]
    ],
    "reading_order": 30,
@@ -2191,6 +2225,32 @@
      "hyphen_end": false,
      "flags": [],
      "match": 100.0
+    },
+    {
+     "id": "p018_r30_l001a",
+     "bbox": [
+      758,
+      736,
+      565,
+      41
+     ],
+     "baseline": [
+      [
+       758,
+       768
+      ],
+      [
+       1323,
+       768
+      ]
+     ],
+     "text_tesseract": "White മംട/7-വെള്ളത്തുരിശഃ ആ",
+     "conf": 0.5,
+     "text": "White or Sul-വെള്ളത്തുരിശ; വെള്ളത്തു",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 63.2,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -2200,14 +2260,14 @@
    "production": "printed",
    "orientation": 0,
    "bbox": [
-    762,
+    720,
     775,
-    484,
-    39
+    526,
+    77
    ],
    "polygon": [
     [
-     762,
+     720,
      775
     ],
     [
@@ -2216,11 +2276,11 @@
     ],
     [
      1246,
-     814
+     852
     ],
     [
-     762,
-     814
+     720,
+     852
     ]
    ],
    "reading_order": 31,
@@ -2249,6 +2309,32 @@
      "hyphen_end": false,
      "flags": [],
      "match": 88.9
+    },
+    {
+     "id": "p018_r31_l001a",
+     "bbox": [
+      720,
+      811,
+      123,
+      41
+     ],
+     "baseline": [
+      [
+       720,
+       843
+      ],
+      [
+       843,
+       843
+      ]
+     ],
+     "text_tesseract": "Crystal",
+     "conf": 0.702,
+     "text": "Crystal",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 100.0,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading «ഫ്‌» matched no line; the Tesseract reading kept with this line is the second one."
     }
    ]
   },
@@ -4083,11 +4169,6 @@
    "source": "gpura"
   },
   {
-   "text": "Piston",
-   "archive_line": 5,
-   "source": "gpura"
-  },
-  {
    "text": "യന്ത്രപ്പണി",
    "archive_line": 13,
    "source": "gpura"
@@ -4168,18 +4249,8 @@
    "source": "gpura"
   },
   {
-   "text": "White or Sul-വെള്ളത്തുരിശ; വെള്ളത്തു",
-   "archive_line": 59,
-   "source": "gpura"
-  },
-  {
    "text": "പാഷാണം",
    "archive_line": 61,
-   "source": "gpura"
-  },
-  {
-   "text": "Crystal",
-   "archive_line": 62,
    "source": "gpura"
   },
   {
@@ -4294,6 +4365,7 @@
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

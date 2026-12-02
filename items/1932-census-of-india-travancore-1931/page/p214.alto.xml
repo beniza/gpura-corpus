@@ -29,6 +29,7 @@
     <LayoutTag ID="lt_heading" TYPE="structure" LABEL="heading" DESCRIPTION="PAGE TextRegion/@type=heading"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p214_r03_l001a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-10 (end-exclusive) of TextLine p214_r03_l001a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.0)."/>
     <OtherTag ID="p214_r04_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-86 (end-exclusive) of TextLine p214_r04_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
     <OtherTag ID="p214_r04_l002_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-74 (end-exclusive) of TextLine p214_r04_l002; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
     <OtherTag ID="p214_r05_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-1 (end-exclusive) of TextLine p214_r05_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 40.0)."/>
@@ -127,9 +128,9 @@
             </String>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p214_r03" HPOS="1001" VPOS="622" WIDTH="966" HEIGHT="28" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p214_r04">
+        <TextBlock ID="p214_r03" HPOS="314" VPOS="622" WIDTH="2137" HEIGHT="133" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p214_r04">
           <Shape>
-            <Polygon POINTS="1001,622 1967,622 1967,650 1001,650"/>
+            <Polygon POINTS="314,622 2451,622 2451,755 314,755"/>
           </Shape>
           <TextLine ID="p214_r03_l001" HPOS="1001" VPOS="622" WIDTH="966" HEIGHT="28" BASELINE="1001,646 1967,646" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -158,6 +159,14 @@
             <String ID="p214_r03_l001_w011" CONTENT="share" HPOS="1842" VPOS="622" WIDTH="78" HEIGHT="28"/>
             <SP HPOS="1920" VPOS="622" WIDTH="16" HEIGHT="28"/>
             <String ID="p214_r03_l001_w012" CONTENT="is" HPOS="1936" VPOS="622" WIDTH="31" HEIGHT="28"/>
+          </TextLine>
+          <TextLine ID="p214_r03_l001a" HPOS="314" VPOS="691" WIDTH="2137" HEIGHT="64" BASELINE="314,696 2451,696" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="314,691 2451,691 2451,755 314,755"/>
+            </Shape>
+            <String ID="p214_r03_l001a_w001" CONTENT="6-10" HPOS="314" VPOS="691" WIDTH="855" HEIGHT="64" TAGREFS="p214_r03_l001a_t01"/>
+            <SP HPOS="1169" VPOS="691" WIDTH="214" HEIGHT="64"/>
+            <String ID="p214_r03_l001a_w002" CONTENT="11-25" HPOS="1382" VPOS="691" WIDTH="1068" HEIGHT="64" TAGREFS="p214_r03_l001a_t01"/>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p214_r04" HPOS="518" VPOS="755" WIDTH="1898" HEIGHT="88" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p214_r05">

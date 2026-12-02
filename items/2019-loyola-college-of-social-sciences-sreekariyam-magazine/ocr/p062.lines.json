@@ -20,21 +20,21 @@
    "orientation": 0,
    "bbox": [
     180,
-    1848,
-    1169,
-    348
+    926,
+    2312,
+    1270
    ],
    "polygon": [
     [
      180,
-     1848
+     926
     ],
     [
-     1349,
-     1848
+     2492,
+     926
     ],
     [
-     1349,
+     2492,
      2196
     ],
     [
@@ -44,6 +44,58 @@
    ],
    "reading_order": 1,
    "lines": [
+    {
+     "id": "p062_r01_l000a",
+     "bbox": [
+      1215,
+      926,
+      1277,
+      173
+     ],
+     "baseline": [
+      [
+       1215,
+       1064
+      ],
+      [
+       2492,
+       1064
+      ]
+     ],
+     "text_tesseract": "തലമുറകളുടെ",
+     "conf": 0.591,
+     "text": "തലമുറകളുടെ",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 100.0,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
+    },
+    {
+     "id": "p062_r01_l000b",
+     "bbox": [
+      1436,
+      1116,
+      839,
+      212
+     ],
+     "baseline": [
+      [
+       1436,
+       1285
+      ],
+      [
+       2275,
+       1285
+      ]
+     ],
+     "text_tesseract": "തൊട്ടലന്‍",
+     "conf": 0.358,
+     "text": "തൊട്ടപ്പൻ",
+     "hyphen_end": false,
+     "flags": [],
+     "match": 72.7,
+     "reread": "Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one."
+    },
     {
      "id": "p062_r01_l001",
      "bbox": [
@@ -1598,24 +1650,14 @@
    ]
   }
  ],
- "unplaced": [
-  {
-   "text": "തലമുറകളുടെ",
-   "archive_line": 1,
-   "source": "gpura"
-  },
-  {
-   "text": "തൊട്ടപ്പൻ",
-   "archive_line": 2,
-   "source": "gpura"
-  }
- ],
+ "unplaced": [],
  "notes": [
   "AUTOMATIC, NOT REVIEWED. Coordinates are pixels in the full-resolution scan, origin top-left; bbox = [x, y, w, h].",
   "Line boxes: Surya text-line detector (complex page: detected lines are 18 character heights tall (lines glued together by columns, pictures or ornament)); reading order by XY-cut. Baselines are estimated.",
   "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
   "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
+  "reread = the line was paired through a second Tesseract reading of the line alone at double size, because the page reading of it was empty or matched nothing; match is the similarity of that reading."
  ]
 }

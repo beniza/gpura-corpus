@@ -28,6 +28,7 @@
     <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p435_r02_l000a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-56 (end-exclusive) of TextLine p435_r02_l000a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 56.7)."/>
     <OtherTag ID="p435_r02_l002_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-63 (end-exclusive) of TextLine p435_r02_l002; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 45.5)."/>
     <OtherTag ID="p435_r02_l003_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-31 (end-exclusive) of TextLine p435_r02_l003; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 50.0)."/>
     <OtherTag ID="p435_r03_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-50 (end-exclusive) of TextLine p435_r03_l001; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 45.8)."/>
@@ -47,10 +48,26 @@
             <String ID="p435_r01_l001_w001" CONTENT="204" HPOS="1306" VPOS="245" WIDTH="138" HEIGHT="55"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p435_r02" HPOS="482" VPOS="813" WIDTH="2055" HEIGHT="288" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p435_r03">
+        <TextBlock ID="p435_r02" HPOS="482" VPOS="696" WIDTH="2218" HEIGHT="405" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p435_r03">
           <Shape>
-            <Polygon POINTS="482,813 2537,813 2537,1101 482,1101"/>
+            <Polygon POINTS="482,696 2700,696 2700,1101 482,1101"/>
           </Shape>
+          <TextLine ID="p435_r02_l000a" HPOS="488" VPOS="696" WIDTH="2212" HEIGHT="74" BASELINE="488,753 2700,753" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="488,696 2700,696 2700,770 488,770"/>
+            </Shape>
+            <String ID="p435_r02_l000a_w001" CONTENT="പെ‌ങ്ങളും" HPOS="488" VPOS="696" WIDTH="356" HEIGHT="74" TAGREFS="p435_r02_l000a_t01"/>
+            <SP HPOS="844" VPOS="696" WIDTH="40" HEIGHT="74"/>
+            <String ID="p435_r02_l000a_w002" CONTENT="'അവർ'" HPOS="883" VPOS="696" WIDTH="197" HEIGHT="74" TAGREFS="p435_r02_l000a_t01"/>
+            <SP HPOS="1080" VPOS="696" WIDTH="40" HEIGHT="74"/>
+            <String ID="p435_r02_l000a_w003" CONTENT="സടകരീതിലെ" HPOS="1120" VPOS="696" WIDTH="356" HEIGHT="74" TAGREFS="p435_r02_l000a_t01"/>
+            <SP HPOS="1476" VPOS="696" WIDTH="40" HEIGHT="74"/>
+            <String ID="p435_r02_l000a_w004" CONTENT="അമ്മയും" HPOS="1515" VPOS="696" WIDTH="276" HEIGHT="74" TAGREFS="p435_r02_l000a_t01"/>
+            <SP HPOS="1792" VPOS="696" WIDTH="40" HEIGHT="74"/>
+            <String ID="p435_r02_l000a_w005" CONTENT="ഭാഷകൊടിട" HPOS="1831" VPOS="696" WIDTH="316" HEIGHT="74" TAGREFS="p435_r02_l000a_t01"/>
+            <SP HPOS="2147" VPOS="696" WIDTH="40" HEIGHT="74"/>
+            <String ID="p435_r02_l000a_w006" CONTENT="ഭിനരാണെകിലും," HPOS="2186" VPOS="696" WIDTH="513" HEIGHT="74" TAGREFS="p435_r02_l000a_t01"/>
+          </TextLine>
           <TextLine ID="p435_r02_l001" HPOS="482" VPOS="813" WIDTH="1986" HEIGHT="65" BASELINE="482,866 2468,866" LANG="ml" TAGREFS="geom_est">
             <Shape>
               <Polygon POINTS="482,813 2468,813 2468,878 482,878"/>

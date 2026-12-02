@@ -29,6 +29,8 @@
     <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p011_r02_l001a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-9 (end-exclusive) of TextLine p011_r02_l001a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 58.3)."/>
+    <OtherTag ID="p011_r02_l001b_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-15 (end-exclusive) of TextLine p011_r02_l001b; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 54.9)."/>
     <OtherTag ID="p011_r03_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-64 (end-exclusive) of TextLine p011_r03_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
     <OtherTag ID="p011_r08_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-64 (end-exclusive) of TextLine p011_r08_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
     <OtherTag ID="p011_r11_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-2 (end-exclusive) of TextLine p011_r11_l001; cert=low; note: No line in Gpura's text matches this printed line; the reading is raw Tesseract output."/>
@@ -53,9 +55,9 @@
             <String ID="p011_r01_l001_w003" CONTENT="2018-2019" HPOS="1469" VPOS="143" WIDTH="337" HEIGHT="82"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p011_r02" HPOS="1830" VPOS="932" WIDTH="435" HEIGHT="60" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p011_r03">
+        <TextBlock ID="p011_r02" HPOS="303" VPOS="932" WIDTH="2217" HEIGHT="936" LANG="ml" TAGREFS="lt_heading prod_printed" IDNEXT="p011_r03">
           <Shape>
-            <Polygon POINTS="1830,932 2265,932 2265,992 1830,992"/>
+            <Polygon POINTS="303,932 2520,932 2520,1868 303,1868"/>
           </Shape>
           <TextLine ID="p011_r02_l001" HPOS="1830" VPOS="932" WIDTH="435" HEIGHT="60" BASELINE="1830,980 2265,980" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -64,6 +66,20 @@
             <String ID="p011_r02_l001_w001" CONTENT="Jithin" HPOS="1830" VPOS="932" WIDTH="163" HEIGHT="60"/>
             <SP HPOS="1993" VPOS="932" WIDTH="27" HEIGHT="60"/>
             <String ID="p011_r02_l001_w002" CONTENT="Rodrigues" HPOS="2020" VPOS="932" WIDTH="245" HEIGHT="60"/>
+          </TextLine>
+          <TextLine ID="p011_r02_l001a" HPOS="316" VPOS="1739" WIDTH="2158" HEIGHT="71" BASELINE="316,1795 2474,1795" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="316,1739 2474,1739 2474,1810 316,1810"/>
+            </Shape>
+            <String ID="p011_r02_l001a_w001" CONTENT="Ashly.G.S" HPOS="316" VPOS="1739" WIDTH="2158" HEIGHT="71" TAGREFS="p011_r02_l001a_t01"/>
+          </TextLine>
+          <TextLine ID="p011_r02_l001b" HPOS="303" VPOS="1795" WIDTH="2217" HEIGHT="73" BASELINE="303,1853 2520,1853" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="303,1795 2520,1795 2520,1868 303,1868"/>
+            </Shape>
+            <String ID="p011_r02_l001b_w001" CONTENT="Magazine" HPOS="303" VPOS="1795" WIDTH="1182" HEIGHT="73" TAGREFS="p011_r02_l001b_t01"/>
+            <SP HPOS="1485" VPOS="1795" WIDTH="148" HEIGHT="73"/>
+            <String ID="p011_r02_l001b_w002" CONTENT="Editor" HPOS="1633" VPOS="1795" WIDTH="887" HEIGHT="73" TAGREFS="p011_r02_l001b_t01"/>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p011_r03" HPOS="344" VPOS="2518" WIDTH="2127" HEIGHT="60" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p011_r04">

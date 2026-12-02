@@ -9,5 +9,43 @@
   </Metadata>
   <Page imageFilename="https://iiif.gpura.org/iiif/3/1892-01-jan-book-01-issue-01-malankara-edavaka-pathrika__0001.jpg/full/max/0/default.jpg" imageWidth="954" imageHeight="1455" type="content" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" textLineOrder="top-to-bottom">
     <!-- IIIF canvas: https://artifacts.gpura.org/public/1892-01-jan-book-01-issue-01-malankara-edavaka-pathrika/canvas/1 -->
+    <ReadingOrder>
+      <OrderedGroup id="p001_ro" caption="printed text flow (lines.json reading_order)">
+        <RegionRefIndexed index="0" regionRef="p001_r01"/>
+        <RegionRefIndexed index="1" regionRef="p001_r02"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="p001_r01" custom="readingOrder {index:0;}" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
+      <Coords points="260,307 682,307 682,358 260,358"/>
+      <TextLine id="p001_r01_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} unclear {offset:0; length:11; cert:medium;}" comments="[unclear 0-11] Weak match between Gpura's line and the Tesseract reading of this line (similarity 46.2). | [reread] Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one." index="0">
+        <Coords points="260,307 682,307 682,358 260,358"/>
+        <Baseline points="260,347 682,347"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>ഇടവക പത്രിക</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.303" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>ജടര്ത് രി</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextEquiv index="1" comments="lines joined with newline">
+        <Unicode>ഇടവക പത്രിക</Unicode>
+      </TextEquiv>
+    </TextRegion>
+    <TextRegion id="p001_r02" custom="readingOrder {index:1;}" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
+      <Coords points="262,649 688,649 688,688 262,688"/>
+      <TextLine id="p001_r02_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" comments="[reread] Paired with Gpura's line by a second Tesseract reading of this line alone at 2x size (psm 7): the page reading was empty; the Tesseract reading kept with this line is the second one." index="0">
+        <Coords points="262,649 688,649 688,688 262,688"/>
+        <Baseline points="262,680 688,680"/>
+        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+          <Unicode>EDAVAKA PATRIKA</Unicode>
+        </TextEquiv>
+        <TextEquiv index="2" conf="0.389" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>EDAVARK BATRIEA</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextEquiv index="1" comments="lines joined with newline">
+        <Unicode>EDAVAKA PATRIKA</Unicode>
+      </TextEquiv>
+    </TextRegion>
   </Page>
 </PcGts>

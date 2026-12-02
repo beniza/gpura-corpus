@@ -27,6 +27,7 @@
     <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p084_r02_l006a_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-22 (end-exclusive) of TextLine p084_r02_l006a; cert=medium; note: Weak match between Gpura's line and the Tesseract reading of this line (similarity 55.4)."/>
   </Tags>
   <Layout>
     <Page ID="p084" PAGECLASS="content" PHYSICAL_IMG_NR="84" WIDTH="1039" HEIGHT="1434" PROCESSINGREFS="proc_ocr proc_conv">
@@ -296,9 +297,9 @@
             <String ID="p084_r01_l012_w009" CONTENT="Bas-" HPOS="869" VPOS="600" WIDTH="74" HEIGHT="49"/>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p084_r02" HPOS="144" VPOS="692" WIDTH="895" HEIGHT="293" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p084_r03">
+        <TextBlock ID="p084_r02" HPOS="144" VPOS="692" WIDTH="895" HEIGHT="343" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p084_r03">
           <Shape>
-            <Polygon POINTS="144,692 1039,692 1039,985 144,985"/>
+            <Polygon POINTS="144,692 1039,692 1039,1035 144,1035"/>
           </Shape>
           <TextLine ID="p084_r02_l001" HPOS="145" VPOS="692" WIDTH="894" HEIGHT="67" BASELINE="145,755 1039,755" LANG="ml" TAGREFS="geom_est">
             <Shape>
@@ -445,6 +446,18 @@
             <String ID="p084_r02_l006_w008" CONTENT="him" HPOS="813" VPOS="944" WIDTH="56" HEIGHT="41"/>
             <SP HPOS="869" VPOS="944" WIDTH="19" HEIGHT="41"/>
             <String ID="p084_r02_l006_w009" CONTENT="and" HPOS="887" VPOS="944" WIDTH="56" HEIGHT="41"/>
+          </TextLine>
+          <TextLine ID="p084_r02_l006a" HPOS="144" VPOS="987" WIDTH="895" HEIGHT="48" BASELINE="144,1031 1039,1031" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="144,987 1039,987 1039,1035 144,1035"/>
+            </Shape>
+            <String ID="p084_r02_l006a_w001" CONTENT="the" HPOS="144" VPOS="987" WIDTH="122" HEIGHT="48" TAGREFS="p084_r02_l006a_t01"/>
+            <SP HPOS="266" VPOS="987" WIDTH="41" HEIGHT="48"/>
+            <String ID="p084_r02_l006a_w002" CONTENT="Jew" HPOS="307" VPOS="987" WIDTH="122" HEIGHT="48" TAGREFS="p084_r02_l006a_t01"/>
+            <SP HPOS="429" VPOS="987" WIDTH="41" HEIGHT="48"/>
+            <String ID="p084_r02_l006a_w003" CONTENT="hated" HPOS="469" VPOS="987" WIDTH="203" HEIGHT="48" TAGREFS="p084_r02_l006a_t01"/>
+            <SP HPOS="673" VPOS="987" WIDTH="41" HEIGHT="48"/>
+            <String ID="p084_r02_l006a_w004" CONTENT="Antonio." HPOS="714" VPOS="987" WIDTH="325" HEIGHT="48" TAGREFS="p084_r02_l006a_t01"/>
           </TextLine>
         </TextBlock>
         <TextBlock ID="p084_r03" HPOS="144" VPOS="1035" WIDTH="895" HEIGHT="280" LANG="ml" TAGREFS="lt_paragraph prod_printed">
