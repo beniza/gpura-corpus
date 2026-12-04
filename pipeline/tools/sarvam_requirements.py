@@ -66,6 +66,19 @@ DOC_NEWTON_TABLE = {   # "FOR REVIEW: Malayalam OCR requirements for Sarvam Aksh
 DOC_NEWTON_TABLE_FORMS = ["ൻെറ", "ന്റെ", "ൻറെ", "ൻ്റെ"]
 DOC_CLAIMS = {"nta_na_virama_rra_run1": 555, "nta_chillu_rra_e_run1": 129, "nta_chillu_e_rra_run1": 1,
               "newton_respelled_words": 30, "leibniz_rr": 8, "leibniz_rvr": 2, "pages": 170}
+# The pass criteria's fixed inventory (book, canvas, corpus line, the word on it): the lines on the pages the document
+# says were checked. A later run is scored on these lines whatever it returns, so a dropped word counts against it.
+NTA_CHECKED = [("1957-sir-isaac-newton", c, lid, (lambda k: lambda w: key(w) == k)(k)) for c, lid, k in (
+    (11, "p011_r06_l002", "ന്യൂട്ടന്റെ"), (13, "p013_r03_l007", "തന്റെ"), (13, "p013_r03_l012", "തന്റെ"),
+    (14, "p014_r02_l005", "തന്റെ"), (16, "p016_r02_l002", "തന്റെ"), (16, "p016_r03_l004", "തന്റെ"),
+    (16, "p016_r03_l010", "തന്റെ"), (39, "p039_r03_l009", "ന്യൂട്ടന്റെ"), (100, "p100_r02_l001", "ന്യൂട്ടന്റെ"),
+    (100, "p100_r03_l002", "ന്യൂട്ടന്റെ"))]
+REPH_WORDS = {"apurna": re.compile("^അപൂ[ർൎ]?ണ്ണ"), "chaturthi": re.compile("^ചതു[ർൎ]?ത്ഥി"),
+              "artha": re.compile("^അ[ർൎ]?ത്ഥമാ"), "arthatte": re.compile("^അ[ർൎ]?ത്ഥത്ത")}
+REPH_CHECKED = [("1903-balavyakaranam-glp", c, lid, REPH_WORDS[k].match) for c, lid, k in (
+    (8, "p008_r07_l004", "apurna"), (50, "p050_r02_l002", "chaturthi"), (50, "p050_r31_l001", "chaturthi"),
+    (50, "p050_r02_l001", "artha"))]
+BLANK_BELOW = (37, 126, 135)
 GLOSS = {"തന്റെ": ("thante", "his"), "ന്യൂട്ടന്റെ": ("nyuuTTante", "Newton's"),
          "അദ്ദേഹത്തിന്റെ": ("addhehaththinte", "his, formal"), "അതിന്റെ": ("athinte", "its")}
 
@@ -516,16 +529,20 @@ def example_words(runs, data_runs, slug, canvas, test, meta, expected, status, s
             if not test(w):
                 continue
             l = find_line(slug, canvas, t)
-            lid = l["id"] if l else f"p{canvas:03d}"
-            e = by_line.setdefault(lid, {"line": l, "outputs": {}, "box": box_of(p["blocks"][bi])})
+            box = box_of(p["blocks"][bi])
+            gk = l["id"] if l else f"p{canvas:03d}/{run['id']}/block{bi}"     # no line: one example per block,
+            if not l:                                                          # shared with another run's block
+                gk = next((k for k, x in by_line.items() if x["line"] is None and run["id"] not in x["outputs"]
+                           and same_place(x["box"], box)), gk)                 # in the same place
+            e = by_line.setdefault(gk, {"line": l, "outputs": {}, "box": box})
             e["outputs"].setdefault(run["id"], []).append({"word": w, "cps": cps(w), "names": names(w), "line": t})
     out = []
     sw = space_width(slug, canvas, data_runs)
-    for lid, e in sorted(by_line.items()):
+    for gk, e in sorted(by_line.items()):
         l = e["line"]
         out.append({"section": section, "status": status, "title": title, "book": slug, "page": canvas,
                     "printed_page": (corpus_page(slug, canvas) or {}).get("printed_page"),
-                    "line_id": l["id"] if l else None, "corpus": reader(slug, lid),
+                    "line_id": l["id"] if l else None, "corpus": reader(slug, l["id"] if l else f"p{canvas:03d}"),
                     "gpura": gpura_page(meta, canvas),
                     "crop": crop(slug, meta, canvas, l["bbox"] if l else e["box"], sw),
                     "crop_of": "line" if l else "block",
@@ -718,17 +735,17 @@ def main():
                                         {"text": "printed shape to confirm", "cps": "", "names": ""}, "suspected", "tta",
                                         f"Newton p. {canvas}: ലിബ്നിറ്റ്സ് (Leibniz)")
     BALA = "1903-balavyakaranam-glp"
-    ex += example_words(runs, data_runs, BALA, 8, lambda w: w.startswith("അപൂ"), metas[BALA],
+    ex += example_words(runs, data_runs, BALA, 8, REPH_WORDS["apurna"].match, metas[BALA],
                         {"text": "അപൂൎണ്ണക്രിയ", "cps": cps("അപൂൎണ്ണ"), "names": names("ൎണ")}, "confirmed", "reph",
                         "Balavyakaranam p. 8 (contents): അപൂൎണ്ണക്രിയ")
-    ex += example_words(runs, data_runs, BALA, 50, lambda w: w.startswith("ചതു") and "ത്ഥി" in w, metas[BALA],
+    ex += example_words(runs, data_runs, BALA, 50, REPH_WORDS["chaturthi"].match, metas[BALA],
                         {"text": "ചതുൎത്ഥി", "cps": cps("ചതുൎത്ഥി"), "names": names("ൎത")}, "confirmed", "reph",
                         "Balavyakaranam p. 50: ചതുൎത്ഥി")
-    ex += example_words(runs, data_runs, BALA, 50, lambda w: w.startswith("അത്ഥമാ"), metas[BALA],
+    ex += example_words(runs, data_runs, BALA, 50, REPH_WORDS["artha"].match, metas[BALA],
                         {"text": "അൎത്ഥ…", "cps": cps("അൎത്ഥ"), "names": names("അൎത")}, "confirmed", "reph",
                         "Balavyakaranam p. 50, line 1, third word: the reph is dropped",
                         note="The document gives this word as അൎത്ഥമാക്കുന്ന (with ക്ക); both runs end it ‑മാകുന്ന (one ക).")
-    ex += example_words(runs, data_runs, BALA, 50, lambda w: w.startswith("അത്ഥത്ത"), metas[BALA],
+    ex += example_words(runs, data_runs, BALA, 50, REPH_WORDS["arthatte"].match, metas[BALA],
                         {"text": "to confirm", "cps": "", "names": ""}, "suspected", "reph",
                         "Balavyakaranam p. 50: അത്ഥത്തെ, a second word on the page with no reph")
     # wrong script: every page with characters of another Indic script, in any run (one example per page and line)
@@ -816,7 +833,7 @@ def main():
     # the same case can come from both runs: keep the first
     uniq, seen_ex = [], set()
     for e in ex:
-        k = (e["section"], e["book"], e["page"], e["line_id"] or e["title"])
+        k = (e["section"], e["book"], e["page"], e["line_id"] or (e["crop"] or {}).get("url") or e["title"])
         if k not in seen_ex:
             seen_ex.add(k)
             uniq.append(e)
@@ -870,43 +887,44 @@ def main():
                                                    r["fields"]["top"] + r["fields"]["page"] + r["fields"]["block"])}
                  for r in out["runs"]}
 
-    # Pass criteria (the document's section 6), scored per run
-    checked = {13: "തന്റെ", 14: "തന്റെ", 16: "തന്റെ", 100: "ന്യൂട്ടന്റെ", 11: "ന്യൂട്ടന്റെ", 39: "ന്യൂട്ടന്റെ"}
-    conf_reph = [("1903-balavyakaranam-glp", 8, "അപൂ"), ("1903-balavyakaranam-glp", 50, "ചതു"), ("1903-balavyakaranam-glp", 50, "അ")]
+    # Pass criteria (the document's section 6), scored per run on a fixed inventory: the corpus lines that carry the
+    # checked words. A run that leaves out a page, a line or the word on it fails that item (it is counted as missing).
     passes = []
     for r in out["runs"]:
         rid = r["id"]
         d = data_runs[rid]
-        # 1. the checked words on Newton's six checked pages come back as ൻെറ
-        ok = tot = 0
-        for canvas, k in checked.items():
-            p = d.get(NEWTON, {}).get(canvas)
-            for w, _, _ in (words_of(p) if p else []):
-                if key(w) == k:
-                    tot += 1
-                    ok += "ൻെറ" in w
-        # 4. dot reph on the confirmed Balavyakaranam words
-        rp = rt = 0
-        for slug, canvas, start in conf_reph:
-            p = d.get(slug, {}).get(canvas)
-            for w, _, _ in (words_of(p) if p else []):
-                if (start == "അ" and w.startswith(("അത്ഥമാ", "അർത്ഥമാ", "അൎത്ഥമാ"))) or \
-                   (start != "അ" and w.startswith(start) and re.search("[ർൎ]?[ണത]", w) and ("ണ്ണക്രിയ" in w or "ത്ഥി" in w)):
-                    rt += 1
-                    rp += "ൎ" in w
-        below3 = [x for x in r["by_book"].get(NEWTON, {}).get("invented", {}).get("below", []) if x["page"] in (37, 126, 135)]
+
+        def score(inventory, has_target):
+            ok, missing = 0, []
+            for slug, canvas, line_id, match in inventory:
+                p = d.get(slug, {}).get(canvas)
+                words = [w for w, t, _ in (words_of(p) if p else [])
+                         if match(w) and (find_line(slug, canvas, t) or {}).get("id") == line_id]
+                if not words:
+                    missing.append(line_id)
+                elif all(has_target(w) for w in words):
+                    ok += 1
+            return ok, missing
+        ok, miss = score(NTA_CHECKED, lambda w: "ൻെറ" in w)
+        rp, rmiss = score(REPH_CHECKED, lambda w: "\u0D4E" in w)
+        nw = r["by_book"].get(NEWTON, {})
+        below3 = [x for x in nw.get("invented", {}).get("below", []) if x["page"] in BLANK_BELOW]
+        absent = [c for c in BLANK_BELOW if c not in d.get(NEWTON, {})]
         passes.append({"run": rid, "rows": [
-            {"id": "sheet", "measure": f"{ok} of {tot}", "ok": tot > 0 and ok == tot,
-             "detail": "the checked words on Newton pp. 11, 13, 14, 16, 39 and 100 returned as ൻെറ"},
+            {"id": "sheet", "measure": f"{ok} of {len(NTA_CHECKED)}" + (f" ({len(miss)} not found)" if miss else ""),
+             "ok": ok == len(NTA_CHECKED), "missing": miss,
+             "detail": "lines on Newton pp. 11, 13, 14, 16, 39 and 100 whose checked word is returned as ൻെറ"},
             {"id": "one_spelling", "measure": str(r["respelled"]), "ok": r["respelled"] == 0,
              "detail": "words spelled two or more ways in one book (NTA/TTA only), all books",
              "by_book": {s: b["respelled"] for s, b in r["by_book"].items()}},
-            {"id": "reph", "measure": f"{rp} of {rt}", "ok": rt > 0 and rp == rt,
+            {"id": "reph", "measure": f"{rp} of {len(REPH_CHECKED)}" + (f" ({len(rmiss)} not found)" if rmiss else ""),
+             "ok": rp == len(REPH_CHECKED), "missing": rmiss,
              "detail": "occurrences of the three checked Balavyakaranam words (pp. 8 and 50) returned with U+0D4E",
              "u0d4e_total": r["old_forms"].get("dot reph ൎ (0D4E)", 0)},
             {"id": "script", "measure": str(r["other_script_chars"]), "ok": r["other_script_chars"] == 0,
              "detail": f"characters from other Indic scripts, on {r['other_script_pages']} pages"},
-            {"id": "blank", "measure": f"{sum(x['lines'] for x in below3)} lines", "ok": not below3,
+            {"id": "blank", "measure": f"{sum(x['lines'] for x in below3)} lines" + (f" ({len(absent)} pages not in the run)" if absent else ""),
+             "ok": not below3 and not absent, "missing": absent,
              "detail": "lines returned below the last printed line on Newton pp. 37, 126 and 135",
              "pages": sorted({x['page'] for x in below3})}]})
     out["pass"] = passes
@@ -930,7 +948,7 @@ def main():
         pre1950 = {s: b["reph_candidates"] for s, b in bb.items() if b["reph_candidates"] is not None}
         nolines = [x for x in out["layout"]["nolines"]] if r["id"] == "run2" else []
         sm = {
-            "pages": r["pages"], "books": len(r["books"]), "created_first": r["created"][0], "created_last": r["created"][1],
+            "pages": r["pages"], "books": len(r["books"]), "created_first": (r["created"] or [None])[0], "created_last": (r["created"] or [None, None])[1],
             "nta": r["nta_total"], "nta_not_in_sheet": r["nta_not_in_sheet"], "nta_in_sheet": r["nta_in_sheet"],
             **{"nta_kind_" + re.sub(r"\W+", "_", k).strip("_").lower(): r["nta_kind"].get(k, 0) for k in NTA_KIND_ORDER},
             "nta_seq_chillu_e_rra": r["nta"].get("ൻെറ", 0), "nta_seq_chillu_rra_e": r["nta"].get("ൻറെ", 0),
@@ -1012,6 +1030,13 @@ def r_pages(data_runs, rid):
 
 def expand(b, px):
     return [b[0] - px, b[1] - px, b[2] + 2 * px, b[3] + 2 * px]
+
+
+def same_place(a, b):
+    """Two boxes (x, y, w, h) that mostly cover each other: the same block read in two runs."""
+    ix = max(0, min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]))
+    iy = max(0, min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1]))
+    return ix * iy >= 0.5 * min(a[2] * a[3], b[2] * b[3])
 
 
 def overlaps(a, b):
