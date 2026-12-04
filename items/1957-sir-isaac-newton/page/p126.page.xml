@@ -4,7 +4,7 @@
     <Creator>Gpura digitisation pipeline demo - layout-encoding stage (page/json2page.py, lxml)</Creator>
     <Created>2026-11-29T12:38:25+00:00</Created>
     <LastChange>2026-11-29T12:38:25+00:00</LastChange>
-    <Comments>Source: 'Sir Isaac Newton' (Malayalam, 1957), Gpura archive, IIIF canvas 126, printed page 116. Layout and readings come from ocr/p126.lines.json: line boxes detected automatically (projection profiles); TextEquiv index=1 is Gpura's existing OCR text for the line, aligned automatically and NOT reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word confidence; index=3 (where present) is Gpura's string before the corpus encoding rules were applied. Coordinates are pixels of the full-resolution scan (1751 x 2643) assumed identical to the IIIF full/max image. Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom (Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments.</Comments>
+    <Comments>Source: 'Sir Isaac Newton' (Malayalam, 1957), Gpura archive, IIIF canvas 126, printed page 116. Layout and readings come from ocr/p126.lines.json: line boxes detected automatically; TextEquiv index=1 is the line's text from the source named in its @comments (Sarvam's text or Gpura's, both machine-made), aligned automatically and NOT reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word confidence; further TextEquivs, where present, are named in their @comments: the source's string or its normalised spelling, and the line's other reading (the reader's Gpura | Sarvam switch). Coordinates are pixels of the full-resolution scan (1751 x 2643) assumed identical to the IIIF full/max image. Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom (Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments.</Comments>
     <MetadataItem type="other" name="iiif-canvas" value="https://artifacts.gpura.org/public/1957-sir-isaac-newton/canvas/126"/>
     <MetadataItem type="other" name="printed-page-number" value="116"/>
   </Metadata>
@@ -21,7 +21,7 @@
       <TextLine id="p126_r01_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
         <Coords points="858,20 966,20 966,92 858,92"/>
         <Baseline points="858,89 966,89"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>116</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.942" comments="Tesseract reading used for alignment (own encoding)">
@@ -37,20 +37,20 @@
       <TextLine id="p126_r02_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
         <Coords points="299,197 1638,197 1638,263 299,263"/>
         <Baseline points="299,250 1638,250"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
-          <Unicode>ഇങ്ങനെയൊക്കെയാണെങ്കിലും ഫ്ളാംസ്റ്റീഡ്</Unicode>
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
+          <Unicode>ഇങ്ങനെയൊക്കെയാണെങ്കിലും ഫ്ളാംസ്ററീഡ്</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.238" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>ഇങ്ങനെയൊടക്കെയാണെങ്കിലും ഫാളാംസ"ററീഡ?</Unicode>
         </TextEquiv>
-        <TextEquiv index="3" comments="Gpura's original string, before encoding normalisation">
-          <Unicode>ഇങ്ങനെയൊക്കെയാണെങ്കിലും ഫ്ളാംസ്ററീഡ്</Unicode>
+        <TextEquiv index="3" comments="the same reading with the corpus spelling rules applied (NTA ൻറ, ൻ്റ -&gt; ന്റ; atomic chillus; TTA ററ -&gt; റ്റ); index=1 keeps the source's exact spelling">
+          <Unicode>ഇങ്ങനെയൊക്കെയാണെങ്കിലും ഫ്ളാംസ്റ്റീഡ്</Unicode>
         </TextEquiv>
       </TextLine>
       <TextLine id="p126_r02_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;}" index="1">
         <Coords points="141,305 1639,305 1639,384 141,384"/>
         <Baseline points="141,357 1639,357"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>അതിപ്രഗത്ഭനായ ഒരു വാന ശാസ്ത്രജ്ഞനായിരുന്നു</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.601" comments="Tesseract reading used for alignment (own encoding)">
@@ -60,7 +60,7 @@
       <TextLine id="p126_r02_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;}" index="2">
         <Coords points="141,406 1639,406 1639,491 141,491"/>
         <Baseline points="141,461 1639,461"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>എന്നും, ബ്രിട്ടീഷ് രാജകീയ ജ്യോതിശ്ശാസ്ത്രജ്ഞന്മാരുടെ</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.808" comments="Tesseract reading used for alignment (own encoding)">
@@ -70,18 +70,18 @@
       <TextLine id="p126_r02_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;} hyphenEnd {offset:40; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="3">
         <Coords points="144,517 1637,517 1637,583 144,583"/>
         <Baseline points="144,568 1637,568"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>നീണ്ടതും മഹത്തുമായ പരമ്പരയിൽ അഗ്രിമസ്ഥാന</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.730" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>നീണ്ടതും മഹഞ്തുമായ പരമ്പരയിൽ അഗ്രിമസ്ഥാന</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p126_r02_l005" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:4;} hyphenEnd {offset:49; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="4">
+      <TextLine id="p126_r02_l005" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:4;} hyphenEnd {offset:48; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="4">
         <Coords points="138,606 1642,606 1642,688 138,688"/>
         <Baseline points="138,659 1642,659"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
-          <Unicode>ത്തിന് സവ്പ്രകാരേണയും അഹന്നായിരുന്നു എന്നും സ്മരി</Unicode>
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
+          <Unicode>ത്തിന് സവ്പ്രകാരേണയും അർഹനായിരുന്നു എന്നും സ്മരി</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.548" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>ത്തിനു" സവ്പ്രകാരേണയും അഥ്ഥനായിരുന്നു ഫ്ലന്നും സ്കൂരി</Unicode>
@@ -90,7 +90,7 @@
       <TextLine id="p126_r02_l006" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:5;}" index="5">
         <Coords points="137,718 492,718 492,779 137,779"/>
         <Baseline points="137,763 492,763"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>ക്കേണ്ടതുണ്ടു്.</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.067" comments="Tesseract reading used for alignment (own encoding)">
@@ -98,11 +98,11 @@
         </TextEquiv>
       </TextLine>
       <TextEquiv index="1" comments="lines joined with newline">
-        <Unicode>ഇങ്ങനെയൊക്കെയാണെങ്കിലും ഫ്ളാംസ്റ്റീഡ്
+        <Unicode>ഇങ്ങനെയൊക്കെയാണെങ്കിലും ഫ്ളാംസ്ററീഡ്
 അതിപ്രഗത്ഭനായ ഒരു വാന ശാസ്ത്രജ്ഞനായിരുന്നു
 എന്നും, ബ്രിട്ടീഷ് രാജകീയ ജ്യോതിശ്ശാസ്ത്രജ്ഞന്മാരുടെ
 നീണ്ടതും മഹത്തുമായ പരമ്പരയിൽ അഗ്രിമസ്ഥാന
-ത്തിന് സവ്പ്രകാരേണയും അഹന്നായിരുന്നു എന്നും സ്മരി
+ത്തിന് സവ്പ്രകാരേണയും അർഹനായിരുന്നു എന്നും സ്മരി
 ക്കേണ്ടതുണ്ടു്.</Unicode>
       </TextEquiv>
     </TextRegion>

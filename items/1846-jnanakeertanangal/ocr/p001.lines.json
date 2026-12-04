@@ -63,6 +63,14 @@
      "text": "COTTAYAM:",
      "hyphen_end": false,
      "flags": [],
+     "source": "sarvam",
+     "archive_line": 2,
+     "alt": {
+      "source": "gpura",
+      "text": "COTTAYAM:",
+      "match": 100.0,
+      "archive_line": 2
+     },
      "match": 100.0
     }
    ]
@@ -118,10 +126,26 @@
      ],
      "text_tesseract": "PrintED AT THE Criuken Mission Prissy",
      "conf": 0.502,
-     "text": "PRINTED AT THE Church Mission Press.",
+     "text": "PRINTED AT THE CHURCH MISSION PRESS.",
      "hyphen_end": false,
-     "flags": [],
-     "match": 67.7
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 36,
+       "cert": "medium",
+       "note": "Weak match between Sarvam's line and the Tesseract reading of this line (similarity 35.5)."
+      }
+     ],
+     "source": "sarvam",
+     "archive_line": 3,
+     "alt": {
+      "source": "gpura",
+      "text": "PRINTED AT THE Church Mission Press.",
+      "match": 67.7,
+      "archive_line": 3
+     },
+     "match": 35.5
     }
    ]
   },
@@ -179,12 +203,93 @@
      "text": "1846.",
      "hyphen_end": false,
      "flags": [],
+     "source": "sarvam",
+     "archive_line": 4,
+     "alt": {
+      "source": "gpura",
+      "text": "1846.",
+      "match": 100.0,
+      "archive_line": 4
+     },
      "match": 75.0
+    }
+   ]
+  },
+  {
+   "id": "p001_r03a",
+   "type": "heading",
+   "production": "printed",
+   "orientation": 0,
+   "bbox": [
+    439,
+    1320,
+    155,
+    45
+   ],
+   "polygon": [
+    [
+     439,
+     1320
+    ],
+    [
+     594,
+     1320
+    ],
+    [
+     594,
+     1365
+    ],
+    [
+     439,
+     1365
+    ]
+   ],
+   "reading_order": 4,
+   "lines": [
+    {
+     "id": "p001_r03a_l001",
+     "bbox": [
+      439,
+      1320,
+      155,
+      45
+     ],
+     "baseline": [
+      [
+       439,
+       1358
+      ],
+      [
+       594,
+       1358
+      ]
+     ],
+     "text_tesseract": "",
+     "conf": null,
+     "text": "16.2335",
+     "hyphen_end": false,
+     "flags": [
+      {
+       "type": "unclear",
+       "start": 0,
+       "end": 7,
+       "cert": "medium",
+       "note": "Weak match between Sarvam's line and the Tesseract reading of this line (similarity 0.0)."
+      }
+     ],
+     "source": "sarvam",
+     "archive_line": 5,
+     "match": 0.0
     }
    ]
   }
  ],
  "unplaced": [
+  {
+   "text": "ജ്ഞാനകീർത്തനങ്ങൾ.",
+   "archive_line": 1,
+   "source": "sarvam"
+  },
   {
    "text": "ജ്ഞാനകീർത്തനങ്ങൾ.",
    "archive_line": 1,
@@ -194,9 +299,11 @@
  "notes": [
   "AUTOMATIC, NOT REVIEWED. Coordinates are pixels in the full-resolution scan, origin top-left; bbox = [x, y, w, h].",
   "Line boxes: projection profiles on dark, low-chroma pixels (coloured reader ink ignored). Baselines are estimated.",
-  "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
-  "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
+  "text = a line of this page's source text (Sarvam's text (machine-made, Sarvam Vision) or Gpura's text (machine-made); source = sarvam for Sarvam's, absent for Gpura's), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); match = similarity 0-100; archive_line = its line number in that text (ocr/sarvam_NNNN.txt or gpura_existing_NNNN.txt, blank lines not counted).",
+  "alt = the same line in the page's other source text (source, text, match): a second reading of the line, aligned to it as well.",
+  "Spelling: text is the source's exact string (NFC). text_normalised = the same line with the corpus encoding rules applied (chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ), where that differs.",
+  "Line IDs: a line whose box matches a line of the earlier lines.json keeps that line's ID and region; other lines are added after the line before them (ID + a, b, ...).",
   "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
-  "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+  "unplaced = source text lines (Gpura's, or Sarvam's: source) that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
  ]
 }

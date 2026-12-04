@@ -4,7 +4,7 @@
     <Creator>Gpura digitisation pipeline demo - layout-encoding stage (page/json2page.py, lxml)</Creator>
     <Created>2026-11-29T12:38:25+00:00</Created>
     <LastChange>2026-11-29T12:38:25+00:00</LastChange>
-    <Comments>Source: 'Sir Isaac Newton' (Malayalam, 1957), Gpura archive, IIIF canvas 135, printed page 125. Layout and readings come from ocr/p135.lines.json: line boxes detected automatically (projection profiles); TextEquiv index=1 is Gpura's existing OCR text for the line, aligned automatically and NOT reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word confidence; index=3 (where present) is Gpura's string before the corpus encoding rules were applied. Coordinates are pixels of the full-resolution scan (1751 x 2643) assumed identical to the IIIF full/max image. Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom (Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments.</Comments>
+    <Comments>Source: 'Sir Isaac Newton' (Malayalam, 1957), Gpura archive, IIIF canvas 135, printed page 125. Layout and readings come from ocr/p135.lines.json: line boxes detected automatically; TextEquiv index=1 is the line's text from the source named in its @comments (Sarvam's text or Gpura's, both machine-made), aligned automatically and NOT reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word confidence; further TextEquivs, where present, are named in their @comments: the source's string or its normalised spelling, and the line's other reading (the reader's Gpura | Sarvam switch). Coordinates are pixels of the full-resolution scan (1751 x 2643) assumed identical to the IIIF full/max image. Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom (Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments.</Comments>
     <MetadataItem type="other" name="iiif-canvas" value="https://artifacts.gpura.org/public/1957-sir-isaac-newton/canvas/135"/>
     <MetadataItem type="other" name="printed-page-number" value="125"/>
   </Metadata>
@@ -22,7 +22,7 @@
       <TextLine id="p135_r01_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
         <Coords points="786,37 1078,37 1078,89 786,89"/>
         <Baseline points="786,86 1078,86"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>125</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.898" comments="Tesseract reading used for alignment (own encoding)">
@@ -36,36 +36,36 @@
     <TextRegion id="p135_r02" custom="readingOrder {index:1;}" continuation="true" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
       <!-- continues paragraph p134_r03 (p134.page.xml); first word completes p134_r03_l016 'അദ്ദേ-' -->
       <Coords points="76,192 1577,192 1577,560 76,560"/>
-      <TextLine id="p135_r02_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} hyphenEnd {offset:41; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="0">
+      <TextLine id="p135_r02_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} hyphenEnd {offset:40; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="0">
         <Coords points="76,192 1577,192 1577,272 76,272"/>
         <Baseline points="76,250 1577,250"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
-          <Unicode>ഹത്തിന്റെ ചരമവാർത്ത അറിഞ്ഞതായിപ്പോലും നടി</Unicode>
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
+          <Unicode>ഹത്തിൻറെ ചരമവാർത്ത അറിഞ്ഞതായിപ്പോലും നടി</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.494" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>ഹത്തി൫ന്‍റ ചരമവാത്ത _അറിഞ്ഞതായിടപ്പോലും നടി</Unicode>
         </TextEquiv>
-        <TextEquiv index="3" comments="Gpura's original string, before encoding normalisation">
-          <Unicode>ഹത്തിൻറെ ചരമവാർത്ത അറിഞ്ഞതായിപ്പോലും നടി</Unicode>
+        <TextEquiv index="3" comments="the same reading with the corpus spelling rules applied (NTA ൻറ, ൻ്റ -&gt; ന്റ; atomic chillus; TTA ററ -&gt; റ്റ); index=1 keeps the source's exact spelling">
+          <Unicode>ഹത്തിന്റെ ചരമവാർത്ത അറിഞ്ഞതായിപ്പോലും നടി</Unicode>
         </TextEquiv>
       </TextLine>
       <TextLine id="p135_r02_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;}" index="1">
         <Coords points="83,290 1574,290 1574,368 83,368"/>
         <Baseline points="83,343 1574,343"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
-          <Unicode>ച്ചില്ല. ഫ്രഞ്ച് അക്കാഡമി മാത്രം അദ്ദേഹത്തിന്റെ</Unicode>
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
+          <Unicode>ച്ചില്ല. ഫ്രഞ്ച് അക്കാഡമി മാത്രം അദ്ദേഹത്തിൻറെ</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.559" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>ച്വില്ം പ്രെഞ്ച്‌ അക്കാഡമി മാത്രം അടദ്ദേഫത്തിനന്‍െറ</Unicode>
         </TextEquiv>
-        <TextEquiv index="3" comments="Gpura's original string, before encoding normalisation">
-          <Unicode>ച്ചില്ല. ഫ്രഞ്ച് അക്കാഡമി മാത്രം അദ്ദേഹത്തിൻറെ</Unicode>
+        <TextEquiv index="3" comments="the same reading with the corpus spelling rules applied (NTA ൻറ, ൻ്റ -&gt; ന്റ; atomic chillus; TTA ററ -&gt; റ്റ); index=1 keeps the source's exact spelling">
+          <Unicode>ച്ചില്ല. ഫ്രഞ്ച് അക്കാഡമി മാത്രം അദ്ദേഹത്തിന്റെ</Unicode>
         </TextEquiv>
       </TextLine>
       <TextLine id="p135_r02_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;}" index="2">
         <Coords points="79,385 1576,385 1576,463 79,463"/>
         <Baseline points="79,436 1576,436"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>ശാസ്ത്രീയ സേവനങ്ങളെ മാനിച്ചുകൊണ്ടു് ഒരു പ്രമേയം</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.699" comments="Tesseract reading used for alignment (own encoding)">
@@ -75,7 +75,7 @@
       <TextLine id="p135_r02_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;}" index="3">
         <Coords points="81,475 370,475 370,560 81,560"/>
         <Baseline points="81,528 370,528"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>പാസ്സാക്കി.</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.641" comments="Tesseract reading used for alignment (own encoding)">
@@ -83,8 +83,8 @@
         </TextEquiv>
       </TextLine>
       <TextEquiv index="1" comments="lines joined with newline">
-        <Unicode>ഹത്തിന്റെ ചരമവാർത്ത അറിഞ്ഞതായിപ്പോലും നടി
-ച്ചില്ല. ഫ്രഞ്ച് അക്കാഡമി മാത്രം അദ്ദേഹത്തിന്റെ
+        <Unicode>ഹത്തിൻറെ ചരമവാർത്ത അറിഞ്ഞതായിപ്പോലും നടി
+ച്ചില്ല. ഫ്രഞ്ച് അക്കാഡമി മാത്രം അദ്ദേഹത്തിൻറെ
 ശാസ്ത്രീയ സേവനങ്ങളെ മാനിച്ചുകൊണ്ടു് ഒരു പ്രമേയം
 പാസ്സാക്കി.</Unicode>
       </TextEquiv>
@@ -94,30 +94,30 @@
       <TextLine id="p135_r03_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} hyphenEnd {offset:40; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="0">
         <Coords points="240,636 1576,636 1576,723 240,723"/>
         <Baseline points="240,690 1576,690"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>എന്നാൽ പിൽക്കാലങ്ങൾ ന്യൂട്ടനെയല്ല ലിബ്നി</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.493" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>എന്നാൽ പില്‍ക്കാലങ്ങാം സ്കൂട്ടനെയല്ല ലിബ:നി</Unicode>
         </TextEquiv>
       </TextLine>
-      <TextLine id="p135_r03_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;} hyphenEnd {offset:36; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="1">
+      <TextLine id="p135_r03_l002" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:1;} hyphenEnd {offset:35; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="1">
         <Coords points="80,724 1578,724 1578,802 80,802"/>
         <Baseline points="80,780 1578,780"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
-          <Unicode>റ്റ്സിനെയാണ് അംഗീകാരംകൊണ്ടു് ബഹുമാനി</Unicode>
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
+          <Unicode>ററ്സിനെയാണ് അംഗീകാരംകൊണ്ടു് ബഹുമാനി</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.418" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>ററ*സിനെയാണു? അംഗീകാരംകൊണ്ടു? ബല്മാനദി</Unicode>
         </TextEquiv>
-        <TextEquiv index="3" comments="Gpura's original string, before encoding normalisation">
-          <Unicode>ററ്സിനെയാണ് അംഗീകാരംകൊണ്ടു് ബഹുമാനി</Unicode>
+        <TextEquiv index="3" comments="the same reading with the corpus spelling rules applied (NTA ൻറ, ൻ്റ -&gt; ന്റ; atomic chillus; TTA ററ -&gt; റ്റ); index=1 keeps the source's exact spelling">
+          <Unicode>റ്റ്സിനെയാണ് അംഗീകാരംകൊണ്ടു് ബഹുമാനി</Unicode>
         </TextEquiv>
       </TextLine>
       <TextLine id="p135_r03_l003" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:2;}" index="2">
         <Coords points="86,824 1573,824 1573,909 86,909"/>
         <Baseline points="86,876 1573,876"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>ച്ചതു്. ന്യൂട്ടന്റെ ഫ്ളക്ഷൻസു് ഇന്നു കേവലം</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.655" comments="Tesseract reading used for alignment (own encoding)">
@@ -127,7 +127,7 @@
       <TextLine id="p135_r03_l004" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:3;} hyphenEnd {offset:46; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="3">
         <Coords points="83,911 1575,911 1575,981 83,981"/>
         <Baseline points="83,964 1575,964"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>വിസ്മൃതമായിത്തീർന്നിരിക്കുന്നു. പ്രായോഗിക ഗണിത</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.779" comments="Tesseract reading used for alignment (own encoding)">
@@ -137,7 +137,7 @@
       <TextLine id="p135_r03_l005" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:4;} hyphenEnd {offset:47; length:0; printed:false;}" comments="[hyphen_end] last word continues on the next line without a printed hyphen" index="4">
         <Coords points="80,1004 1576,1004 1576,1082 80,1082"/>
         <Baseline points="80,1057 1576,1057"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>ശാസ്ത്രത്തെ സംബന്ധിച്ചിടത്തോളം അതു് ഇന്നു് വെറു</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.665" comments="Tesseract reading used for alignment (own encoding)">
@@ -147,30 +147,33 @@
       <TextLine id="p135_r03_l006" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:5;}" index="5">
         <Coords points="83,1093 1575,1093 1575,1186 83,1186"/>
         <Baseline points="83,1148 1575,1148"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
-          <Unicode>മൊരു കൗതുകവസ്തു മാത്രമാണു്. ലിബ്നിറ്റ്സിൻെറ</Unicode>
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
+          <Unicode>മൊരു കൗതുകവസ്തു മാത്രമാണു്. ലിബ്നിററ്സിൻറെ</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.465" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>മൊരു HOW HAY മാത്രമാണു, ലിബ*നിററ്‌സിന്‍െറ</Unicode>
         </TextEquiv>
-        <TextEquiv index="3" comments="Gpura's original string, before encoding normalisation">
-          <Unicode>മൊരു കൗതുകവസ്തു മാത്രമാണു്. ലിബ്നിററ്സിൻെറ</Unicode>
+        <TextEquiv index="3" comments="the same reading with the corpus spelling rules applied (NTA ൻറ, ൻ്റ -&gt; ന്റ; atomic chillus; TTA ററ -&gt; റ്റ); index=1 keeps the source's exact spelling">
+          <Unicode>മൊരു കൗതുകവസ്തു മാത്രമാണു്. ലിബ്നിറ്റ്സിന്റെ</Unicode>
         </TextEquiv>
       </TextLine>
       <TextLine id="p135_r03_l007" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:6;}" index="6">
         <Coords points="87,1188 1577,1188 1577,1269 87,1269"/>
         <Baseline points="87,1241 1577,1241"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
-          <Unicode>കാൽകുലസ് ആകട്ടേ ആധുനികഗണിതശാസ്ത്രത്തിന്റെ</Unicode>
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
+          <Unicode>കാൽകുലസ് ആകട്ടേ ആധുനികഗണിതശാസ്ത്രത്തിൻറെ</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.443" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>കാൽ കുലസ* ആകട്ടേ ആധുന്ദികഗണിതശാസ്ത്രത്തിന്‍െറ</Unicode>
+        </TextEquiv>
+        <TextEquiv index="3" comments="the same reading with the corpus spelling rules applied (NTA ൻറ, ൻ്റ -&gt; ന്റ; atomic chillus; TTA ററ -&gt; റ്റ); index=1 keeps the source's exact spelling">
+          <Unicode>കാൽകുലസ് ആകട്ടേ ആധുനികഗണിതശാസ്ത്രത്തിന്റെ</Unicode>
         </TextEquiv>
       </TextLine>
       <TextLine id="p135_r03_l008" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:7;}" index="7">
         <Coords points="86,1282 1578,1282 1578,1350 86,1350"/>
         <Baseline points="86,1334 1578,1334"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>അകാതുറന്നു കാട്ടാനുള്ള സൂത്രത്താക്കോലുകളിൽ ഒന്നായി</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.716" comments="Tesseract reading used for alignment (own encoding)">
@@ -180,7 +183,7 @@
       <TextLine id="p135_r03_l009" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:8;}" index="8">
         <Coords points="85,1373 1577,1373 1577,1455 85,1455"/>
         <Baseline points="85,1428 1577,1428"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>പ്രസിദ്ധിയും പ്രചാരവും നേടി അദ്യാപി നിലനിന്നു</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.833" comments="Tesseract reading used for alignment (own encoding)">
@@ -190,7 +193,7 @@
       <TextLine id="p135_r03_l010" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:9;}" index="9">
         <Coords points="83,1488 346,1488 346,1522 83,1522"/>
         <Baseline points="83,1520 346,1520"/>
-        <TextEquiv index="1" comments="Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>പോരുന്നു.</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.685" comments="Tesseract reading used for alignment (own encoding)">
@@ -199,12 +202,12 @@
       </TextLine>
       <TextEquiv index="1" comments="lines joined with newline">
         <Unicode>എന്നാൽ പിൽക്കാലങ്ങൾ ന്യൂട്ടനെയല്ല ലിബ്നി
-റ്റ്സിനെയാണ് അംഗീകാരംകൊണ്ടു് ബഹുമാനി
+ററ്സിനെയാണ് അംഗീകാരംകൊണ്ടു് ബഹുമാനി
 ച്ചതു്. ന്യൂട്ടന്റെ ഫ്ളക്ഷൻസു് ഇന്നു കേവലം
 വിസ്മൃതമായിത്തീർന്നിരിക്കുന്നു. പ്രായോഗിക ഗണിത
 ശാസ്ത്രത്തെ സംബന്ധിച്ചിടത്തോളം അതു് ഇന്നു് വെറു
-മൊരു കൗതുകവസ്തു മാത്രമാണു്. ലിബ്നിറ്റ്സിൻെറ
-കാൽകുലസ് ആകട്ടേ ആധുനികഗണിതശാസ്ത്രത്തിന്റെ
+മൊരു കൗതുകവസ്തു മാത്രമാണു്. ലിബ്നിററ്സിൻറെ
+കാൽകുലസ് ആകട്ടേ ആധുനികഗണിതശാസ്ത്രത്തിൻറെ
 അകാതുറന്നു കാട്ടാനുള്ള സൂത്രത്താക്കോലുകളിൽ ഒന്നായി
 പ്രസിദ്ധിയും പ്രചാരവും നേടി അദ്യാപി നിലനിന്നു
 പോരുന്നു.</Unicode>
