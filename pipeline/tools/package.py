@@ -26,7 +26,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "pipeline"))
-from common import NOTICE_URL, stated_licence  # noqa: E402
+from common import NOTICE_URL, SOURCE_LABEL, spelling, stated_licence  # noqa: E402
 
 OUT = REPO / "docs" / "downloads"
 DIST = REPO / "dist" / "downloads"
@@ -61,6 +61,51 @@ def sources(item, pages):
     return n
 
 
+def ranges(ns):
+    """[1, 2, 3, 7] -> "1-3, 7"."""
+    out = []
+    for n in sorted(ns):
+        if out and n == out[-1][1] + 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return ", ".join(f"{a}-{b}" if b > a else f"{a}" for a, b in out)
+
+
+def text_by_page(item, pages, meta):
+    """For books whose main text is Sarvam's (item.json "text_source": "sarvam"): which viewer pages carry which
+    text, where Sarvam's text came from, how it is spelled, and where the second reading is. "" for other books."""
+    if meta.get("text_source") != "sarvam":
+        return ""
+    main, alt = {}, {}
+    for p in pages:
+        d = json.loads((item / "ocr" / f"{p}.lines.json").read_text(encoding="utf-8"))
+        n, a = {}, set()
+        for r in d["regions"]:
+            for l in r.get("lines", []):
+                s = l.get("source") or ("gpura" if "match" in l else None)
+                if s in SOURCE_LABEL:
+                    n[s] = n.get(s, 0) + 1
+                if l.get("alt"):
+                    a.add(l["alt"]["source"])
+        if n:
+            main.setdefault(max(n, key=n.get), []).append(d["canvas"])
+        for s in a:
+            alt.setdefault(s, []).append(d["canvas"])
+    exp = meta.get("sarvam_export") or {}
+    out = ["TEXT BY PAGE (viewer page numbers)"]
+    out += [f"  {SOURCE_LABEL[s]}: {ranges(v)}" for s, v in main.items()]
+    out += [f"  Second reading in PAGE-XML, {SOURCE_LABEL[s]}: {ranges(v)}" for s, v in alt.items()]
+    if exp:
+        out.append(f"Sarvam's text comes from an export of Sarvam Vision's reading of this book ({exp['name']}, made "
+                   f"{exp['created']}), converted without changing its text.")
+    if spelling(meta) == "source":
+        out.append("Spelling: the text is the source's exact string (for example ൻറെ, ൻ്റെ and ന്റെ as the source "
+                   "wrote them). PAGE-XML also gives each line's normalised form (ന്റെ), and TEI marks each such word "
+                   "<choice><orig>…</orig><reg>…</reg></choice>.")
+    return "\n".join(out) + "\n"
+
+
 def licence_text(meta):
     lic = stated_licence(meta)
     first = (f"Licence stated by Gpura for this item: {lic}." if lic else
@@ -76,7 +121,8 @@ server. This is an independent project, not a Gpura publication."""
 
 
 def readme(meta, item, pages, src):
-    names = {"gpura": "Gpura's text (machine-made)", "sarvam": "Sarvam Vision (Sarvam AI Document AI), where Gpura has no text",
+    names = {"gpura": "Gpura's text (machine-made)", "sarvam": "Sarvam's text (machine-made, Sarvam Vision)" if meta.get("text_source") == "sarvam"
+             else "Sarvam Vision (Sarvam AI Document AI), where Gpura has no text",
              "ai": "an AI model reading the line image (Claude)", "tesseract": "Tesseract OCR only (marked uncertain)",
              "reviewed": "checked line by line by an AI model (Claude); not verified by a person"}
     lines = "\n".join(f"  {v:6} lines  {names.get(k, k)}" for k, v in sorted(src.items(), key=lambda kv: -kv[1]))
@@ -110,7 +156,7 @@ FILES
 
 WHERE THE TEXT COMES FROM
 {lines}
-Nothing in this package has been checked by a person. {how}
+{text_by_page(item, pages, meta)}Nothing in this package has been checked by a person. {how}
 All files validate against the official PAGE 2019, ALTO 4.4 and TEI P5 (tei_all) schemas.
 
 LICENCE AND PUBLICATION
@@ -168,7 +214,9 @@ def package(item):
         z.writestr(f"{root}/text/{root}.txt", plain_text(item, pages))
         base = meta.get("iiif_image_base", "")
         z.writestr(f"{root}/images.txt", "".join(f"{p}\t{base}{int(p[1:]):04d}.jpg/full/max/0/default.jpg\n" for p in pages))
-        z.write(REPO / "NOTICE-data", f"{root}/NOTICE.txt")
+        by_page = text_by_page(item, pages, meta)
+        notice = (REPO / "NOTICE-data").read_text(encoding="utf-8")
+        z.writestr(f"{root}/NOTICE.txt", notice + (f"\nText of this item\n{by_page}" if by_page else ""))
     off_site = meta.get("site_mode") == "light"
     folder = DIST if off_site else OUT
     folder.mkdir(parents=True, exist_ok=True)

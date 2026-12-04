@@ -13,7 +13,10 @@
 <script src="../nav.js"></script>
 <script src="../search/find.js"></script>
 <style>
-/* Layout: the site header scrolls away (not sticky here); a one-line book header; then the reader fills the rest
+/* Text source: a book whose pages carry two readings of each line (book.json "readings": Sarvam's text and Gpura's,
+   both machine-made) gets a "Gpura | Sarvam" switch in the toolbar; the first of "readings" is shown by default, and
+   ?t=<source> in the link chooses the other. A line with no line in the chosen text says so instead.
+   Layout: the site header scrolls away (not sticky here); a one-line book header; then the reader fills the rest
    of the window: contents on the left (a chapter select on narrow screens), and on the right a compact toolbar
    (pages, Scan | Both | Text, and behind "More" on a phone: script, line boxes, chapter), scan and text side by
    side with every line linked both ways, and a one-line status bar (sources, copy link, inspect, report).
@@ -77,6 +80,8 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .rd-text .rd-line.sel{background:var(--hl);box-shadow:inset 3px 0 0 var(--primary)}
 .rd-text .rd-line:focus-visible{outline-offset:0}
 .rd-text .rd-line.flag{text-decoration:underline dotted var(--unsure) 2px;text-underline-offset:.35em}
+.rd-text .rd-line .none{color:var(--muted-foreground);font-size:var(--text-8);font-style:italic}
+.rd-text .reading-note{margin:0 0 12px;text-align:center;color:var(--muted-foreground);font-size:var(--text-8)}
 .rd-text .strip{display:block;margin:8px 0 4px;max-width:100%;border:1px solid var(--border);border-radius:3px;background-repeat:no-repeat}
 .rd-text .no-text{color:var(--muted-foreground);text-align:center;padding-top:40px}
 /* dictionary pages: the page's entries (data/pNNN.entries.json, from the TEI dictionary encoding) instead of its
@@ -182,6 +187,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
       <span class="seg" role="group" aria-label="View">
         <button type="button" data-view="scan">Scan</button><button type="button" data-view="both">Both</button><button type="button" data-view="text">Text</button>
       </span>
+      <span class="seg" role="group" aria-label="Text source" id="reading-seg" hidden></span>
       <button type="button" class="icon-btn" id="find-btn" aria-expanded="false" aria-controls="rd-find" aria-label="Search in this book" title="Search in this book (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button>
       <button type="button" class="btn more-btn" id="more" aria-expanded="false" aria-controls="rd-more">More<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="rd-more" id="rd-more">
@@ -218,7 +224,8 @@ body{display:flex;flex-direction:column;min-height:100vh}
   const $ = id => document.getElementById(id);
   const S = window.GpuraSite || {};
   const STATUS = S.STATUS || {automatic: 'Automatic: not reviewed by a person', reviewed: 'Checked line by line by an AI model (Claude); not verified by a person'};
-  const SRC = S.SOURCES || {gpura: "Gpura's text (machine-made)", sarvam: 'Sarvam Vision', ai: 'AI reading of the line image', tesseract: 'Tesseract only (uncertain)', reviewed: 'checked line by line by an AI model'};
+  const SRC = S.SOURCES || {gpura: "Gpura's text (machine-made)", sarvam: "Sarvam's text (machine-made, Sarvam Vision)", ai: 'AI reading of the line image', tesseract: 'Tesseract only (uncertain)', reviewed: 'checked line by line by an AI model'};
+  const SHORT = {gpura: 'Gpura', sarvam: 'Sarvam'};      // the text-source switch's buttons
   const SMOOTH = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   // the reader fills the window below the headers above it
   const layout = $('layout');
@@ -232,6 +239,16 @@ body{display:flex;flex-direction:column;min-height:100vh}
   const b = await fetch(base + 'book.json').then(r => { if (!r.ok) throw new Error('not found'); return r.json(); });
   const ids = b.pages.map(p => p.id);
   const byId = Object.fromEntries(b.pages.map(p => [p.id, p]));
+  // the text shown: one of b.readings (the first by default), chosen with the switch or ?t= in the link
+  const READINGS = b.readings || [];
+  const t0 = new URLSearchParams(location.search).get('t');
+  let reading = READINGS.includes(t0) ? t0 : READINGS[0] || null;
+  // a line as shown in the chosen text: {text, src}; none: the chosen text has no line here
+  const shown = l => {
+    if (!reading || l.src === reading || !READINGS.includes(l.src)) return {text: l.text, src: l.src};
+    if (l.alt && l.alt.src === reading) return {text: l.alt.text, src: l.alt.src};
+    return {text: '', src: reading, none: true};
+  };
   // The scan of a page, from its data file: light books' scans come from Gpura's IIIF image server at most 1200 px
   // wide (never wider than the scan: the server refuses to upscale), other books' are copies next to the data.
   const scanOf = (p, dd) => {
@@ -291,7 +308,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
   // search in this book (its state; the code follows show())
   const F = window.GpuraFind;
   let fq = '', fts = [], hits = [], hitAt = -1, found = new Set(), frun = 0;
-  const hl = l => found.has(l.id) ? F.mark(l.text, fts) : esc(l.text);     // a line found: its matches marked
+  const hl = l => { const t = shown(l); return t.none ? `<span class="none">no line in ${esc(SRC[reading] || reading)}</span>` : found.has(l.id) ? F.mark(t.text, fts) : esc(t.text); };     // a line found: its matches marked
   let view = phone.matches ? 'text' : 'both';
 
   function setView(v) {
@@ -394,9 +411,12 @@ body{display:flex;flex-direction:column;min-height:100vh}
       return 0;
     }
     let n = 0;
-    text.innerHTML = `<div class="page-text"><p class="page-no ui">${esc(label(byId[p]))}</p>` + regs.map(r => `<div class="region ${esc(r.type)}">` + r.lines.map(l => {
+    const two = READINGS.length > 1 && regs.some(r => r.lines.some(l => l.alt));
+    text.innerHTML = `<div class="page-text"><p class="page-no ui">${esc(label(byId[p]))}</p>` +
+      (two ? `<p class="reading-note ui">Showing ${esc(SRC[reading] || reading)}. Both texts are machine-made; neither was checked by a person.</p>` : '') + regs.map(r => `<div class="region ${esc(r.type)}">` + r.lines.map(l => {
       const f = isFlag(l);
-      return `<span class="rd-line${f ? ' flag' : ''}" data-id="${l.id}" tabindex="${n++ ? -1 : 0}" title="${l.id} · ${esc(SRC[l.src] || l.src)}${l.unclear ? ' · uncertain' : ''}">${hl(l) || '&nbsp;'}</span>`;
+      const t = shown(l);
+      return `<span class="rd-line${f ? ' flag' : ''}" data-id="${l.id}" tabindex="${n++ ? -1 : 0}" title="${l.id} · ${esc(SRC[t.src] || t.src)}${t.none ? ': no line here' : ''}${l.unclear && !t.none ? ' · uncertain' : ''}">${hl(l) || '&nbsp;'}</span>`;
     }).join('') + '</div>').join('') + '</div>';
     return n;
   }
@@ -433,14 +453,14 @@ body{display:flex;flex-direction:column;min-height:100vh}
     svg.innerHTML = (d.regions || []).flatMap(r => r.lines.map(l => {
       const [x, y, w, h] = l.bbox;
       const cls = [isFlag(l) ? 'flag' : '', found.has(l.id) ? 'hit' : ''].filter(Boolean).join(' ');
-      return `<rect data-id="${l.id}" x="${x}" y="${y}" width="${w}" height="${h}"${cls ? ` class="${cls}"` : ''}><title>${esc(l.text)}</title></rect>`;
+      return `<rect data-id="${l.id}" x="${x}" y="${y}" width="${w}" height="${h}"${cls ? ` class="${cls}"` : ''}><title>${esc(shown(l).text)}</title></rect>`;
     })).join('');
   }
   const copyLabel = () => E ? 'Copy link to this entry' : 'Copy link to this line';
   function foot(p, n) {
     const counts = {}; let flagged = 0, reviewed = 0;
-    (d.regions || []).forEach(r => r.lines.forEach(l => { counts[l.src] = (counts[l.src] || 0) + 1; if (isFlag(l)) flagged++; if (l.src === 'reviewed') reviewed++; }));
-    const srcs = Object.entries(counts).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${esc(SRC[k] || k)} ${v}`).join(' · ');
+    (d.regions || []).forEach(r => r.lines.forEach(l => { const s = shown(l), k = s.none ? 'none' : s.src; counts[k] = (counts[k] || 0) + 1; if (isFlag(l)) flagged++; if (l.src === 'reviewed') reviewed++; }));
+    const srcs = Object.entries(counts).sort((x, y) => y[1] - x[1]).map(([k, v]) => k === 'none' ? `no line in ${esc(SRC[reading] || reading)} ${v}` : `${esc(SRC[k] || k)} ${v}`).join(' · ');
     const report = `https://github.com/beniza/gpura-corpus/issues/new?template=corpus-feedback.md&title=${encodeURIComponent(`Feedback: ${b.title_en || item}, page ${pnum(p)}`)}`;
     const ne = E ? E.entries.filter(e => e.kind !== 'fw').length : 0;
     $('foot').innerHTML = (n ? `${badge(reviewed === n)}
@@ -534,7 +554,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
   $('foot').addEventListener('click', e => {
     const a = e.target.closest('#copy');
     if (!a) return;
-    const link = location.origin + location.pathname + location.search + '#' + (selAnchor && selAnchor.startsWith(cur + '_') ? selAnchor : cur);
+    const link = location.origin + location.pathname + location.search + '#' + (selAnchor && selAnchor.startsWith(cur + '_') ? selAnchor : cur);   // ?t= keeps the text chosen
     navigator.clipboard?.writeText(link).then(() => { a.textContent = 'Link copied'; setTimeout(() => { a.textContent = copyLabel(); }, 1500); }, () => {});
   });
   document.addEventListener('keydown', e => {
@@ -682,6 +702,25 @@ body{display:flex;flex-direction:column;min-height:100vh}
       if (all[k]) all[k].focus();
     });
   } else fbtn.hidden = true;
+  // the text-source switch (books with two readings): Gpura | Sarvam, in that order; the default is marked
+  const rseg = $('reading-seg');
+  if (READINGS.length > 1) {
+    rseg.innerHTML = ['gpura', 'sarvam'].filter(k => READINGS.includes(k)).concat(READINGS.filter(k => k !== 'gpura' && k !== 'sarvam'))
+      .map(k => `<button type="button" data-reading="${esc(k)}" title="${esc(SRC[k] || k)}${k === READINGS[0] ? ' (shown by default)' : ''}">${esc(SHORT[k] || k)}</button>`).join('');
+    rseg.hidden = false;
+    const mark = () => rseg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.reading === reading)));
+    mark();
+    rseg.addEventListener('click', e => {
+      const x = e.target.closest('button[data-reading]');
+      if (!x || x.dataset.reading === reading) return;
+      reading = x.dataset.reading; mark();
+      const u = new URL(location.href);
+      if (reading === READINGS[0]) u.searchParams.delete('t'); else u.searchParams.set('t', reading);
+      history.replaceState(null, '', u);
+      $('announce').textContent = 'Showing ' + (SRC[reading] || reading);
+      if (d && cur) { const n = E ? renderEntries(cur) : renderText(cur); renderBoxes(); foot(cur, n); if (selReq) select(selReq, 'text'); }
+    });
+  }
   setView(view);
   const sh = document.querySelector('.site-header');
   if (sh) ro?.observe(sh);

@@ -13,7 +13,7 @@ from pathlib import Path
 from lxml import etree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import ITEM, PROV, canvas_url, image_url, item_dir, page_ids, stamp  # noqa: E402
+from common import ITEM, PROV, SOURCE_LABEL, canvas_url, image_url, item_dir, page_ids, spelling, stamp  # noqa: E402
 
 ROOT = item_dir()
 NS = "http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15"
@@ -122,7 +122,7 @@ def build(page_id, now):
     E(md, "Comments").text = (
         f"Source: {ITEM['source_label']}, Gpura archive, IIIF canvas {n}, "
         f"printed page {data['printed_page']}. Layout and readings come from ocr/{page_id}.lines.json: "
-        f"{PROV['page_comment']} Coordinates are pixels of the full-resolution "
+        f"{PROV['page_comment_sources' if ITEM.get('text_source') == 'sarvam' else 'page_comment']} Coordinates are pixels of the full-resolution "
         f"scan ({data['width']} x {data['height']}) assumed identical to the IIIF full/max image. "
         "Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom "
         "(Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments."
@@ -219,17 +219,29 @@ def build(page_id, now):
                 E(tl, "Baseline", points=pts(l["baseline"]))
                 if l["text"]:
                     tess_only = data.get("automatic") and any(f.get("type") == "unclear" and f.get("cert") == "low" for f in l.get("flags", []))
-                    te = E(tl, "TextEquiv", index=1, comments=PROV["text1_ai"] + f" ({l['ai_model']})" if l.get("source") == "ai"
-                                 else PROV["text1_sarvam"] if l.get("source") == "sarvam"
-                                 else PROV["text1_tesseract" if tess_only else "text1"])
-                    E(te, "Unicode").text = l["text"]
+                    com1 = (PROV["text1_ai"] + f" ({l['ai_model']})" if l.get("source") == "ai"
+                            else PROV["text1_sarvam"] if l.get("source") == "sarvam"
+                            else PROV["text1_tesseract" if tess_only else "text1"])
+                    if spelling() == "source" and l.get("source") in (None, "sarvam") and not tess_only:
+                        com1 += PROV["text1_exact"]
+                    equivs = [(l["text"], None, com1)]
                     if l.get("text_tesseract"):
-                        te2 = E(tl, "TextEquiv", index=2,
-                                conf=None if l.get("conf") is None else f"{l['conf']:.3f}",
-                                comments=PROV["text2"])
-                        E(te2, "Unicode").text = l["text_tesseract"]
+                        equivs.append((l["text_tesseract"], None if l.get("conf") is None else f"{l['conf']:.3f}", PROV["text2"]))
                     if l.get("text_archive"):
-                        E(E(tl, "TextEquiv", index=3, comments=PROV["text3"]), "Unicode").text = l["text_archive"]
+                        equivs.append((l["text_archive"], None, PROV["text3"]))
+                    # exact spelling (common.spelling = "source"): the normalised form; then the line's other reading
+                    if l.get("text_normalised"):
+                        equivs.append((l["text_normalised"], None, PROV["text_normalised"]))
+                    alt = l.get("alt")
+                    if alt:
+                        equivs.append((alt["text"], None, PROV["alt"].format(source=SOURCE_LABEL.get(alt["source"], alt["source"]),
+                                                                             match=alt["match"])))
+                        if alt.get("text_normalised"):
+                            equivs.append((alt["text_normalised"], None, PROV["alt_normalised"]))
+                        if alt.get("text_archive"):
+                            equivs.append((alt["text_archive"], None, PROV["alt_archive"]))
+                    for k, (t, conf, com) in enumerate(equivs, 1):
+                        E(E(tl, "TextEquiv", index=k, conf=conf, comments=com), "Unicode").text = t
                 else:
                     tl.append(etree.Comment(" NOT TRANSCRIBED: label too faint/illegible; no TextEquiv emitted "
                                             "on purpose (see @comments for a cautious identification) "))

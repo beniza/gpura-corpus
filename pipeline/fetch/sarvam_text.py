@@ -13,9 +13,7 @@ The align stage reads sarvam_NNNN.txt where Gpura has no text, and records Sarva
 Needs SARVAM_API_KEY (environment or .env).  About 0.50 credits and 8 seconds per page.
 """
 import argparse
-import html
 import json
-import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -24,25 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from common import ITEM, item_dir, page_id, page_image  # noqa: E402
 from sarvam_parse import api_key, parse  # noqa: E402
+from sarvam_format import to_text  # noqa: E402
 
 ROOT = item_dir()
-
-
-def block_lines(b):
-    t = b.get("text") or ""
-    if b.get("layout_tag") == "image":
-        return []
-    if "<table" in t:                                 # HTML table: one line per cell, rows in order
-        cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", t, flags=re.S)
-        return [html.unescape(re.sub(r"<br\s*/?>", " ", c)).strip() for c in cells if c.strip()]
-    t = re.sub(r"<[^>]+>", "", t)
-    return [html.unescape(x).strip() for x in t.split("\n") if x.strip()]
-
-
-def to_text(result):
-    page = result["pages"][0]
-    blocks = sorted(page["blocks"], key=lambda b: b.get("reading_order", 0))
-    return "\n\n".join("\n".join(ls) for ls in (block_lines(b) for b in blocks) if ls) + "\n"
 
 
 def wanted(n, force):

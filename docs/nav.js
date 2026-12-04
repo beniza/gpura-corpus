@@ -48,7 +48,7 @@
     STATUS: { automatic: 'Automatic: not reviewed by a person',
               reviewed: 'Checked line by line by an AI model (Claude); not verified by a person' },
     // the one wording for where a line's text comes from
-    SOURCES: { gpura: 'Gpura’s text (machine-made)', sarvam: 'Sarvam Vision', ai: 'AI reading of the line image',
+    SOURCES: { gpura: 'Gpura’s text (machine-made)', sarvam: 'Sarvam’s text (machine-made, Sarvam Vision)', ai: 'AI reading of the line image',
                tesseract: 'Tesseract only (uncertain)', reviewed: 'checked line by line by an AI model' },
     // the one page label: "Scan page 17 · printed p. 1"
     pageLabel: function (n, printed) { return 'Scan page ' + n + (printed ? ' · printed p. ' + printed : ''); },

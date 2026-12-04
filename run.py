@@ -172,7 +172,7 @@ def build_site(item):
 
 
 SOURCE_NAMES = {"reviewed": "checked line by line by an AI model (Claude); not verified by a person", "gpura": "Gpura's text (machine-made)",
-                "sarvam": "Sarvam Vision (where Gpura has no text)", "ai": "an AI reading of the line image",
+                "sarvam": "Sarvam's text (machine-made, Sarvam Vision)", "ai": "an AI reading of the line image",
                 "tesseract": "Tesseract OCR only (uncertain)"}
 CHAPTER = re.compile(r"^\s*(അദ്ധ്യായം|അധ്യായം|ഭാഗം|പ്രകരണം|chapter|part)(?![^\W\d_])", re.I)
 
@@ -237,7 +237,7 @@ def book_summary(item, pages, out):
     data.mkdir(exist_ok=True)
     dt = dict_tei(item)
     entries = dict_html().page_entries(dt) if dt else {}
-    sources, reviewed, non_text, plist = {}, True, 0, []
+    sources, reviewed, non_text, plist, readings = {}, True, 0, [], set()
     for p in pages:
         lj = json.loads((item / "ocr" / f"{p}.lines.json").read_text(encoding="utf-8"))
         auto = bool(lj.get("automatic"))
@@ -249,8 +249,12 @@ def book_summary(item, pages, out):
             for l in r.get("lines", []):
                 src = line_source(l, auto)
                 sources[src] = sources.get(src, 0) + 1
+                alt = l.get("alt")          # the line's other reading (the reader's Gpura | Sarvam switch)
+                if alt:
+                    readings |= {src, alt["source"]}
                 ls.append({"id": l["id"], "bbox": l["bbox"], "text": l.get("text", ""), "src": src,
-                           **({"unclear": True} if any(f.get("type") == "unclear" for f in l.get("flags", [])) else {})})
+                           **({"unclear": True} if any(f.get("type") == "unclear" for f in l.get("flags", [])) else {}),
+                           **({"alt": {"src": alt["source"], "text": alt["text"]}} if alt else {})})
             n += len(ls)
             regions.append({"id": r["id"], "type": r["type"], "production": r.get("production", "printed"),
                             "bbox": r.get("bbox"), "lines": ls})
@@ -289,6 +293,8 @@ def book_summary(item, pages, out):
                                      "printer", "date", "pages_total", "dimensions", "holding", "digitized", "rights",
                                      "gpura_item", "iiif_manifest")}
     book.update({"item": item.name, "summary": summary, "pages": plist, "toc": toc_from_tei(item),
+                 # both readings on some pages: the reader offers a switch, the first (the main text) by default
+                 **({"readings": sorted(readings, key=lambda k: k != meta.get("text_source", "gpura"))} if readings else {}),
                  "tei": "tei-source.txt", "dictionary": (out / "dictionary.html").exists() or
                  any((item / "tei").glob("*.dict.tei.xml")), **sources_of(item, meta)})
     (out / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

@@ -202,6 +202,29 @@ naming Gemini 2.0 Flash, so where Gpura's text comes from is to be confirmed wit
 credits (₹0.50) per page; each use needs approval, and it was not used in the 100-book run.
 Reproduction benchmark: `python3 pipeline/tools/repro_bench.py` (cases in `pipeline/tools/repro_cases.json`).
 
+### Sarvam exports downloaded by hand (no API call)
+
+    python3 pipeline/fetch/sarvam_export.py <unpacked export> items/<item> --name <export>.zip [--map map.json]
+    python3 run.py items/<item>
+
+`sarvam_export.py` converts an export of Sarvam Vision's reading (its `metadata/page_NNN.json`) into the
+`ocr/sarvam_NNNN.json/.txt` the `sarvam` stage writes, with the block coordinates scaled to Gpura's scans and
+the text unchanged; earlier API files are kept as `ocr/sarvam_api_NNNN.*`. It sets item.json
+`"text_source": "sarvam"`, so Sarvam's text becomes each page's main text. Further item.json switches used for
+the six books of the -nte study (Jnanakeertanangal, Balavyakaranam, Kerala Bhasha Vyakaranam, Sathyadeepam,
+Newton, Thozhilali; exports in `docs/downloads/sarvam/`, git-ignored):
+
+- `"readings": "both"`: the page's other text (Gpura's) is aligned to the same lines as a second reading
+  (lines.json `alt`; a second TextEquiv in PAGE-XML; the reader's **Gpura | Sarvam** switch).
+- `"spelling": "source"`: the main text keeps the source's exact spelling (ൻറെ, ൻ്റെ, ന്റെ as written) in every
+  format, with the normalised form beside it (lines.json `text_normalised`, a PAGE-XML TextEquiv, TEI
+  `<choice><orig>/<reg>`). The default, `"normalised"`, is the convention above; `GPURA_SPELLING` sets it for a run.
+- `"keep_line_ids": true`: a line whose box matches a line of the lines.json on disk keeps its ID; new lines
+  are added as `<previous line>a`, `b`, ...
+
+`python3 pipeline/tools/sarvam_nte.py` lists every -nte spelling in those exports with the line it is on
+(`data/sarvam-nte.json`).
+
 ## Dictionary pages: entries and their parts (TEI dictionaries module)
 
     GPURA_ITEM_DIR=items/<item> python3 pipeline/dict/entries_from_layout.py p300   # entries from hanging indent

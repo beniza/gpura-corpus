@@ -39,7 +39,7 @@ from PIL import Image
 from rapidfuzz import fuzz
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import ITEM, REPO, canvas_no, item_dir, page_id, page_image  # noqa: E402
+from common import ITEM, REPO, SOURCE_LABEL, canvas_no, item_dir, page_id, page_image, spelling  # noqa: E402
 
 ROOT = item_dir()
 _ai = ROOT / "ocr" / "ai_readings.json"          # AI readings for lines Gpura has no text for (pipeline/ai/)
@@ -48,6 +48,11 @@ AI_READINGS = json.loads(_ai.read_text(encoding="utf-8")) if _ai.exists() else {
 AI_BY_BOX = {(k.split("_")[0], tuple(v["bbox"])): v for k, v in AI_READINGS.items()}
 TESSDATA = os.environ.get("GPURA_TESSDATA") or str(REPO / ".cache" / "tessdata")
 REREAD_STATS = {}   # page -> (re-reads, lines recovered, Tesseract seconds), for the stage's log
+ID_STATS = {}       # page -> (line IDs kept, added, dropped) where earlier line IDs are kept (KEEP_IDS)
+EXACT = spelling() == "source"     # the main text is the source's exact string (common.spelling)
+# Keep the line IDs of the lines.json on disk where a line's box still matches (item.json "keep_line_ids"):
+# line IDs are public addresses (reader links, search, citations)
+KEEP_IDS = bool(ITEM.get("keep_line_ids")) or os.environ.get("GPURA_KEEP_IDS") == "1"
 NON_TEXT_CONF = 0.45  # a page with no Gpura text and a median Tesseract confidence below this is not text
 MIN_SIM = 35          # below this a detected line and an archive line are never paired
 END_PUNCT = tuple(".?!:;”’\"')]")
@@ -67,6 +72,27 @@ def encode(s):
     s = s.replace("ൻ്റ", "ന്റ").replace("ൻറ", "ന്റ")   # NTA, however the archive spelled it
     s = s.replace("ററ", "റ്റ")                         # TTA in reformed-script print
     return re.sub(r"[ \t]+", " ", s).strip()
+
+
+def source_text(s):
+    """The source's exact string: NFC (no change to Sarvam's or Gpura's text, which are NFC), runs of spaces as one."""
+    return re.sub(r"[ 	]+", " ", unicodedata.normalize("NFC", s)).strip()
+
+
+def source_reading(raw):
+    """(main text, fields that go beside it) of a source line, under the item's spelling switch (common.spelling):
+    the normalised text with the source's string in text_archive, or the source's string with the normalised text in
+    text_normalised.  The fields are left out where they would repeat the main text."""
+    raw = raw.strip()
+    norm = encode(raw)
+    if EXACT:
+        main = source_text(raw)
+        extra = {"text_normalised": norm} if norm != main else {}
+    else:
+        main, extra = norm, {}
+    if raw != main:
+        extra["text_archive"] = raw
+    return main, extra
 
 
 BASE = str.maketrans({"ൻ": "ന", "ർ": "ര", "ൽ": "ല", "ൾ": "ള", "ൺ": "ണ", "ൿ": "ക", "്": None,
@@ -553,23 +579,53 @@ def ocr_lines(img, lines, pid):
 
 
 # --------------------------------------------------------------------------- archive text
-def archive_lines(n):
-    """The page's existing text, one entry per printed line: Gpura's OCR, or where Gpura has none, the
-    Sarvam Vision reading written by the sarvam stage (pipeline/fetch/sarvam_text.py)."""
-    out, block = [], 0
+def archive_sources(n):
+    """The page's existing texts, each one entry per printed line, in order of preference: Gpura's OCR, then the
+    Sarvam Vision reading (the sarvam stage, pipeline/fetch/sarvam_text.py, or an export converted by
+    pipeline/fetch/sarvam_export.py); item.json "text_source": "sarvam" puts Sarvam's first.  Texts that are
+    missing or empty are left out.  Returns [(source, lines), ...]."""
     order = (("gpura", ROOT / "ocr" / f"gpura_existing_{n:04d}.txt"), ("sarvam", ROOT / "ocr" / f"sarvam_{n:04d}.txt"))
     if ITEM.get("text_source") == "sarvam":          # e.g. Gpura's text for this book has lost its line breaks
         order = order[::-1]
+    out = []
     for src, f in order:
         if not f.exists() or not f.read_text(encoding="utf-8").strip():
             continue
+        lines, block = [], 0
         for raw in f.read_text(encoding="utf-8").splitlines():
             if not raw.strip():
                 block += 1
                 continue
-            out.append({"raw": raw.strip(), "text": encode(raw), "block": block, "src": src})
-        return out
+            lines.append({"raw": raw.strip(), "text": source_reading(raw)[0], "block": block, "src": src})
+        out.append((src, lines))
     return out
+
+
+def archive_lines(n):
+    """The page's main text (the first of archive_sources), or []."""
+    srcs = archive_sources(n)
+    return srcs[0][1] if srcs else []
+
+
+def align_second(lines, second, base, surya):
+    """Pairs of detected lines with the lines of the page's other text (item.json "readings": "both"), as
+    {line index: (index in second, similarity)}.  base: {line index: main text} of the lines that already carry a
+    source line; their similarity is the better of that text's and the Tesseract reading's (two machine readings of
+    the same print agree far better than either with Tesseract).  Ordered alignment, or on a Surya page best pairs
+    first at align_any_order's stricter bar."""
+    S = [[max(sim(base[i], g["text"]) if i in base else 0.0, sim(l["text_tesseract"], g["text"])) for g in second]
+         for i, l in enumerate(lines)]
+    if not surya:
+        return align(lines, second, S=S)
+    cand = sorted(((S[i][j], i, j) for i in range(len(lines)) for j in range(len(second))), reverse=True)
+    pairs, used = {}, set()
+    for s_, i, j in cand:
+        if s_ < MIN_SIM + 15:
+            break
+        if i not in pairs and j not in used:
+            pairs[i] = (j, s_)
+            used.add(j)
+    return pairs
 
 
 def align(lines, arch, min_sim=MIN_SIM, S=None):
@@ -867,7 +923,7 @@ def word_split(a_line, b_line):
 
 
 # --------------------------------------------------------------------------- page -> lines.json
-def insert_recovered(out_regions, extra, order, line_record, pid, W):
+def insert_recovered(out_regions, extra, order, line_record, pid, W, reserved=frozenset()):
     """Add the lines paired by recover_weak without changing any other line or its ID (IDs are public
     addresses: reader links, search, citations).  A recovered line joins the text region (paragraph or
     heading) of the line placed before it in reading order, right after that line, as <that line's id>a, b, ...
@@ -877,12 +933,15 @@ def insert_recovered(out_regions, extra, order, line_record, pid, W):
     lines are numbered _l001, _l002 ...  Existing region types are kept; a region's box grows to hold its new
     lines; reading_order is renumbered in document order.
     extra: the recovered lines (detection index in "index"); order: line id -> detection index of each placed line;
-    line_record(line, id): its lines.json record; W: the page width (for the heading rule)."""
+    line_record(line, id): its lines.json record; W: the page width (for the heading rule); reserved: line IDs that
+    must not be given out (earlier addresses of lines no longer on the page)."""
     placed =[(order[l["id"]], r, l) for r in out_regions for l in r["lines"]]     # lines placed before
     text_region = lambda r: r["type"] in ("paragraph", "heading")
     body_w = max((l["bbox"][2] for r in out_regions for l in r["lines"]), default=W)
     added = {}                                     # id of the region before -> the new region after it
     for l in sorted(extra, key=lambda l: l["index"]):
+        if line_record(l, "") is None:         # an AI reading says the box holds no text: not a line
+            continue
         prev = next(((r, o) for i, r, o in reversed(placed) if i < l["index"]), None)
         nxt = next(((r, o) for i, r, o in placed if i > l["index"]), None)
         if (prev and text_region(prev[0])) or (nxt and text_region(nxt[0])):
@@ -890,7 +949,7 @@ def insert_recovered(out_regions, extra, order, line_record, pid, W):
                 (nxt[0], None, f"{nxt[0]['id']}_l000")
             ids = {m["id"] for m in r["lines"]}
             k = 0
-            while base + suffix(k) in ids:     # recovered lines after the same line, in reading order
+            while base + suffix(k) in ids or base + suffix(k) in reserved:   # after the same line, in reading order
                 k += 1
             line = line_record(l, base + suffix(k))
             r["lines"].insert((r["lines"].index(o) + 1 if o else 0) + k, line)
@@ -915,13 +974,82 @@ def insert_recovered(out_regions, extra, order, line_record, pid, W):
         r["reading_order"] = ri
 
 
+def iou(a, b):
+    """Intersection over union of two [x, y, w, h] boxes."""
+    ix = max(0, min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]))
+    iy = max(0, min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1]))
+    inter = ix * iy
+    union = a[2] * a[3] + b[2] * b[3] - inter
+    return inter / union if union > 0 else 0.0
+
+
+KEEP_IOU = 0.8     # a box that moved this little is still the same line
+
+
+def earlier_skeleton(pid, fresh, line_record, order):
+    """KEEP_IDS: the page's regions and line IDs from its lines.json on disk, filled with this run's lines.
+
+    Each earlier line is matched one to one with a line of this run (`fresh`, the detected lines kept, each with its
+    detection "index") by its box: identical boxes first, then the largest overlap of at least KEEP_IOU.  A matched
+    line keeps its earlier ID, region and place; its record (text, source, flags) is this run's.  Earlier regions keep
+    their IDs and types (their boxes fit the lines kept); regions left with no line are dropped.
+    Returns (regions, lines of this run with no earlier line, earlier line IDs, (kept, dropped)), or None when there is
+    no automatic lines.json to keep."""
+    f = ROOT / "ocr" / f"{pid}.lines.json"
+    if not f.exists():
+        return None
+    old = json.loads(f.read_text(encoding="utf-8"))
+    if not old.get("automatic"):
+        return None
+    olds = [l for r in old["regions"] for l in r.get("lines", [])]
+    used, match, by_box = set(), {}, {}
+    for l in fresh:
+        by_box.setdefault(tuple(int(v) for v in l["bbox"]), []).append(l)
+    for ol in olds:
+        c = [l for l in by_box.get(tuple(int(v) for v in ol["bbox"]), []) if id(l) not in used]
+        if c:
+            match[ol["id"]] = c[0]
+            used.add(id(c[0]))
+    cand = sorted(((iou(ol["bbox"], l["bbox"]), k, ol["id"], l["index"], l) for k, ol in enumerate(olds)
+                   if ol["id"] not in match for l in fresh if id(l) not in used), key=lambda x: (-x[0], x[1], x[3]))
+    for v, _, oid, _, l in cand:
+        if v < KEEP_IOU:
+            break
+        if oid not in match and id(l) not in used:
+            match[oid] = l
+            used.add(id(l))
+    regions = []
+    for r in old["regions"]:
+        rec = {k: v for k, v in r.items() if k not in ("lines", "continues")}
+        rec["lines"] = []
+        for ol in r.get("lines", []):
+            l = match.get(ol["id"])
+            line = line_record(l, ol["id"]) if l is not None else None
+            if line is not None:
+                order[line["id"]] = l["index"]
+                rec["lines"].append(line)
+        if rec["lines"]:
+            bs = [l["bbox"] for l in rec["lines"]]
+            x0, y0 = min(b[0] for b in bs), min(b[1] for b in bs)
+            rec["bbox"] = [x0, y0, max(b[0] + b[2] for b in bs) - x0, max(b[1] + b[3] for b in bs) - y0]
+            rec["polygon"] = box_polygon(rec["bbox"])
+            regions.append(rec)
+    for ri, r in enumerate(regions, 1):
+        r["reading_order"] = ri
+    kept = sum(len(r["lines"]) for r in regions)
+    return regions, [l for l in fresh if id(l) not in used], {l["id"] for l in olds}, (kept, len(olds) - kept)
+
+
 def build_page(pid, prev_tail, det):
     n = canvas_no(pid)
     img = Image.open(page_image(pid))
     W, H = img.size
     lines = det["lines"]
     ocr_lines(img, lines, pid)
-    arch = archive_lines(n)
+    srcs = archive_sources(n)
+    arch = srcs[0][1] if srcs else []
+    # the page's other text, aligned to the same lines as a second reading (item.json "readings": "both")
+    second = srcs[1][1] if len(srcs) > 1 and ITEM.get("readings") == "both" else []
     surya = det["info"]["name"] == "surya"
     pairs = align_any_order(lines, arch) if surya else fill_gaps(lines, arch, align(lines, arch))
     weak, n_read, secs = recover_weak(img, lines, arch, pairs, pid, surya) if arch else ({}, 0, 0.0)
@@ -948,6 +1076,24 @@ def build_page(pid, prev_tail, det):
         elif kept_unmatched(l, arch, surya):
             l.update(text=encode(l["text_tesseract"]), raw=None, block=None, score=None, arch=None)
             kept.append(l)                             # printed line Gpura's text lacks
+    used2 = set()                                      # lines of the second text placed
+    if second:
+        base = {l["index"]: l["text"] for l in kept + extra if l.get("raw") is not None}
+        placed = {l["index"] for l in kept + extra}
+        for i, (j, s) in sorted(align_second(lines, second, base, surya).items()):
+            l, g = lines[i], second[j]
+            if i in base:
+                l["alt"] = (j, s)
+                used2.add(j)
+            elif i in placed or (s >= REREAD_SIM and len(key(g["text"])) >= REREAD_MIN_CHARS
+                                 and len(key(l["text_tesseract"])) >= REREAD_MIN_CHARS):
+                # the main text has no line here, the other text has: its line is this line's only reading
+                l.update(text=g["text"], raw=g["raw"], block=g["block"], score=round(s, 1), arch=j, src=g["src"])
+                if l in kept:
+                    kept.remove(l)
+                extra.append(l)
+                used2.add(j)
+        extra.sort(key=lambda l: l["index"])
     confs = sorted(l["conf"] or 0 for l in kept)      # the same lines the AI export measures
     non_text = None
     surya_text = det["info"]["name"] == "surya" and len(kept) >= 15   # Surya finds text, not texture
@@ -956,6 +1102,7 @@ def build_page(pid, prev_tail, det):
         kept = []
     used = {pairs[i][0] for i in pairs} | {weak[i][0] for i in weak}
     unplaced = [{"text": g["text"], "archive_line": j + 1, "source": g["src"]} for j, g in enumerate(arch) if j not in used]
+    unplaced += [{"text": g["text"], "archive_line": j + 1, "source": g["src"]} for j, g in enumerate(second) if j not in used2]
 
     def line_record(l, lid):
         """The lines.json record of a kept line; None: an AI reading says the box holds no text."""
@@ -979,15 +1126,22 @@ def build_page(pid, prev_tail, det):
                                    "No line in Gpura's text matches this printed line; ") +
                                   "the reading is raw Tesseract output."})
         elif l["score"] < 60:
+            who = "Sarvam's" if l.get("src") == "sarvam" else "Gpura's"
             flags.append({"type": "unclear", "start": 0, "end": len(l["text"]), "cert": "medium",
-                          "note": f"Weak match between Gpura's line and the Tesseract reading of this line (similarity {l['score']})."})
+                          "note": f"Weak match between {who} line and the Tesseract reading of this line (similarity {l['score']})."})
         line = {"id": lid, "bbox": [x, y, w, h], "baseline": [[x, l["baseline_y"]], [x + w, l["baseline_y"]]],
                 "text_tesseract": l["text_tesseract"], "conf": l["conf"], "text": l["text"], "hyphen_end": False,
                 "flags": flags}
         if l.get("src") == "sarvam":
-            line["source"] = "sarvam"                  # Gpura has no text here; Sarvam Vision's reading
-        if l["raw"] and l["raw"] != l["text"]:
-            line["text_archive"] = l["raw"]
+            line["source"] = "sarvam"                  # Sarvam Vision's reading (Gpura has none, or text_source)
+        if l["raw"]:
+            line.update(source_reading(l["raw"])[1])          # the source's string or the normalised text, beside the main
+            if ITEM.get("text_source") == "sarvam":    # which line of the page's source text (as "unplaced")
+                line["archive_line"] = l["arch"] + 1
+        if l.get("alt") is not None:                   # the page's other text for this line (a second reading)
+            j, s = l["alt"]
+            main, beside = source_reading(second[j]["raw"])
+            line["alt"] = {"source": second[j]["src"], "text": main, **beside, "match": round(s, 1), "archive_line": j + 1}
         if l["score"] is not None:
             line["match"] = l["score"]
         if l.get("reread"):
@@ -1042,11 +1196,21 @@ def build_page(pid, prev_tail, det):
         return out_regions
 
     order = {}                                         # line id -> index of its detected line
-    out_regions = make_regions(kept)
-    if extra and any(r["lines"] for r in out_regions):
-        insert_recovered(out_regions, extra, order, line_record, pid, W)
-    elif extra:                                        # nothing placed before: no ID to keep, number them as usual
-        out_regions = make_regions(sorted(kept + extra, key=lambda l: l["index"]))
+    skel = earlier_skeleton(pid, sorted(kept + extra, key=lambda l: l["index"]), line_record, order) if KEEP_IDS else None
+    if skel:                                           # earlier regions and line IDs kept; new lines added after them
+        out_regions, new, reserved, (n_kept, n_dropped) = skel
+        if new and out_regions:
+            insert_recovered(out_regions, new, order, line_record, pid, W, reserved)
+        elif new:                                      # no earlier line left: numbered as usual
+            out_regions = make_regions(new)
+        n_now = sum(len(r["lines"]) for r in out_regions)
+        ID_STATS[pid] = (n_kept, n_now - n_kept, n_dropped)
+    else:
+        out_regions = make_regions(kept)
+        if extra and any(r["lines"] for r in out_regions):
+            insert_recovered(out_regions, extra, order, line_record, pid, W)
+        elif extra:                                    # nothing placed before: no ID to keep, number them as usual
+            out_regions = make_regions(sorted(kept + extra, key=lambda l: l["index"]))
 
     # hyphenation: within the running text flow (paragraph lines, in order)
     flow = [l for r in out_regions if r["type"] in ("paragraph", "heading") for l in r["lines"]]
@@ -1069,15 +1233,42 @@ def build_page(pid, prev_tail, det):
                 ("Line boxes: Surya text-line detector (complex page: " + "; ".join(det["info"]["reasons"]) + "); "
                  "reading order by XY-cut. Baselines are estimated." if det["info"]["name"] == "surya" else
                  "Line boxes: projection profiles on dark, low-chroma pixels (coloured reader ink ignored). Baselines are estimated."),
-                "text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); "
-                "text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
-                "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ.",
+            ] + text_notes(srcs, bool(second)) + [
                 "hyphen_end is ESTIMATED from the book's own vocabulary (Gpura's full text) and Malayalam script rules; the print uses no hyphen.",
+                "unplaced = source text lines (Gpura's, or Sarvam's: source) that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page."
+                if ITEM.get("text_source") == "sarvam" else
                 "unplaced = Gpura text lines that matched no detected printed line: they may be mis-OCR, reader handwriting, or text that is not on the page.",
             ] + (["reread = the line was paired through a second Tesseract reading of the line alone at double size, "
                   "because the page reading of it was empty or matched nothing; match is the similarity of that reading."]
                  if weak else [])}
     return data, tail
+
+
+def text_notes(srcs, both):
+    """The lines.json notes on where `text` comes from and how it is spelled."""
+    if ITEM.get("text_source") != "sarvam" and not EXACT and not both:      # the wording of the corpus so far
+        return ["text = Gpura's existing OCR line (or, where Gpura has none, Sarvam Vision's reading: source = sarvam), aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); "
+                "text_archive keeps Gpura's original where the corpus encoding rules changed it; match = similarity 0-100.",
+                "Encoding rules applied to Gpura's text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ."]
+    names = " or ".join(SOURCE_LABEL[s] for s, _ in srcs) or "none"
+    out = [f"text = a line of this page's source text ({names}; source = sarvam for Sarvam's, absent for Gpura's), "
+           "aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); match = similarity 0-100; "
+           "archive_line = its line number in that text (ocr/sarvam_NNNN.txt or gpura_existing_NNNN.txt, blank lines "
+           "not counted)."]
+    if both:
+        out.append("alt = the same line in the page's other source text (source, text, match): a second reading of "
+                   "the line, aligned to it as well.")
+    if EXACT:
+        out.append("Spelling: text is the source's exact string (NFC). text_normalised = the same line with the corpus "
+                   "encoding rules applied (chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; TTA (ററ) -> റ്റ), "
+                   "where that differs.")
+    else:
+        out.append("Encoding rules applied to the source text: NFC; chillu+ZWJ and dot reph -> atomic chillus; NTA (ൻറ, ൻ്റ) -> ന്റ; "
+                   "TTA (ററ) -> റ്റ. text_archive keeps the source's original where they changed it.")
+    if KEEP_IDS:
+        out.append("Line IDs: a line whose box matches a line of the earlier lines.json keeps that line's ID and region; "
+                   "other lines are added after the line before them (ID + a, b, ...).")
+    return out
 
 
 def page_tail(regions):
@@ -1205,7 +1396,8 @@ def main():
         rr = REREAD_STATS.get(pid)
         print(f"  {pid}: [{data['detector']['name']}] {len(data['regions'])} regions, {nl} lines ({nt} Tesseract-only, {na} AI), "
               f"{len(data['unplaced'])} archive lines unplaced"
-              + (f"; {rr[0]} re-reads of weak lines at {REREAD_SCALE}x, {rr[1]} recovered ({rr[2]:.1f} s)" if rr and rr[0] else ""))
+              + (f"; {rr[0]} re-reads of weak lines at {REREAD_SCALE}x, {rr[1]} recovered ({rr[2]:.1f} s)" if rr and rr[0] else "")
+              + (f"; line IDs kept {ID_STATS[pid][0]}, added {ID_STATS[pid][1]}, dropped {ID_STATS[pid][2]}" if pid in ID_STATS else ""))
 
 
 if __name__ == "__main__":
