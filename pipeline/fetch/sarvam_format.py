@@ -13,7 +13,7 @@ def block_lines(b):
     if b.get("layout_tag") == "image":
         return []
     if "<table" in t:                                 # HTML table: one line per cell, rows in order
-        cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", t, flags=re.S)
+        cells = re.findall(r"<t[hd](?:\s[^>]*)?>(.*?)</t[hd]>", t, flags=re.S)   # th/td, not thead
         return [html.unescape(re.sub(r"<br\s*/?>", " ", c)).strip() for c in cells if c.strip()]
     t = re.sub(r"<[^>]+>", "", t)
     return [html.unescape(x).strip() for x in t.split("\n") if x.strip()]
