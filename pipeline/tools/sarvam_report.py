@@ -22,6 +22,8 @@ from pathlib import Path
 TEMPLATE = Path(__file__).with_name("sarvam_report.html")
 CODE = "https://github.com/beniza/gpura-corpus/blob/main/pipeline/tools/sarvam_requirements.py"
 NTE_FILE = "https://github.com/beniza/gpura-corpus/blob/main/data/sarvam-nte.json"
+DOC = "https://docs.google.com/document/d/1DLaEoWqczR5_Lf6sSm3hePmTB2tBbJHTGiAF7WMbuxU/edit"   # the requirements document (public)
+SHEET = "https://docs.google.com/spreadsheets/d/1a7KDH8E4N3S_j8-d387wSTopSpTAo7D3moB0tEXxDzE/edit"   # its "unicode test" sheet (public)
 CORPUS_PREFIX = "sarvam_export_"
 NEWTON = "1957-sir-isaac-newton"
 PACHU = "1877-kerala-bhashavyakaranam-glp"
@@ -374,8 +376,9 @@ def tables(P):
                  "– (the sheet gives one entry)"])
     T["sheet"] = P.table("sheet", "The test sheet: the code-point sequence expected for each printed shape",
                          [("Row (the sheet's label)", False), ("Side-by-side print", False), ("Stacked print", False)], rows,
-                         note="Reproduced in full from the test sheet prepared with Gpura's requirements document "
-                              "“Malayalam OCR requirements for Sarvam Akshar” (December 2026, for review): section 1 "
+                         note="Reproduced in full from the sheet <a href=\"" + SHEET + "\">“unicode test”</a>, the "
+                              "reference for expected sequences in Gpura's requirements document <a href=\"" + DOC +
+                              "\">“Malayalam OCR requirements for Sarvam Akshar”</a>: section 1 "
                               "(NTA), section 2 (TTA) and section 3 (the dot reph). The labels are the sheet's own "
                               "transliterations: e and E are the short and long e, o and O the short and long o, and "
                               "“v2” is a second way of writing au.")

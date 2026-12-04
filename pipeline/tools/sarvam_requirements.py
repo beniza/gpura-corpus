@@ -97,7 +97,7 @@ BLANK_BELOW = (37, 126, 135)
 GLOSS = {"തന്റെ": ("thante", "his"), "ന്യൂട്ടന്റെ": ("nyuuTTante", "Newton's"),
          "അദ്ദേഹത്തിന്റെ": ("addhehaththinte", "his, formal"), "അതിന്റെ": ("athinte", "its")}
 
-# The test sheet prepared with the requirements document (Google Sheet "unicode test", read 4 Dec 2026), in full:
+# The "unicode test" sheet, the requirements document's reference for expected sequences (read 4 Dec 2026), in full:
 # section 1 (NTA) and section 2 (TTA), each with a side-by-side and a stacked column and the sheet's own row labels,
 # and section 3 (the dot reph, "Repham").
 SHEET_NTA = {"side": ["ൻറ", "ൻെറ", "ൻേറ", "ൻെറാ", "ൻേറാ", "ൻറൗ", "ൻെറൗ"],
