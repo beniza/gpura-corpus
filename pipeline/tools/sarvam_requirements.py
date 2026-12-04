@@ -97,11 +97,16 @@ BLANK_BELOW = (37, 126, 135)
 GLOSS = {"തന്റെ": ("thante", "his"), "ന്യൂട്ടന്റെ": ("nyuuTTante", "Newton's"),
          "അദ്ദേഹത്തിന്റെ": ("addhehaththinte", "his, formal"), "അതിന്റെ": ("athinte", "its")}
 
-# The test sheet's two columns (sheet "unicode test", sections 1 and 2): side-by-side and stacked print.
+# The test sheet prepared with the requirements document (Google Sheet "unicode test", read 4 Dec 2026), in full:
+# section 1 (NTA) and section 2 (TTA), each with a side-by-side and a stacked column and the sheet's own row labels,
+# and section 3 (the dot reph, "Repham").
 SHEET_NTA = {"side": ["ൻറ", "ൻെറ", "ൻേറ", "ൻെറാ", "ൻേറാ", "ൻറൗ", "ൻെറൗ"],
-             "stacked": ["ൻ്റ", "ൻ്റെ", "ൻ്റേ", "ൻ്റൊ", "ൻ്റോ", "ൻ്റൗ", "ൻ്റൌ"]}
+             "stacked": ["ൻ്റ", "ൻ്റെ", "ൻ്റേ", "ൻ്റൊ", "ൻ്റോ", "ൻ്റൗ", "ൻ്റൌ"],
+             "labels": ["nta", "nte", "ntE", "nto", "ntO", "ntau", "ntau (v2)"]}
 SHEET_TTA = {"side": ["ററ", "റെറ", "റേറ", "റെറാ", "റേറാ", "ററൗ", "റെറൗ"],
-             "stacked": ["റ്റ", "റ്റെ", "റ്റേ", "റ്റൊ", "റ്റോ", "റ്റൗ", "റ്റൌ"]}
+             "stacked": ["റ്റ", "റ്റെ", "റ്റേ", "റ്റൊ", "റ്റോ", "റ്റൗ", "റ്റൌ"],
+             "labels": ["ta", "te", "tE", "to", "tO", "tau", "tau (v2)"]}
+SHEET_REPH = "ൎ"
 
 WORD = re.compile(r"[ഀ-ൿ‌‍]+")
 VOWEL_SIGNS = "ാ-ൌൗൢൣ"
@@ -839,8 +844,11 @@ def main():
                             if p["created"]),
            "tool": "pipeline/tools/sarvam_requirements.py",
            "pages_gpura": PAGES_GPURA, "repeat_min": REPEAT_MIN, "doc_claims": DOC_CLAIMS,
-           "sheet_nta": {k: [{"seq": s, "cps": cps(s)} for s in v] for k, v in SHEET_NTA.items()},
-           "sheet_tta": {k: [{"seq": s, "cps": cps(s)} for s in v] for k, v in SHEET_TTA.items()},
+           "sheet_nta": {**{k: [{"seq": s, "cps": cps(s)} for s in SHEET_NTA[k]] for k in ("side", "stacked")},
+                         "labels": SHEET_NTA["labels"]},
+           "sheet_tta": {**{k: [{"seq": s, "cps": cps(s)} for s in SHEET_TTA[k]] for k in ("side", "stacked")},
+                         "labels": SHEET_TTA["labels"]},
+           "sheet_reph": {"seq": SHEET_REPH, "cps": cps(SHEET_REPH), "names": names(SHEET_REPH)},
            "nta_kinds": [{"id": k, "label": NTA_KIND_LABEL[k]} for k in NTA_KIND_ORDER],
            "tta_kinds": [{"id": k, "label": TTA_KIND_LABEL[k]} for k in TTA_KIND_ORDER],
            "runs": [], "books": {}}

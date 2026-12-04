@@ -25,6 +25,9 @@
   .article-body caption small { display: block; font-weight: 400; color: var(--muted-foreground); }
   .article-body h2 .sid, .article-body h3 .sid { color: var(--muted-foreground); font-weight: 400; }
   .lead-in { font-weight: 600; }
+  .article-body dl.terms { margin: 0 0 1rem; }
+  .article-body dl.terms dt { font-weight: 600; margin-top: .6rem; }
+  .article-body dl.terms dd { margin: 0 0 0 1.25rem; }
   .examples { display: grid; gap: 16px; margin: 0 0 1.5rem; max-width: 62rem; }
   .ex { margin: 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); min-width: 0; break-inside: avoid; }
   .ex img { display: block; max-width: 100%; height: auto; background: var(--scan-bg); border: 1px solid var(--border); }
@@ -81,11 +84,11 @@
   <div class="article-body">
 
 <h2 id="abstract">1. Abstract</h2>
-<p>Gpura needs machine-made text that records each Malayalam page as it was printed, letter shape for letter shape. We ran Sarvam Vision twice over six Gpura books: {{r1_pages}} pages through the API in November 2026 and {{r2_pages}} pages as exports downloaded by hand in December 2026. The same printed shape comes back as different code sequences: in run 2, {{s01_r2_notsheet}} of {{s01_r2_nta}} NTA sequences are in neither column of Gpura's test sheet, and {{r2_respelled}} words are spelled two or more ways within one book. Neither run returns the dot reph (U+0D4E): it becomes the chillu ർ or is left out, and both runs also return text where the page has none and put letters of other scripts into Malayalam words. We ask Sarvam for one fixed code sequence per printed shape, a request flag for diplomatic output and line coordinates, and we will check a fix by rerunning the same pages through the same script.</p>
+<p>Gpura needs machine-made text that records each Malayalam page as it was printed, letter shape for letter shape. We ran Sarvam Vision twice over six Gpura books: {{r1_pages}} pages through the API in November 2026 and {{r2_pages}} pages as exports downloaded by hand in December 2026. The same printed shape comes back as different code sequences: in run 2, {{s01_r2_notsheet}} of {{s01_r2_nta}} NTA sequences (the cluster <span lang="ml">ന്റ</span>) are in neither column of the test sheet that Gpura prepared with its requirements ({{tref:sheet}}), and {{r2_respelled}} words are spelled two or more ways within one book. Neither run returns the dot reph (U+0D4E): it becomes the chillu ർ or is left out, and both runs also return text where the page has none and put letters of other scripts into Malayalam words. We ask Sarvam for one fixed code sequence per printed shape, a request flag for diplomatic (as-printed) output and line coordinates, and we will check a fix by rerunning the same pages through the same script. Section 3.2 defines the Malayalam and Unicode terms.</p>
 
 <h2 id="introduction">2. Introduction</h2>
 <p>Gpura, the Keralam Digital Archive run by the Indic Digital Archive Foundation, publishes scans of Malayalam books and periodicals. Gpura holds over 1.2 million pages; between about a third and two thirds have no machine-made text yet, and the existing text (made with Gemini) does not follow the printed shapes either.</p>
-<p>For an archive, the text has to record each page as it was printed. The Gpura Corpus keeps a diplomatic transcription: the wording and spelling as printed, each printed letter shape kept, and any normalised form given alongside the printed one, never in its place. Once an OCR engine has replaced a printed shape with its modern spelling, the text no longer says which shape was printed, and only the scan can tell. Gpura's requirements document for Sarvam Akshar ("Malayalam OCR requirements for Sarvam Akshar", December 2026, for review) states the rule in OCR terms: for each printed shape there is one agreed code-point sequence, chosen from the shape on the page and never from the word's modern spelling, and the OCR returns that sequence on every page. Its test sheet lists the sequences.</p>
+<p>For an archive, the text has to record each page as it was printed. The Gpura Corpus keeps a diplomatic transcription: the wording and spelling as printed, each printed letter shape kept, and any normalised form given alongside the printed one, never in its place. Once an OCR engine has replaced a printed shape with its modern spelling, the text no longer says which shape was printed, and only the scan can tell. Gpura's requirements document for Sarvam Akshar ("Malayalam OCR requirements for Sarvam Akshar", December 2026, for review) states the rule in OCR terms: for each printed shape there is one agreed code-point sequence, chosen from the shape on the page and never from the word's modern spelling, and the OCR returns that sequence on every page. A test sheet prepared with the document lists the sequences; section 3.2 describes it and {{tref:sheet}} reproduces it.</p>
 <p>This report gives the evidence behind that document, issue by issue, with the document's issue IDs (S-01 to S-08). Each count links to the places in the corpus where it can be checked, and each example links to its line.</p>
 
 <h2 id="method">3. Data and method</h2>
@@ -94,19 +97,37 @@
 {{table:books}}
 <p>The six books of run 2 were chosen for this test. They were printed between 1846 and 1965 and include two grammars, two periodicals, a hymn book and a biography. They are not a random sample of Gpura's holdings (section 7).</p>
 
-<h3 id="counting">3.2 How sequences are counted</h3>
+<h3 id="terms">3.2 Terms and the test sheet</h3>
+<p>The Malayalam and Unicode terms this report uses, each with the meaning it has here:</p>
+<dl class="terms">
+<dt id="t-codepoint">Code point, sequence</dt><dd>Unicode stores text as numbered characters called code points. This report writes them as four hexadecimal digits: 0D31 is <span lang="ml">റ</span> (U+0D31 in full). A sequence is the run of code points stored for one printed shape. The same shape can be stored as different sequences, and that is what most of this report counts.</dd>
+<dt id="t-virama">Virama, ZWJ, ZWNJ</dt><dd>The virama (<span lang="ml">്</span>, 0D4D) is the sign that removes a consonant's vowel. ZWJ and ZWNJ (zero-width joiner and non-joiner, 200D and 200C) are invisible characters that change how the letters on either side of them join.</dd>
+<dt id="t-nfc">NFC</dt><dd>Unicode Normalization Form C, a standard way of storing text so that equivalent encodings of a character become one. In Malayalam it joins a two-part vowel sign stored as two code points into one (<span lang="ml">ൊ</span>: 0D46 0D3E becomes 0D4A). It does not turn a chillu into consonant and virama, change NTA or TTA, or turn the dot reph into <span lang="ml">ർ</span>, so those spellings stay different after NFC.</dd>
+<dt id="t-nta">NTA, TTA</dt><dd>Two consonant clusters. NTA is <span lang="ml">ന</span> with <span lang="ml">റ</span>, as in the ending <i>-nte</i> of <span lang="ml">തന്റെ</span>, "his". TTA is <span lang="ml">റ</span> doubled, as in <span lang="ml">കമ്മറ്റി</span>, "committee", in <i>Thozhilali</i>.</dd>
+<dt id="t-print">Side-by-side and stacked print</dt><dd>Malayalam type prints these clusters in one of two ways. Side by side: two separate shapes on the line, <span lang="ml">ൻ</span> then <span lang="ml">റ</span> for NTA, <span lang="ml">റ</span> then <span lang="ml">റ</span> for TTA. Stacked: one joined shape, with the second letter written under or against the first. Which way a page prints them depends on its type and can be seen on the scan. In side-by-side print an e or ē sign stands between the two shapes, in front of <span lang="ml">റ</span>, and the test sheet stores it in that place (<span lang="ml">ൻെറ</span>).</dd>
+<dt id="t-chillu">Chillu</dt><dd>A consonant with no vowel after it, written as a letter of its own: <span lang="ml">ൻ</span>, <span lang="ml">ർ</span>, <span lang="ml">ൽ</span>, <span lang="ml">ൾ</span>, <span lang="ml">ൺ</span>. Unicode has a code point for each (0D7A to 0D7F); older text stores the same letter as consonant, virama and ZWJ (<span lang="ml">ന്‍</span>).</dd>
+<dt id="t-reph">Dot reph</dt><dd>In older printing, an r sound before a consonant is written as a small dot or a short vertical stroke above that consonant, depending on the typeface. Unicode stores it as <span lang="ml">ൎ</span> (U+0D4E), placed before the consonant it sits on. Later printing writes the chillu <span lang="ml">ർ</span> in its place.</dd>
+<dt id="t-samv">Samvruthokaram</dt><dd>The short, half-closed u at the end of many words. Older printing writes it as the u sign followed by a virama (<span lang="ml">ു്</span>, as in <span lang="ml">ആണു്</span>); later text often has the virama alone (<span lang="ml">ആണ്</span>).</dd>
+<dt id="t-runs">Run 1, run 2</dt><dd>The two sets of Sarvam output described in section 3.1: the API run of November 2026 and the exports of December 2026.</dd>
+<dt id="t-line">Corpus line</dt><dd>A printed line as the Gpura Corpus records it. The corpus finds each line on the scan with its own line detection, which does not use Sarvam, and places a line of OCR text on it. A corpus line has an ID such as p013_r03_l007 (page 13, region 3, line 7) and a position on the scan, and the corpus reader shows its text beside the scan.</dd>
+<dt id="t-iiif">IIIF</dt><dd>The International Image Interoperability Framework, a standard for serving scans on the web. Gpura's image server follows it, so a link can ask for one region of a page. The scan crops in the figures are made that way: each is cut from the corpus line or from Sarvam's block, and never enlarged beyond the scan's own pixels.</dd>
+</dl>
+<p id="test-sheet"><b>The test sheet.</b> Gpura prepared a test sheet with its requirements document, “Malayalam OCR requirements for Sarvam Akshar” (December 2026, for review). For NTA and TTA with each vowel sign, the sheet gives the code-point sequence expected where the page prints the cluster side by side and the one expected where it prints it stacked; a third section gives the dot reph. {{tref:sheet}} reproduces it in full. This report uses it in two ways: an NTA or TTA sequence that appears in neither of its columns is counted as “in neither column” (S-01, S-02), and the first pass criterion in section 6 asks for its side-by-side form on the checked lines.</p>
+{{table:sheet}}
+
+<h3 id="counting">3.3 How sequences are counted</h3>
 <p>The script reads each run's page results exactly as Sarvam returned them, with no Unicode normalisation and no clean-up, line by line as in the stored <code>.txt</code> files. Blocks tagged <code>image</code> are left out, as they are in those files. A word is a run of Malayalam letters and signs, ZWJ and ZWNJ included, and every count of a sequence is made inside words.</p>
 <ul>
-<li>An NTA sequence is <span lang="ml">ൻ</span> or <span lang="ml">ന്</span> (with or without ZWJ or a virama after the chillu), an optional e or ē sign, then <span lang="ml">റ</span> and an optional vowel sign. {{tref:nta_seq}} lists every one found, with its code points.</li>
+<li>An NTA sequence is <span lang="ml">ൻ</span> or <span lang="ml">ന്</span> (with or without ZWJ or a virama after the chillu), an optional e or ē sign, then <span lang="ml">റ</span> and an optional vowel sign. {{tref:nta_seq}} lists every one found, with its code points and the column of the test sheet ({{tref:sheet}}) it is in, if any.</li>
 <li>A TTA sequence is <span lang="ml">റ</span>, then a virama, an e or ē sign or nothing, then <span lang="ml">റ</span> and an optional vowel sign ({{tref:tta_seq}}).</li>
 <li>A word is "spelled more than one way" when one run spells it two or more ways in the same book and the spellings differ only in their NTA or TTA sequences ({{tref:respelled}}).</li>
 <li>Rates are given per 1,000 pages of the run. Run 1 has {{r1_pages}} pages and run 2 has {{r2_pages}}, so a rate from run 1 rests on fewer pages, nearly all of them from the Newton book.</li>
 </ul>
 
-<h3 id="status">3.3 Confirmed, measured, suspected</h3>
+<h3 id="status">3.4 Confirmed, measured, suspected</h3>
 <p>Each finding has a status. <span class="status confirmed">confirmed</span> means Gpura's requirements document says the case was checked against the scan. <span class="status measured">measured</span> means a count of Sarvam's output that needs no judgement about the print, for example a word spelled two ways in one book. <span class="status suspected">suspected</span> means the output points to a problem but nobody has yet compared it with the scan. No printed form in this report comes from a model's reading alone: where the printed shape has not been checked, the report says "to confirm".</p>
 
-<h3 id="links">3.4 How the evidence is linked</h3>
+<h3 id="links">3.5 How the evidence is linked</h3>
 <ul>
 <li>A count of a spelling or sequence in run 2 links to an exact-spelling search of the corpus, limited to the books counted (<code>search/?q=…&amp;exact=1&amp;b=…</code>). That search applies Unicode NFC and nothing else, so <span lang="ml">ൻറെ</span> and <span lang="ml">ന്റെ</span> are two different searches. It searches the corpus text, which for these six books is run 2's text wherever the corpus placed it on a printed line, and Tesseract's or an AI reading on the other lines. The search finds those other lines too, so the search is supporting evidence: the counts in this report come from Sarvam's stored output alone. It counts lines, not occurrences, and a search for <span lang="ml">ൻറ</span> also finds <span lang="ml">ൻറെ</span>. Each link's tooltip says how many lines the search finds, which can be fewer than the count, and how many of them are not Sarvam's. Where it finds no line of Sarvam's, because the string is only on lines the corpus did not place, a link such as “(p.&nbsp;3)” after the count opens the page of its first occurrence.</li>
 <li>Run 1 is not in the corpus text. A count in run 1 links to a row of {{tref:where}}, which lists the pages of the stored files where the string occurs, each linked to its first line on GitHub.</li>
@@ -118,14 +139,14 @@
 {{table:summary}}
 
 <h3 id="s-01">4.1 <span class="sid">S-01</span> NTA mapping <span class="status confirmed">confirmed</span></h3>
-<p>Where the page prints NTA side by side, the test sheet asks for <span lang="ml">ൻറ</span> (0D7B 0D31) and, for <i>nte</i>, <span lang="ml">ൻെറ</span> (0D7B 0D46 0D31), with the e sign stored where it is printed. The output uses five kinds of sequence for the same shape instead. The commonest, <span lang="ml">ന്റ</span> (0D28 0D4D 0D31), is in neither column of the sheet: {{s01_r1_na}} of {{s01_r1_nta}} NTA sequences in run 1 and {{s01_r2_na}} of {{s01_r2_nta}} in run 2. The sheet's own <span lang="ml">ൻെറ</span> appears {{s01_r1_sheet_e}} in run 1 and {{s01_r2_sheet_e}} in run 2 ({{tref:s01}}).</p>
+<p>Where the page prints NTA side by side, the test sheet ({{tref:sheet}}) asks for <span lang="ml">ൻറ</span> (0D7B 0D31) and, for <i>nte</i>, <span lang="ml">ൻെറ</span> (0D7B 0D46 0D31), with the e sign stored where it is printed. The output uses five kinds of sequence for the same shape instead. The commonest, <span lang="ml">ന്റ</span> (0D28 0D4D 0D31), is in neither column of the sheet: {{s01_r1_na}} of {{s01_r1_nta}} NTA sequences in run 1 and {{s01_r2_na}} of {{s01_r2_nta}} in run 2. The sheet's own <span lang="ml">ൻെറ</span> appears {{s01_r1_sheet_e}} in run 1 and {{s01_r2_sheet_e}} in run 2 ({{tref:s01}}).</p>
 <p>The document checked ten Newton lines against the scan; on each the word is printed side by side. Neither run returns <span lang="ml">ൻെറ</span> on any of them ({{frefs:nta}}). The corpus file <a href="{{nte_file_url}}">data/sarvam-nte.json</a> lists every <i>-nte</i> spelling in run 2's text with the corpus line it is on ({{nte_total}} in all, {{nte_with_line}} of them on a line): <span lang="ml">ന്റെ</span> {{nte_na}}, <span lang="ml">ൻറെ</span> {{nte_rre}}, <span lang="ml">ൻ്റെ</span> {{nte_virama}} and <span lang="ml">ൻെറ</span> {{nte_sheet}}.</p>
 {{table:s01}}
 {{examples:nta}}
 <p><span class="lead-in">At scale.</span> Run 2 has {{s01_r2_notsheet_rate}} NTA sequences per 1,000 pages that are in neither column of the sheet (run 1: {{s01_r1_notsheet_rate}}). As a straight-line estimate from six hand-picked books, 1.2 million pages would hold about {{s01_scale}} such sequences, and the output alone does not say which shape was printed at any of them.</p>
 
 <h3 id="s-02">4.2 <span class="sid">S-02</span> TTA mapping <span class="status measured">measured</span></h3>
-<p>Where the page prints TTA side by side, the sheet asks for <span lang="ml">ററ</span> (0D31 0D31). The output mixes it with the stacked <span lang="ml">റ്റ</span> (0D31 0D4D 0D31): run 1 has {{s02_r1_virama}} sequences of the <span lang="ml">റ്റ</span> type and {{s02_r1_rr}} of the <span lang="ml">ററ</span> type, run 2 has {{s02_r2_virama}} and {{s02_r2_rr}} ({{tref:s02}}). Which shape each page prints has not been checked against the scan, so the finding is measured rather than confirmed.</p>
+<p>Where the page prints TTA side by side, the test sheet ({{tref:sheet}}) asks for <span lang="ml">ററ</span> (0D31 0D31). The output mixes it with the stacked <span lang="ml">റ്റ</span> (0D31 0D4D 0D31): run 1 has {{s02_r1_virama}} sequences of the <span lang="ml">റ്റ</span> type and {{s02_r1_rr}} of the <span lang="ml">ററ</span> type, run 2 has {{s02_r2_virama}} and {{s02_r2_rr}} ({{tref:s02}}). Which shape each page prints has not been checked against the scan, so the finding is measured rather than confirmed.</p>
 <p>The mix shows inside single words. The Newton book spells Leibniz <span lang="ml">ലിബ്നിററ്സ്</span> {{leib_rr_r1}} and <span lang="ml">ലിബ്നിറ്റ്സ്</span> {{leib_rvr_r1}} in run 1, and {{leib_rr_r2}} and {{leib_rvr_r2}} in run 2; {{tref:leibniz}} gives every spelling of the name. Across all books, {{r1_respelled}} words in run 1 and {{r2_respelled}} in run 2 are spelled two or more ways within one book ({{tref:respelled}}).</p>
 <p>The document's other TTA example, <span lang="ml">സിററി</span> and <span lang="ml">സിറ്റി</span> on one page of <i>Thozhilali</i>, comes from the issue of 18 May 1965, which is in neither run and not in the corpus. The issue of 19 January 1965 is in both runs and shows the same mix in run 2: {{thoz_words}}.</p>
 {{table:s02}}
@@ -133,7 +154,7 @@
 <p><span class="lead-in">At scale.</span> Run 2 has {{s02_r2_rate}} TTA sequences per 1,000 pages ({{s02_r2_virama_rate}} of the <span lang="ml">റ്റ</span> type); run 1 has {{s02_r1_rate}}. Each is a place where the printed shape has to be read from the scan.</p>
 
 <h3 id="s-03a">4.3 <span class="sid">S-03a</span> Dot reph converted to <span lang="ml">ർ</span> <span class="status confirmed">confirmed</span></h3>
-<p>Where the page prints a dot reph, the output should be <span lang="ml">ൎ</span> (U+0D4E), stored before the consonant it sits on. Neither run contains U+0D4E: {{s03_r1_u0d4e}} in run 1 and {{s03_r2_u0d4e}} in run 2. On the checked lines of <i>Balavyakaranam</i> (1903) both runs return the chillu <span lang="ml">ർ</span> (U+0D7C) instead: <span lang="ml">അപൂർണ്ണക്രിയ</span> where the page prints <span lang="ml">അപൂൎണ്ണക്രിയ</span>, and <span lang="ml">ചതുർത്ഥി</span> where it prints <span lang="ml">ചതുൎത്ഥി</span> ({{frefs:reph}}).</p>
+<p>Where the page prints a dot reph, the output should be <span lang="ml">ൎ</span> (U+0D4E), stored before the consonant it sits on, as in section 3 of the test sheet ({{tref:sheet}}). Neither run contains U+0D4E: {{s03_r1_u0d4e}} in run 1 and {{s03_r2_u0d4e}} in run 2. On the checked lines of <i>Balavyakaranam</i> (1903) both runs return the chillu <span lang="ml">ർ</span> (U+0D7C) instead: <span lang="ml">അപൂർണ്ണക്രിയ</span> where the page prints <span lang="ml">അപൂൎണ്ണക്രിയ</span>, and <span lang="ml">ചതുർത്ഥി</span> where it prints <span lang="ml">ചതുൎത്ഥി</span> ({{frefs:reph}}).</p>
 <p><span lang="ml">ർ</span> directly before a consonant is where a printed dot reph may have become <span lang="ml">ർ</span>. The {{s03_pre_books}} books of run 2 printed before 1950 ({{s03_r2_cand_pages}} pages) have {{s03_r2_cand}} such places in {{s03_r2_cand_words}} different words (run 1: {{s03_r1_cand}}, in its pre-1950 pages). A modern reprint would also write these words with <span lang="ml">ർ</span>, so each is a place to look on the scan, not a confirmed case; {{tref:reph_words}} lists the commonest words.</p>
 {{examples:reph}}
 <p><span class="lead-in">At scale.</span> Run 2's books printed before 1950 have {{s03_r2_cand_rate}} places per 1,000 pages where <span lang="ml">ർ</span> stands before a consonant. Gpura's share of pages printed before 1950 is not counted here.</p>
@@ -183,7 +204,7 @@
 
 <h2 id="requests">5. Requests to Sarvam</h2>
 <ol class="refs">
-<li><b>One code sequence per printed shape</b> (S-01, S-02, S-03a, S-03b), as listed in the test sheet, the same on every page and in every run, with no normalisation beyond NFC in the primary text.</li>
+<li><b>One code sequence per printed shape</b> (S-01, S-02, S-03a, S-03b), as listed in the test sheet ({{tref:sheet}}), the same on every page and in every run, with no normalisation beyond NFC in the primary text.</li>
 <li><b>A request flag for diplomatic output.</b> When it is set, the output keeps the printed shapes: no modernised spelling, no chillu conversion, no merged lines. If modern spelling is offered, it should come as a separate field.</li>
 <li><b>Text only where the page has print</b> (S-04), and <b>no characters of another script</b> unless that script is printed (S-05).</li>
 <li><b>The P2 requests</b> from the requirements document, against what the output carries today ({{tref:p2}}).</li>
@@ -198,7 +219,7 @@
 </ul>
 
 <h2 id="verify">6. How we will verify a fix</h2>
-<p>We will run the same pages again and count with the same script. A later run in the same format adds a column (<code>sarvam_requirements.py --run ID=PREFIX=LABEL</code>). Each criterion is scored on a fixed set of lines or on the whole run, and a page, line or word that a run leaves out counts against it. {{tref:pass}} scores both runs: {{pass_summary}}.</p>
+<p>We will run the same pages again and count with the same script. A later run in the same format adds a column (<code>sarvam_requirements.py --run ID=PREFIX=LABEL</code>). The first criterion asks for the test sheet's side-by-side form ({{tref:sheet}}) on the ten checked Newton lines. Each criterion is scored on a fixed set of lines or on the whole run, and a page, line or word that a run leaves out counts against it. {{tref:pass}} scores both runs: {{pass_summary}}.</p>
 {{table:pass}}
 
 <h2 id="limitations">7. Limitations</h2>
@@ -211,7 +232,7 @@
 </ul>
 
 <h2 id="appendix">8. Appendix: full tables</h2>
-<p>Every count of a spelling links as described in section 3.4. Whole lists, including the words not shown here, are in <a href="data.json">data.json</a>.</p>
+<p>Every count of a spelling links as described in section 3.5. Whole lists, including the words not shown here, are in <a href="data.json">data.json</a>.</p>
 {{table:nta_seq}}
 {{table:nta_books}}
 {{table:tta_seq}}

@@ -11,7 +11,7 @@ Template syntax (strict: an unknown name stops the build):
   {{examples:sec}}    the examples of one section of data.json as figures, numbered "Figure N." in order
   {{frefs:sec}}       a link to those figures: "Figure N" or "Figures N–M"
 
-How a count links (section 3.4 of the page): a count in the corpus run (run 2) links to an exact-spelling search of
+How a count links (section 3.5 of the page): a count in the corpus run (run 2) links to an exact-spelling search of
 the corpus limited to the books counted; a count in another run links to a row of the "where" table, which lists the
 pages of the stored files where the string occurs. Every such link is checked by tests/check_report_links.py.
 """
@@ -362,6 +362,24 @@ def tables(P):
     T["books"] = P.table("books", "The books and the pages each run covers",
                          [("Book", False), ("Date", False)] + [(f"{h} pages", True) for h, _ in rh] + [("Pages in the book", True)], rows)
 
+    # the test sheet, in full: NTA and TTA with each vowel sign, side by side and stacked; then the dot reph
+    def sq(x):
+        return f'{ml(x["seq"])} <span class="cp">{esc(x["cps"])}</span>'
+    rows = []
+    for name, sh in (("NTA", d["sheet_nta"]), ("TTA", d["sheet_tta"])):
+        for i, label in enumerate(sh["labels"]):
+            rows.append([f"{name}: {esc(label)}", sq(sh["side"][i]), sq(sh["stacked"][i])])
+    rp = d["sheet_reph"]
+    rows.append(["Dot reph (section 3, “Repham”)", f'{ml(rp["seq"])} <span class="cp">{esc(rp["cps"])}</span>',
+                 "– (the sheet gives one entry)"])
+    T["sheet"] = P.table("sheet", "The test sheet: the code-point sequence expected for each printed shape",
+                         [("Row (the sheet's label)", False), ("Side-by-side print", False), ("Stacked print", False)], rows,
+                         note="Reproduced in full from the test sheet prepared with Gpura's requirements document "
+                              "“Malayalam OCR requirements for Sarvam Akshar” (December 2026, for review): section 1 "
+                              "(NTA), section 2 (TTA) and section 3 (the dot reph). The labels are the sheet's own "
+                              "transliterations: e and E are the short and long e, o and O the short and long o, and "
+                              "“v2” is a second way of writing au.")
+
     # summary
     S = d["summary"]
     srow = lambda sid, name, st, measure, vals: [f'<a href="#{sid.lower()}">{sid}</a>', f"{mlw(name)}<span class=nm>{esc(measure)}</span>",
@@ -399,7 +417,7 @@ def tables(P):
         mrow(f'{ml("ൻ്റ")} type (0D7B 0D4D 0D31), the sheet\'s stacked column', "nta_kind_chillu_virama_rra", "ൻ്റ"),
         mrow(f'{ml("ൻെറ")} (0D7B 0D46 0D31), the sheet\'s side-by-side form', "nta_seq_chillu_e_rra", "ൻെറ"),
         ["Checked Newton lines returned as " + ml("ൻെറ")] + [c for r in runs for c in ((esc(pass_of[r["id"]]["sheet"]["measure"]), True), ("", True))],
-    ], note="Counts link to the evidence (section 3.4). The ൻറെ row counts that sequence exactly; a type counts every sequence of that kind.")
+    ], note="Counts link to the evidence (section 3.5). The test sheet is in " + P.tref("sheet") + ". The ൻറെ row counts that sequence exactly; a type counts every sequence of that kind.")
 
     # S-02
     T["s02"] = P.table("s02", "S-02: TTA sequences in each run", head, [
