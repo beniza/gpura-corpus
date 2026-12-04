@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
-"""Evidence for the page "Malayalam OCR requirements for Sarvam": docs/sarvam-requirements/data.json.
+"""The report "Malayalam OCR requirements for Sarvam": docs/sarvam-requirements/data.json and index.html.
 
     python3 pipeline/tools/sarvam_requirements.py                      # the two runs in the repository
     python3 pipeline/tools/sarvam_requirements.py --run run3=sarvam_r3_="Run 3: ..."   # also score a later run
+    python3 tests/check_report_links.py [--online]                     # then check every link on the page
 
 Reads only files in the repository (and, once, Gpura's public IIIF manifests, through curl, for the crop URLs; cached
-in .cache/manifests/). It makes no request to Sarvam. Every number on the page, and in the suggested changes to the
-requirements document, comes from the file this writes.
+in .cache/manifests/). It makes no request to Sarvam. It writes data.json, the machine-readable record, and then the
+page itself from data.json and the template pipeline/tools/sarvam_report.html (sarvam_report.py): every number on
+the page is in the HTML, so the page reads with JavaScript off. "generated" is the date of the newest result in the
+runs, so running the script again on the same files gives the same bytes.
+
+Evidence links ("evidence" in data.json): a count of a string in the corpus run (run 2, whose text is the corpus
+text of these books) links to an exact-spelling search limited to the books counted, with the number of lines that
+search finds; a count in another run links to the pages of the stored .txt files where the string occurs. Each
+example's output links to its corpus line (run 2; its page when the corpus did not place the line) or to its line in
+the stored .txt file on GitHub (other runs).
+
+S-03b (a dot reph left out) has no trace in the output, so dropped_reph() looks for it with two checks; see there.
 
 A run is a set of page results in the sarvam stage's format, items/<slug>/ocr/<PREFIX>NNNN.json (NNNN = Gpura canvas):
   run1  ocr/sarvam_NNNN.json         the Sarvam Vision API run of November 2026 (170 pages)
@@ -36,12 +47,13 @@ import subprocess
 import sys
 import unicodedata
 from collections import Counter, defaultdict
-from datetime import date
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "pipeline" / "fetch"))
+sys.path.insert(0, str(REPO / "pipeline" / "tools"))
 from sarvam_format import block_lines  # noqa: E402
+from sarvam_nte import lines_by_source_line  # noqa: E402
 
 OUT = REPO / "docs" / "sarvam-requirements" / "data.json"
 CACHE = REPO / ".cache" / "manifests"
@@ -78,6 +90,9 @@ REPH_WORDS = {"apurna": re.compile("^അപൂ[ർൎ]?ണ്ണ"), "chaturthi":
 REPH_CHECKED = [("1903-balavyakaranam-glp", c, lid, REPH_WORDS[k].match) for c, lid, k in (
     (8, "p008_r07_l004", "apurna"), (50, "p050_r02_l002", "chaturthi"), (50, "p050_r31_l001", "chaturthi"),
     (50, "p050_r02_l001", "artha"))]
+REPH_CHECKED = [x for x in REPH_CHECKED if x[2] != "p050_r02_l001"]   # that word's reph is dropped: S-03b
+# S-03b's checked case: the document's അൎത്ഥമാക്കുന്ന, returned with no reph in both runs
+DROPPED_CHECKED = [("1903-balavyakaranam-glp", 50, "p050_r02_l001", REPH_WORDS["artha"].match)]
 BLANK_BELOW = (37, 126, 135)
 GLOSS = {"തന്റെ": ("thante", "his"), "ന്യൂട്ടന്റെ": ("nyuuTTante", "Newton's"),
          "അദ്ദേഹത്തിന്റെ": ("addhehaththinte", "his, formal"), "അതിന്റെ": ("athinte", "its")}
@@ -202,15 +217,25 @@ def load_run(run):
         d = read_json(f)
         page = d["pages"][0]
         blocks = sorted(page["blocks"], key=lambda b: b.get("reading_order", 0))
-        lines, images = [], []
+        lines, images, txt_ln, ln = [], [], [], 1
         for i, b in enumerate(blocks):
             ls, img = block_text_lines(b)
             if img:
                 images.append(" ".join(ls))
-            else:
+            elif ls:                                # the .txt file: a block's lines, then a blank line
                 lines += [(x, i) for x in ls]
+                txt_ln += list(range(ln, ln + len(ls)))
+                ln += len(ls) + 1
+        txt = f.with_suffix(".txt")
+        if txt.exists():                            # line numbers only where they are those of the stored file
+            tl = txt.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")   # a CRLF checkout too
+            if any(n > len(tl) or tl[n - 1] != x for n, (x, _) in zip(txt_ln, lines)):
+                txt_ln = [None] * len(lines)
+        else:
+            txt_ln = [None] * len(lines)
         out[f.parts[-3]][int(m.group(1))] = {
-            "file": f.relative_to(REPO).as_posix(), "blocks": blocks, "lines": lines, "images": images,
+            "file": f.relative_to(REPO).as_posix(), "txt": txt.relative_to(REPO).as_posix() if txt.exists() else None,
+            "txt_ln": txt_ln, "blocks": blocks, "lines": lines, "images": images,
             "created": page.get("created_at") or (d.get("export") or {}).get("created_at"),
             "keys_top": sorted(d.keys()), "keys_page": sorted(page.keys()),
             "keys_block": sorted({k for b in blocks for k in b}), "size": (page.get("image_width"), page.get("image_height"))}
@@ -337,6 +362,177 @@ def reader(slug, anchor):
     return f"../read/?b={slug}#{anchor}"
 
 
+# ---------------------------------------------------------------- where an occurrence can be seen
+
+BLOB = "https://github.com/beniza/gpura-corpus/blob/main/"
+CORPUS_PREFIX = "sarvam_export_"     # the run whose text is the corpus text of these books (ocr/pNNN.lines.json)
+CORPUS_RUN = "run2"
+DROPPED_EXAMPLES = 10
+REPH_WORDS_SHOWN = 15                # the commonest ർ + consonant words listed for each book
+_placed = {}
+
+
+def placed_map(slug, canvas):
+    """{("sarvam", line number in the export's .txt lines): (line id, "main"|"alt", text)} of a page, or None when
+    the page is not encoded (data/sarvam-nte.json uses the same map)."""
+    k = (slug, canvas)
+    if k not in _placed:
+        _placed[k] = lines_by_source_line(REPO / "items" / slug, canvas)
+    return _placed[k]
+
+
+def out_link(run, slug, canvas, p, li):
+    """Where line li (0-based, in p["lines"]) of a run's page can be seen. The corpus run: the corpus line it was
+    placed on (kind "line"), else its page in the reader (kind "page"). Any other run: its line in the stored .txt
+    file on GitHub (kind "file"), without a line number where the stored file was made by an older format."""
+    if run["prefix"] == CORPUS_PREFIX:
+        pm = placed_map(slug, canvas)
+        hit = (pm or {}).get(("sarvam", li + 1))
+        if hit:
+            return {"href": reader(slug, hit[0]), "kind": "line", "line_id": hit[0]}
+        return {"href": reader(slug, f"p{canvas:03d}"), "kind": "page",
+                "why": "page not encoded" if pm is None else "not placed on a printed line"}
+    ln = p["txt_ln"][li] if p.get("txt") else None
+    href = BLOB + (p["txt"] or p["file"]) + (f"#L{ln}" if ln else "")
+    return {"href": href, "kind": "file", "file": p["txt"] or p["file"], "ln": ln}
+
+
+def words_at(page):
+    """(word, line text, block index, line index) for every word of a page."""
+    for li, (text, bi) in enumerate(page["lines"]):
+        for m in WORD.finditer(text):
+            yield m.group(), text, bi, li
+
+
+def line_index(page, text):
+    """The index of the first line of a page whose text is text (or starts with it: example texts are cut)."""
+    for li, (t, _) in enumerate(page["lines"]):
+        if t == text:
+            return li
+    return next((li for li, (t, _) in enumerate(page["lines"]) if text and t.startswith(text)), None)
+
+
+# ---------------------------------------------------------------- the search index (what a search link finds)
+
+_shards = {}
+
+
+def shard_lines(slug):
+    """[(line id, text)] of a book in the site's search index (docs/search/data/<slug>.json)."""
+    if slug not in _shards:
+        f = REPO / "docs" / "search" / "data" / f"{slug}.json"
+        d = read_json(f) if f.exists() else {"p": []}
+        _shards[slug] = [(p[0] + "_" + l[0], l[1]) for p in d["p"] for l in p[2]]
+    return _shards[slug]
+
+
+def exact_lines(q, slugs):
+    """Lines an exact-spelling search for q finds in these books: the same rule as docs/search/find.js (NFC, then
+    every term a substring of the line; the terms are q's words)."""
+    terms = [unicodedata.normalize("NFC", t) for t in q.split()]
+    return sum(1 for s in slugs for _, t in shard_lines(s) if all(x in unicodedata.normalize("NFC", t) for x in terms))
+
+
+def search_url(q, slugs):
+    from urllib.parse import quote
+    return f"../search/?q={quote(q)}&exact=1&b={','.join(slugs)}"
+
+
+# ---------------------------------------------------------------- S-03b: a dot reph (or r) left out
+
+CHILLU_ZWJ = {"ണ്‍": "ൺ", "ന്‍": "ൻ", "ര്‍": "ർ", "ല്‍": "ൽ", "ള്‍": "ൾ", "ക്‍": "ൿ"}
+REPH_LIKE = re.compile("(?:ർ|ൎ|ര്‍|ര്)(?=[ക-ഺ])")
+TESS_RATIO = 0.75
+
+
+def akey(w):
+    """A word with the spellings that do not matter for attestation made one: NFC, chillu + ZWJ = atomic chillu,
+    dot reph and ര് before a consonant = ർ, joiners dropped, NTA and TTA written one way (key())."""
+    w = unicodedata.normalize("NFC", w)
+    for a, b in CHILLU_ZWJ.items():
+        w = w.replace(a, b)
+    w = re.sub("ര്(?=[ക-ഺ])", "ർ", w.replace("ൎ", "ർ")).replace("‌", "").replace("‍", "")
+    return key(w)
+
+
+def reph_slots(w):
+    """(i, w with ർ put in before w[i]) for every place in w where a consonant cluster starts after a vowel."""
+    for i in range(1, len(w)):
+        if re.match("[" + CONS + "]", w[i]) and w[i - 1] not in "്ർൎ‌‍" and not ("ൺ" <= w[i - 1] <= "ൿ"):
+            yield i, w[:i] + "ർ" + w[i:]
+
+
+def other_vocab(skip):
+    """Word counts (akey) of the corpus text of every book in the search index except `skip` (the books of the
+    runs): text that Sarvam did not make."""
+    c = Counter()
+    for f in sorted((REPO / "docs" / "search" / "data").glob("*.json")):
+        if f.name == "index.json" or f.stem in skip:
+            continue
+        for p in read_json(f)["p"]:
+            for _, t in p[2]:
+                c.update(akey(w) for w in WORD.findall(t))
+    return c
+
+
+def tess_line(run, slug, canvas, p, li):
+    """The corpus line a run's line is on (the corpus run: the line it was placed on; others: the closest line)."""
+    if run["prefix"] == CORPUS_PREFIX:
+        hit = (placed_map(slug, canvas) or {}).get(("sarvam", li + 1))
+        return next((l for l in corpus_lines(slug, canvas) if hit and l["id"] == hit[0]), None)
+    return find_line(slug, canvas, p["lines"][li][0])
+
+
+def dropped_reph(run, pages, slug, other, runv):
+    """Words of one book in one run that look as if a dot reph (or ർ) was left out. Two checks:
+      corpus     ർ put in before a consonant cluster gives a word found in the corpus text outside the runs' books or
+                 elsewhere in this run, and the word as returned is not found outside the runs' books;
+      tesseract  Tesseract's reading of the same corpus line has ർ, ൎ, ര്‍ or ര് before a consonant at that place: a
+                 word of Tesseract's line equals the word with ർ put in (compared with akey), or has the same two
+                 code points on each side of the ർ and is close to it as a whole (ratio TESS_RATIO or more).
+                 Tesseract often drops the reph itself, and often reads other letters as ര്‍, so this check finds few.
+    Every hit is suspected: no check reads the scan."""
+    out = []
+    for canvas in sorted(pages):
+        p = pages[canvas]
+        tl_cache = {}
+        for w, text, bi, li in words_at(p):
+            if len(w) < 4:
+                continue
+            k = akey(w)
+            slots = list(reph_slots(w))
+            if not slots:
+                continue
+            how, found = [], None
+            if other[k] == 0:
+                for i, w2 in slots:
+                    k2 = akey(w2)
+                    if other[k2] or runv[k2]:
+                        how.append("corpus")
+                        found = (i, w2, other[k2], runv[k2])
+                        break
+            if li not in tl_cache:
+                l = tess_line(run, slug, canvas, p, li)
+                tl_cache[li] = (l, [x for x in WORD.findall((l or {}).get("text_tesseract") or "") if REPH_LIKE.search(x)])
+            l, tw = tl_cache[li]
+            for i, w2 in slots:
+                k2 = akey(w2)
+                near = akey(w2[max(0, i - 2):i + 3])          # two code points each side of the ർ put in
+                if any(akey(t) == k2 or (near in akey(t) and
+                                         difflib.SequenceMatcher(None, akey(t), k2).ratio() >= TESS_RATIO) for t in tw):
+                    how.append("tesseract")
+                    if not found or found[0] != i:
+                        found = (i, w2, other[akey(w2)], runv[akey(w2)])
+                    break
+            if not how:
+                continue
+            i, w2, n_other, n_run = found
+            out.append({"page": canvas, "word": w, "cps": cps(w), "with_r": w2, "at": i, "how": how,
+                        "other": n_other, "in_run": n_run, "line": text, "tesseract": (l or {}).get("text_tesseract"),
+                        "corpus_line": (l or {}).get("id"), "link": out_link(run, slug, canvas, p, li)})
+    return out
+
+
 # ---------------------------------------------------------------- measures
 
 def words_of(page):
@@ -379,11 +575,11 @@ def respelled_list(fc, slug, limit=None):
     return rows[:limit] if limit else rows
 
 
-def other_scripts(pages, slug):
+def other_scripts(pages, slug, run=None):
     occ = []
     for canvas in sorted(pages):
         p = pages[canvas]
-        for text, bi in p["lines"]:
+        for li, (text, bi) in enumerate(p["lines"]):
             chars = OTHER_INDIC.findall(text)
             if not chars:
                 continue
@@ -391,7 +587,8 @@ def other_scripts(pages, slug):
             scripts = sorted({unicodedata.name(c, "?").split()[0].title() for c in chars})
             occ.append({"page": canvas, "text": text[:120], "chars": "".join(chars), "cps": cps("".join(chars)),
                         "scripts": scripts, "n": len(chars), "tag": b.get("layout_tag"),
-                        "confidence": b.get("confidence"), "box": box_of(b) if b else None})
+                        "confidence": b.get("confidence"), "box": box_of(b) if b else None,
+                        **({"link": out_link(run, slug, canvas, p, li)} if run else {})})
     return occ
 
 
@@ -525,17 +722,18 @@ def example_words(runs, data_runs, slug, canvas, test, meta, expected, status, s
         p = data_runs[run["id"]].get(slug, {}).get(canvas)
         if not p:
             continue
-        for w, t, bi in words_of(p):
+        for w, t, bi, li in words_at(p):
             if not test(w):
                 continue
-            l = find_line(slug, canvas, t)
+            l = tess_line(run, slug, canvas, p, li)
             box = box_of(p["blocks"][bi])
             gk = l["id"] if l else f"p{canvas:03d}/{run['id']}/block{bi}"     # no line: one example per block,
             if not l:                                                          # shared with another run's block
                 gk = next((k for k, x in by_line.items() if x["line"] is None and run["id"] not in x["outputs"]
                            and same_place(x["box"], box)), gk)                 # in the same place
             e = by_line.setdefault(gk, {"line": l, "outputs": {}, "box": box})
-            e["outputs"].setdefault(run["id"], []).append({"word": w, "cps": cps(w), "names": names(w), "line": t})
+            e["outputs"].setdefault(run["id"], []).append({"word": w, "cps": cps(w), "names": names(w), "line": t,
+                                                           "link": out_link(run, slug, canvas, p, li)})
     out = []
     sw = space_width(slug, canvas, data_runs)
     for gk, e in sorted(by_line.items()):
@@ -565,6 +763,9 @@ def example_region(runs, data_runs, slug, canvas, meta, box, outputs_fn, expecte
         if p:
             o = outputs_fn(p)
             if o:
+                for x in o:                         # each line shown links to where it can be seen
+                    li = line_index(p, x["line"])
+                    x["link"] = out_link(run, slug, canvas, p, li) if li is not None else None
                 outs[run["id"]] = o
     return {"section": section, "status": status, "title": title, "book": slug, "page": canvas,
             "printed_page": (corpus_page(slug, canvas) or {}).get("printed_page"), "line_id": None,
@@ -579,7 +780,8 @@ def parse_args():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", action="append", default=[], metavar="ID=PREFIX=LABEL",
                     help="also score a run stored as items/*/ocr/PREFIXNNNN.json")
-    ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--out", type=Path, default=OUT, help="data.json to write; the page goes next to it as index.html")
+    ap.add_argument("--no-page", action="store_true", help="write data.json only")
     return ap.parse_args()
 
 
@@ -596,7 +798,10 @@ def main():
 
     out = {"about": "Evidence for docs/sarvam-requirements/. Made by pipeline/tools/sarvam_requirements.py from the "
                     "Sarvam page results in the repository; no number on the page is typed by hand.",
-           "generated": date.today().isoformat(), "tool": "pipeline/tools/sarvam_requirements.py",
+           # the data date (the newest result in the runs), not the day the script ran: the page is reproducible
+           "generated": max(p["created"][:10] for d in data_runs.values() for s in d for p in d[s].values()
+                            if p["created"]),
+           "tool": "pipeline/tools/sarvam_requirements.py",
            "pages_gpura": PAGES_GPURA, "repeat_min": REPEAT_MIN, "doc_claims": DOC_CLAIMS,
            "sheet_nta": {k: [{"seq": s, "cps": cps(s)} for s in v] for k, v in SHEET_NTA.items()},
            "sheet_tta": {k: [{"seq": s, "cps": cps(s)} for s in v] for k, v in SHEET_TTA.items()},
@@ -645,7 +850,7 @@ def main():
                 "tta": dict(fc["tta_seq"]), "tta_kind": dict(fc["tta_kind"]), "tta_total": sum(fc["tta_seq"].values()),
                 "respelled": len(fc["multi"]), "respelled_list": respelled_list(fc, s),
                 "old_forms": dict(of), "reph_candidates": reph_candidates(d[s]) if (metas[s].get("date") or "9")[:4] < "1950" else None,
-                "other_scripts": other_scripts(d[s], s), "tables": {"blocks": tb[0], "cells": tb[1]},
+                "other_scripts": other_scripts(d[s], s, r), "tables": {"blocks": tb[0], "cells": tb[1]},
                 "invented": inv, "merged": merged(d[s], s)}
             tot_nta.update(fc["nta_seq"]); tot_kind.update(fc["nta_kind"]); tot_tta.update(fc["tta_seq"])
             tot_tkind.update(fc["tta_kind"]); tot_old.update(of)
@@ -742,11 +947,11 @@ def main():
                         {"text": "ചതുൎത്ഥി", "cps": cps("ചതുൎത്ഥി"), "names": names("ൎത")}, "confirmed", "reph",
                         "Balavyakaranam p. 50: ചതുൎത്ഥി")
     ex += example_words(runs, data_runs, BALA, 50, REPH_WORDS["artha"].match, metas[BALA],
-                        {"text": "അൎത്ഥ…", "cps": cps("അൎത്ഥ"), "names": names("അൎത")}, "confirmed", "reph",
+                        {"text": "അൎത്ഥ…", "cps": cps("അൎത്ഥ"), "names": names("അൎത")}, "confirmed", "reph_dropped",
                         "Balavyakaranam p. 50, line 1, third word: the reph is dropped",
                         note="The document gives this word as അൎത്ഥമാക്കുന്ന (with ക്ക); both runs end it ‑മാകുന്ന (one ക).")
     ex += example_words(runs, data_runs, BALA, 50, REPH_WORDS["arthatte"].match, metas[BALA],
-                        {"text": "to confirm", "cps": "", "names": ""}, "suspected", "reph",
+                        {"text": "to confirm", "cps": "", "names": ""}, "suspected", "reph_dropped",
                         "Balavyakaranam p. 50: അത്ഥത്തെ, a second word on the page with no reph")
     # wrong script: every page with characters of another Indic script, in any run (one example per page and line)
     seen_boxes = []
@@ -830,6 +1035,52 @@ def main():
                                      {"text": f"{x['corpus_lines']} lines, as printed", "cps": "", "names": ""}, "suspected",
                                      "merged", f"{SHORT.get(s, s)} p. {x['page']}: a block over {x['corpus_lines']} printed lines "
                                                f"returned as {x['sarvam_lines']}"))
+    # S-03b: words that look as if a dot reph (or ർ) was left out, by book and run; up to DROPPED_EXAMPLES examples
+    skip = {s for d in data_runs.values() for s in d}
+    other = other_vocab(skip)
+    dr = {"about": "Words that look as if a dot reph (or ർ) was left out: see dropped_reph() in the script. "
+                   "Every occurrence is suspected; none has been checked against the scan.",
+          "other_books_words": sum(other.values()), "runs": {}}
+    for r in runs:
+        d = data_runs[r["id"]]
+        runv = Counter(akey(w) for s in d for p in d[s].values() for w, _, _ in words_of(p))
+        by = {}
+        for s in sorted(d):
+            occ = dropped_reph(r, d[s], s, other, runv)
+            by[s] = {"pages": len(d[s]), "n": len(occ), "words": len({o["word"] for o in occ}),
+                     "corpus": sum("corpus" in o["how"] for o in occ),
+                     "tesseract": sum("tesseract" in o["how"] for o in occ),
+                     "both": sum(len(o["how"]) == 2 for o in occ),
+                     "pages_with": len({o["page"] for o in occ}), "occurrences": occ}
+        dr["runs"][r["id"]] = by
+    out["dropped_reph"] = dr
+    # examples: corpus-run occurrences on a corpus line, both checks first, one word once, books in turn
+    pool = defaultdict(list)
+    for s, b in dr["runs"].get(CORPUS_RUN, {}).items():
+        for o in sorted(b["occurrences"], key=lambda o: (-len(o["how"]), -(o["other"] + o["in_run"]), o["page"])):
+            if o["link"]["kind"] == "line":
+                pool[s].append(o)
+    picked, used = [], set()
+    while len(picked) < DROPPED_EXAMPLES and any(pool.values()):
+        for s in sorted(pool):
+            while pool[s] and akey(pool[s][0]["word"]) in used:
+                pool[s].pop(0)
+            if pool[s] and len(picked) < DROPPED_EXAMPLES:
+                o = pool[s].pop(0)
+                used.add(akey(o["word"]))
+                picked.append((s, o))
+    for s, o in sorted(picked, key=lambda so: (so[0], so[1]["page"])):
+        cand = o["with_r"]
+        for e in example_words(runs, data_runs, s, o["page"], lambda w, ww=o["word"]: w == ww, metas[s],
+                               {"text": "to confirm on the scan", "cps": "", "names": ""}, "suspected", "reph_dropped",
+                               f"{SHORT.get(s, s)} p. {o['page']}: {o['word']}",
+                               note=f"Found by the {' and '.join(o['how'])} check{'s' if len(o['how']) > 1 else ''}. "
+                                    f"With ർ put in: {cand} (found {o['other']} times in other books of the corpus and "
+                                    f"{o['in_run']} times in this run)."
+                                    + (f" Tesseract read the line as: {o['tesseract']}" if "tesseract" in o["how"] else "")):
+            if e["line_id"] == o["link"].get("line_id"):
+                e["dropped"] = {"how": o["how"], "with_r": cand}
+                ex.append(e)
     # the same case can come from both runs: keep the first
     uniq, seen_ex = [], set()
     for e in ex:
@@ -919,7 +1170,7 @@ def main():
              "by_book": {s: b["respelled"] for s, b in r["by_book"].items()}},
             {"id": "reph", "measure": f"{rp} of {len(REPH_CHECKED)}" + (f" ({len(rmiss)} not found)" if rmiss else ""),
              "ok": rp == len(REPH_CHECKED), "missing": rmiss,
-             "detail": "occurrences of the three checked Balavyakaranam words (pp. 8 and 50) returned with U+0D4E",
+             "detail": "checked lines of Balavyakaranam (pp. 8 and 50) whose reph word is returned with U+0D4E",
              "u0d4e_total": r["old_forms"].get("dot reph ൎ (0D4E)", 0)},
             {"id": "script", "measure": str(r["other_script_chars"]), "ok": r["other_script_chars"] == 0,
              "detail": f"characters from other Indic scripts, on {r['other_script_pages']} pages"},
@@ -927,6 +1178,25 @@ def main():
              "ok": not below3 and not absent, "missing": absent,
              "detail": "lines returned below the last printed line on Newton pp. 37, 126 and 135",
              "pages": sorted({x['page'] for x in below3})}]})
+        rows = passes[-1]["rows"]
+        dk, dmiss = score(DROPPED_CHECKED, lambda w: REPH_LIKE.search(w) is not None)
+        drn = sum(b["n"] for b in out["dropped_reph"]["runs"][rid].values())
+        rows.append({"id": "dropped", "measure": f"{dk} of {len(DROPPED_CHECKED)}; {drn} suspected",
+                     "ok": dk == len(DROPPED_CHECKED) and drn == 0, "missing": dmiss,
+                     "detail": "the checked word on Balavyakaranam p. 50 line 1 returned with a reph; words flagged by "
+                               "the two dropped-reph checks, all books"})
+        rep = {(s, x["page"]) for s, b in r["by_book"].items() for x in b["invented"]["repeated"]}
+        rows.append({"id": "repeated", "measure": str(len(rep)), "ok": not rep,
+                     "detail": f"pages with one line returned {REPEAT_MIN} or more times, all books"})
+        mixed = [row["word"] for row in out["newton_table"]["rows"] if sum(1 for n in row[rid] if n) > 1]
+        rows.append({"id": "stable", "measure": f"{len(mixed)} of {len(out['newton_table']['rows'])}",
+                     "ok": not mixed, "detail": "the four words of the Newton table that come back in more than one form"})
+        mg = sum(len(b["merged"]) for b in r["by_book"].values())
+        rows.append({"id": "merged", "measure": str(mg), "ok": mg == 0,
+                     "detail": "paragraph blocks with at most half as many lines as the corpus found under them"})
+        lc = out["p2"][rid]["line_coordinates"]
+        rows.append({"id": "lines", "measure": "yes" if lc else "no", "ok": bool(lc),
+                     "detail": "coordinates for each printed line in the output"})
     out["pass"] = passes
 
     # Rates per page and what they mean at Gpura's scale (a straight-line extrapolation)
@@ -1011,6 +1281,83 @@ def main():
     out["summary"]["examples_confirmed"] = sum(e["status"] == "confirmed" for e in ex)
     out["summary"]["examples_suspected"] = sum(e["status"] == "suspected" for e in ex)
 
+    # Evidence for the counts of a spelling: for the corpus run, an exact-spelling search of the corpus text (and how
+    # many lines it finds there); for the other runs, the pages where the string occurs in the stored .txt files.
+    def evidence(q, book=None):
+        e = {"q": q, "cps": cps(q), "book": book, "runs": {}}
+        for r in runs:
+            d = data_runs[r["id"]]
+            slugs = [book] if book else sorted(d)
+            if r["prefix"] == CORPUS_PREFIX:
+                e["runs"][r["id"]] = {"search": search_url(q, slugs), "search_lines": exact_lines(q, slugs)}
+                if not e["runs"][r["id"]]["search_lines"]:     # the search finds nothing: where it first occurs
+                    first = next(((s, canvas, li) for s in slugs for canvas in sorted(d.get(s, {}))
+                                  for li, (t, _) in enumerate(d[s][canvas]["lines"]) if q in t), None)
+                    if first:
+                        s, canvas, li = first
+                        e["runs"][r["id"]]["first"] = {"book": s, "page": canvas,
+                                                       **out_link(r, s, canvas, d[s][canvas], li)}
+                continue
+            where = []
+            for s in slugs:
+                for canvas in sorted(d.get(s, {})):
+                    p = d[s][canvas]
+                    hits = [(li, t.count(q)) for li, (t, _) in enumerate(p["lines"]) if q in t]
+                    if hits:
+                        where.append({"book": s, "page": canvas, "n": sum(n for _, n in hits),
+                                      "href": out_link(r, s, canvas, p, hits[0][0])["href"]})
+            e["runs"][r["id"]] = {"where": where, "n": sum(w["n"] for w in where)}
+        return e
+    reg = {}
+
+    def register(q, book=None):
+        reg.setdefault(f"{q}|{book or ''}", evidence(q, book))
+    for q in [x["seq"] for x in out["nta_sequences"]] + [x["seq"] for x in out["tta_sequences"]]:
+        register(q)
+    for q in ("ന്റ", "ൻ്റ", "ൻറ", "ററ", "റ്റ", "ൻെറ", "ൻറെ", "ന്റെ", "ൻ്റെ", "ൎ", "ു്", "ൌ", "ൗ", "ന്ധ്ര", "ന്ധ്റ"):
+        register(q)
+    for row in out["newton_table"]["rows"]:
+        stem = row["word"][:-len("ന്റെ")]
+        for f in DOC_NEWTON_TABLE_FORMS:
+            register(stem + f, NEWTON)
+    for L in out["leibniz"]["all"].values():
+        for o in L:
+            register(o["word"], NEWTON)
+    for L in out["thozhilali"]["words"].values():
+        for o in L:
+            register(o["word"], THOZ)
+    for r in out["runs"]:                       # each spelling of a word spelled more than one way, in its book
+        for s, b in r["by_book"].items():
+            for x in b["respelled_list"]:
+                for y in x["spellings"]:
+                    if r["prefix"] == CORPUS_PREFIX:
+                        register(y["word"], s)
+            if b["reph_candidates"]:
+                for x in b["reph_candidates"][:REPH_WORDS_SHOWN]:
+                    if r["prefix"] == CORPUS_PREFIX:
+                        register(x["word"], s)
+    for s, b in out["dropped_reph"]["runs"].get(CORPUS_RUN, {}).items():
+        for w in sorted({o["word"] for o in b["occurrences"]}):
+            register(w, s)
+    out["evidence"] = reg
+    # first-occurrence links for the other runs' spellings in the respelled lists (no search covers those runs)
+    for r in out["runs"]:
+        if r["prefix"] == CORPUS_PREFIX:
+            continue
+        d = data_runs[r["id"]]
+        for s, b in r["by_book"].items():
+            for x in b["respelled_list"]:
+                for y in x["spellings"]:
+                    p = d[s][y["page"]]
+                    li = next(li for li, (t, _) in enumerate(p["lines"]) if y["word"] in WORD.findall(t))
+                    y["href"] = out_link(r, s, y["page"], p, li)["href"]
+    # data/sarvam-nte.json (every -nte ending of the corpus run, with its line), as the page quotes it
+    nf = REPO / "data" / "sarvam-nte.json"
+    if nf.exists():
+        n = read_json(nf)
+        out["nte_file"] = {"file": "data/sarvam-nte.json", "books": n["books"], "total": n["total"],
+                           "with_line": n["with_line"], "without_line": n["without_line"], "by_form": n["by_form"]}
+
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     for r in out["runs"]:
@@ -1018,6 +1365,12 @@ def main():
               f"({r['nta_not_in_sheet']} not in the sheet); TTA {r['tta_total']}; respelled words {r['respelled']}; "
               f"other-script characters {r['other_script_chars']}")
     print(f"  {len(ex)} examples ({sum(e['status'] == 'confirmed' for e in ex)} confirmed) -> {a.out}")
+    if not a.no_page:                               # the page itself, from the data just written
+        from sarvam_report import render
+        page = a.out.parent / "index.html"
+        html_text, stats = render(json.loads(a.out.read_text(encoding="utf-8")))
+        page.write_text(html_text, encoding="utf-8", newline="\n")
+        print(f"  {page.relative_to(REPO) if page.is_relative_to(REPO) else page}: {stats}")
 
 
 def per_book(out, rid):
