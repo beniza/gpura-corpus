@@ -62,7 +62,7 @@ def reference(item, pid):
         return "reviewed", [l["text"] for r in d["regions"] if r.get("production", "printed") == "printed"
                             for l in r.get("lines", []) if l.get("text")]
     n = int(pid[1:])
-    for name in (f"gpura_existing_{n:04d}.txt", f"sarvam_{n:04d}.txt"):
+    for name in (f"gpura_existing_{n:04d}.txt", f"sarvam_export_{n:04d}.txt", f"sarvam_{n:04d}.txt"):
         f = REPO / "items" / item / "ocr" / name
         if f.exists() and f.read_text(encoding="utf-8").strip():
             return name.split("_")[0], [l for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]

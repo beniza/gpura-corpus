@@ -259,6 +259,12 @@ def render(el):
         return render_map(el)
     if name == "figure" and el.get("type") == "reader-mark":
         return H("p", "reader-mark", el.findtext("t:figDesc", namespaces=NS))
+    if name == "choice":       # exact spelling: the source's word shown, the normalised form on hover
+        orig, reg = el.find("t:orig", NS), el.find("t:reg", NS)
+        s = H("span", "orig", title=f"Normalised spelling: {''.join(reg.itertext())}" if reg is not None else None)
+        if orig is not None:
+            render_children(orig, s)
+        return s
     # fallback: keep content
     s = H("span", f"tei-{name}")
     render_children(el, s)

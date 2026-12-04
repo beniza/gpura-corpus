@@ -35,7 +35,20 @@ AUTO_PROVENANCE = {
                     "string before the corpus encoding rules were applied.",
     "text1": "Gpura's existing OCR text, aligned automatically (not reviewed)",
     "text1_tesseract": "Tesseract reading (mal+eng); Gpura has no matching text for this line (not reviewed)",
-    "text1_sarvam": "Sarvam Vision (Document AI) reading of the page, aligned automatically; Gpura has no text for this page (not reviewed)",
+    "text1_sarvam": "Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed)",
+    # the six books of the -nte study (item.json "text_source": "sarvam"): TextEquivs named in their own comments
+    "page_comment_sources": "line boxes detected automatically; TextEquiv index=1 is the line's text from the source named "
+                            "in its @comments (Sarvam's text or Gpura's, both machine-made), aligned automatically and NOT "
+                            "reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word "
+                            "confidence; further TextEquivs, where present, are named in their @comments: the source's "
+                            "string or its normalised spelling, and the line's other reading (the reader's Gpura | Sarvam "
+                            "switch).",
+    "text_normalised": "the same reading with the corpus spelling rules applied (NTA ൻറ, ൻ്റ -> ന്റ; atomic chillus; "
+                       "TTA ററ -> റ്റ); index=1 keeps the source's exact spelling",
+    "alt": "the line's other reading: {source}, aligned automatically to this line (not reviewed; similarity {match})",
+    "alt_normalised": "that other reading with the corpus spelling rules applied",
+    "alt_archive": "that other reading's original string",
+    "text1_exact": " (the source's exact spelling)",
     "text1_ai": "AI reading of the line image; Gpura has no matching text for this line (not reviewed)",
     "text2": "Tesseract reading used for alignment (own encoding)",
     "text3": "Gpura's original string, before encoding normalisation",
@@ -47,6 +60,32 @@ AUTO_PROVENANCE = {
 PROV = {**AUTO_PROVENANCE, **ITEM.get("provenance", {})}
 for _k in ("text1_tesseract", "text1_ai", "text1_sarvam"):
     PROV.setdefault(_k, AUTO_PROVENANCE[_k])
+
+def sarvam_text_file(n, item=None):
+    """Canvas n's Sarvam text: the export's (ocr/sarvam_export_NNNN.txt, made by pipeline/fetch/sarvam_export.py) for an
+    item with item.json "sarvam_export", else the sarvam stage's (ocr/sarvam_NNNN.txt).  An item that has both keeps
+    the stage's files untouched (published links point to them); the export is its Sarvam text."""
+    it = ITEM if item is None else item
+    return item_dir() / "ocr" / (f"sarvam_export_{int(n):04d}.txt" if it.get("sarvam_export") else f"sarvam_{int(n):04d}.txt")
+
+
+# Names of the text sources, for notes and comments in the encoded files.
+SOURCE_LABEL = {"gpura": "Gpura's text (machine-made)", "sarvam": "Sarvam's text (machine-made, Sarvam Vision)"}
+
+# The main text's spelling: one switch.  "normalised" (the corpus default) applies the corpus encoding rules to the
+# source's text (README 'Encoding conventions': ൻറ/ൻ്റ -> ന്റ, ...) and keeps the source's string beside it
+# (lines.json text_archive); "source" keeps the source's exact string as the main text in every format and puts the
+# normalised form beside it (lines.json text_normalised, a second reading in PAGE-XML, <choice><orig>/<reg> in TEI).
+# item.json "spelling" sets it for one item; GPURA_SPELLING for a whole run.
+SPELLINGS = ("normalised", "source")
+SPELLING_DEFAULT = "normalised"
+
+
+def spelling(item=None):
+    s = os.environ.get("GPURA_SPELLING") or (ITEM if item is None else item).get("spelling") or SPELLING_DEFAULT
+    if s not in SPELLINGS:
+        raise SystemExit(f"unknown spelling {s!r} (item.json 'spelling' or GPURA_SPELLING): one of {SPELLINGS}")
+    return s
 
 # Rights: quote the licence Gpura states for an item (its catalogue's "license" field, kept in item.json "rights");
 # never guess one. The corpus is published with Gpura's agreement (see NOTICE-data).

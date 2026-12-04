@@ -1,0 +1,953 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1877-kerala-bhashavyakaranam-glp__0176.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://iiif.gpura.org/IDAF-BookReader/1877-kerala-bhashavyakaranam-glp/canvas/176</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p176.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_page-number" TYPE="structure" LABEL="page-number" DESCRIPTION="PAGE TextRegion/@type=page-number"/>
+    <LayoutTag ID="lt_header" TYPE="structure" LABEL="header" DESCRIPTION="PAGE TextRegion/@type=header"/>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p176_r01_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-3 (end-exclusive) of TextLine p176_r01_l001; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r03_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-32 (end-exclusive) of TextLine p176_r03_l001; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 59.3)."/>
+    <OtherTag ID="p176_r03_l002_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-33 (end-exclusive) of TextLine p176_r03_l002; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 53.8)."/>
+    <OtherTag ID="p176_r03_l003_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-37 (end-exclusive) of TextLine p176_r03_l003; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 51.5)."/>
+    <OtherTag ID="p176_r03_l005_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-30 (end-exclusive) of TextLine p176_r03_l005; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 52.5)."/>
+    <OtherTag ID="p176_r04_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-77 (end-exclusive) of TextLine p176_r04_l001; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r04_l002_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-88 (end-exclusive) of TextLine p176_r04_l002; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r04_l003_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-89 (end-exclusive) of TextLine p176_r04_l003; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r04_l004_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-82 (end-exclusive) of TextLine p176_r04_l004; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r04_l005_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-91 (end-exclusive) of TextLine p176_r04_l005; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r04_l006_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-81 (end-exclusive) of TextLine p176_r04_l006; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r05_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-32 (end-exclusive) of TextLine p176_r05_l001; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 58.3)."/>
+    <OtherTag ID="p176_r06_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-68 (end-exclusive) of TextLine p176_r06_l001; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r07_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-40 (end-exclusive) of TextLine p176_r07_l001; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 52.5)."/>
+    <OtherTag ID="p176_r08_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-81 (end-exclusive) of TextLine p176_r08_l001; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r09_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-35 (end-exclusive) of TextLine p176_r09_l001; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 52.5)."/>
+    <OtherTag ID="p176_r09_l002_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-36 (end-exclusive) of TextLine p176_r09_l002; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 56.0)."/>
+    <OtherTag ID="p176_r10_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-84 (end-exclusive) of TextLine p176_r10_l001; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r10_l002_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-80 (end-exclusive) of TextLine p176_r10_l002; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r10_l003_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-97 (end-exclusive) of TextLine p176_r10_l003; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r11_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-32 (end-exclusive) of TextLine p176_r11_l001; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 51.7)."/>
+    <OtherTag ID="p176_r12_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-89 (end-exclusive) of TextLine p176_r12_l001; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r12_l002_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-82 (end-exclusive) of TextLine p176_r12_l002; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r14_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-78 (end-exclusive) of TextLine p176_r14_l001; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r14_l002_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-101 (end-exclusive) of TextLine p176_r14_l002; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+    <OtherTag ID="p176_r15_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-33 (end-exclusive) of TextLine p176_r15_l001; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 59.3)."/>
+  </Tags>
+  <Layout>
+    <Page ID="p176" PAGECLASS="content" PHYSICAL_IMG_NR="176" PRINTED_IMG_NR="൧൬൮" WIDTH="1411" HEIGHT="2649" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p176_ps" HPOS="0" VPOS="0" WIDTH="1411" HEIGHT="2649">
+        <TextBlock ID="p176_r01" HPOS="185" VPOS="100" WIDTH="178" HEIGHT="55" LANG="ml" TAGREFS="lt_page-number prod_printed" IDNEXT="p176_r02">
+          <Shape>
+            <Polygon POINTS="185,100 363,100 363,155 185,155"/>
+          </Shape>
+          <TextLine ID="p176_r01_l001" HPOS="185" VPOS="100" WIDTH="178" HEIGHT="55" BASELINE="185,144 363,144" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="185,100 363,100 363,155 185,155"/>
+            </Shape>
+            <String ID="p176_r01_l001_w001" CONTENT="൧൬൮" HPOS="185" VPOS="100" WIDTH="178" HEIGHT="55" TAGREFS="p176_r01_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r02" HPOS="552" VPOS="102" WIDTH="498" HEIGHT="63" LANG="ml" TAGREFS="lt_header prod_printed" IDNEXT="p176_r03">
+          <Shape>
+            <Polygon POINTS="552,102 1050,102 1050,165 552,165"/>
+          </Shape>
+          <TextLine ID="p176_r02_l001" HPOS="552" VPOS="102" WIDTH="498" HEIGHT="63" BASELINE="552,152 1050,152" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="552,102 1050,102 1050,165 552,165"/>
+            </Shape>
+            <String ID="p176_r02_l001_w001" CONTENT="അലങ്കാരകാണ്ഡം" HPOS="552" VPOS="102" WIDTH="498" HEIGHT="63"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r03" HPOS="169" VPOS="283" WIDTH="1224" HEIGHT="421" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r04">
+          <Shape>
+            <Polygon POINTS="169,283 1393,283 1393,704 169,704"/>
+          </Shape>
+          <TextLine ID="p176_r03_l001" HPOS="179" VPOS="283" WIDTH="1211" HEIGHT="117" BASELINE="179,376 1390,376" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="179,283 1390,283 1390,400 179,400"/>
+            </Shape>
+            <String ID="p176_r03_l001_w001" CONTENT="ഇന്നലെ" HPOS="179" VPOS="283" WIDTH="227" HEIGHT="117" TAGREFS="p176_r03_l001_t01"/>
+            <SP HPOS="406" VPOS="283" WIDTH="38" HEIGHT="117"/>
+            <String ID="p176_r03_l001_w002" CONTENT="കച്ചെരിക്ക" HPOS="444" VPOS="283" WIDTH="378" HEIGHT="117" TAGREFS="p176_r03_l001_t01"/>
+            <SP HPOS="822" VPOS="283" WIDTH="38" HEIGHT="117"/>
+            <String ID="p176_r03_l001_w003" CONTENT="പൊകുംപഴും" HPOS="860" VPOS="283" WIDTH="341" HEIGHT="117" TAGREFS="p176_r03_l001_t01"/>
+            <SP HPOS="1201" VPOS="283" WIDTH="38" HEIGHT="117"/>
+            <String ID="p176_r03_l001_w004" CONTENT="പൊയി" HPOS="1239" VPOS="283" WIDTH="151" HEIGHT="117" TAGREFS="p176_r03_l001_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="പൊയിട്ടും"/>
+          </TextLine>
+          <TextLine ID="p176_r03_l002" HPOS="181" VPOS="360" WIDTH="1212" HEIGHT="116" BASELINE="181,452 1393,452" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="181,360 1393,360 1393,476 181,476"/>
+            </Shape>
+            <String ID="p176_r03_l002_w001" CONTENT="ട്ടും" HPOS="181" VPOS="360" WIDTH="184" HEIGHT="116" TAGREFS="p176_r03_l002_t01" SUBS_TYPE="HypPart2" SUBS_CONTENT="പൊയിട്ടും"/>
+            <SP HPOS="365" VPOS="360" WIDTH="37" HEIGHT="116"/>
+            <String ID="p176_r03_l002_w002" CONTENT="ചിലനെരം" HPOS="401" VPOS="360" WIDTH="257" HEIGHT="116" TAGREFS="p176_r03_l002_t01"/>
+            <SP HPOS="658" VPOS="360" WIDTH="37" HEIGHT="116"/>
+            <String ID="p176_r03_l002_w003" CONTENT="പൊക്കുകൾകണ്ടു-" HPOS="695" VPOS="360" WIDTH="514" HEIGHT="116" TAGREFS="p176_r03_l002_t01"/>
+            <SP HPOS="1209" VPOS="360" WIDTH="37" HEIGHT="116"/>
+            <String ID="p176_r03_l002_w004" CONTENT="അതപാ" HPOS="1246" VPOS="360" WIDTH="147" HEIGHT="116" TAGREFS="p176_r03_l002_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="അതപായാം-"/>
+          </TextLine>
+          <TextLine ID="p176_r03_l003" HPOS="180" VPOS="433" WIDTH="1209" HEIGHT="123" BASELINE="180,531 1389,531" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="180,433 1389,433 1389,556 180,556"/>
+            </Shape>
+            <String ID="p176_r03_l003_w001" CONTENT="യാം-" HPOS="180" VPOS="433" WIDTH="131" HEIGHT="123" TAGREFS="p176_r03_l003_t01" SUBS_TYPE="HypPart2" SUBS_CONTENT="അതപായാം-"/>
+            <SP HPOS="311" VPOS="433" WIDTH="33" HEIGHT="123"/>
+            <String ID="p176_r03_l003_w002" CONTENT="വഴിയിൽ" HPOS="343" VPOS="433" WIDTH="196" HEIGHT="123" TAGREFS="p176_r03_l003_t01"/>
+            <SP HPOS="539" VPOS="433" WIDTH="33" HEIGHT="123"/>
+            <String ID="p176_r03_l003_w003" CONTENT="കുതിരപ്പുറത്തിരിക്കുമ്പോൾ" HPOS="572" VPOS="433" WIDTH="817" HEIGHT="123" TAGREFS="p176_r03_l003_t01"/>
+          </TextLine>
+          <TextLine ID="p176_r03_l004" HPOS="175" VPOS="505" WIDTH="1216" HEIGHT="123" BASELINE="175,603 1391,603" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="175,505 1391,505 1391,628 175,628"/>
+            </Shape>
+            <String ID="p176_r03_l004_w001" CONTENT="ഒരു" HPOS="175" VPOS="505" WIDTH="87" HEIGHT="123"/>
+            <SP HPOS="262" VPOS="505" WIDTH="29" HEIGHT="123"/>
+            <String ID="p176_r03_l004_w002" CONTENT="കാട്ടുമാൻകൂട്ടത്തിൽനിന്ന" HPOS="291" VPOS="505" WIDTH="695" HEIGHT="123"/>
+            <SP HPOS="986" VPOS="505" WIDTH="29" HEIGHT="123"/>
+            <String ID="p176_r03_l004_w003" CONTENT="വെർപ്പട്ടപ്പൊ" HPOS="1015" VPOS="505" WIDTH="376" HEIGHT="123"/>
+          </TextLine>
+          <TextLine ID="p176_r03_l005" HPOS="169" VPOS="581" WIDTH="1216" HEIGHT="123" BASELINE="169,679 1385,679" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,581 1385,581 1385,704 169,704"/>
+            </Shape>
+            <String ID="p176_r03_l005_w001" CONTENT="ൾ" HPOS="169" VPOS="581" WIDTH="41" HEIGHT="123" TAGREFS="p176_r03_l005_t01"/>
+            <SP HPOS="210" VPOS="581" WIDTH="41" HEIGHT="123"/>
+            <String ID="p176_r03_l005_w002" CONTENT="കുതിരകുറെ" HPOS="250" VPOS="581" WIDTH="365" HEIGHT="123" TAGREFS="p176_r03_l005_t01"/>
+            <SP HPOS="615" VPOS="581" WIDTH="41" HEIGHT="123"/>
+            <String ID="p176_r03_l005_w003" CONTENT="അടുത്തു" HPOS="655" VPOS="581" WIDTH="284" HEIGHT="123" TAGREFS="p176_r03_l005_t01"/>
+            <SP HPOS="939" VPOS="581" WIDTH="41" HEIGHT="123"/>
+            <String ID="p176_r03_l005_w004" CONTENT="ആസമയം" HPOS="980" VPOS="581" WIDTH="203" HEIGHT="123" TAGREFS="p176_r03_l005_t01"/>
+            <SP HPOS="1182" VPOS="581" WIDTH="41" HEIGHT="123"/>
+            <String ID="p176_r03_l005_w005" CONTENT="മാൻബ" HPOS="1223" VPOS="581" WIDTH="162" HEIGHT="123" TAGREFS="p176_r03_l005_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="മാൻബഅപ്പൊൾ"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r04" HPOS="157" VPOS="654" WIDTH="1228" HEIGHT="496" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r05">
+          <Shape>
+            <Polygon POINTS="157,654 1385,654 1385,1150 157,1150"/>
+          </Shape>
+          <TextLine ID="p176_r04_l001" HPOS="169" VPOS="654" WIDTH="1213" HEIGHT="125" BASELINE="169,754 1382,754" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="169,654 1382,654 1382,779 169,779"/>
+            </Shape>
+            <String ID="p176_r04_l001_w001" CONTENT="ല്ല" HPOS="169" VPOS="654" WIDTH="47" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="216" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w002" CONTENT="ന്ത്‌" HPOS="232" VPOS="654" WIDTH="79" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="311" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w003" CONTENT="൭" HPOS="327" VPOS="654" WIDTH="16" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="342" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w004" CONTENT="deans" HPOS="358" VPOS="654" WIDTH="79" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="437" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w005" CONTENT="രഗത്തൊടെ" HPOS="453" VPOS="654" WIDTH="126" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="579" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w006" CONTENT="ം" HPOS="594" VPOS="654" WIDTH="16" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="610" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w007" CONTENT="Dah" HPOS="626" VPOS="654" WIDTH="47" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="673" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w008" CONTENT="TTT" HPOS="689" VPOS="654" WIDTH="47" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="736" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w009" CONTENT="യ്ക" HPOS="752" VPOS="654" WIDTH="47" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="799" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w010" CONTENT="അഞ്ചാറചാടി" HPOS="815" VPOS="654" WIDTH="158" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="972" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w011" CONTENT="oo" HPOS="988" VPOS="654" WIDTH="32" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="1020" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w012" CONTENT="യക" HPOS="1035" VPOS="654" WIDTH="32" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="1067" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w013" CONTENT="©" HPOS="1083" VPOS="654" WIDTH="16" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="1098" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w014" CONTENT="യാ" HPOS="1114" VPOS="654" WIDTH="32" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="1146" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w015" CONTENT="ഭൂരെചെ" HPOS="1161" VPOS="654" WIDTH="95" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="1256" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w016" CONTENT="കവ" HPOS="1272" VPOS="654" WIDTH="32" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="1303" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w017" CONTENT="ബബ" HPOS="1319" VPOS="654" WIDTH="32" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+            <SP HPOS="1350" VPOS="654" WIDTH="16" HEIGHT="125"/>
+            <String ID="p176_r04_l001_w018" CONTENT="~" HPOS="1366" VPOS="654" WIDTH="16" HEIGHT="125" TAGREFS="p176_r04_l001_t01"/>
+          </TextLine>
+          <TextLine ID="p176_r04_l002" HPOS="167" VPOS="726" WIDTH="1218" HEIGHT="135" BASELINE="167,834 1385,834" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="167,726 1385,726 1385,861 167,861"/>
+            </Shape>
+            <String ID="p176_r04_l002_w001" CONTENT="അപ്പൊൾ" HPOS="167" VPOS="726" WIDTH="83" HEIGHT="135" TAGREFS="p176_r04_l002_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">അപ്പൊള്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="250" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w002" CONTENT="an" HPOS="264" VPOS="726" WIDTH="28" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="292" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w003" CONTENT="—" HPOS="305" VPOS="726" WIDTH="14" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="319" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w004" CONTENT="dea)" HPOS="333" VPOS="726" WIDTH="55" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="388" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w005" CONTENT="ഴത്തപിൻതിരിച്ച" HPOS="402" VPOS="726" WIDTH="194" HEIGHT="135" TAGREFS="p176_r04_l002_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഴത്തപിന്‍തിരിച്ച</ALTERNATIVE>
+            </String>
+            <SP HPOS="596" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w006" CONTENT="ഹ്‌" HPOS="610" VPOS="726" WIDTH="42" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="651" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w007" CONTENT="അതിൻ" HPOS="665" VPOS="726" WIDTH="55" HEIGHT="135" TAGREFS="p176_r04_l002_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">അതിന്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="721" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w008" CONTENT="weno" HPOS="734" VPOS="726" WIDTH="55" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="790" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w009" CONTENT="mA" HPOS="804" VPOS="726" WIDTH="28" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="831" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w010" CONTENT="UB" HPOS="845" VPOS="726" WIDTH="28" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="873" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w011" CONTENT="ഇ" HPOS="887" VPOS="726" WIDTH="14" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="901" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w012" CONTENT="ങ്ങൊട്ടനൊക്കി" HPOS="914" VPOS="726" WIDTH="180" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="1094" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w013" CONTENT="IUSE" HPOS="1108" VPOS="726" WIDTH="55" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="1164" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w014" CONTENT="(56)06)" HPOS="1177" VPOS="726" WIDTH="97" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="1274" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w015" CONTENT="ക" HPOS="1288" VPOS="726" WIDTH="14" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="1302" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w016" CONTENT="em" HPOS="1316" VPOS="726" WIDTH="28" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+            <SP HPOS="1343" VPOS="726" WIDTH="14" HEIGHT="135"/>
+            <String ID="p176_r04_l002_w017" CONTENT="A)" HPOS="1357" VPOS="726" WIDTH="28" HEIGHT="135" TAGREFS="p176_r04_l002_t01"/>
+          </TextLine>
+          <TextLine ID="p176_r04_l003" HPOS="166" VPOS="799" WIDTH="1219" HEIGHT="134" BASELINE="166,906 1385,906" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="166,799 1385,799 1385,933 166,933"/>
+            </Shape>
+            <String ID="p176_r04_l003_w001" CONTENT="ക്കി" HPOS="166" VPOS="799" WIDTH="55" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="221" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w002" CONTENT="അപ്പൊഗ" HPOS="234" VPOS="799" WIDTH="82" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="317" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w003" CONTENT="ANB" HPOS="330" VPOS="799" WIDTH="41" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="371" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w004" CONTENT="യ" HPOS="385" VPOS="799" WIDTH="14" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="399" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w005" CONTENT="Be" HPOS="413" VPOS="799" WIDTH="27" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="440" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w006" CONTENT="അതിൻെറ" HPOS="454" VPOS="799" WIDTH="82" HEIGHT="134" TAGREFS="p176_r04_l003_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">അതിന്‍െറ</ALTERNATIVE>
+            </String>
+            <SP HPOS="536" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w007" CONTENT="INmMm" HPOS="550" VPOS="799" WIDTH="68" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="618" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w008" CONTENT="ല്‌?" HPOS="632" VPOS="799" WIDTH="55" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="686" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w009" CONTENT="MN" HPOS="700" VPOS="799" WIDTH="27" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="728" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w010" CONTENT="Ahn" HPOS="741" VPOS="799" WIDTH="41" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="782" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w011" CONTENT="കചെവിമെപ്പൊട്ടപൊ" HPOS="796" VPOS="799" WIDTH="219" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="1015" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w012" CONTENT="NUN" HPOS="1029" VPOS="799" WIDTH="41" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="1070" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w013" CONTENT="ഭക" HPOS="1084" VPOS="799" WIDTH="27" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="1111" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w014" CONTENT="P6CI3I20IMN" HPOS="1125" VPOS="799" WIDTH="151" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="1275" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w015" CONTENT="=" HPOS="1289" VPOS="799" WIDTH="14" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="1303" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w016" CONTENT="IDs" HPOS="1317" VPOS="799" WIDTH="41" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+            <SP HPOS="1358" VPOS="799" WIDTH="14" HEIGHT="134"/>
+            <String ID="p176_r04_l003_w017" CONTENT="|" HPOS="1371" VPOS="799" WIDTH="14" HEIGHT="134" TAGREFS="p176_r04_l003_t01"/>
+          </TextLine>
+          <TextLine ID="p176_r04_l004" HPOS="164" VPOS="881" WIDTH="1214" HEIGHT="125" BASELINE="164,981 1378,981" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="164,881 1378,881 1378,1006 164,1006"/>
+            </Shape>
+            <String ID="p176_r04_l004_w001" CONTENT="AN" HPOS="164" VPOS="881" WIDTH="30" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="194" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w002" CONTENT="ക്കി" HPOS="208" VPOS="881" WIDTH="59" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="268" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w003" CONTENT="as" HPOS="282" VPOS="881" WIDTH="30" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="312" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w004" CONTENT="എളക്കാതെ" HPOS="327" VPOS="881" WIDTH="118" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="445" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w005" CONTENT="SAIN" HPOS="460" VPOS="881" WIDTH="59" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="519" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w006" CONTENT="ALAR" HPOS="534" VPOS="881" WIDTH="59" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="593" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w007" CONTENT="സകല" HPOS="608" VPOS="881" WIDTH="44" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="653" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w008" CONTENT="൦൦" HPOS="667" VPOS="881" WIDTH="30" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="697" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w009" CONTENT="ഓം" HPOS="712" VPOS="881" WIDTH="30" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="741" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w010" CONTENT="ട്‌" HPOS="756" VPOS="881" WIDTH="44" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="801" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w011" CONTENT="ULE" HPOS="815" VPOS="881" WIDTH="44" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="860" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w012" CONTENT="ശഖ്യങ്ങള" HPOS="875" VPOS="881" WIDTH="118" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="993" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w013" CONTENT="ക്യ" HPOS="1008" VPOS="881" WIDTH="44" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="1052" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w014" CONTENT="ച" HPOS="1067" VPOS="881" WIDTH="15" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="1082" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w015" CONTENT="LA" HPOS="1097" VPOS="881" WIDTH="30" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="1126" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w016" CONTENT="ര്‌" HPOS="1141" VPOS="881" WIDTH="44" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="1186" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w017" CONTENT="ടെയും" HPOS="1200" VPOS="881" WIDTH="74" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="1274" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w018" CONTENT="പ്ര" HPOS="1289" VPOS="881" WIDTH="44" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+            <SP HPOS="1334" VPOS="881" WIDTH="15" HEIGHT="125"/>
+            <String ID="p176_r04_l004_w019" CONTENT="നൂ" HPOS="1348" VPOS="881" WIDTH="30" HEIGHT="125" TAGREFS="p176_r04_l004_t01"/>
+          </TextLine>
+          <TextLine ID="p176_r04_l005" HPOS="158" VPOS="954" WIDTH="1219" HEIGHT="125" BASELINE="158,1054 1377,1054" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="158,954 1377,954 1377,1079 158,1079"/>
+            </Shape>
+            <String ID="p176_r04_l005_w001" CONTENT="£1" HPOS="158" VPOS="954" WIDTH="27" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="185" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w002" CONTENT="ക്യ" HPOS="198" VPOS="954" WIDTH="40" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="238" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w003" CONTENT="EONS" HPOS="252" VPOS="954" WIDTH="54" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="305" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w004" CONTENT="BoM" HPOS="319" VPOS="954" WIDTH="40" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="359" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w005" CONTENT="ത" HPOS="372" VPOS="954" WIDTH="13" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="386" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w006" CONTENT="IWR" HPOS="399" VPOS="954" WIDTH="40" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="439" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w007" CONTENT="ആ" HPOS="453" VPOS="954" WIDTH="13" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="466" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w008" CONTENT="സപ്പ" HPOS="479" VPOS="954" WIDTH="54" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="533" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w009" CONTENT="ആയാ" HPOS="546" VPOS="954" WIDTH="40" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="587" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w010" CONTENT="A" HPOS="600" VPOS="954" WIDTH="13" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="613" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w011" CONTENT="PR" HPOS="627" VPOS="954" WIDTH="27" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="654" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w012" CONTENT="ജാഗ്രതയായിരിന്നു" HPOS="667" VPOS="954" WIDTH="214" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="881" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w013" CONTENT="PR" HPOS="895" VPOS="954" WIDTH="27" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="922" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w014" CONTENT="¥" HPOS="935" VPOS="954" WIDTH="13" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="948" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w015" CONTENT="I" HPOS="962" VPOS="954" WIDTH="13" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="975" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w016" CONTENT="WUBI" HPOS="989" VPOS="954" WIDTH="54" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="1042" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w017" CONTENT="ആ" HPOS="1056" VPOS="954" WIDTH="13" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="1069" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w018" CONTENT="ച്ചാ" HPOS="1082" VPOS="954" WIDTH="54" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="1136" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w019" CONTENT="കയോ" HPOS="1149" VPOS="954" WIDTH="40" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="1189" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w020" CONTENT="0)" HPOS="1203" VPOS="954" WIDTH="27" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="1230" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w021" CONTENT="wm" HPOS="1243" VPOS="954" WIDTH="27" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="1270" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w022" CONTENT="Wo" HPOS="1283" VPOS="954" WIDTH="27" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="1310" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w023" CONTENT="വാ" HPOS="1323" VPOS="954" WIDTH="27" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+            <SP HPOS="1350" VPOS="954" WIDTH="13" HEIGHT="125"/>
+            <String ID="p176_r04_l005_w024" CONTENT="സ" HPOS="1364" VPOS="954" WIDTH="13" HEIGHT="125" TAGREFS="p176_r04_l005_t01"/>
+          </TextLine>
+          <TextLine ID="p176_r04_l006" HPOS="157" VPOS="1034" WIDTH="1220" HEIGHT="116" BASELINE="157,1126 1377,1126" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="157,1034 1377,1034 1377,1150 157,1150"/>
+            </Shape>
+            <String ID="p176_r04_l006_w001" CONTENT="&lt;0" HPOS="157" VPOS="1034" WIDTH="30" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="187" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w002" CONTENT="oo" HPOS="202" VPOS="1034" WIDTH="30" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="232" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w003" CONTENT="ക" HPOS="247" VPOS="1034" WIDTH="15" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="262" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w004" CONTENT="OT" HPOS="277" VPOS="1034" WIDTH="30" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="308" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w005" CONTENT="ഗ്ലാട്ടതറാും" HPOS="323" VPOS="1034" WIDTH="181" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="503" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w006" CONTENT="Mar," HPOS="518" VPOS="1034" WIDTH="60" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="579" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w007" CONTENT="യ." HPOS="594" VPOS="1034" WIDTH="30" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="624" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w008" CONTENT="ആട" HPOS="639" VPOS="1034" WIDTH="30" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="669" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w009" CONTENT="പ്ലം" HPOS="684" VPOS="1034" WIDTH="60" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="744" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w010" CONTENT="സക" HPOS="759" VPOS="1034" WIDTH="30" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="790" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w011" CONTENT="all" HPOS="805" VPOS="1034" WIDTH="45" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="850" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w012" CONTENT="ആവ" HPOS="865" VPOS="1034" WIDTH="30" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="895" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w013" CONTENT="കുറൊകുനിഞ്ഞും" HPOS="910" VPOS="1034" WIDTH="196" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="1106" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w014" CONTENT="൨" HPOS="1121" VPOS="1034" WIDTH="15" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="1136" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w015" CONTENT="SW" HPOS="1151" VPOS="1034" WIDTH="30" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="1181" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w016" CONTENT="HITED" HPOS="1196" VPOS="1034" WIDTH="75" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="1272" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w017" CONTENT="-" HPOS="1287" VPOS="1034" WIDTH="15" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="1302" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w018" CONTENT="നു" HPOS="1317" VPOS="1034" WIDTH="30" HEIGHT="116" TAGREFS="p176_r04_l006_t01"/>
+            <SP HPOS="1347" VPOS="1034" WIDTH="15" HEIGHT="116"/>
+            <String ID="p176_r04_l006_w019" CONTENT="ഓ" HPOS="1362" VPOS="1034" WIDTH="15" HEIGHT="116" TAGREFS="p176_r04_l006_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="ഓഅപ്പൊൾ"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r05" HPOS="158" VPOS="1096" WIDTH="1219" HEIGHT="134" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r06">
+          <Shape>
+            <Polygon POINTS="158,1096 1377,1096 1377,1230 158,1230"/>
+          </Shape>
+          <TextLine ID="p176_r05_l001" HPOS="158" VPOS="1096" WIDTH="1219" HEIGHT="134" BASELINE="158,1203 1377,1203" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="158,1096 1377,1096 1377,1230 158,1230"/>
+            </Shape>
+            <String ID="p176_r05_l001_w001" CONTENT="ടാൻ" HPOS="158" VPOS="1096" WIDTH="114" HEIGHT="134" TAGREFS="p176_r05_l001_t01"/>
+            <SP HPOS="272" VPOS="1096" WIDTH="38" HEIGHT="134"/>
+            <String ID="p176_r05_l001_w002" CONTENT="ഹാജരായ" HPOS="310" VPOS="1096" WIDTH="229" HEIGHT="134" TAGREFS="p176_r05_l001_t01"/>
+            <SP HPOS="539" VPOS="1096" WIDTH="38" HEIGHT="134"/>
+            <String ID="p176_r05_l001_w003" CONTENT="ന" HPOS="577" VPOS="1096" WIDTH="38" HEIGHT="134" TAGREFS="p176_r05_l001_t01"/>
+            <SP HPOS="615" VPOS="1096" WIDTH="38" HEIGHT="134"/>
+            <String ID="p176_r05_l001_w004" CONTENT="ലയായിരുന്നു" HPOS="653" VPOS="1096" WIDTH="419" HEIGHT="134" TAGREFS="p176_r05_l001_t01"/>
+            <SP HPOS="1072" VPOS="1096" WIDTH="38" HEIGHT="134"/>
+            <String ID="p176_r05_l001_w005" CONTENT="കുതിരയു" HPOS="1110" VPOS="1096" WIDTH="267" HEIGHT="134" TAGREFS="p176_r05_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r06" HPOS="157" VPOS="1179" WIDTH="1216" HEIGHT="125" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r07">
+          <Shape>
+            <Polygon POINTS="157,1179 1373,1179 1373,1304 157,1304"/>
+          </Shape>
+          <TextLine ID="p176_r06_l001" HPOS="157" VPOS="1179" WIDTH="1216" HEIGHT="125" BASELINE="157,1279 1373,1279" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="157,1179 1373,1179 1373,1304 157,1304"/>
+            </Shape>
+            <String ID="p176_r06_l001_w001" CONTENT="കൊറെ" HPOS="157" VPOS="1179" WIDTH="72" HEIGHT="125" TAGREFS="p176_r06_l001_t01"/>
+            <SP HPOS="229" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w002" CONTENT="കാളമ്പിൻെറ" HPOS="246" VPOS="1179" WIDTH="179" HEIGHT="125" TAGREFS="p176_r06_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">കാളമ്പിന്‍െറ</ALTERNATIVE>
+            </String>
+            <SP HPOS="425" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w003" CONTENT="൭ത്തടിഹികത്ഞ" HPOS="443" VPOS="1179" WIDTH="215" HEIGHT="125" TAGREFS="p176_r06_l001_t01"/>
+            <SP HPOS="658" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w004" CONTENT="ആരം" HPOS="676" VPOS="1179" WIDTH="54" HEIGHT="125" TAGREFS="p176_r06_l001_t01"/>
+            <SP HPOS="729" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w005" CONTENT="ശബ്ദംകൊണ:" HPOS="747" VPOS="1179" WIDTH="161" HEIGHT="125" TAGREFS="p176_r06_l001_t01"/>
+            <SP HPOS="908" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w006" CONTENT="ഫക" HPOS="926" VPOS="1179" WIDTH="36" HEIGHT="125" TAGREFS="p176_r06_l001_t01"/>
+            <SP HPOS="962" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w007" CONTENT="ao" HPOS="980" VPOS="1179" WIDTH="36" HEIGHT="125" TAGREFS="p176_r06_l001_t01"/>
+            <SP HPOS="1015" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w008" CONTENT="LA" HPOS="1033" VPOS="1179" WIDTH="36" HEIGHT="125" TAGREFS="p176_r06_l001_t01"/>
+            <SP HPOS="1069" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w009" CONTENT="കൊറെ" HPOS="1087" VPOS="1179" WIDTH="72" HEIGHT="125" TAGREFS="p176_r06_l001_t01"/>
+            <SP HPOS="1158" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w010" CONTENT="3D)" HPOS="1176" VPOS="1179" WIDTH="54" HEIGHT="125" TAGREFS="p176_r06_l001_t01"/>
+            <SP HPOS="1230" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w011" CONTENT="I0QY" HPOS="1248" VPOS="1179" WIDTH="72" HEIGHT="125" TAGREFS="p176_r06_l001_t01"/>
+            <SP HPOS="1319" VPOS="1179" WIDTH="18" HEIGHT="125"/>
+            <String ID="p176_r06_l001_w012" CONTENT="ലു" HPOS="1337" VPOS="1179" WIDTH="36" HEIGHT="125" TAGREFS="p176_r06_l001_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="ലുഅപ്പൊൾ"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r07" HPOS="153" VPOS="1244" WIDTH="1218" HEIGHT="144" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r08">
+          <Shape>
+            <Polygon POINTS="153,1244 1371,1244 1371,1388 153,1388"/>
+          </Shape>
+          <TextLine ID="p176_r07_l001" HPOS="153" VPOS="1244" WIDTH="1218" HEIGHT="144" BASELINE="153,1359 1371,1359" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="153,1244 1371,1244 1371,1388 153,1388"/>
+            </Shape>
+            <String ID="p176_r07_l001_w001" CONTENT="കൊറെ" HPOS="153" VPOS="1244" WIDTH="122" HEIGHT="144" TAGREFS="p176_r07_l001_t01"/>
+            <SP HPOS="275" VPOS="1244" WIDTH="30" HEIGHT="144"/>
+            <String ID="p176_r07_l001_w002" CONTENT="ഞെട്ടിയിരുന്നു" HPOS="305" VPOS="1244" WIDTH="426" HEIGHT="144" TAGREFS="p176_r07_l001_t01"/>
+            <SP HPOS="732" VPOS="1244" WIDTH="30" HEIGHT="144"/>
+            <String ID="p176_r07_l001_w003" CONTENT="കണ്ണു്" HPOS="762" VPOS="1244" WIDTH="183" HEIGHT="144" TAGREFS="p176_r07_l001_t01"/>
+            <SP HPOS="945" VPOS="1244" WIDTH="30" HEIGHT="144"/>
+            <String ID="p176_r07_l001_w004" CONTENT="എന്നിലും" HPOS="975" VPOS="1244" WIDTH="244" HEIGHT="144" TAGREFS="p176_r07_l001_t01"/>
+            <SP HPOS="1219" VPOS="1244" WIDTH="30" HEIGHT="144"/>
+            <String ID="p176_r07_l001_w005" CONTENT="കുതി" HPOS="1249" VPOS="1244" WIDTH="122" HEIGHT="144" TAGREFS="p176_r07_l001_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="കുതിഅപ്പൊൾ"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r08" HPOS="152" VPOS="1330" WIDTH="1218" HEIGHT="128" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r09">
+          <Shape>
+            <Polygon POINTS="152,1330 1370,1330 1370,1458 152,1458"/>
+          </Shape>
+          <TextLine ID="p176_r08_l001" HPOS="152" VPOS="1330" WIDTH="1218" HEIGHT="128" BASELINE="152,1432 1370,1432" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="152,1330 1370,1330 1370,1458 152,1458"/>
+            </Shape>
+            <String ID="p176_r08_l001_w001" CONTENT="രയ" HPOS="152" VPOS="1330" WIDTH="30" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="182" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w002" CONTENT="213920" HPOS="197" VPOS="1330" WIDTH="90" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="287" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w003" CONTENT="eso" HPOS="302" VPOS="1330" WIDTH="45" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="347" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w004" CONTENT="മാ൯കൂട്ടത്തിലും" HPOS="363" VPOS="1330" WIDTH="226" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="588" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w005" CONTENT="&amp;0clay" HPOS="603" VPOS="1330" WIDTH="90" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="693" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w006" CONTENT="യ" HPOS="708" VPOS="1330" WIDTH="15" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="723" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w007" CONTENT="ac)" HPOS="738" VPOS="1330" WIDTH="45" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="784" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w008" CONTENT="mana" HPOS="799" VPOS="1330" WIDTH="60" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="859" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w009" CONTENT="ലം" HPOS="874" VPOS="1330" WIDTH="30" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="904" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w010" CONTENT="പിനൌ" HPOS="919" VPOS="1330" WIDTH="60" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="979" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w011" CONTENT="sh" HPOS="994" VPOS="1330" WIDTH="30" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="1024" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w012" CONTENT="ഷി" HPOS="1039" VPOS="1330" WIDTH="30" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="1069" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w013" CONTENT="AGRE" HPOS="1084" VPOS="1330" WIDTH="60" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="1144" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w014" CONTENT="എവിടയെ" HPOS="1159" VPOS="1330" WIDTH="90" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="1250" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w015" CONTENT="IZ" HPOS="1265" VPOS="1330" WIDTH="30" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="1295" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w016" CONTENT="Jo" HPOS="1310" VPOS="1330" WIDTH="30" HEIGHT="128" TAGREFS="p176_r08_l001_t01"/>
+            <SP HPOS="1340" VPOS="1330" WIDTH="15" HEIGHT="128"/>
+            <String ID="p176_r08_l001_w017" CONTENT="അ" HPOS="1355" VPOS="1330" WIDTH="15" HEIGHT="128" TAGREFS="p176_r08_l001_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="അഅപ്പൊൾ"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r09" HPOS="151" VPOS="1409" WIDTH="1221" HEIGHT="195" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r10">
+          <Shape>
+            <Polygon POINTS="151,1409 1372,1409 1372,1604 151,1604"/>
+          </Shape>
+          <TextLine ID="p176_r09_l001" HPOS="152" VPOS="1409" WIDTH="1220" HEIGHT="122" BASELINE="152,1506 1372,1506" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="152,1409 1372,1409 1372,1531 152,1531"/>
+            </Shape>
+            <String ID="p176_r09_l001_w001" CONTENT="ല്ലാമോ" HPOS="152" VPOS="1409" WIDTH="209" HEIGHT="122" TAGREFS="p176_r09_l001_t01"/>
+            <SP HPOS="361" VPOS="1409" WIDTH="35" HEIGHT="122"/>
+            <String ID="p176_r09_l001_w002" CONTENT="ഓടിക്കൊണ്ടിരുന്നു" HPOS="396" VPOS="1409" WIDTH="593" HEIGHT="122" TAGREFS="p176_r09_l001_t01"/>
+            <SP HPOS="989" VPOS="1409" WIDTH="35" HEIGHT="122"/>
+            <String ID="p176_r09_l001_w003" CONTENT="അതിന്റെ" HPOS="1023" VPOS="1409" WIDTH="244" HEIGHT="122" TAGREFS="p176_r09_l001_t01"/>
+            <SP HPOS="1267" VPOS="1409" WIDTH="35" HEIGHT="122"/>
+            <String ID="p176_r09_l001_w004" CONTENT="വാ" HPOS="1302" VPOS="1409" WIDTH="70" HEIGHT="122" TAGREFS="p176_r09_l001_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="വായിൽ"/>
+          </TextLine>
+          <TextLine ID="p176_r09_l002" HPOS="151" VPOS="1485" WIDTH="1219" HEIGHT="119" BASELINE="151,1580 1370,1580" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="151,1485 1370,1485 1370,1604 151,1604"/>
+            </Shape>
+            <String ID="p176_r09_l002_w001" CONTENT="യിൽ" HPOS="151" VPOS="1485" WIDTH="102" HEIGHT="119" TAGREFS="p176_r09_l002_t01" SUBS_TYPE="HypPart2" SUBS_CONTENT="വായിൽ"/>
+            <SP HPOS="253" VPOS="1485" WIDTH="34" HEIGHT="119"/>
+            <String ID="p176_r09_l002_w002" CONTENT="പാതികടിച്ച" HPOS="286" VPOS="1485" WIDTH="339" HEIGHT="119" TAGREFS="p176_r09_l002_t01"/>
+            <SP HPOS="625" VPOS="1485" WIDTH="34" HEIGHT="119"/>
+            <String ID="p176_r09_l002_w003" CONTENT="കുറെപുല്ലും" HPOS="659" VPOS="1485" WIDTH="372" HEIGHT="119" TAGREFS="p176_r09_l002_t01"/>
+            <SP HPOS="1031" VPOS="1485" WIDTH="34" HEIGHT="119"/>
+            <String ID="p176_r09_l002_w004" CONTENT="ഉണ്ടായിരു" HPOS="1065" VPOS="1485" WIDTH="305" HEIGHT="119" TAGREFS="p176_r09_l002_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="ഉണ്ടായിരുഅപ്പൊൾ"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r10" HPOS="143" VPOS="1549" WIDTH="1227" HEIGHT="280" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r11">
+          <Shape>
+            <Polygon POINTS="143,1549 1370,1549 1370,1829 143,1829"/>
+          </Shape>
+          <TextLine ID="p176_r10_l001" HPOS="147" VPOS="1549" WIDTH="1223" HEIGHT="138" BASELINE="147,1659 1370,1659" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="147,1549 1370,1549 1370,1687 147,1687"/>
+            </Shape>
+            <String ID="p176_r10_l001_w001" CONTENT="ന്നു" HPOS="147" VPOS="1549" WIDTH="58" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="205" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w002" CONTENT="ഭര" HPOS="220" VPOS="1549" WIDTH="29" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="249" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w003" CONTENT="കൂരുഷലമായ" HPOS="263" VPOS="1549" WIDTH="131" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="395" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w004" CONTENT="ആ" HPOS="409" VPOS="1549" WIDTH="15" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="424" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w005" CONTENT="മാനിനെ" HPOS="438" VPOS="1549" WIDTH="87" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="526" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w006" CONTENT="ജു" HPOS="540" VPOS="1549" WIDTH="29" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="569" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w007" CONTENT="CavIAIar" HPOS="584" VPOS="1549" WIDTH="116" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="700" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w008" CONTENT="വണ്ണസൌന്ദയ്യുചും" HPOS="715" VPOS="1549" WIDTH="233" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="948" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w009" CONTENT="താവളം" HPOS="962" VPOS="1549" WIDTH="73" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="1035" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w010" CONTENT="വച" HPOS="1050" VPOS="1549" WIDTH="29" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="1079" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w011" CONTENT="oe" HPOS="1093" VPOS="1549" WIDTH="29" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="1122" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w012" CONTENT="ഇണ്ടായിരു" HPOS="1137" VPOS="1549" WIDTH="131" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="1268" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w013" CONTENT="aso" HPOS="1283" VPOS="1549" WIDTH="44" HEIGHT="138" TAGREFS="p176_r10_l001_t01"/>
+            <SP HPOS="1326" VPOS="1549" WIDTH="15" HEIGHT="138"/>
+            <String ID="p176_r10_l001_w014" CONTENT="൦൭" HPOS="1341" VPOS="1549" WIDTH="29" HEIGHT="138" TAGREFS="p176_r10_l001_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="൦൭ഞാൻ"/>
+          </TextLine>
+          <TextLine ID="p176_r10_l002" HPOS="147" VPOS="1634" WIDTH="1216" HEIGHT="118" BASELINE="147,1728 1363,1728" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="147,1634 1363,1634 1363,1752 147,1752"/>
+            </Shape>
+            <String ID="p176_r10_l002_w001" CONTENT="ഞാൻ" HPOS="147" VPOS="1634" WIDTH="46" HEIGHT="118" TAGREFS="p176_r10_l002_t01" SUBS_TYPE="HypPart2" SUBS_CONTENT="൦൭ഞാൻ">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">ഞാന്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="193" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w002" CONTENT="OHO" HPOS="208" VPOS="1634" WIDTH="46" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="253" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w003" CONTENT="ഭൂതൂഷലമായ" HPOS="269" VPOS="1634" WIDTH="137" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="405" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w004" CONTENT="ഭയ" HPOS="421" VPOS="1634" WIDTH="30" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="451" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w005" CONTENT="Ata" HPOS="466" VPOS="1634" WIDTH="46" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="512" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w006" CONTENT="1a" HPOS="527" VPOS="1634" WIDTH="30" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="557" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w007" CONTENT="_" HPOS="573" VPOS="1634" WIDTH="15" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="588" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w008" CONTENT="ഭയാവലൊകറവം" HPOS="603" VPOS="1634" WIDTH="152" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="755" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w009" CONTENT="AA" HPOS="770" VPOS="1634" WIDTH="30" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="801" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w010" CONTENT="AY" HPOS="816" VPOS="1634" WIDTH="30" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="846" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w011" CONTENT="A" HPOS="861" VPOS="1634" WIDTH="15" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="877" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w012" CONTENT="vine" HPOS="892" VPOS="1634" WIDTH="61" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="953" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w013" CONTENT="A" HPOS="968" VPOS="1634" WIDTH="15" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="983" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w014" CONTENT="യ" HPOS="998" VPOS="1634" WIDTH="15" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="1013" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w015" CONTENT="ae" HPOS="1029" VPOS="1634" WIDTH="30" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="1059" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w016" CONTENT="ലട" HPOS="1074" VPOS="1634" WIDTH="30" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="1105" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w017" CONTENT="എ" HPOS="1120" VPOS="1634" WIDTH="15" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="1135" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w018" CONTENT="~" HPOS="1150" VPOS="1634" WIDTH="15" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="1165" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w019" CONTENT="യ" HPOS="1181" VPOS="1634" WIDTH="15" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="1196" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w020" CONTENT="കണ്ട" HPOS="1211" VPOS="1634" WIDTH="61" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="1272" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w021" CONTENT="0" HPOS="1287" VPOS="1634" WIDTH="15" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+            <SP HPOS="1302" VPOS="1634" WIDTH="15" HEIGHT="118"/>
+            <String ID="p176_r10_l002_w022" CONTENT="‘23" HPOS="1317" VPOS="1634" WIDTH="46" HEIGHT="118" TAGREFS="p176_r10_l002_t01"/>
+          </TextLine>
+          <TextLine ID="p176_r10_l003" HPOS="143" VPOS="1709" WIDTH="1221" HEIGHT="120" BASELINE="143,1805 1364,1805" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="143,1709 1364,1709 1364,1829 143,1829"/>
+            </Shape>
+            <String ID="p176_r10_l003_w001" CONTENT="റെനെൌെരം" HPOS="143" VPOS="1709" WIDTH="101" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="244" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w002" CONTENT="ഞാനു" HPOS="256" VPOS="1709" WIDTH="50" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="307" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w003" CONTENT="Ce" HPOS="319" VPOS="1709" WIDTH="25" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="344" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w004" CONTENT="ഭയാ" HPOS="357" VPOS="1709" WIDTH="38" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="395" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w005" CONTENT="കതി്കമന" HPOS="407" VPOS="1709" WIDTH="88" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="495" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w006" CONTENT="പുവ്വകവി" HPOS="508" VPOS="1709" WIDTH="101" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="609" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w007" CONTENT="മ്വകവിസ്വയത്തൊടുങ്കടി" HPOS="621" VPOS="1709" WIDTH="264" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="886" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w008" CONTENT="TTS" HPOS="898" VPOS="1709" WIDTH="38" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="936" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w009" CONTENT="2" HPOS="949" VPOS="1709" WIDTH="13" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="961" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w010" CONTENT="൦" HPOS="974" VPOS="1709" WIDTH="13" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="986" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w011" CONTENT="തഹാ" HPOS="999" VPOS="1709" WIDTH="38" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="1037" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w012" CONTENT="PEP" HPOS="1049" VPOS="1709" WIDTH="38" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="1087" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w013" CONTENT="ത?" HPOS="1100" VPOS="1709" WIDTH="25" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="1125" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w014" CONTENT="©" HPOS="1137" VPOS="1709" WIDTH="13" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="1150" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w015" CONTENT="ക" HPOS="1163" VPOS="1709" WIDTH="13" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="1175" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w016" CONTENT="~" HPOS="1188" VPOS="1709" WIDTH="13" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="1200" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w017" CONTENT="EDLY" HPOS="1213" VPOS="1709" WIDTH="50" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="1263" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w018" CONTENT="കൊ" HPOS="1276" VPOS="1709" WIDTH="25" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="1301" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w019" CONTENT="IS" HPOS="1314" VPOS="1709" WIDTH="25" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+            <SP HPOS="1339" VPOS="1709" WIDTH="13" HEIGHT="120"/>
+            <String ID="p176_r10_l003_w020" CONTENT="~" HPOS="1351" VPOS="1709" WIDTH="13" HEIGHT="120" TAGREFS="p176_r10_l003_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r11" HPOS="142" VPOS="1786" WIDTH="1224" HEIGHT="115" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r12">
+          <Shape>
+            <Polygon POINTS="142,1786 1366,1786 1366,1901 142,1901"/>
+          </Shape>
+          <TextLine ID="p176_r11_l001" HPOS="142" VPOS="1786" WIDTH="1224" HEIGHT="115" BASELINE="142,1878 1366,1878" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="142,1786 1366,1786 1366,1901 142,1901"/>
+            </Shape>
+            <String ID="p176_r11_l001_w001" CONTENT="റെനെരം" HPOS="142" VPOS="1786" WIDTH="230" HEIGHT="115" TAGREFS="p176_r11_l001_t01"/>
+            <SP HPOS="372" VPOS="1786" WIDTH="38" HEIGHT="115"/>
+            <String ID="p176_r11_l001_w002" CONTENT="കുതിരയെ" HPOS="410" VPOS="1786" WIDTH="268" HEIGHT="115" TAGREFS="p176_r11_l001_t01"/>
+            <SP HPOS="678" VPOS="1786" WIDTH="38" HEIGHT="115"/>
+            <String ID="p176_r11_l001_w003" CONTENT="അനക്കാതെ" HPOS="716" VPOS="1786" WIDTH="306" HEIGHT="115" TAGREFS="p176_r11_l001_t01"/>
+            <SP HPOS="1022" VPOS="1786" WIDTH="38" HEIGHT="115"/>
+            <String ID="p176_r11_l001_w004" CONTENT="നിറുത്തി" HPOS="1060" VPOS="1786" WIDTH="306" HEIGHT="115" TAGREFS="p176_r11_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r12" HPOS="133" VPOS="1857" WIDTH="1228" HEIGHT="200" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r13">
+          <Shape>
+            <Polygon POINTS="133,1857 1361,1857 1361,2057 133,2057"/>
+          </Shape>
+          <TextLine ID="p176_r12_l001" HPOS="138" VPOS="1857" WIDTH="1223" HEIGHT="123" BASELINE="138,1955 1361,1955" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="138,1857 1361,1857 1361,1980 138,1980"/>
+            </Shape>
+            <String ID="p176_r12_l001_w001" CONTENT="hy" HPOS="138" VPOS="1857" WIDTH="27" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="165" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w002" CONTENT="യ്വരുന്നു" HPOS="179" VPOS="1857" WIDTH="124" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="303" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w003" CONTENT="ണ്ട" HPOS="317" VPOS="1857" WIDTH="41" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="358" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w004" CONTENT="ചിന്നെ" HPOS="372" VPOS="1857" WIDTH="82" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="454" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w005" CONTENT="ജങ്ങനെ" HPOS="468" VPOS="1857" WIDTH="82" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="550" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w006" CONTENT="മണ്ടി" HPOS="564" VPOS="1857" WIDTH="69" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="633" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w007" CONTENT="ഹരിണജാരതി" HPOS="646" VPOS="1857" WIDTH="124" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="770" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w008" CONTENT="_" HPOS="784" VPOS="1857" WIDTH="14" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="798" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w009" CONTENT="ഭഗ" HPOS="811" VPOS="1857" WIDTH="27" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="839" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w010" CONTENT="ടിക്‌" HPOS="853" VPOS="1857" WIDTH="69" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="921" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w011" CONTENT="IVINS" HPOS="935" VPOS="1857" WIDTH="69" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="1004" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w012" CONTENT="വ" HPOS="1017" VPOS="1857" WIDTH="14" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="1031" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w013" CONTENT="സ്വഭാവം" HPOS="1045" VPOS="1857" WIDTH="96" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="1141" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w014" CONTENT="DITO" HPOS="1155" VPOS="1857" WIDTH="55" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="1210" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w015" CONTENT="Ye)" HPOS="1224" VPOS="1857" WIDTH="41" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="1265" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w016" CONTENT="0)" HPOS="1279" VPOS="1857" WIDTH="27" HEIGHT="123" TAGREFS="p176_r12_l001_t01"/>
+            <SP HPOS="1306" VPOS="1857" WIDTH="14" HEIGHT="123"/>
+            <String ID="p176_r12_l001_w017" CONTENT="ല്ല" HPOS="1320" VPOS="1857" WIDTH="41" HEIGHT="123" TAGREFS="p176_r12_l001_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="ല്ലയിരു"/>
+          </TextLine>
+          <TextLine ID="p176_r12_l002" HPOS="133" VPOS="1930" WIDTH="1228" HEIGHT="127" BASELINE="133,2031 1361,2031" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="133,1930 1361,1930 1361,2057 133,2057"/>
+            </Shape>
+            <String ID="p176_r12_l002_w001" CONTENT="യിരു" HPOS="133" VPOS="1930" WIDTH="60" HEIGHT="127" TAGREFS="p176_r12_l002_t01" SUBS_TYPE="HypPart2" SUBS_CONTENT="ല്ലയിരു"/>
+            <SP HPOS="193" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w002" CONTENT="$" HPOS="208" VPOS="1930" WIDTH="15" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="223" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w003" CONTENT="പിന്നെ" HPOS="238" VPOS="1930" WIDTH="90" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="328" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w004" CONTENT="പൊപാൻ" HPOS="343" VPOS="1930" WIDTH="75" HEIGHT="127" TAGREFS="p176_r12_l002_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">പൊപാന്‍</ALTERNATIVE>
+            </String>
+            <SP HPOS="418" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w005" CONTENT="_" HPOS="433" VPOS="1930" WIDTH="15" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="447" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w006" CONTENT="മണിയായിപ്പൊയി" HPOS="462" VPOS="1930" WIDTH="195" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="657" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w007" CONTENT="REE" HPOS="672" VPOS="1930" WIDTH="45" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="717" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w008" CONTENT="ഭര" HPOS="732" VPOS="1930" WIDTH="30" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="762" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w009" CONTENT="TENE" HPOS="777" VPOS="1930" WIDTH="60" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="837" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w010" CONTENT="ക" HPOS="852" VPOS="1930" WIDTH="15" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="867" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w011" CONTENT="VI" HPOS="882" VPOS="1930" WIDTH="30" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="912" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w012" CONTENT="EC" HPOS="927" VPOS="1930" WIDTH="30" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="957" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w013" CONTENT="E" HPOS="972" VPOS="1930" WIDTH="15" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="987" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w014" CONTENT="കച്ചെരി" HPOS="1002" VPOS="1930" WIDTH="105" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="1106" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w015" CONTENT="VR" HPOS="1121" VPOS="1930" WIDTH="30" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="1151" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w016" CONTENT="I-10" HPOS="1166" VPOS="1930" WIDTH="60" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="1226" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w017" CONTENT="ക" HPOS="1241" VPOS="1930" WIDTH="15" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="1256" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w018" CONTENT="[0" HPOS="1271" VPOS="1930" WIDTH="30" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="1301" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w019" CONTENT="J" HPOS="1316" VPOS="1930" WIDTH="15" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+            <SP HPOS="1331" VPOS="1930" WIDTH="15" HEIGHT="127"/>
+            <String ID="p176_r12_l002_w020" CONTENT="I" HPOS="1346" VPOS="1930" WIDTH="15" HEIGHT="127" TAGREFS="p176_r12_l002_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r13" HPOS="134" VPOS="2006" WIDTH="1219" HEIGHT="122" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r14">
+          <Shape>
+            <Polygon POINTS="134,2006 1353,2006 1353,2128 134,2128"/>
+          </Shape>
+          <TextLine ID="p176_r13_l001" HPOS="134" VPOS="2006" WIDTH="1219" HEIGHT="122" BASELINE="134,2103 1353,2103" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="134,2006 1353,2006 1353,2128 134,2128"/>
+            </Shape>
+            <String ID="p176_r13_l001_w001" CONTENT="യിൽ" HPOS="134" VPOS="2006" WIDTH="141" HEIGHT="122"/>
+            <SP HPOS="275" VPOS="2006" WIDTH="47" HEIGHT="122"/>
+            <String ID="p176_r13_l001_w002" CONTENT="പൊവാൻ" HPOS="322" VPOS="2006" WIDTH="234" HEIGHT="122"/>
+            <SP HPOS="556" VPOS="2006" WIDTH="47" HEIGHT="122"/>
+            <String ID="p176_r13_l001_w003" CONTENT="വൈകിയെന്ന" HPOS="603" VPOS="2006" WIDTH="422" HEIGHT="122"/>
+            <SP HPOS="1025" VPOS="2006" WIDTH="47" HEIGHT="122"/>
+            <String ID="p176_r13_l001_w004" CONTENT="വിചാരി" HPOS="1072" VPOS="2006" WIDTH="281" HEIGHT="122" SUBS_TYPE="HypPart1" SUBS_CONTENT="വിചാരിഅപ്പൊൾ"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r14" HPOS="129" VPOS="2074" WIDTH="1230" HEIGHT="206" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r15">
+          <Shape>
+            <Polygon POINTS="129,2074 1359,2074 1359,2280 129,2280"/>
+          </Shape>
+          <TextLine ID="p176_r14_l001" HPOS="133" VPOS="2074" WIDTH="1226" HEIGHT="134" BASELINE="133,2181 1359,2181" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="133,2074 1359,2074 1359,2208 133,2208"/>
+            </Shape>
+            <String ID="p176_r14_l001_w001" CONTENT="ച്ചു" HPOS="133" VPOS="2074" WIDTH="63" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="196" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w002" CONTENT="ര" HPOS="212" VPOS="2074" WIDTH="16" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="227" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w003" CONTENT="4ഭുനുപിതകണ്ട" HPOS="243" VPOS="2074" WIDTH="189" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="432" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w004" CONTENT="ലകാ൯" HPOS="447" VPOS="2074" WIDTH="63" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="510" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w005" CONTENT="ഇളക്കിവിട്ട" HPOS="526" VPOS="2074" WIDTH="173" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="699" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w006" CONTENT="നടത" HPOS="715" VPOS="2074" WIDTH="47" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="762" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w007" CONTENT="mananh~" HPOS="777" VPOS="2074" WIDTH="110" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="887" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w008" CONTENT="ടക" HPOS="903" VPOS="2074" WIDTH="31" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="935" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w009" CONTENT="അപ്പൊഗ" HPOS="950" VPOS="2074" WIDTH="94" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="1045" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w010" CONTENT="രപ" HPOS="1060" VPOS="2074" WIDTH="31" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="1092" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w011" CONTENT="oa." HPOS="1108" VPOS="2074" WIDTH="47" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="1155" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w012" CONTENT="വിചാര" HPOS="1170" VPOS="2074" WIDTH="79" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="1249" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w013" CONTENT="ത" HPOS="1265" VPOS="2074" WIDTH="16" HEIGHT="134" TAGREFS="p176_r14_l001_t01"/>
+            <SP HPOS="1280" VPOS="2074" WIDTH="16" HEIGHT="134"/>
+            <String ID="p176_r14_l001_w014" CONTENT="കുതി" HPOS="1296" VPOS="2074" WIDTH="63" HEIGHT="134" TAGREFS="p176_r14_l001_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="കുതിയിക്കണമെനാ"/>
+          </TextLine>
+          <TextLine ID="p176_r14_l002" HPOS="129" VPOS="2145" WIDTH="1223" HEIGHT="135" BASELINE="129,2253 1352,2253" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="129,2145 1352,2145 1352,2280 129,2280"/>
+            </Shape>
+            <String ID="p176_r14_l002_w001" CONTENT="യിക്കണമെനാ" HPOS="129" VPOS="2145" WIDTH="121" HEIGHT="135" TAGREFS="p176_r14_l002_t01" SUBS_TYPE="HypPart2" SUBS_CONTENT="കുതിയിക്കണമെനാ"/>
+            <SP HPOS="250" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w002" CONTENT="ര" HPOS="262" VPOS="2145" WIDTH="12" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="274" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w003" CONTENT="—" HPOS="286" VPOS="2145" WIDTH="12" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="299" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w004" CONTENT="2" HPOS="311" VPOS="2145" WIDTH="12" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="323" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w005" CONTENT="ab" HPOS="335" VPOS="2145" WIDTH="24" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="359" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w006" CONTENT="പിൽകണ്ട" HPOS="371" VPOS="2145" WIDTH="85" HEIGHT="135" TAGREFS="p176_r14_l002_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">പില്‍കണ്ട</ALTERNATIVE>
+            </String>
+            <SP HPOS="456" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w007" CONTENT="യക" HPOS="468" VPOS="2145" WIDTH="24" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="492" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w008" CONTENT="മാ" HPOS="504" VPOS="2145" WIDTH="24" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="529" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w009" CONTENT="അഭിമാ" HPOS="541" VPOS="2145" WIDTH="61" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="601" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w010" CONTENT="ഹസ" HPOS="613" VPOS="2145" WIDTH="24" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="638" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w011" CONTENT="മാനിനൻെറ" HPOS="650" VPOS="2145" WIDTH="97" HEIGHT="135" TAGREFS="p176_r14_l002_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">മാനിനന്‍െറ</ALTERNATIVE>
+            </String>
+            <SP HPOS="747" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w012" CONTENT="IY" HPOS="759" VPOS="2145" WIDTH="24" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="783" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w013" CONTENT="8.8" HPOS="795" VPOS="2145" WIDTH="36" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="831" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w014" CONTENT="=" HPOS="843" VPOS="2145" WIDTH="12" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="856" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w015" CONTENT="810819" HPOS="868" VPOS="2145" WIDTH="73" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="940" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w016" CONTENT="മ" HPOS="952" VPOS="2145" WIDTH="12" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="965" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w017" CONTENT="വെഗത്തെ" HPOS="977" VPOS="2145" WIDTH="85" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="1061" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w018" CONTENT="JOU" HPOS="1073" VPOS="2145" WIDTH="36" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="1110" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w019" CONTENT="ത്തു" HPOS="1122" VPOS="2145" WIDTH="48" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="1170" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w020" CONTENT="vi" HPOS="1182" VPOS="2145" WIDTH="24" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="1207" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w021" CONTENT="100" HPOS="1219" VPOS="2145" WIDTH="36" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="1255" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w022" CONTENT="ജു" HPOS="1267" VPOS="2145" WIDTH="24" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="1291" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w023" CONTENT=")1" HPOS="1304" VPOS="2145" WIDTH="24" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+            <SP HPOS="1328" VPOS="2145" WIDTH="12" HEIGHT="135"/>
+            <String ID="p176_r14_l002_w024" CONTENT="8" HPOS="1340" VPOS="2145" WIDTH="12" HEIGHT="135" TAGREFS="p176_r14_l002_t01"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r15" HPOS="124" VPOS="2221" WIDTH="1227" HEIGHT="204" LANG="ml" TAGREFS="lt_paragraph prod_printed" IDNEXT="p176_r16">
+          <Shape>
+            <Polygon POINTS="124,2221 1351,2221 1351,2425 124,2425"/>
+          </Shape>
+          <TextLine ID="p176_r15_l001" HPOS="128" VPOS="2221" WIDTH="1221" HEIGHT="132" BASELINE="128,2326 1349,2326" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="128,2221 1349,2221 1349,2353 128,2353"/>
+            </Shape>
+            <String ID="p176_r15_l001_w001" CONTENT="യിക്കണമെന്ന" HPOS="128" VPOS="2221" WIDTH="407" HEIGHT="132" TAGREFS="p176_r15_l001_t01"/>
+            <SP HPOS="535" VPOS="2221" WIDTH="37" HEIGHT="132"/>
+            <String ID="p176_r15_l001_w002" CONTENT="അഭിമാനം" HPOS="572" VPOS="2221" WIDTH="259" HEIGHT="132" TAGREFS="p176_r15_l001_t01"/>
+            <SP HPOS="831" VPOS="2221" WIDTH="37" HEIGHT="132"/>
+            <String ID="p176_r15_l001_w003" CONTENT="ഹെതുവായിട്ട" HPOS="868" VPOS="2221" WIDTH="407" HEIGHT="132" TAGREFS="p176_r15_l001_t01"/>
+            <SP HPOS="1275" VPOS="2221" WIDTH="37" HEIGHT="132"/>
+            <String ID="p176_r15_l001_w004" CONTENT="എ" HPOS="1312" VPOS="2221" WIDTH="37" HEIGHT="132" TAGREFS="p176_r15_l001_t01" SUBS_TYPE="HypPart1" SUBS_CONTENT="എന്നു"/>
+          </TextLine>
+          <TextLine ID="p176_r15_l002" HPOS="124" VPOS="2299" WIDTH="1227" HEIGHT="126" BASELINE="124,2399 1351,2399" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="124,2299 1351,2299 1351,2425 124,2425"/>
+            </Shape>
+            <String ID="p176_r15_l002_w001" CONTENT="ന്നു" HPOS="124" VPOS="2299" WIDTH="149" HEIGHT="126" SUBS_TYPE="HypPart2" SUBS_CONTENT="എന്നു"/>
+            <SP HPOS="273" VPOS="2299" WIDTH="37" HEIGHT="126"/>
+            <String ID="p176_r15_l002_w002" CONTENT="വിചാരിക്കാം" HPOS="310" VPOS="2299" WIDTH="409" HEIGHT="126"/>
+            <SP HPOS="719" VPOS="2299" WIDTH="37" HEIGHT="126"/>
+            <String ID="p176_r15_l002_w003" CONTENT="ബഹുവെഗത്തോടെ" HPOS="756" VPOS="2299" WIDTH="446" HEIGHT="126"/>
+            <SP HPOS="1202" VPOS="2299" WIDTH="37" HEIGHT="126"/>
+            <String ID="p176_r15_l002_w004" CONTENT="ഓടി" HPOS="1239" VPOS="2299" WIDTH="112" HEIGHT="126" SUBS_TYPE="HypPart1" SUBS_CONTENT="ഓടിഅപ്പൊൾ"/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p176_r16" HPOS="255" VPOS="209" WIDTH="1142" HEIGHT="118" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="255,209 1397,209 1397,327 255,327"/>
+          </Shape>
+          <TextLine ID="p176_r16_l001" HPOS="255" VPOS="209" WIDTH="1142" HEIGHT="118" BASELINE="255,303 1397,303" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="255,209 1397,209 1397,327 255,327"/>
+            </Shape>
+            <String ID="p176_r16_l001_w001" CONTENT="ഉദാ-" HPOS="255" VPOS="209" WIDTH="152" HEIGHT="118"/>
+            <SP HPOS="407" VPOS="209" WIDTH="38" HEIGHT="118"/>
+            <String ID="p176_r16_l001_w002" CONTENT="ഒരുദ്യോഗസ്ഥൻ" HPOS="445" VPOS="209" WIDTH="457" HEIGHT="118"/>
+            <SP HPOS="902" VPOS="209" WIDTH="38" HEIGHT="118"/>
+            <String ID="p176_r16_l001_w003" CONTENT="പറയുന്നു" HPOS="940" VPOS="209" WIDTH="305" HEIGHT="118"/>
+            <SP HPOS="1245" VPOS="209" WIDTH="38" HEIGHT="118"/>
+            <String ID="p176_r16_l001_w004" CONTENT="ഞാൻ" HPOS="1283" VPOS="209" WIDTH="114" HEIGHT="118"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

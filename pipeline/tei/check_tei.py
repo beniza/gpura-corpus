@@ -7,7 +7,7 @@
 4. contract: every region/line ID in ocr/p0NN.lines.json is a <zone> with the same
    coordinates, line zones nested in their region zone, and each region referenced
 5. every printed line has exactly one <lb facs>; the text between that <lb> and the next one
-   equals the lines.json `text` exactly (whitespace-normalised)
+   equals the lines.json `text` exactly (whitespace-normalised; in <choice>, <orig> only)
 6. @break="no" on <lb>/<pb> iff the previous flow line has hyphen_end
 7. every line flag is encoded, and its element(s) contain exactly text[start:end]
 
@@ -127,7 +127,7 @@ for lid, (l, r) in LINES.items():
         err(f"handwritten line {lid}: region not referenced")
 
 buf = defaultdict(str)
-SKIP = {T + "note", T + "add", T + "figDesc"}
+SKIP = {T + "note", T + "add", T + "figDesc", T + "reg"}   # <reg>: the normalised form beside <orig>
 def walk(el, cur):
     if el.tag == T + "lb":
         cur = el.get("facs")[1:]
@@ -147,6 +147,11 @@ def walk(el, cur):
     return cur
 walk(body, None)
 norm = lambda s: re.sub(r"\s+", " ", s).strip()
+
+
+def shown_text(el):
+    """An element's text as printed: <choice> counts its <orig> only (its <reg> is the normalised spelling)."""
+    return "".join(t for t in el.xpath(".//text()[not(ancestor::t:reg)]", namespaces=NS))
 bad = 0
 for lid, (l, r) in LINES.items():
     if r["production"] == "handwritten":
@@ -158,7 +163,7 @@ for lid, (l, r) in LINES.items():
 for lid, (l, r) in LINES.items():
     if r["production"] == "handwritten":
         el = next((e for e in body.iter() if e.get("facs") == f"#{r['id']}"), None)
-        if el is None or norm("".join(el.itertext())) != norm(l["text"]):
+        if el is None or norm(shown_text(el)) != norm(l["text"]):
             err(f"handwritten text mismatch {lid}")
 print(f"5 line text reconstruction: {len(LINES)} lines compared, {bad} printed mismatches")
 
@@ -205,8 +210,9 @@ for lid, (l, r) in LINES.items():
                 err(f"flag {base}: wrong element <{etree.QName(fr).localname} rend={fr.get('rend')}>")
             if f.get("hand") and r["production"] != "handwritten" and fr.get("hand") != f"#{f['hand']}":
                 err(f"flag {base}: hand mismatch")
-        got = "".join("".join(fr.itertext()) for fr in frs)
-        if got != l["text"][s:e]:
+        got = "".join(shown_text(fr) for fr in frs)
+        if got != l["text"][s:e] and not (fr.find(".//t:choice", NS) is not None and norm(got) == norm(l["text"][s:e])):
+            # (an element holding only a <choice> is indented by the pretty-printer: whitespace only)
             err(f"flag {base}: text {got!r} != {l['text'][s:e]!r}")
 print(f"7 flags: {n_flags} non-empty flags checked")
 

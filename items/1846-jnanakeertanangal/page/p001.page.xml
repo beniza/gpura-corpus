@@ -4,7 +4,7 @@
     <Creator>Gpura digitisation pipeline demo - layout-encoding stage (page/json2page.py, lxml)</Creator>
     <Created>2026-11-29T12:38:25+00:00</Created>
     <LastChange>2026-11-29T12:38:25+00:00</LastChange>
-    <Comments>Source: 'Jnana Keerthanangal' (Malayalam, 1846), Gpura archive, IIIF canvas 1, printed page 1846.. Layout and readings come from ocr/p001.lines.json: line boxes detected automatically (projection profiles); TextEquiv index=1 is Gpura's existing OCR text for the line, aligned automatically and NOT reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word confidence; index=3 (where present) is Gpura's string before the corpus encoding rules were applied. Coordinates are pixels of the full-resolution scan (691 x 1435) assumed identical to the IIIF full/max image. Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom (Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments.</Comments>
+    <Comments>Source: 'Jnana Keerthanangal' (Malayalam, 1846), Gpura archive, IIIF canvas 1, printed page 1846.. Layout and readings come from ocr/p001.lines.json: line boxes detected automatically; TextEquiv index=1 is the line's text from the source named in its @comments (Sarvam's text or Gpura's, both machine-made), aligned automatically and NOT reviewed; index=2 is the Tesseract reading used for the alignment (mal+eng) with its mean word confidence; further TextEquivs, where present, are named in their @comments: the source's string or its normalised spelling, and the line's other reading (the reader's Gpura | Sarvam switch). Coordinates are pixels of the full-resolution scan (691 x 1435) assumed identical to the IIIF full/max image. Line-level flags (underlined/unclear/damage/inkOver/hyphenEnd) are in TextLine/@custom (Transkribus-style 'tag {offset:N; length:M; ...}' code-point offsets) with notes in @comments.</Comments>
     <MetadataItem type="other" name="iiif-canvas" value="https://artifacts.gpura.org/public/1846-jnanakeertanangal/canvas/1"/>
     <MetadataItem type="other" name="printed-page-number" value="1846."/>
   </Metadata>
@@ -15,6 +15,7 @@
         <RegionRefIndexed index="0" regionRef="p001_r01"/>
         <RegionRefIndexed index="1" regionRef="p001_r02"/>
         <RegionRefIndexed index="2" regionRef="p001_r03"/>
+        <RegionRefIndexed index="3" regionRef="p001_r03a"/>
       </OrderedGroup>
     </ReadingOrder>
     <TextRegion id="p001_r01" custom="readingOrder {index:0;}" type="heading" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
@@ -22,10 +23,13 @@
       <TextLine id="p001_r01_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
         <Coords points="255,1026 443,1026 443,1050 255,1050"/>
         <Baseline points="255,1047 443,1047"/>
-        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>COTTAYAM:</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.892" comments="Tesseract reading used for alignment (own encoding)">
+          <Unicode>COTTAYAM:</Unicode>
+        </TextEquiv>
+        <TextEquiv index="3" comments="the line's other reading: Gpura's text (machine-made), aligned automatically to this line (not reviewed; similarity 100.0)">
           <Unicode>COTTAYAM:</Unicode>
         </TextEquiv>
       </TextLine>
@@ -35,18 +39,21 @@
     </TextRegion>
     <TextRegion id="p001_r02" custom="readingOrder {index:1;}" type="paragraph" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
       <Coords points="93,1114 594,1114 594,1141 93,1141"/>
-      <TextLine id="p001_r02_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
+      <TextLine id="p001_r02_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} unclear {offset:0; length:36; cert:medium;}" comments="[unclear 0-36] Weak match between Sarvam's line and the Tesseract reading of this line (similarity 35.5)." index="0">
         <Coords points="93,1114 594,1114 594,1141 93,1141"/>
         <Baseline points="93,1139 594,1139"/>
-        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
-          <Unicode>PRINTED AT THE Church Mission Press.</Unicode>
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
+          <Unicode>PRINTED AT THE CHURCH MISSION PRESS.</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.502" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>PrintED AT THE Criuken Mission Prissy</Unicode>
         </TextEquiv>
+        <TextEquiv index="3" comments="the line's other reading: Gpura's text (machine-made), aligned automatically to this line (not reviewed; similarity 67.7)">
+          <Unicode>PRINTED AT THE Church Mission Press.</Unicode>
+        </TextEquiv>
       </TextLine>
       <TextEquiv index="1" comments="lines joined with newline">
-        <Unicode>PRINTED AT THE Church Mission Press.</Unicode>
+        <Unicode>PRINTED AT THE CHURCH MISSION PRESS.</Unicode>
       </TextEquiv>
     </TextRegion>
     <TextRegion id="p001_r03" custom="readingOrder {index:2;}" type="page-number" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
@@ -54,15 +61,31 @@
       <TextLine id="p001_r03_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;}" index="0">
         <Coords points="319,1279 386,1279 386,1306 319,1306"/>
         <Baseline points="319,1304 386,1304"/>
-        <TextEquiv index="1" comments="Gpura's existing OCR text, aligned automatically (not reviewed)">
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
           <Unicode>1846.</Unicode>
         </TextEquiv>
         <TextEquiv index="2" conf="0.860" comments="Tesseract reading used for alignment (own encoding)">
           <Unicode>1046.</Unicode>
         </TextEquiv>
+        <TextEquiv index="3" comments="the line's other reading: Gpura's text (machine-made), aligned automatically to this line (not reviewed; similarity 100.0)">
+          <Unicode>1846.</Unicode>
+        </TextEquiv>
       </TextLine>
       <TextEquiv index="1" comments="lines joined with newline">
         <Unicode>1846.</Unicode>
+      </TextEquiv>
+    </TextRegion>
+    <TextRegion id="p001_r03a" custom="readingOrder {index:3;}" type="heading" readingDirection="left-to-right" textLineOrder="top-to-bottom" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" production="printed">
+      <Coords points="439,1320 594,1320 594,1365 439,1365"/>
+      <TextLine id="p001_r03a_l001" primaryLanguage="Malayalam" primaryScript="Mlym - Malayalam" readingDirection="left-to-right" production="printed" custom="readingOrder {index:0;} unclear {offset:0; length:7; cert:medium;}" comments="[unclear 0-7] Weak match between Sarvam's line and the Tesseract reading of this line (similarity 0.0)." index="0">
+        <Coords points="439,1320 594,1320 594,1365 439,1365"/>
+        <Baseline points="439,1358 594,1358"/>
+        <TextEquiv index="1" comments="Sarvam's text (machine-made, Sarvam Vision Document AI reading of the page), aligned automatically (not reviewed) (the source's exact spelling)">
+          <Unicode>16.2335</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextEquiv index="1" comments="lines joined with newline">
+        <Unicode>16.2335</Unicode>
       </TextEquiv>
     </TextRegion>
   </Page>

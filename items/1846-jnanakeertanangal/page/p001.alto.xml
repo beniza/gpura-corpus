@@ -29,6 +29,8 @@
     <LayoutTag ID="lt_page-number" TYPE="structure" LABEL="page-number" DESCRIPTION="PAGE TextRegion/@type=page-number"/>
     <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
     <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p001_r02_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-36 (end-exclusive) of TextLine p001_r02_l001; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 35.5)."/>
+    <OtherTag ID="p001_r03a_l001_t01" TYPE="unclear" LABEL="unclear (medium)" DESCRIPTION="unclear on code points 0-7 (end-exclusive) of TextLine p001_r03a_l001; cert=medium; note: Weak match between Sarvam's line and the Tesseract reading of this line (similarity 0.0)."/>
   </Tags>
   <Layout>
     <Page ID="p001" PAGECLASS="content" PHYSICAL_IMG_NR="1" PRINTED_IMG_NR="1846." WIDTH="691" HEIGHT="1435" PROCESSINGREFS="proc_ocr proc_conv">
@@ -52,26 +54,28 @@
             <Shape>
               <Polygon POINTS="93,1114 594,1114 594,1141 93,1141"/>
             </Shape>
-            <String ID="p001_r02_l001_w001" CONTENT="PRINTED" HPOS="93" VPOS="1114" WIDTH="97" HEIGHT="27">
+            <String ID="p001_r02_l001_w001" CONTENT="PRINTED" HPOS="93" VPOS="1114" WIDTH="97" HEIGHT="27" TAGREFS="p001_r02_l001_t01">
               <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">PrintED</ALTERNATIVE>
             </String>
             <SP HPOS="190" VPOS="1114" WIDTH="14" HEIGHT="27"/>
-            <String ID="p001_r02_l001_w002" CONTENT="AT" HPOS="204" VPOS="1114" WIDTH="28" HEIGHT="27"/>
+            <String ID="p001_r02_l001_w002" CONTENT="AT" HPOS="204" VPOS="1114" WIDTH="28" HEIGHT="27" TAGREFS="p001_r02_l001_t01"/>
             <SP HPOS="232" VPOS="1114" WIDTH="14" HEIGHT="27"/>
-            <String ID="p001_r02_l001_w003" CONTENT="THE" HPOS="246" VPOS="1114" WIDTH="42" HEIGHT="27"/>
+            <String ID="p001_r02_l001_w003" CONTENT="THE" HPOS="246" VPOS="1114" WIDTH="42" HEIGHT="27" TAGREFS="p001_r02_l001_t01"/>
             <SP HPOS="288" VPOS="1114" WIDTH="14" HEIGHT="27"/>
-            <String ID="p001_r02_l001_w004" CONTENT="Church" HPOS="302" VPOS="1114" WIDTH="84" HEIGHT="27">
+            <String ID="p001_r02_l001_w004" CONTENT="CHURCH" HPOS="302" VPOS="1114" WIDTH="84" HEIGHT="27" TAGREFS="p001_r02_l001_t01">
               <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">Criuken</ALTERNATIVE>
             </String>
             <SP HPOS="385" VPOS="1114" WIDTH="14" HEIGHT="27"/>
-            <String ID="p001_r02_l001_w005" CONTENT="Mission" HPOS="399" VPOS="1114" WIDTH="97" HEIGHT="27"/>
+            <String ID="p001_r02_l001_w005" CONTENT="MISSION" HPOS="399" VPOS="1114" WIDTH="97" HEIGHT="27" TAGREFS="p001_r02_l001_t01">
+              <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">Mission</ALTERNATIVE>
+            </String>
             <SP HPOS="497" VPOS="1114" WIDTH="14" HEIGHT="27"/>
-            <String ID="p001_r02_l001_w006" CONTENT="Press." HPOS="510" VPOS="1114" WIDTH="83" HEIGHT="27">
+            <String ID="p001_r02_l001_w006" CONTENT="PRESS." HPOS="510" VPOS="1114" WIDTH="83" HEIGHT="27" TAGREFS="p001_r02_l001_t01">
               <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">Prissy</ALTERNATIVE>
             </String>
           </TextLine>
         </TextBlock>
-        <TextBlock ID="p001_r03" HPOS="319" VPOS="1279" WIDTH="67" HEIGHT="27" LANG="ml" TAGREFS="lt_page-number prod_printed">
+        <TextBlock ID="p001_r03" HPOS="319" VPOS="1279" WIDTH="67" HEIGHT="27" LANG="ml" TAGREFS="lt_page-number prod_printed" IDNEXT="p001_r03a">
           <Shape>
             <Polygon POINTS="319,1279 386,1279 386,1306 319,1306"/>
           </Shape>
@@ -82,6 +86,17 @@
             <String ID="p001_r03_l001_w001" CONTENT="1846." HPOS="319" VPOS="1279" WIDTH="67" HEIGHT="27">
               <ALTERNATIVE PURPOSE="Tesseract reading used for alignment">1046.</ALTERNATIVE>
             </String>
+          </TextLine>
+        </TextBlock>
+        <TextBlock ID="p001_r03a" HPOS="439" VPOS="1320" WIDTH="155" HEIGHT="45" LANG="ml" TAGREFS="lt_heading prod_printed">
+          <Shape>
+            <Polygon POINTS="439,1320 594,1320 594,1365 439,1365"/>
+          </Shape>
+          <TextLine ID="p001_r03a_l001" HPOS="439" VPOS="1320" WIDTH="155" HEIGHT="45" BASELINE="439,1358 594,1358" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="439,1320 594,1320 594,1365 439,1365"/>
+            </Shape>
+            <String ID="p001_r03a_l001_w001" CONTENT="16.2335" HPOS="439" VPOS="1320" WIDTH="155" HEIGHT="45" TAGREFS="p001_r03a_l001_t01"/>
           </TextLine>
         </TextBlock>
       </PrintSpace>

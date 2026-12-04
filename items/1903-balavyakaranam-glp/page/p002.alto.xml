@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-4.xsd" SCHEMAVERSION="4.4">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>https://iiif.gpura.org/iiif/3/1903-balavyakaranam-glp__0002.jpg/full/max/0/default.jpg</fileName>
+      <fileIdentifier fileIdentifierLocation="IIIF Presentation canvas">https://iiif.gpura.org/IDAF-BookReader/1903-balavyakaranam-glp/canvas/2</fileIdentifier>
+    </sourceImageInformation>
+    <Processing ID="proc_ocr">
+      <processingCategory>contentGeneration</processingCategory>
+      <processingStepDescription>Line boxes detected automatically; line text is Gpura's existing OCR aligned to them (ocr/*.lines.json), not reviewed; ALTERNATIVE = Tesseract reading used for the alignment.</processingStepDescription>
+      <processingSoftware>
+        <softwareName>Gpura corpus pipeline (auto_lines.py) + Tesseract</softwareName>
+      </processingSoftware>
+    </Processing>
+    <Processing ID="proc_conv">
+      <processingCategory>other</processingCategory>
+      <processingDateTime>2026-11-29T12:38:25+00:00</processingDateTime>
+      <processingStepDescription>PAGE 2019-07-15 -&gt; ALTO 4.4 from page/p002.page.xml; word boxes estimated (tag geom_est).</processingStepDescription>
+      <processingSoftware>
+        <softwareName>page/page2alto.py (Gpura pipeline demo)</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Styles/>
+  <Tags>
+    <LayoutTag ID="lt_paragraph" TYPE="structure" LABEL="paragraph" DESCRIPTION="PAGE TextRegion/@type=paragraph"/>
+    <OtherTag ID="prod_printed" TYPE="production" LABEL="printed" DESCRIPTION="PAGE @production=printed"/>
+    <OtherTag ID="geom_est" TYPE="geometry" LABEL="estimated word boxes" DESCRIPTION="PAGE source is line-level; String HPOS/VPOS/WIDTH/HEIGHT were estimated by splitting the line box along the baseline in proportion to code-point counts. Do not use for word-level highlighting precision."/>
+    <OtherTag ID="p002_r01_l001_t01" TYPE="unclear" LABEL="unclear (low)" DESCRIPTION="unclear on code points 0-7 (end-exclusive) of TextLine p002_r01_l001; cert=low; note: No line in Sarvam's text for this page matches this printed line; the reading is raw Tesseract output."/>
+  </Tags>
+  <Layout>
+    <Page ID="p002" PAGECLASS="content" PHYSICAL_IMG_NR="2" WIDTH="1847" HEIGHT="2754" PROCESSINGREFS="proc_ocr proc_conv">
+      <PrintSpace ID="p002_ps" HPOS="0" VPOS="0" WIDTH="1847" HEIGHT="2754">
+        <TextBlock ID="p002_r01" HPOS="309" VPOS="2178" WIDTH="1069" HEIGHT="169" LANG="ml" TAGREFS="lt_paragraph prod_printed">
+          <Shape>
+            <Polygon POINTS="309,2178 1378,2178 1378,2347 309,2347"/>
+          </Shape>
+          <TextLine ID="p002_r01_l001" HPOS="309" VPOS="2178" WIDTH="1069" HEIGHT="169" BASELINE="309,2313 1378,2313" LANG="ml" TAGREFS="geom_est">
+            <Shape>
+              <Polygon POINTS="309,2178 1378,2178 1378,2347 309,2347"/>
+            </Shape>
+            <String ID="p002_r01_l001_w001" CONTENT="ത" HPOS="309" VPOS="2178" WIDTH="153" HEIGHT="169" TAGREFS="p002_r01_l001_t01"/>
+            <SP HPOS="462" VPOS="2178" WIDTH="153" HEIGHT="169"/>
+            <String ID="p002_r01_l001_w002" CONTENT="01" HPOS="614" VPOS="2178" WIDTH="305" HEIGHT="169" TAGREFS="p002_r01_l001_t01"/>
+            <SP HPOS="920" VPOS="2178" WIDTH="153" HEIGHT="169"/>
+            <String ID="p002_r01_l001_w003" CONTENT="LG" HPOS="1073" VPOS="2178" WIDTH="305" HEIGHT="169" TAGREFS="p002_r01_l001_t01"/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
