@@ -206,6 +206,15 @@ def block_text_lines(b):
     return [html.unescape(x).strip() for x in t.split("\n") if x.strip()], True
 
 
+BOX_KEYS = ("coordinates", "bbox", "bbox_norm", "polygon", "points")
+
+
+def has_line_boxes(b):
+    """A block that carries a list of parts (lines or words) each with coordinates of its own."""
+    return any(isinstance(v, list) and v and all(isinstance(x, dict) and any(k in x for k in BOX_KEYS) for x in v)
+               for v in b.values())
+
+
 def load_run(run):
     """{slug: {canvas: page}} for one run; page = {"blocks": [...], "created": str, "lines": [(text, block i)]}."""
     out = defaultdict(dict)
@@ -238,7 +247,10 @@ def load_run(run):
             "txt_ln": txt_ln, "blocks": blocks, "lines": lines, "images": images,
             "created": page.get("created_at") or (d.get("export") or {}).get("created_at"),
             "keys_top": sorted(d.keys()), "keys_page": sorted(page.keys()),
-            "keys_block": sorted({k for b in blocks for k in b}), "size": (page.get("image_width"), page.get("image_height"))}
+            "keys_block": sorted({k for b in blocks for k in b}), "size": (page.get("image_width"), page.get("image_height")),
+            # text blocks, and those that carry a list of parts (lines or words) each with its own coordinates
+            "text_blocks": sum(1 for b in blocks if block_lines(b)),
+            "line_box_blocks": sum(1 for b in blocks if block_lines(b) and has_line_boxes(b))}
     return out
 
 
@@ -430,11 +442,27 @@ def shard_lines(slug):
     return _shards[slug]
 
 
+_src = {}
+
+
+def line_src(slug, line_id):
+    """Where a corpus line's text comes from, as the reader's data says ("sarvam", "tesseract", "ai", "gpura")."""
+    page = line_id.split("_")[0]
+    if (slug, page) not in _src:
+        f = REPO / "docs" / "specimen" / slug / "data" / f"{page}.json"
+        d = read_json(f) if f.exists() else {}
+        _src[(slug, page)] = {l.get("id"): l.get("src") for r in d.get("regions") or [] for l in r.get("lines") or []}
+    return _src[(slug, page)].get(line_id)
+
+
 def exact_lines(q, slugs):
-    """Lines an exact-spelling search for q finds in these books: the same rule as docs/search/find.js (NFC, then
-    every term a substring of the line; the terms are q's words)."""
+    """(lines, lines whose text is Sarvam's) that an exact-spelling search for q finds in these books: the same rule
+    as docs/search/find.js (NFC, then every term a substring of the line; the terms are q's words). The corpus text
+    of these books is Sarvam's where Sarvam's text was placed, and Tesseract's or an AI reading elsewhere, so a
+    search can also find lines that are not Sarvam's."""
     terms = [unicodedata.normalize("NFC", t) for t in q.split()]
-    return sum(1 for s in slugs for _, t in shard_lines(s) if all(x in unicodedata.normalize("NFC", t) for x in terms))
+    hits = [(s, i) for s in slugs for i, t in shard_lines(s) if all(x in unicodedata.normalize("NFC", t) for x in terms)]
+    return len(hits), sum(1 for s, i in hits if line_src(s, i) == "sarvam")
 
 
 def search_url(q, slugs):
@@ -1135,8 +1163,14 @@ def main():
                                    "unplaced": sum(1 for u in d.get("unplaced", []) if u.get("source") == "sarvam")})
     out["layout"] = lay
 
-    # P2: what the output carries today
-    out["p2"] = {r["id"]: {"fields": r["fields"], "line_coordinates": False,
+    # P2: what the output carries today. Line coordinates: every text block of every page carries its lines (or
+    # words) with coordinates of their own; "line_box_blocks" says how far a run gets.
+    lb = {r["id"]: (sum(p["text_blocks"] for d in [data_runs[r["id"]]] for s in d for p in d[s].values()),
+                    sum(p["line_box_blocks"] for d in [data_runs[r["id"]]] for s in d for p in d[s].values()))
+          for r in out["runs"]}
+    out["p2"] = {r["id"]: {"fields": r["fields"],
+                           "line_coordinates": lb[r["id"]][0] > 0 and lb[r["id"]][1] == lb[r["id"]][0],
+                           "text_blocks": lb[r["id"]][0], "line_box_blocks": lb[r["id"]][1],
                            "block_confidence": "confidence" in r["fields"]["block"],
                            "model_version": any(re.search("model|version", k) for k in
                                                 r["fields"]["top"] + r["fields"]["page"] + r["fields"]["block"]),
@@ -1194,15 +1228,20 @@ def main():
         rep = {(s, x["page"]) for s, b in r["by_book"].items() for x in b["invented"]["repeated"]}
         rows.append({"id": "repeated", "measure": str(len(rep)), "ok": not rep,
                      "detail": f"pages with one line returned {REPEAT_MIN} or more times, all books"})
-        mixed = [row["word"] for row in out["newton_table"]["rows"] if sum(1 for n in row[rid] if n) > 1]
-        rows.append({"id": "stable", "measure": f"{len(mixed)} of {len(out['newton_table']['rows'])}",
-                     "ok": not mixed, "detail": "the four words of the Newton table that come back in more than one form"})
+        # one form per word: exactly one spelling of the four -nte forms or of any other spelling (row[rid + "_other"]);
+        # a word the run leaves out (no spelling at all) counts against it too
+        nts = out["newton_table"]["rows"]
+        bad = [row["word"] for row in nts
+               if sum(1 for n in row[rid] if n) + sum(1 for n in row[rid + "_other"].values() if n) != 1]
+        rows.append({"id": "stable", "measure": f"{len(bad)} of {len(nts)}", "ok": not bad, "words": bad,
+                     "detail": "Newton table words not returned in exactly one form (more than one, or missing)"})
         mg = sum(len(b["merged"]) for b in r["by_book"].values())
         rows.append({"id": "merged", "measure": str(mg), "ok": mg == 0,
                      "detail": "paragraph blocks with at most half as many lines as the corpus found under them"})
-        lc = out["p2"][rid]["line_coordinates"]
-        rows.append({"id": "lines", "measure": "yes" if lc else "no", "ok": bool(lc),
-                     "detail": "coordinates for each printed line in the output"})
+        pp = out["p2"][rid]
+        rows.append({"id": "lines", "measure": f"{pp['line_box_blocks']:,} of {pp['text_blocks']:,}",
+                     "ok": pp["line_coordinates"],
+                     "detail": "text blocks whose lines (or words) carry coordinates of their own"})
     out["pass"] = passes
 
     # Rates per page and what they mean at Gpura's scale (a straight-line extrapolation)
@@ -1237,7 +1276,8 @@ def main():
             "respelled_max_ways_newton": max((len(x["spellings"]) for x in nw.get("respelled_list", [])), default=0),
             "u0d4e": r["old_forms"].get("dot reph ൎ (0D4E)", 0),
             "reph_candidates_pre1950": sum(x["n"] for v in pre1950.values() for x in v),
-            "reph_candidate_words_pre1950": sum(len(v) for v in pre1950.values()), "pre1950_books": len(pre1950),
+            "reph_candidate_words_pre1950": len({x["word"] for v in pre1950.values() for x in v}),   # each word once
+            "pre1950_books": len(pre1950),
             "other_script_chars": r["other_script_chars"], "other_script_pages": r["other_script_pages"],
             "other_scripts": sorted({sc for b in bb.values() for o in b["other_scripts"] for sc in o["scripts"]}),
             "below_pages": len({(s, x["page"]) for s, b in bb.items() for x in b["invented"]["below"]}),
@@ -1295,8 +1335,9 @@ def main():
             d = data_runs[r["id"]]
             slugs = [book] if book else sorted(d)
             if r["prefix"] == CORPUS_PREFIX:
-                e["runs"][r["id"]] = {"search": search_url(q, slugs), "search_lines": exact_lines(q, slugs)}
-                if not e["runs"][r["id"]]["search_lines"]:     # the search finds nothing: where it first occurs
+                n_all, n_sarvam = exact_lines(q, slugs)
+                e["runs"][r["id"]] = {"search": search_url(q, slugs), "search_lines": n_all, "search_lines_sarvam": n_sarvam}
+                if not n_sarvam:                       # the search finds no line of Sarvam's: where it first occurs
                     first = next(((s, canvas, li) for s in slugs for canvas in sorted(d.get(s, {}))
                                   for li, (t, _) in enumerate(d[s][canvas]["lines"]) if q in t), None)
                     if first:

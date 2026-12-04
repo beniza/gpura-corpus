@@ -93,10 +93,12 @@ class Page:
         scope = self.book(book) if book else "the books of the run"
         shown = text if text is not None else num(n)
         if "search" in r:
-            t = f"Exact-spelling search for {q} in {scope}: {r['search_lines']:,} lines of the corpus text"
+            other = r["search_lines"] - r["search_lines_sarvam"]
+            t = (f"Exact-spelling search for {q} in {scope}: {r['search_lines']:,} lines of the corpus text"
+                 + (f", {other:,} of them not Sarvam's (Tesseract or an AI reading)" if other else ""))
             a = f'<a href="{esc(r["search"])}" title="{esc(t)}">{shown}</a>'
             f = r.get("first")
-            if f:                   # the search finds no placed line: also link where the string first occurs
+            if f:                   # the search finds no line of Sarvam's: also link where the string first occurs
                 why = ("on a line not placed on the scan" if f["kind"] == "page" else "")
                 a += (f' <a class="first" href="{esc(f["href"])}" title="{esc(f"First occurrence, {why}".strip(", "))}">'
                       f'(p.&nbsp;{f["page"]})</a>')
@@ -265,7 +267,7 @@ def context(P):
         k = rid[-1]
         c[f"s03b_r{k}_n"] = f'<a href="#tbl-s03b_all">{num(tot(rid, "n"))}</a>'
         c[f"s03b_r{k}_rate"] = rate(tot(rid, "n"), pg)
-    c["s03b_r2_words"] = num(sum(len({o["word"] for o in b["occurrences"]}) for b in DR["run2"].values()))
+    c["s03b_r2_words"] = num(len({o["word"] for b in DR["run2"].values() for o in b["occurrences"]}))   # each word once, across books
     c["s03b_r2_pages"] = num(tot("run2", "pages_with"))
     nt = tot("run1", "tesseract") + tot("run2", "tesseract")
     c["s03b_tess"] = "none" if nt == 0 else num(nt)

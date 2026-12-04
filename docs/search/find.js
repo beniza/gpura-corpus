@@ -76,7 +76,8 @@
     return out;
   }
   var MIN = 2;
-  function tooShort(ts) { return !ts.length || ts.join('').replace(/ /g, '').length < MIN; }
+  // exact spelling may look for one sign (ൌ, ൎ): any non-empty query is long enough
+  function tooShort(ts) { return !ts.length || ts.join('').replace(/ /g, '').length < (ts.exact ? 1 : MIN); }
   function matches(n, ts) {
     for (var i = 0; i < ts.length; i++) if (n.indexOf(ts[i]) < 0) return false;
     return ts.length > 0;
