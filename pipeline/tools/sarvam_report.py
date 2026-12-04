@@ -240,11 +240,12 @@ def context(P):
         c[f"s02_r{k}_virama_rate"] = rate(S["tta_kind_rra_virama_rra"], pg)
         c[f"r{k}_respelled"] = f'<a href="#tbl-respelled">{num(S["respelled"])}</a>'
         L = {o["word"]: o["n"] for o in d["leibniz"]["exact"][rid]}
-        c[f"leib_rr_r{k}"] = P.count(L.get("ലിബ്നിററ്സ്", 0), "ലിബ്നിററ്സ്", NEWTON, rid)
-        c[f"leib_rvr_r{k}"] = P.count(L.get("ലിബ്നിറ്റ്സ്", 0), "ലിബ്നിറ്റ്സ്", NEWTON, rid)
+        n_rr, n_rvr = L.get("ലിബ്നിററ്സ്", 0), L.get("ലിബ്നിറ്റ്സ്", 0)
+        c[f"leib_rr_r{k}"] = P.count(n_rr, "ലിബ്നിററ്സ്", NEWTON, rid, text=times(n_rr))
+        c[f"leib_rvr_r{k}"] = P.count(n_rvr, "ലിബ്നിറ്റ്സ്", NEWTON, rid, text=times(n_rvr))
     THOZ = "1965-01-jan-19-thozhilali"
     tw = d["thozhilali"]["words"][C]
-    c["thoz_words"] = ", ".join(f'{ml(o["word"])} ({P.count(o["n"], o["word"], THOZ, text=times(o["n"]))})' for o in tw)
+    c["thoz_words"] = ", ".join(ml(o["word"]) + " " + P.count(o["n"], o["word"], THOZ, text=f'{o["n"]}×') for o in tw)
 
     # S-03a
     pre = lambda r: {s: b for s, b in r["by_book"].items() if b["reph_candidates"] is not None}
@@ -296,7 +297,14 @@ def context(P):
         c[f"s05_r{k}_rate"] = rate(S["other_script_pages"], pg)
 
     # S-06
-    c["s06_changed"] = {4: "all", 3: "three", 2: "two", 1: "one", 0: "none"}[d["summary"]["newton_table"]["rows_changed"]["run2"]]
+    c["s06_changed"] = {4: "all four", 3: "three of the four", 2: "two of the four", 1: "one of the four",
+                        0: "none of the four"}[d["summary"]["newton_table"]["rows_changed"]["run2"]]
+    # the pass table in one phrase
+    parts = []
+    for p in d["pass"]:
+        ok = sum(1 for x in p["rows"] if x["ok"])
+        parts.append(f"{P.run_short(p['run']).lower()} passes {ok} of {len(p['rows'])} criteria")
+    c["pass_summary"] = esc("; ".join(parts))
 
     # S-07
     for rid, S in (("run1", S1), ("run2", S2)):

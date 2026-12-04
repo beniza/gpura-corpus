@@ -397,6 +397,10 @@ def out_link(run, slug, canvas, p, li):
     return {"href": href, "kind": "file", "file": p["txt"] or p["file"], "ln": ln}
 
 
+def times(n):
+    return {0: "no times", 1: "once", 2: "twice"}.get(n, f"{n:,} times")
+
+
 def words_at(page):
     """(word, line text, block index, line index) for every word of a page."""
     for li, (text, bi) in enumerate(page["lines"]):
@@ -1075,8 +1079,10 @@ def main():
                                {"text": "to confirm on the scan", "cps": "", "names": ""}, "suspected", "reph_dropped",
                                f"{SHORT.get(s, s)} p. {o['page']}: {o['word']}",
                                note=f"Found by the {' and '.join(o['how'])} check{'s' if len(o['how']) > 1 else ''}. "
-                                    f"With ർ put in: {cand} (found {o['other']} times in other books of the corpus and "
-                                    f"{o['in_run']} times in this run)."
+                                    f"With ർ put in: {cand}, found " + " and ".join(
+                                        x for x in (f"{times(o['other'])} in other books of the corpus" if o["other"] else "",
+                                                    f"{times(o['in_run'])} elsewhere in this run" if o["in_run"] else "") if x)
+                                    + "."
                                     + (f" Tesseract read the line as: {o['tesseract']}" if "tesseract" in o["how"] else "")):
             if e["line_id"] == o["link"].get("line_id"):
                 e["dropped"] = {"how": o["how"], "with_r": cand}
