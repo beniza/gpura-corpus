@@ -192,7 +192,7 @@ def main():
     if a.online:
         for u in sorted(set(outside)):
             r = subprocess.run(["curl", "-s", "-o", "/dev/null" if sys.platform != "win32" else "NUL", "-w", "%{http_code}",
-                                "-L", "--max-time", "60", "-A", "gpura-corpus-link-check", u], capture_output=True, text=True)
+                                "-L", "--max-time", "60", u], capture_output=True, text=True)   # curl's own user agent: Gpura refuses others
             if r.stdout.strip() != "200":
                 problems.append(f"online: {u}: HTTP {r.stdout.strip() or r.returncode}")
         kinds["fetched online"] = len(set(outside))
