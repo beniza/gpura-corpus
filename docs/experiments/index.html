@@ -148,6 +148,7 @@
 <p><strong>Result.</strong> On the two test pages Sarvam's output was identical to Gpura's text, character for character and line for line (0% difference over 2,750 characters). Independent OCR systems rarely agree that closely, so Gpura's text for that book was very likely made with Sarvam Vision; Gpura can confirm this. (Our later survey, section 8, found that most of Gpura's text elsewhere came from a different model, Gemini 2.0 Flash, so the source may differ from book to book.)</p>
 <p>Sarvam cost about 0.50 credits (about ₹0.50) and 8 s a page: 85.5 credits for 171 pages.</p>
 <p>It also failed in a way that matters for an archive. On three Newton pages that end half-way down, Sarvam added paragraphs of invented text, probably read from print showing through from the other side of the paper. None of it entered the corpus: the pipeline places text only on lines it finds on the scan itself, so the invented lines matched nothing and were listed as unplaced.</p>
+<p>A later study counted how Sarvam spells letters that have more than one encoding (NTA, TTA, the dot reph) in two runs over six books. The findings, with scan crops and the checks a fix must pass, are on <a href="../sarvam-requirements/">Malayalam OCR requirements for Sarvam</a> (a draft prepared for Gpura, for review).</p>
 <p><strong>Decision.</strong> Use Sarvam Vision, when approved, for pages with no Gpura text. Its text is labelled as Sarvam's in every file. Because each call costs money, it is optional and each use is approved in advance. It was not used in the 100-book run.</p>
 <h2 id="6-can-a-page-be-rebuilt-from-the-corpus-files-alone">6. Can a page be rebuilt from the corpus files alone?</h2>
 <p><strong>What we did.</strong> This is the claim the corpus makes, so we built a benchmark for it. For each page, using only the corpus files and the scan, we measure three things:</p>
@@ -463,7 +464,7 @@
 </ul>
 <p>The full list of open work is in the <a href="https://github.com/beniza/gpura-corpus/issues">issues</a> and in <code>TODO.md</code> in the repository. If you find a page that is wrong, the reader has a link on every page to report it.</p>
   </div>
-  <aside class="related" aria-labelledby="h-related"><h2 id="h-related">Related pages</h2><ul><li><a href="../how-it-works/">How it’s made</a>: the pipeline these experiments shaped</li><li><a href="../results/">Results</a>: every page of the 100-book run, scored</li><li><a href="../proposal/">Proposal</a>: a draft proposal prepared for Gpura, for public review</li></ul></aside>
+  <aside class="related" aria-labelledby="h-related"><h2 id="h-related">Related pages</h2><ul><li><a href="../how-it-works/">How it’s made</a>: the pipeline these experiments shaped</li><li><a href="../results/">Results</a>: every page of the 100-book run, scored</li><li><a href="../sarvam-requirements/">Sarvam OCR requirements</a>: where Sarvam’s Malayalam output departs from the print</li><li><a href="../proposal/">Proposal</a>: a draft proposal prepared for Gpura, for public review</li></ul></aside>
 </main>
 </body>
 </html>

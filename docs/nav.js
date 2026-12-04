@@ -108,6 +108,7 @@
   var ABOUT = [['proposal/', 'Proposal', 'A draft proposal prepared for Gpura, for public review: what a corpus would let people do'],
                ['how-it-works/', 'How it’s made', 'The pipeline, its standards and tools, and why we chose them'],
                ['experiments/', 'What we tried', 'Every experiment so far, with its numbers, including what failed'],
+               ['sarvam-requirements/', 'Sarvam OCR requirements', 'Draft for Gpura: where Sarvam’s Malayalam output departs from the printed page, with evidence'],
                ['paper/', 'Paper', 'The first technical write-up, as of 3 November 2026'],
                ['walkthrough/', 'Walkthrough', 'Three pages of one book, from scan to corpus'],
                ['https://github.com/beniza/gpura-corpus', 'Code', 'The pipeline on GitHub (code MIT)']];
@@ -162,7 +163,7 @@
       '<nav class="footer-nav" aria-label="Footer">' +
       col('Explore', [['Library', 'library/'], ['Showcase', 'showcase/'], ['Results', 'results/'], ['Working specimen', 'specimen/american-aikyanadu-1971/'],
                       ['Download all books (ZIP)', 'https://github.com/beniza/gpura-corpus/releases/download/corpus-sample/gpura-corpus-sample.zip', 'footer-zip']]) +
-      col('About', [['Proposal (draft)', 'proposal/'], ['How it’s made', 'how-it-works/'], ['What we tried', 'experiments/'], ['Paper', 'paper/'], ['Walkthrough', 'walkthrough/']]) +
+      col('About', [['Proposal (draft)', 'proposal/'], ['How it’s made', 'how-it-works/'], ['What we tried', 'experiments/'], ['Sarvam OCR requirements', 'sarvam-requirements/'], ['Paper', 'paper/'], ['Walkthrough', 'walkthrough/']]) +
       col('Project', [['Give feedback', FEEDBACK], ['Code on GitHub', 'https://github.com/beniza/gpura-corpus'], ['Gpura (gpura.org)', 'https://gpura.org/'],
                       ['Gpura’s copyright notice', 'https://gpura.org/gpura-copyright-notice/']]) +
       '</nav></div></footer>';
