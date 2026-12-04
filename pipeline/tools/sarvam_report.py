@@ -23,7 +23,6 @@ TEMPLATE = Path(__file__).with_name("sarvam_report.html")
 CODE = "https://github.com/beniza/gpura-corpus/blob/main/pipeline/tools/sarvam_requirements.py"
 NTE_FILE = "https://github.com/beniza/gpura-corpus/blob/main/data/sarvam-nte.json"
 CORPUS_PREFIX = "sarvam_export_"
-PAGES_GPURA = 1_200_000
 NEWTON = "1957-sir-isaac-newton"
 PACHU = "1877-kerala-bhashavyakaranam-glp"
 TOKEN = re.compile(r"\{\{(?:(table|tref|examples|frefs):)?([\w.-]+)\}\}")
@@ -227,7 +226,10 @@ def context(P):
         c[f"s01_r{k}_notsheet_rate"] = rate(S["nta_not_in_sheet"], pg)
     c["s01_r2_nta"] = f'<a href="#tbl-nta_seq">{num(S2["nta"])}</a>'
     c["s01_r1_nta"] = f'<a href="#tbl-nta_seq">{num(S1["nta"])}</a>'
-    c["s01_scale"] = f"{round(S2['nta_not_in_sheet'] / p2 * PAGES_GPURA, -5) / 1e6:.1f} million"
+    # the one at-scale figure: data.json's own estimate (pages_gpura pages at run 2's rate), in millions
+    if d["pages_gpura"] != 1_200_000:
+        raise ValueError("the template's at-scale sentence says 1.2 million pages; data.json has " + str(d["pages_gpura"]))
+    c["s01_scale"] = f"{S2['at_scale_nta_not_in_sheet'] / 1e6:.1f} million"
     nf = d["nte_file"]
     c["nte_total"], c["nte_with_line"] = num(nf["total"]), num(nf["with_line"])
     for key, form in (("nte_na", "ന്റെ"), ("nte_rre", "ൻറെ"), ("nte_virama", "ൻ്റെ"), ("nte_sheet", "ൻെറ")):

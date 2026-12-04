@@ -57,7 +57,7 @@ from sarvam_nte import lines_by_source_line  # noqa: E402
 
 OUT = REPO / "docs" / "sarvam-requirements" / "data.json"
 CACHE = REPO / ".cache" / "manifests"
-PAGES_GPURA = 500_000          # the document's figure for the pages Gpura holds
+PAGES_GPURA = 1_200_000        # "over 1.2 million pages" (the report's approved sentence); the one at-scale basis
 
 SHORT = {"1846-jnanakeertanangal": "Jnanakeertanangal (1846)", "1872-malayalam-english-google-hermann-gundert":
          "Gundert's dictionary (1872)", "1877-kerala-bhashavyakaranam-glp": "Pachumoothath's grammar (1877)",
@@ -778,8 +778,12 @@ def example_words(runs, data_runs, slug, canvas, test, meta, expected, status, s
                     "crop_of": "line" if l else "block",
                     "outputs": e["outputs"], "expected": expected, "note": note})
     if status == "confirmed" and len(out) > 1:
-        pick = next((x for x in out if doc_output and any(o["word"] == doc_output for o in x["outputs"].get(runs[0]["id"], []))),
-                    out[0])
+        # the document's checked occurrence: its run-1 output (the run the document quotes) if given, else the first
+        # occurrence that run 1 returned on a corpus line, else the first one run 1 returned at all
+        r1 = runs[0]["id"]
+        pick = (next((x for x in out if doc_output and any(o["word"] == doc_output for o in x["outputs"].get(r1, []))), None)
+                or next((x for x in out if x["outputs"].get(r1) and x["line_id"]), None)
+                or next((x for x in out if x["outputs"].get(r1)), out[0]))
         for x in out:
             if x is not pick:
                 x["status"] = "suspected"
