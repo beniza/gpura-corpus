@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Sarvam Vision text from an export downloaded by hand -> ocr/sarvam_NNNN.json/.txt, the sarvam stage's format.
+"""Sarvam Vision text from an export downloaded by hand -> ocr/sarvam_export_NNNN.json/.txt (the sarvam stage's format).
 
     python3 pipeline/fetch/sarvam_export.py EXPORT_DIR items/<slug> --name "Isaac-Newton.zip" [--map MAP.json]
 
 EXPORT_DIR is an unpacked export (metadata/page_NNN.json: page_num, image_width, image_height, created_at, blocks[]).
 This makes no request to Sarvam or anywhere else.  For each export page it writes, for the Gpura canvas it shows:
-  ocr/sarvam_NNNN.json  {"export": {...}, "pages": [page]}: the page as the sarvam stage stores an API result, with the
+  ocr/sarvam_export_NNNN.json  {"export": {...}, "pages": [page]}: the page as the sarvam stage stores an API result, with the
                         block coordinates scaled to the scan's pixels (the export's own in "coordinates_export"); the
                         text is not changed in any way
-  ocr/sarvam_NNNN.txt   the text in the shape the align stage reads (sarvam_format.to_text)
-A sarvam_NNNN.json/.txt made earlier by the API (no "export" key) is kept, renamed to sarvam_api_NNNN.json/.txt.
-item.json gets "sarvam_export" (export name, date, page map where export page != canvas) and "text_source": "sarvam",
+  ocr/sarvam_export_NNNN.txt   the text in the shape the align stage reads (sarvam_format.to_text)
+Files of an earlier API run (ocr/sarvam_NNNN.json/.txt, the sarvam stage) are never touched: published links point to
+them.  item.json gets "sarvam_export" (export name, date, page map where export page != canvas; the align stage then
+reads the export's files, common.sarvam_text_file) and "text_source": "sarvam",
 so the align stage prefers Sarvam's text to Gpura's.
 
 Page map: export page N is canvas N unless MAP.json ({"<export page>": <canvas>, ...}) says otherwise.  Every page's
@@ -90,14 +91,8 @@ def main():
                "pages": [page]}
         out.append((c, res))
     ocr = a.item / "ocr"
-    kept = 0
     for c, res in out:
-        js, tx = ocr / f"sarvam_{c:04d}.json", ocr / f"sarvam_{c:04d}.txt"
-        if js.exists() and "export" not in json.loads(js.read_text(encoding="utf-8")):
-            for f, g in ((js, ocr / f"sarvam_api_{c:04d}.json"), (tx, ocr / f"sarvam_api_{c:04d}.txt")):
-                if f.exists() and not g.exists():
-                    f.replace(g)
-                    kept += 1
+        js, tx = ocr / f"sarvam_export_{c:04d}.json", ocr / f"sarvam_export_{c:04d}.txt"
         write(js, json.dumps(res, ensure_ascii=False) + "\n")
         write(tx, to_text(res))
     itf = a.item / "item.json"
@@ -106,10 +101,10 @@ def main():
     item["sarvam_export"] = {"name": a.name, "created": ", ".join(sorted(x for x in dates if x)),
                              "pages": len(out), "canvases": ranges(c for c, _ in out),
                              **({"page_map": {str(k): v for k, v in sorted(pmap.items())}} if pmap else {}),
-                             **({"api_files_kept": "ocr/sarvam_api_NNNN.json/.txt (an earlier Sarvam API run)"}
-                                if kept or any(ocr.glob("sarvam_api_*.json")) else {})}
+                             **({"api_run_files": "ocr/sarvam_NNNN.json/.txt (an earlier Sarvam API run; kept, not used)"}
+                                if any(ocr.glob("sarvam_[0-9]*.json")) else {})}
     write(itf, json.dumps(item, ensure_ascii=False, indent=2) + "\n")
-    print(f"  {a.item.name}: {len(out)} pages from {a.name}; {kept} earlier API files renamed sarvam_api_*")
+    print(f"  {a.item.name}: {len(out)} pages from {a.name} -> ocr/sarvam_export_NNNN.*")
 
 
 if __name__ == "__main__":

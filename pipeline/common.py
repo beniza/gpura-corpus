@@ -61,6 +61,14 @@ PROV = {**AUTO_PROVENANCE, **ITEM.get("provenance", {})}
 for _k in ("text1_tesseract", "text1_ai", "text1_sarvam"):
     PROV.setdefault(_k, AUTO_PROVENANCE[_k])
 
+def sarvam_text_file(n, item=None):
+    """Canvas n's Sarvam text: the export's (ocr/sarvam_export_NNNN.txt, made by pipeline/fetch/sarvam_export.py) for an
+    item with item.json "sarvam_export", else the sarvam stage's (ocr/sarvam_NNNN.txt).  An item that has both keeps
+    the stage's files untouched (published links point to them); the export is its Sarvam text."""
+    it = ITEM if item is None else item
+    return item_dir() / "ocr" / (f"sarvam_export_{int(n):04d}.txt" if it.get("sarvam_export") else f"sarvam_{int(n):04d}.txt")
+
+
 # Names of the text sources, for notes and comments in the encoded files.
 SOURCE_LABEL = {"gpura": "Gpura's text (machine-made)", "sarvam": "Sarvam's text (machine-made, Sarvam Vision)"}
 

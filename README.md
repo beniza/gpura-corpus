@@ -207,10 +207,11 @@ Reproduction benchmark: `python3 pipeline/tools/repro_bench.py` (cases in `pipel
     python3 pipeline/fetch/sarvam_export.py <unpacked export> items/<item> --name <export>.zip [--map map.json]
     python3 run.py items/<item>
 
-`sarvam_export.py` converts an export of Sarvam Vision's reading (its `metadata/page_NNN.json`) into the
-`ocr/sarvam_NNNN.json/.txt` the `sarvam` stage writes, with the block coordinates scaled to Gpura's scans and
-the text unchanged; earlier API files are kept as `ocr/sarvam_api_NNNN.*`. It sets item.json
-`"text_source": "sarvam"`, so Sarvam's text becomes each page's main text. Further item.json switches used for
+`sarvam_export.py` converts an export of Sarvam Vision's reading (its `metadata/page_NNN.json`) into
+`ocr/sarvam_export_NNNN.json/.txt`, in the format the `sarvam` stage writes, with the block coordinates scaled to
+Gpura's scans and the text unchanged. Files of an earlier API run (`ocr/sarvam_NNNN.*`) are left as they are. It
+sets item.json `"sarvam_export"` (the align stage then reads the export's files) and `"text_source": "sarvam"`, so
+Sarvam's text becomes each page's main text. Further item.json switches used for
 the six books of the -nte study (Jnanakeertanangal, Balavyakaranam, Kerala Bhasha Vyakaranam, Sathyadeepam,
 Newton, Thozhilali; exports in `docs/downloads/sarvam/`, git-ignored):
 

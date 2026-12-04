@@ -39,7 +39,7 @@ from PIL import Image
 from rapidfuzz import fuzz
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import ITEM, REPO, SOURCE_LABEL, canvas_no, item_dir, page_id, page_image, spelling  # noqa: E402
+from common import ITEM, REPO, SOURCE_LABEL, canvas_no, item_dir, page_id, page_image, sarvam_text_file, spelling  # noqa: E402
 
 ROOT = item_dir()
 _ai = ROOT / "ocr" / "ai_readings.json"          # AI readings for lines Gpura has no text for (pipeline/ai/)
@@ -581,10 +581,10 @@ def ocr_lines(img, lines, pid):
 # --------------------------------------------------------------------------- archive text
 def archive_sources(n):
     """The page's existing texts, each one entry per printed line, in order of preference: Gpura's OCR, then the
-    Sarvam Vision reading (the sarvam stage, pipeline/fetch/sarvam_text.py, or an export converted by
-    pipeline/fetch/sarvam_export.py); item.json "text_source": "sarvam" puts Sarvam's first.  Texts that are
-    missing or empty are left out.  Returns [(source, lines), ...]."""
-    order = (("gpura", ROOT / "ocr" / f"gpura_existing_{n:04d}.txt"), ("sarvam", ROOT / "ocr" / f"sarvam_{n:04d}.txt"))
+    Sarvam Vision reading (the sarvam stage's ocr/sarvam_NNNN.txt, pipeline/fetch/sarvam_text.py, or for an item with
+    "sarvam_export" the export's ocr/sarvam_export_NNNN.txt: common.sarvam_text_file); item.json "text_source":
+    "sarvam" puts Sarvam's first.  Texts that are missing or empty are left out.  Returns [(source, lines), ...]."""
+    order = (("gpura", ROOT / "ocr" / f"gpura_existing_{n:04d}.txt"), ("sarvam", sarvam_text_file(n)))
     if ITEM.get("text_source") == "sarvam":          # e.g. Gpura's text for this book has lost its line breaks
         order = order[::-1]
     out = []
@@ -1253,7 +1253,7 @@ def text_notes(srcs, both):
     names = " or ".join(SOURCE_LABEL[s] for s, _ in srcs) or "none"
     out = [f"text = a line of this page's source text ({names}; source = sarvam for Sarvam's, absent for Gpura's), "
            "aligned to the detected line by fuzzy match against Tesseract (mal+eng, psm 6); match = similarity 0-100; "
-           "archive_line = its line number in that text (ocr/sarvam_NNNN.txt or gpura_existing_NNNN.txt, blank lines "
+           "archive_line = its line number in that text (ocr/sarvam_export_NNNN.txt or sarvam_NNNN.txt, or gpura_existing_NNNN.txt; blank lines "
            "not counted)."]
     if both:
         out.append("alt = the same line in the page's other source text (source, text, match): a second reading of "

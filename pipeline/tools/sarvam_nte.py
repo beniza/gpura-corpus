@@ -5,7 +5,7 @@
 
 For the study of how Sarvam Vision spells the Malayalam ending -nte: it writes ന്റെ, ൻറെ or ൻ്റെ (the scans print
 ൻെറ). Reads only files in the repository: ocr/sarvam_NNNN.json (an export converted by pipeline/fetch/sarvam_export.py)
-and ocr/pNNN.lines.json. One record per occurrence, in page and reading order:
+(ocr/sarvam_export_NNNN.json) and ocr/pNNN.lines.json. One record per occurrence, in page and reading order:
   book, page (viewer page), line_id, word_original (the word as Sarvam wrote it), word_published (the word in the
   corpus's main text of that line), form (which of FORMS Sarvam wrote), ending (true: the form ends the word, as in
   തന്റെ; false: more follows, as in തന്റെയും), reading ("main": Sarvam's text is the line's main text; "alt": its
@@ -66,13 +66,13 @@ def book(item):
     meta = json.loads((item / "item.json").read_text(encoding="utf-8"))
     exact = spelling(meta) == "source"
     recs = []
-    for f in sorted((item / "ocr").glob("sarvam_[0-9]*.json"), key=lambda f: int(re.sub(r"\D", "", f.stem))):
+    for f in sorted((item / "ocr").glob("sarvam_export_[0-9]*.json"), key=lambda f: int(re.sub(r"\D", "", f.stem))):
         res = json.loads(f.read_text(encoding="utf-8"))
         if "export" not in res:
             continue
         canvas = int(re.sub(r"\D", "", f.stem))
         placed = lines_by_source_line(item, canvas)
-        n = 0                                       # line number in ocr/sarvam_NNNN.txt (to_text's lines)
+        n = 0                                       # line number in ocr/sarvam_export_NNNN.txt (to_text's lines)
         for b in sorted(res["pages"][0]["blocks"], key=lambda b: b.get("reading_order", 0)):
             ls = block_lines(b)
             in_text = bool(ls)
