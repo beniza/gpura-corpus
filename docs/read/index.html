@@ -600,7 +600,8 @@ body{display:flex;flex-direction:column;min-height:100vh}
   }
   async function runFind(q, jump) {
     const me = ++frun;
-    fq = q; fts = F ? F.terms(q) : [];
+    // ?exact=1 (a link from the search page in exact-spelling mode): match the code points as typed
+    fq = q; fts = F ? F.terms(q, new URLSearchParams(location.search).get('exact') === '1') : [];
     hits = []; hitAt = -1; found = new Set();
     setQueryParam(q.trim());
     if (!q.trim() || !F || F.tooShort(fts)) {

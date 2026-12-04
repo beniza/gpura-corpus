@@ -25,6 +25,10 @@ main{padding-bottom:24px}
 .search-form input{flex:1;min-width:0;min-height:2.75rem;font-size:1rem;border-top-right-radius:0;border-bottom-right-radius:0}
 .search-form .btn{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-1px;min-height:2.75rem}
 .hint{font-size:var(--text-8);color:var(--muted-foreground);margin:2px 0 0;max-width:72ch}
+.search-form label.exact{display:flex;align-items:center;gap:8px;min-height:2.25rem;width:max-content;max-width:100%;font-size:var(--text-7);color:var(--foreground);cursor:pointer}
+.search-form label.exact input{width:1.1rem;height:1.1rem;margin:0}
+#exact-hint{margin-top:-4px}
+.only{font-size:var(--text-8);color:var(--muted-foreground);margin:0;flex-basis:100%}
 .how summary{cursor:pointer;color:var(--link);width:max-content;max-width:100%}
 .how ul{margin:6px 0 0;padding-left:1.1rem}
 .how li{margin-bottom:4px}
@@ -81,17 +85,22 @@ section.block > .note{font-size:var(--text-8);color:var(--muted-foreground);marg
   <form class="search-form" id="form" role="search" action="./" method="get">
     <label for="q">Words to find, in Malayalam or English</label>
     <div class="group"><input id="q" type="search" name="q" autocomplete="off" spellcheck="false" aria-describedby="hint"><button type="submit" class="btn primary">Search</button></div>
+    <label class="exact" for="exact"><input id="exact" type="checkbox" name="exact" value="1" aria-describedby="exact-hint"> Exact spelling</label>
+    <p class="hint" id="exact-hint">Exact spelling finds only the code points you type: <span lang="ml">ൻറെ</span>, <span lang="ml">ന്റെ</span> and <span lang="ml">ൻ്റെ</span> are three different searches. Only Unicode NFC is applied.</p>
     <p class="hint" id="hint">Finds a word inside longer words, and old and new spellings alike (<span lang="ml">ൻറെ</span> = <span lang="ml">ന്റെ</span>). The text was made by machine and has reading errors.</p>
     <details class="hint how"><summary>How matching works</summary><ul>
       <li>A word is found inside longer words: <span lang="ml">ന്യൂട്ടൻ</span> finds <span lang="ml">ന്യൂട്ടന്റെ</span>. For a word whose ending changes, search its first part: <span lang="ml">കോട്ടയ</span> finds <span lang="ml">കോട്ടയം</span> and <span lang="ml">കോട്ടയത്ത്</span>.</li>
       <li>Old and new spellings are the same: <span lang="ml">ൻറ</span> and <span lang="ml">ന്റ</span>; a chillu such as <span lang="ml">ൻ</span> and <span lang="ml">ന്‍</span>; <span lang="ml">ൌ</span> and <span lang="ml">ൗ</span>; <span lang="ml">ആണു്</span> and <span lang="ml">ആണ്</span>. Joiners (ZWJ, ZWNJ) are ignored; English ignores capitals.</li>
       <li>Several words find the lines that have all of them; "words in quotes" must stand together.</li>
       <li>Each line is searched on its own: a word broken across two lines is not found.</li>
+      <li>With <b>Exact spelling</b> ticked (<code>&amp;exact=1</code> in the address), none of the equivalences above apply: a line is found only if it has the code points you typed, in Unicode NFC. Capitals and joiners (ZWJ, ZWNJ) count.</li>
+      <li>A link can limit the search to some books with <code>&amp;b=</code> and their ids, separated by commas.</li>
     </ul></details>
   </form>
   <div class="results-heading" id="head" hidden>
     <p id="status" role="status" aria-live="polite"></p>
     <span class="progress" id="progress" aria-hidden="true"></span>
+    <p class="only" id="only" hidden></p>
     <label id="sort-wrap" hidden>Order<select id="sort"><option value="hits">Most lines found</option><option value="old">Oldest first</option><option value="new">Newest first</option><option value="title">Title</option></select></label>
   </div>
   <section class="block" id="cat" aria-labelledby="h-cat" hidden>
@@ -127,21 +136,41 @@ section.block > .note{font-size:var(--text-8);color:var(--muted-foreground);marg
 
   function cover(b) { return b.c ? (/^https?:/.test(b.c) ? b.c : '../' + b.c) : ''; }
   function catalogue(books, ts) {
-    return books.filter(b => F.matches(F.norm([b.t, b.te, b.a, b.am, b.b].filter(Boolean).join(' | ')), ts));
+    const n = ts.exact ? F.exactNorm : F.norm;
+    return books.filter(b => (!only.length || only.includes(b.b)) && F.matches(n([b.t, b.te, b.a, b.am, b.b].filter(Boolean).join(' | ')), ts));
+  }
+  // ?exact=1: exact spelling; ?b=<id>,<id>: only these books (a link from another page sets it; the note says so)
+  let only = [];
+  function fromUrl() {
+    const p = new URLSearchParams(location.search);
+    $('exact').checked = p.get('exact') === '1';
+    only = (p.get('b') || '').split(',').map(s => s.trim()).filter(Boolean);
+    return (p.get('q') || '').trim();
+  }
+  function onlyNote(list) {
+    if (!only.length) { $('only').hidden = true; return; }
+    const names = only.map(id => { const b = list.find(x => x.b === id); return b ? esc(b.te || b.t || id) : `${esc(id)} (not in the index)`; });
+    const all = new URL(location.href); all.searchParams.delete('b');
+    $('only').innerHTML = `Only in ${names.join(', ')}. <a href="${esc(all.pathname + all.search)}" id="only-all">Search every book</a>`;
+    $('only').hidden = false;
   }
 
   async function search(q, push) {
     const me = ++run;
+    const exact = $('exact').checked;
     $('q').value = q;
     const hq = document.getElementById('site-q'); if (hq) hq.value = q;
     if (push !== false) {
       const u = new URL(location.href); if (q) u.searchParams.set('q', q); else u.searchParams.delete('q');
+      if (exact) u.searchParams.set('exact', '1'); else u.searchParams.delete('exact');
+      if (only.length) u.searchParams.set('b', only.join(',')); else u.searchParams.delete('b');
       if (u.href !== location.href) history[push === 'replace' ? 'replaceState' : 'pushState'](null, '', u);
     }
     document.title = (q ? `${q} · ` : '') + 'Search · Gpura Corpus';
     ['cat', 'txt', 'empty'].forEach(id => { $(id).hidden = true; });
     $('more-books').hidden = true;
-    const ts = F.terms(q);
+    $('only').hidden = true;
+    const ts = F.terms(q, exact);
     if (!q.trim()) { $('head').hidden = true; showEmpty('<p>Type a word and press Enter.</p>'); return; }
     $('head').hidden = false; $('sort-wrap').hidden = true;
     if (F.tooShort(ts)) { $('status').textContent = `Type at least ${F.MIN} letters.`; $('progress').textContent = ''; return; }
@@ -149,7 +178,7 @@ section.block > .note{font-size:var(--text-8);color:var(--muted-foreground);marg
     const t0 = performance.now();
     let res;
     try {
-      res = await F.searchAll(ts, { limit: LINES_KEPT, onProgress: (d, n) => { if (me === run) $('progress').textContent = `${d} of ${n} books`; } });
+      res = await F.searchAll(ts, { limit: LINES_KEPT, only, onProgress: (d, n) => { if (me === run) $('progress').textContent = `${d} of ${n} books`; } });
     } catch (e) {
       if (me !== run) return;
       $('status').textContent = 'The search index could not be loaded: ' + e.message + '.';
@@ -160,16 +189,19 @@ section.block > .note{font-size:var(--text-8);color:var(--muted-foreground);marg
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
     const cat = catalogue(res.books, ts);
     const lines = res.results.reduce((a, r) => a + r.count, 0);
-    state = { q, ts, results: res.results, shown: BOOKS_SHOWN };
-    $('progress').textContent = `${res.books.length} books searched in ${secs} s`;
+    state = { q, ts, exact, results: res.results, shown: BOOKS_SHOWN };
+    $('progress').textContent = `${plural(res.books.length, 'book', 'books')} searched in ${secs} s`;
+    onlyNote(await F.books().catch(() => []));
+    if (me !== run) return;
     const failed = res.failed.length ? ` ${plural(res.failed.length, 'book', 'books')} could not be searched (${res.failed.map(b => esc(b.te || b.b)).join(', ')}).` : '';
+    const how = exact ? ' (exact spelling)' : '';
     if (!lines && !cat.length) {
-      $('status').innerHTML = `Nothing found for “<span${lang(q)}>${esc(q)}</span>”.${failed}`;
+      $('status').innerHTML = `Nothing found for “<span${lang(q)}>${esc(q)}</span>”${how}.${failed}`;
       showEmpty('<p>Check the spelling, or try a shorter part of the word: the text was made by machine and has reading errors, and a word broken across two lines is not found.</p>');
       return;
     }
     $('status').innerHTML = `<strong>${plural(lines, 'line', 'lines')}</strong> in ${plural(res.results.length, 'book', 'books')}` +
-      (cat.length ? ` and ${plural(cat.length, 'book', 'books')} by title or author` : '') + ` for “<span${lang(q)}>${esc(q)}</span>”.${failed}`;
+      (cat.length ? ` and ${plural(cat.length, 'book', 'books')} by title or author` : '') + ` for “<span${lang(q)}>${esc(q)}</span>”${how}.${failed}`;
     if (cat.length) {
       $('cat-n').textContent = cat.length;
       $('cat-lib').href = '../library/?q=' + encodeURIComponent(q);
@@ -194,8 +226,9 @@ section.block > .note{font-size:var(--text-8);color:var(--muted-foreground);marg
     else r.sort((a, b) => b.count - a.count || String(a.book.b).localeCompare(b.book.b));
     return r;
   }
+  const ex = () => state.exact ? '&exact=1' : '';
   function hitLink(r, h) {
-    const href = `../read/?b=${encodeURIComponent(r.book.b)}&q=${encodeURIComponent(state.q)}#${encodeURIComponent(h.id)}`;
+    const href = `../read/?b=${encodeURIComponent(r.book.b)}&q=${encodeURIComponent(state.q)}${ex()}#${encodeURIComponent(h.id)}`;
     return `<li><a href="${href}"><span class="pg">p. ${pnum(h.page)}${h.printed ? `<small>printed ${esc(h.printed)}</small>` : ''}</span>` +
       `<span class="snip reading"${lang(h.text)}>${F.mark(h.text, state.ts)}</span></a></li>`;
   }
@@ -203,7 +236,7 @@ section.block > .note{font-size:var(--text-8);color:var(--muted-foreground);marg
     const b = r.book, item = encodeURIComponent(b.b), hits = all ? r.hits : r.hits.slice(0, LINES_SHOWN);
     const title = b.t || b.te || b.b;
     const sub = [b.te && b.te !== b.t ? b.te : '', b.a, b.y].filter(Boolean).map(esc).join(' · ');
-    const readAll = `../read/?b=${item}&q=${encodeURIComponent(state.q)}#${encodeURIComponent(r.hits[0].id)}`;
+    const readAll = `../read/?b=${item}&q=${encodeURIComponent(state.q)}${ex()}#${encodeURIComponent(r.hits[0].id)}`;
     let acts = '';
     if (!all && r.count > LINES_SHOWN) acts += `<button type="button" class="linkish" data-expand="${esc(b.b)}" aria-label="Show ${Math.min(r.count, LINES_KEPT)} lines found in ${esc(b.te || title)}">Show ${r.count > LINES_KEPT ? `the first ${LINES_KEPT} of ` : 'all '}${fmt(r.count)} lines</button>`;
     if (r.count > (all ? LINES_KEPT : LINES_SHOWN)) acts += `<a href="${readAll}">All ${fmt(r.count)} in the reader</a>`;
@@ -237,12 +270,18 @@ section.block > .note{font-size:var(--text-8);color:var(--muted-foreground);marg
   });
   $('sort').addEventListener('change', () => { if (state) renderGroups(); });
   $('form').addEventListener('submit', e => { e.preventDefault(); search($('q').value.trim()); });
+  // ticking Exact spelling searches again at once when there is a query
+  $('exact').addEventListener('change', () => { if ($('q').value.trim()) search($('q').value.trim()); });
+  $('only').addEventListener('click', e => {
+    if (e.target.id !== 'only-all') return;
+    e.preventDefault(); only = []; search($('q').value.trim());
+  });
   // the header's search field, on this page: search here without reloading
   document.addEventListener('submit', e => {
     if (e.target.closest('.site-header form')) { e.preventDefault(); search((e.target.querySelector('input[name=q]') || {}).value?.trim() || ''); }
   });
-  addEventListener('popstate', () => search(new URLSearchParams(location.search).get('q') || '', false));
-  search((new URLSearchParams(location.search).get('q') || '').trim(), false);
+  addEventListener('popstate', () => search(fromUrl(), false));
+  search(fromUrl(), false);
   if (!$('q').value) $('q').focus();
 })();
 </script>

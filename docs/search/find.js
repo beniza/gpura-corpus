@@ -14,7 +14,12 @@
    - substring: a word is found inside a longer, inflected word (ന്യൂട്ടൻ finds ന്യൂട്ടന്റെ). There is no stemming: a
      word whose ending changes when inflected is found by its unchanging part (കോട്ടയ finds കോട്ടയം and കോട്ടയത്ത്);
    - several words: a line matches when it has all of them; "quoted words" must appear together.
-   A match is found within one line only: a word broken across two lines is not found. */
+   A match is found within one line only: a word broken across two lines is not found.
+
+   Exact spelling (terms(q, true); the pages' ?exact=1): the query and the text are only put in Unicode NFC. Every
+   other rule above is off: ൻറ, ന്റ and ൻ്റ are three different spellings, joiners count, capitals count. Still
+   substring, still several words. The terms array carries the mode (ts.exact), so matches(), mark() and
+   searchShard() need no extra argument. */
 (function () {
   'use strict';
   var me = document.currentScript || document.querySelector('script[src$="find.js"]');
@@ -51,20 +56,28 @@
     return withMap ? { s: out, map: map, src: s } : out;
   }
   function norm(s) { return normalise(s, false); }
+  /* Exact spelling: NFC and nothing else. */
+  function exactNorm(s) { return String(s == null ? '' : s).normalize('NFC'); }
 
-  /* The query as normalised terms: words, or "quoted words" kept together. */
-  function terms(q) {
-    var out = [], re = /"([^"]*)"|(\S+)/g, m;
+  /* The query as normalised terms: words, or "quoted words" kept together. With exact, the terms are only in NFC
+     and the array has exact = true. */
+  function terms(q, exact) {
+    var out = [], re = /"([^"]*)"|(\S+)/g, m, f = exact ? exactNorm : norm;
     q = String(q || '').replace(/[“”]/g, '"');
+    if (exact) q = q.normalize('NFC');
     while ((m = re.exec(q))) {
-      var t = norm(m[1] != null ? m[1] : m[2]);
+      var t = f(m[1] != null ? m[1] : m[2]);
+      if (exact) t = t.trim();
       if (t && out.indexOf(t) < 0) out.push(t);
     }
     // a word that is part of another term adds nothing
-    return out.filter(function (t) { return !out.some(function (u) { return u !== t && u.indexOf(t) >= 0; }); });
+    out = out.filter(function (t) { return !out.some(function (u) { return u !== t && u.indexOf(t) >= 0; }); });
+    if (exact) out.exact = true;
+    return out;
   }
   var MIN = 2;
-  function tooShort(ts) { return !ts.length || ts.join('').replace(/ /g, '').length < MIN; }
+  // exact spelling may look for one sign (ൌ, ൎ): any non-empty query is long enough
+  function tooShort(ts) { return !ts.length || ts.join('').replace(/ /g, '').length < (ts.exact ? 1 : MIN); }
   function matches(n, ts) {
     for (var i = 0; i < ts.length; i++) if (n.indexOf(ts[i]) < 0) return false;
     return ts.length > 0;
@@ -78,12 +91,14 @@
   /* text as HTML with every match of the terms in <mark>. */
   function mark(text, ts) {
     if (typeof ts === 'string') ts = terms(ts);
-    var n = normalise(text, true), t = n.src;
+    var exact = !!(ts && ts.exact);
+    var n = exact ? { s: exactNorm(text), src: exactNorm(text) } : normalise(text, true), t = n.src;
     if (!ts || !ts.length) return esc(t);
     var spans = [];
     ts.forEach(function (q) {
       var from = 0, at;
       while ((at = n.s.indexOf(q, from)) !== -1) {
+        if (exact) { spans.push([at, at + q.length]); from = at + q.length; continue; }   // exactly the code points found
         var a = n.map[at], b = n.map[at + q.length - 1] + 1;
         while (a > 0 && (COMBINING.test(t[a]) || t[a - 1] === VIRAMA || t[a - 1] === '‍')) a--;
         while (b < t.length && (COMBINING.test(t[b]) || (t[b - 1] === VIRAMA && CONSONANT.test(t[b])))) b++;
@@ -123,12 +138,13 @@
   }
   /* Search one book: {count, pages (number with a hit), hits: the first `limit` [{page, printed, id, text}]}. */
   function searchShard(s, ts, limit) {
-    var count = 0, pages = 0, hits = [];
+    var count = 0, pages = 0, hits = [], exact = !!(ts && ts.exact);
     limit = limit == null ? Infinity : limit;
     s.pages.forEach(function (p) {
       var on = false;
       p.lines.forEach(function (l) {
-        if (!matches(l.n, ts)) return;
+        if (exact && l.x == null) l.x = exactNorm(l.text);         // the line in NFC, made on the first exact search
+        if (!matches(exact ? l.x : l.n, ts)) return;
         count++; on = true;
         if (hits.length < limit) hits.push({ page: p.id, printed: p.printed, id: l.id, text: l.text });
       });
@@ -137,10 +153,12 @@
     return { count: count, pages: pages, hits: hits };
   }
   /* Search every book, `limit` hits kept per book. onProgress(done, total) after each book. Resolves to
-     [{book, count, pages, hits}] for the books with a hit (unsorted) and the books that failed to load. */
+     [{book, count, pages, hits}] for the books with a hit (unsorted) and the books that failed to load.
+     opts.only: a list of book ids (the index's "b"); when given, only those books are searched. */
   function searchAll(ts, opts) {
     opts = opts || {};
     return books().then(function (list) {
+      if (opts.only && opts.only.length) list = list.filter(function (b) { return opts.only.indexOf(b.b) >= 0; });
       var out = [], failed = [], next = 0, done = 0, workers = [];
       function work() {
         if (next >= list.length) return Promise.resolve();
@@ -159,6 +177,6 @@
     });
   }
 
-  window.GpuraFind = { norm: norm, normalise: normalise, terms: terms, tooShort: tooShort, matches: matches, mark: mark,
+  window.GpuraFind = { norm: norm, exactNorm: exactNorm, normalise: normalise, terms: terms, tooShort: tooShort, matches: matches, mark: mark,
                        esc: esc, books: books, shard: shard, searchShard: searchShard, searchAll: searchAll, MIN: MIN };
 })();
