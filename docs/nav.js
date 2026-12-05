@@ -123,9 +123,10 @@
       '<button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-panel">' + ICON.menu + '</button>' +
       '<div class="header-panel" id="site-panel">' +
       '<nav aria-label="Site"><ul>' +
-      '<li><a href="' + u('library/') + '"' + cur('library/', /\/(library|book|read|specimen)\//) + '>Library</a></li>' +
+      '<li><a href="' + u('library/') + '"' + cur('library/', /\/(library|book|read)\//) + '>Library</a></li>' +
       '<li><a href="' + u('showcase/') + '"' + cur('showcase/') + '>Showcase</a></li>' +
       '<li><a href="' + u('results/') + '"' + cur('results/') + '>Results</a></li>' +
+      '<li><a href="' + u('specimen/american-aikyanadu-1971/') + '" title="Each page’s PAGE-XML, ALTO and TEI beside the scan"' + cur('specimen/american-aikyanadu-1971/', /\/specimen\//) + '>Page inspector</a></li>' +
       '<li><details' + (aboutCur ? ' class="current"' : '') + '><summary>About</summary><div class="menu">' +
       ABOUT.map(function (x) {
         return '<a href="' + (/^https?:/.test(x[0]) ? x[0] : u(x[0])) + '"' + (/^https?:/.test(x[0]) ? '' : cur(x[0])) + '><span>' + x[1] + '</span><small>' + esc(x[2]) + '</small></a>';
